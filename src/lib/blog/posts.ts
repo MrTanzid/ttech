@@ -1,0 +1,1434 @@
+import { BlogPost } from './types'
+
+export const BLOG_POSTS: BlogPost[] = [
+  {
+    id: 'post-1',
+    slug: 'how-to-calculate-percentage-increase-decrease-formula-examples',
+    title: 'How to Calculate Percentage Increase and Decrease (Formulas & Real Examples)',
+    subtitle: 'The exact step-by-step math for calculating percentage changes, markup differences, and Excel formulas without common arithmetic traps.',
+    excerpt: 'Learn the exact mathematical formula to calculate percentage increase and decrease between two numbers. Includes worked financial examples, negative number handling, and Excel syntax.',
+    author: {
+      name: 'Marcus Vance',
+      role: 'Staff Quantitative Analyst, TTech'
+    },
+    publishedAt: '2026-10-15',
+    updatedAt: '2026-10-18',
+    readingTime: '6 min read',
+    category: 'Calculators',
+    targetKeywords: [
+      'how to calculate percentage increase',
+      'percentage decrease formula',
+      'calculate percent change between two numbers',
+      'percentage difference in excel',
+      'percent change vs percentage points'
+    ],
+    searchQuestionsAnswered: [
+      'What is the formula to calculate percentage increase between two numbers?',
+      'How do you calculate percentage decrease with negative numbers?',
+      'What is the difference between percentage change and percentage points?',
+      'How do you write a percentage change formula in Microsoft Excel or Google Sheets?'
+    ],
+    relatedToolSlugs: [
+      'percentage-calculator',
+      'average-calculator',
+      'compound-interest-calculator',
+      'discount-calculator'
+    ],
+    tableOfContents: [
+      { id: 'core-formula', title: '1. The Core Percentage Change Formula' },
+      { id: 'percentage-increase-example', title: '2. Worked Example: Percentage Increase' },
+      { id: 'percentage-decrease-example', title: '3. Worked Example: Percentage Decrease' },
+      { id: 'negative-numbers-pitfall', title: '4. The Negative Number Trap (Baseline Direction)' },
+      { id: 'percent-change-vs-points', title: '5. Percentage Change vs. Percentage Points' },
+      { id: 'spreadsheet-formulas', title: '6. Spreadsheet Formulas (Excel & Sheets)' }
+    ],
+    contentSections: [
+      {
+        id: 'core-formula',
+        title: '1. The Core Percentage Change Formula',
+        paragraphs: [
+          'To find the percentage change between any initial value (V1) and a final value (V2), subtract the original value from the new value, divide that difference by the absolute value of the original number, and multiply by 100.',
+          'The denominator must always represent your starting point. If you accidentally divide by the new number instead of the original number, your calculation will be completely inaccurate.'
+        ],
+        callout: {
+          type: 'formula',
+          title: 'Percentage Change Formula',
+          text: 'Percentage Change = ((New Value - Original Value) / |Original Value|) * 100'
+        }
+      },
+      {
+        id: 'percentage-increase-example',
+        title: '2. Worked Example: Percentage Increase',
+        paragraphs: [
+          'Suppose your monthly cloud hosting bill was $80 in January and increased to $108 in February. How much did your expense increase in percentage terms?',
+          'Step 1: Compute the absolute difference: 108 - 80 = 28.\nStep 2: Divide by the starting baseline: 28 / 80 = 0.35.\nStep 3: Multiply by 100: 0.35 * 100 = 35% increase.'
+        ],
+        table: {
+          headers: ['Starting Value (V1)', 'New Value (V2)', 'Difference', 'Division (Diff / V1)', 'Final Percentage'],
+          rows: [
+            ['$80.00', '$108.00', '+$28.00', '28 / 80 = 0.35', '+35.0%'],
+            ['$500.00', '$625.00', '+$125.00', '125 / 500 = 0.25', '+25.0%'],
+            ['1,200 users', '1,920 users', '+720 users', '720 / 1200 = 0.60', '+60.0%']
+          ]
+        }
+      },
+      {
+        id: 'percentage-decrease-example',
+        title: '3. Worked Example: Percentage Decrease',
+        paragraphs: [
+          'Now examine a price reduction. A laptop originally priced at $1,200 is marked down to $840 on clearance.',
+          'Step 1: Compute the difference: 840 - 1200 = -360.\nStep 2: Divide by original price: -360 / 1200 = -0.30.\nStep 3: Multiply by 100: -0.30 * 100 = -30% (a 30% discount).'
+        ]
+      },
+      {
+        id: 'negative-numbers-pitfall',
+        title: '4. The Negative Number Trap (Baseline Direction)',
+        paragraphs: [
+          'A common mathematical error occurs when your starting value is negative. For instance, if an operating loss of -$20,000 becomes a profit of +$10,000, dividing by a negative denominator yields an incorrect negative percentage.',
+          'To prevent this distortion, always take the absolute value of the original number in the denominator: |V1|. In this scenario: (10,000 - (-20,000)) / |-20,000| = 30,000 / 20,000 = +150% improvement.'
+        ],
+        callout: {
+          type: 'warning',
+          title: 'Division by Zero Alert',
+          text: 'If your starting baseline is exactly 0, percentage change is mathematically undefined. You cannot calculate a percentage increase from $0 to $50 because division by zero has no finite solution.'
+        }
+      },
+      {
+        id: 'percent-change-vs-points',
+        title: '5. Percentage Change vs. Percentage Points',
+        paragraphs: [
+          'News reports and financial statements frequently confuse these two terms. An interest rate moving from 4.0% to 5.0% is an increase of 1.0 percentage point, but a 25.0% relative increase.',
+          'Always state "percentage points" when subtracting one percentage from another. Reserve "percentage change" for relative growth ratios.'
+        ]
+      },
+      {
+        id: 'spreadsheet-formulas',
+        title: '6. Spreadsheet Formulas (Excel & Sheets)',
+        paragraphs: [
+          'In Microsoft Excel or Google Sheets, if cell A2 holds your initial number and B2 holds your updated number, write the formula as follows:'
+        ],
+        codeSnippet: {
+          language: 'excel',
+          code: '=(B2 - A2) / ABS(A2)',
+          caption: 'Enter this formula into cell C2, then set the cell number format to Percentage.'
+        }
+      }
+    ],
+    faqs: [
+      {
+        question: 'Why does a 50% loss require a 100% gain to break even?',
+        answer: 'Because the baseline changes. If you start with $100 and lose 50%, you have $50 left. To return from $50 back to $100, you need to gain $50, which is 100% of your current $50 baseline.'
+      },
+      {
+        question: 'Can percentage increase exceed 100%?',
+        answer: 'Yes. Any time a quantity more than doubles, the percentage increase is greater than 100%. For example, growing from 10 units to 35 units is a 250% increase.'
+      },
+      {
+        question: 'How do I calculate percentage of a total instead of change?',
+        answer: 'Divide the specific portion by the total amount and multiply by 100. If 45 out of 180 survey respondents voted yes, 45 / 180 = 0.25 * 100 = 25%.'
+      }
+    ]
+  },
+  {
+    id: 'post-2',
+    slug: 'how-to-compress-pdf-without-losing-quality-free-guide',
+    title: 'How to Compress a PDF Without Losing Text Sharpness (Technical Guide)',
+    subtitle: 'Why PDF files balloon in size, how raster and vector streams differ, and how to reduce MBs while keeping vector fonts perfectly crisp.',
+    excerpt: 'Detailed breakdown of PDF compression techniques. Learn how to downsample high-DPI scan images, strip unreferenced font metadata, and protect document privacy.',
+    author: {
+      name: 'Elena Rostova',
+      role: 'Document Systems Engineer, TTech'
+    },
+    publishedAt: '2026-10-14',
+    updatedAt: '2026-10-17',
+    readingTime: '7 min read',
+    category: 'PDF & Files',
+    targetKeywords: [
+      'how to compress pdf without losing quality',
+      'reduce pdf file size free',
+      'compress pdf client side private',
+      'downsample pdf images dpi',
+      'why is my pdf so large'
+    ],
+    searchQuestionsAnswered: [
+      'Why is my PDF file size so large for only a few pages?',
+      'How can I compress a PDF document without making the text blurry?',
+      'What is the difference between raster image compression and vector font streams in PDFs?',
+      'Is it safe to upload confidential legal or tax PDFs to online compressors?'
+    ],
+    relatedToolSlugs: [
+      'pdf-compressor',
+      'merge-pdf',
+      'split-pdf-tool',
+      'pdf-to-text'
+    ],
+    tableOfContents: [
+      { id: 'anatomy-of-bloated-pdf', title: '1. Why PDF Files Balloon to 50+ Megabytes' },
+      { id: 'raster-vs-vector', title: '2. Vector Text vs. Raster Image Streams' },
+      { id: 'dpi-and-downsampling', title: '3. Image Downsampling & Quality Factors' },
+      { id: 'font-subsetting', title: '4. Font Subsetting and Unreferenced Metadata' },
+      { id: 'client-side-privacy', title: '5. Document Privacy: Why Client-Side Processing Matters' }
+    ],
+    contentSections: [
+      {
+        id: 'anatomy-of-bloated-pdf',
+        title: '1. Why PDF Files Balloon to 50+ Megabytes',
+        paragraphs: [
+          'A three-page PDF should rarely exceed 500 kilobytes, yet office scanners regularly output files exceeding 40 megabytes. This happens because hardware scanners embed uncompressed TIFF or raw bitmap image streams at 600 DPI across every page.',
+          'Furthermore, modern export tools from Adobe InDesign, Word, and Canva frequently bundle full font libraries, high-resolution background textures, and unrendered XML metadata that readers never see.'
+        ]
+      },
+      {
+        id: 'raster-vs-vector',
+        title: '2. Vector Text vs. Raster Image Streams',
+        paragraphs: [
+          'Understanding the dual nature of PDF content is essential for lossless-looking compression.',
+          'Vector text and shapes are mathematical curves (PostScript or TrueType outlines). They consume negligible storage (often under 20 KB per page) and can be enlarged infinitely without pixelation.',
+          'Raster images (scans, headshots, photographs) consist of a fixed grid of color pixels. Compression should target these bitmap streams by applying modern discrete cosine transform (JPEG) encoding while leaving vector paths untouched.'
+        ],
+        callout: {
+          type: 'tip',
+          title: 'Preserve Vector Sharpness',
+          text: 'Never convert your entire PDF into a flat image to shrink it. Flattening vector text eliminates selectable copy, destroys screen reader accessibility, and makes text fuzzy on Retina displays.'
+        }
+      },
+      {
+        id: 'dpi-and-downsampling',
+        title: '3. Image Downsampling & Quality Factors',
+        paragraphs: [
+          'Standard desktop monitors display content at 72 to 144 DPI, while modern mobile phones render at roughly 300 to 450 PPI. A 600 DPI print scan contains four times as much data as needed for clean screen reading.',
+          'Downsampling embedded photos to 150 DPI with a JPEG quality parameter of 75% to 80% typically eliminates 85% to 92% of the total file footprint without perceptible degradation when viewed on desktop or mobile screens.'
+        ],
+        table: {
+          headers: ['Target Use Case', 'Recommended DPI', 'Image Compression Quality', 'Average File Size per Page'],
+          rows: [
+            ['Web Viewing & Email Attachments', '150 DPI', '75% JPEG', '80 KB - 180 KB'],
+            ['Office Archiving & Records', '200 DPI', '82% JPEG', '200 KB - 450 KB'],
+            ['Professional Physical Printing', '300 DPI', '92% JPEG / Flate', '1.2 MB - 3.5 MB']
+          ]
+        }
+      },
+      {
+        id: 'font-subsetting',
+        title: '4. Font Subsetting and Unreferenced Metadata',
+        paragraphs: [
+          'When you author a PDF using custom typography, software can embed the entire font file (which may contain glyphs for thousands of foreign characters you never typed).',
+          'Font subsetting ensures only the specific characters used in your document remain in the embedded font dictionary. Stripping embedded color profiles, revision histories, and thumbnail previews further trims unnecessary overhead.'
+        ]
+      },
+      {
+        id: 'client-side-privacy',
+        title: '5. Document Privacy: Why Client-Side Processing Matters',
+        paragraphs: [
+          'Tax forms (W-2s, 1040s), commercial contracts, and medical summaries are the most commonly compressed PDF documents. Uploading these documents to anonymous server-side conversion websites exposes sensitive social security numbers, bank routing codes, and signatures to third-party log retention.',
+          'TTech executes compression directly in your browser using WebAssembly and HTML5 Canvas memory buffers. Your PDF data is processed locally in RAM and never transmitted to our servers.'
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: 'Will compressing my PDF make it unreadable when printed?',
+        answer: 'If you downsample below 150 DPI, photos and logos will show visible artifacts on high-resolution laser printers. Text characters that remain vector outlines will print with 100% sharpness regardless of image compression level.'
+      },
+      {
+        question: 'Why does merging two 1 MB PDFs sometimes produce a 5 MB file?',
+        answer: 'Poorly optimized PDF mergers duplicate font sets, color management profiles, and dictionary tables rather than consolidating references. Modern utilities deduplicate shared font tables across concatenated pages.'
+      },
+      {
+        question: 'Can I compress a password-protected or encrypted PDF?',
+        answer: 'You must decrypt the document using its owner password before a compression utility can parse the internal object streams. Once optimized, you can re-apply password encryption.'
+      }
+    ]
+  },
+  {
+    id: 'post-3',
+    slug: 'understanding-whois-domain-lookup-expiration-seo-guide',
+    title: 'Understanding WHOIS Domain Data, Expiration Lifecycles, and SEO Impact',
+    subtitle: 'How ICANN registration lifecycles work, what EPP domain status flags mean, and whether domain age actually impacts Google search rankings.',
+    excerpt: 'Comprehensive breakdown of domain registration data. Learn how to interpret WHOIS records, read ICANN EPP status codes, track redemption periods, and assess domain trust.',
+    author: {
+      name: 'Julian Chen',
+      role: 'Principal Network & SEO Specialist, TTech'
+    },
+    publishedAt: '2026-10-13',
+    updatedAt: '2026-10-19',
+    readingTime: '8 min read',
+    category: 'SEO & Domains',
+    targetKeywords: [
+      'whois lookup guide',
+      'domain expiration lifecycle',
+      'does domain age affect seo',
+      'clientTransferProhibited meaning',
+      'domain redemption grace period'
+    ],
+    searchQuestionsAnswered: [
+      'What happens to a domain name when it expires?',
+      'Does domain age improve website SEO rankings on Google?',
+      'What does clientTransferProhibited and clientDeleteProhibited mean?',
+      'Why is domain owner contact information redacted in modern WHOIS lookups?'
+    ],
+    relatedToolSlugs: [
+      'whois-lookup-tool',
+      'domain-age-checker',
+      'domain-expiration-checker',
+      'dns-record-lookup'
+    ],
+    tableOfContents: [
+      { id: 'whois-vs-rdap', title: '1. What WHOIS Is (and Why RDAP Replaced It)' },
+      { id: 'gdpr-redaction', title: '2. Why Registrant Names are Redacted' },
+      { id: 'domain-lifecycle', title: '3. The ICANN Domain Expiration Timeline' },
+      { id: 'epp-status-codes', title: '4. Decoding EPP Status Flags' },
+      { id: 'domain-age-and-seo', title: '5. The Truth About Domain Age and Google SEO' }
+    ],
+    contentSections: [
+      {
+        id: 'whois-vs-rdap',
+        title: '1. What WHOIS Is (and Why RDAP Replaced It)',
+        paragraphs: [
+          'WHOIS is a public query and response protocol created in 1982 (RFC 812) to identify who owns and manages internet resources, including domain names, IP address blocks, and autonomous system numbers (ASNs).',
+          'Historically, WHOIS functioned over plain-text TCP port 43 with no standardized formatting. In 2019, ICANN mandated the Registration Data Access Protocol (RDAP), which delivers structured JSON over HTTPS with standardized status codes and permission levels.'
+        ]
+      },
+      {
+        id: 'gdpr-redaction',
+        title: '2. Why Registrant Names are Redacted',
+        paragraphs: [
+          'Prior to 2018, querying a domain revealed the owner’s full home address, personal email, and telephone number. Following the enforcement of the European Union’s General Data Protection Regulation (GDPR), ICANN adopted a Temporary Specification requiring registrars to mask personal registrant data.',
+          'Today, most public WHOIS records display proxy privacy handles (e.g., "Privacy Protect, LLC" or "Redacted for Privacy"). The registrar name, creation date, renewal deadline, and authoritative name servers remain publicly queryable.'
+        ]
+      },
+      {
+        id: 'domain-lifecycle',
+        title: '3. The ICANN Domain Expiration Timeline',
+        paragraphs: [
+          'When a domain reaches its expiration date, it does not immediately become available for purchase by the public. ICANN enforces a multi-phase lifecycle to prevent accidental loss:'
+        ],
+        table: {
+          headers: ['Phase', 'Duration', 'Domain Status', 'What Occurs'],
+          rows: [
+            ['Active Registration', '1 - 10 Years', 'OK / Active', 'Domain resolves normally via DNS nameservers.'],
+            ['Auto-Renew Grace Period', '0 - 45 Days', 'Expired / Parked', 'Registrar parks DNS; original owner can renew at standard fee.'],
+            ['Redemption Grace Period', '30 Days', 'RedemptionPeriod', 'Website offline; owner must pay high redemption fee ($80 - $250).'],
+            ['Pending Delete', '5 Days', 'PendingDelete', 'Domain cannot be restored; purged from registry at end of window.'],
+            ['Released to Public', 'Instant', 'Available', 'Domain drops and is open for public registration or drop-catcher auctions.']
+          ]
+        }
+      },
+      {
+        id: 'epp-status-codes',
+        title: '4. Decoding EPP Status Flags',
+        paragraphs: [
+          'When inspecting a domain lookup, you will notice codes like "clientTransferProhibited" or "serverUpdateProhibited". These are Extensible Provisioning Protocol (EPP) status flags that manage domain security.',
+          'The prefix "client" means your registrar enabled the lock to protect your account. The prefix "server" means the top-level registry (e.g., Verisign for .com) enforced the lock.'
+        ],
+        callout: {
+          type: 'note',
+          title: 'clientTransferProhibited is Standard Security',
+          text: 'If you see "clientTransferProhibited" on your domain, your website is safe. It simply means unauthorized domain transfers to other registrars are locked until you log in and disable registrar transfer protection.'
+        }
+      },
+      {
+        id: 'domain-age-and-seo',
+        title: '5. The Truth About Domain Age and Google SEO',
+        paragraphs: [
+          'A pervasive myth in digital marketing suggests that a 15-year-old domain automatically outranks a 1-year-old domain on Google search results. Google Search Advocate John Mueller has repeatedly clarified that raw domain registration age is not a direct ranking signal.',
+          'However, older domains frequently possess historical trust advantages: accumulated high-quality external backlinks, brand recognition, and established crawl frequency. If an old domain was abandoned or repurposed for unrelated spam, Google resets its historical reputation.'
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: 'Can I find out who owns a domain if WHOIS is private?',
+        answer: 'You can submit an inquiry through the registrar abuse or compliance email address listed in the WHOIS output. Legitimate trademark holders and law enforcement can issue formal administrative requests to unveil registrant identity.'
+      },
+      {
+        question: 'Does registering a domain for 10 years improve my SEO ranking?',
+        answer: 'No. While Google patents mention registration duration as a minor legitimacy indicator against disposable spam domains, Google representatives have stated that long-term registration alone does not boost organic search placement.'
+      },
+      {
+        question: 'Why do my DNS records not update immediately after a WHOIS change?',
+        answer: 'Because of DNS caching Time-To-Live (TTL). When you change nameservers, worldwide recursive resolvers cache the old records for the duration set by the previous TTL (typically 24 to 48 hours).'
+      }
+    ]
+  },
+  {
+    id: 'post-4',
+    slug: 'how-to-format-validate-json-clean-data-guide',
+    title: 'How to Format and Validate JSON (Common Syntax Errors & Security)',
+    subtitle: 'Why trailing commas break parsers, the difference between valid JSON and JavaScript objects, and security precautions for developer data.',
+    excerpt: 'Master JSON formatting and schema validation. Learn how to fix syntax errors, eliminate illegal characters, and parse minified data without exposing confidential API keys.',
+    author: {
+      name: 'Kavita Patel',
+      role: 'Senior Software Engineer, TTech'
+    },
+    publishedAt: '2026-10-12',
+    updatedAt: '2026-10-16',
+    readingTime: '5 min read',
+    category: 'Developer & Data',
+    targetKeywords: [
+      'how to format json online safely',
+      'json syntax error unexpected token',
+      'trailing comma json error',
+      'difference between json and javascript object',
+      'validate json schema in browser'
+    ],
+    searchQuestionsAnswered: [
+      'Why does JSON throw a syntax error for trailing commas?',
+      'What is the difference between valid JSON and a JavaScript object literal?',
+      'Can JSON contain single quotes or comments?',
+      'Is it safe to paste confidential API responses and tokens into online formatters?'
+    ],
+    relatedToolSlugs: [
+      'json-formatter',
+      'json-validator',
+      'json-to-csv',
+      'base64-encoder-decoder'
+    ],
+    tableOfContents: [
+      { id: 'json-standard-rfc', title: '1. What JSON Actually Permits (RFC 8259)' },
+      { id: 'top-syntax-mistakes', title: '2. The Four Most Common JSON Syntax Errors' },
+      { id: 'json-vs-js-object', title: '3. JSON vs. JavaScript Object Literals' },
+      { id: 'pretty-printing-engine', title: '4. How JSON Indentation and Formatting Works' },
+      { id: 'data-privacy-security', title: '5. Data Privacy When Formatting Sensitive Payloads' }
+    ],
+    contentSections: [
+      {
+        id: 'json-standard-rfc',
+        title: '1. What JSON Actually Permits (RFC 8259)',
+        paragraphs: [
+          'JavaScript Object Notation (JSON) is a strict text serialization specification governed by IETF RFC 8259 and ECMA-404. Unlike relaxed programming syntax, JSON enforces rigorous structural constraints to ensure cross-language compatibility between Python, Go, Java, and C#.'
+        ]
+      },
+      {
+        id: 'top-syntax-mistakes',
+        title: '2. The Four Most Common JSON Syntax Errors',
+        paragraphs: [
+          'Over 90% of JSON parsing failures stem from four minor typographical issues:'
+        ],
+        bulletPoints: [
+          'Trailing Commas: Placing a comma after the final key-value pair in an object or array (e.g., {"id": 1, "name": "Test",}) is strictly prohibited by RFC 8259.',
+          'Single Quotes: JSON requires double quotes (") for all string literals and property keys. Single quotes (\'text\') will throw an immediate parser error.',
+          'Comments: Standard JSON does not support inline comments (// or /* */). Use JSON5 or YAML if your configuration format requires commentary.',
+          'Unquoted Keys: Unlike JavaScript, every object key must be wrapped in double quotes ({"key": "value"}, not {key: "value"}).'
+        ]
+      },
+      {
+        id: 'json-vs-js-object',
+        title: '3. JSON vs. JavaScript Object Literals',
+        paragraphs: [
+          'Because JSON originated from JavaScript syntax, many programmers assume they are interchangeable. In JavaScript, keys can omit quotes, functions can be assigned as values, and undefined or NaN are recognized primitives.',
+          'JSON supports only six data types: String, Number, Boolean, Null, Object, and Array. It cannot store functions, RegExp patterns, undefined, Date objects, or BigInt primitives.'
+        ],
+        table: {
+          headers: ['Feature', 'Valid in JavaScript Object', 'Valid in JSON (RFC 8259)'],
+          rows: [
+            ['Single quotes around strings', 'Yes', 'No (Parse Error)'],
+            ['Trailing commas in arrays', 'Yes', 'No (Parse Error)'],
+            ['Keys without quotation marks', 'Yes', 'No (Parse Error)'],
+            ['Comments (// or /* */)', 'Yes', 'No (Parse Error)'],
+            ['Functions and closures', 'Yes', 'No'],
+            ['undefined primitive', 'Yes', 'No (converts to null)']
+          ]
+        }
+      },
+      {
+        id: 'pretty-printing-engine',
+        title: '4. How JSON Indentation and Formatting Works',
+        paragraphs: [
+          'When debugging minified API responses, human developers require structural whitespace. Under the hood, formatters parse the raw string into a memory tree and reconstruct it with uniform line breaks and indentation:'
+        ],
+        codeSnippet: {
+          language: 'javascript',
+          code: '// Client-side clean formatting in 1 line\nconst formatted = JSON.stringify(JSON.parse(rawInput), null, 2);',
+          caption: 'Standard 2-space indentation using ECMAScript JSON serializer.'
+        }
+      },
+      {
+        id: 'data-privacy-security',
+        title: '5. Data Privacy When Formatting Sensitive Payloads',
+        paragraphs: [
+          'Developers routinely format JSON payloads containing user emails, Stripe checkout sessions, database connection strings, and JWT auth tokens.',
+          'If you paste confidential production payloads into formatters that send content to third-party cloud servers, you violate data residency policies and risk credential leaks. TTech executes all JSON formatting entirely within your browser runtime with zero remote network calls.'
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: 'How do I handle very large JSON files (> 100 MB)?',
+        answer: 'Standard JSON.parse loads the entire dataset into memory simultaneously, which can crash the browser tab. For gigabyte-sized files, use streaming parsers like Oboe.js or command-line utilities like jq.'
+      },
+      {
+        question: 'Can JSON preserve floating-point numbers without precision loss?',
+        answer: 'JSON numbers follow IEEE 754 double-precision floating-point format. Integers outside the safe range (-(2^53 - 1) to 2^53 - 1) should be serialized as strings to prevent truncation in JavaScript.'
+      },
+      {
+        question: 'Why does JSON.stringify turn Date objects into strings?',
+        answer: 'Because JSON has no native Date type. It automatically invokes the Date.prototype.toJSON() method, producing an ISO 8601 UTC timestamp string.'
+      }
+    ]
+  },
+  {
+    id: 'post-5',
+    slug: 'how-to-generate-secure-passwords-entropy-guide',
+    title: 'How Password Entropy Works (Why Length Beats Complexity)',
+    subtitle: 'The mathematics of cryptographic entropy, why replacing "E" with "3" fails, and how the Web Crypto API creates unbreakable random strings.',
+    excerpt: 'Explore the mathematical foundation of password security. Learn why password length provides exponentially more entropy than symbol substitution and how to evaluate brute-force resistance.',
+    author: {
+      name: 'Marcus Vance',
+      role: 'Staff Quantitative Analyst, TTech'
+    },
+    publishedAt: '2026-10-11',
+    updatedAt: '2026-10-15',
+    readingTime: '6 min read',
+    category: 'Privacy & Security',
+    targetKeywords: [
+      'how to calculate password entropy',
+      'password length vs complexity',
+      'cryptographically secure random password',
+      'brute force cracking time table',
+      'web crypto api getrandomvalues'
+    ],
+    searchQuestionsAnswered: [
+      'How many bits of entropy make a password uncrackable?',
+      'Why is an 18-character passphrase stronger than an 8-character complex password?',
+      'Why is Math.random() insecure for password generation?',
+      'How long would a modern supercomputer take to brute force an alphanumeric password?'
+    ],
+    relatedToolSlugs: [
+      'password-generator',
+      'password-strength-checker',
+      'hash-generator',
+      'uuid-generator'
+    ],
+    tableOfContents: [
+      { id: 'what-is-entropy', title: '1. What Password Entropy Actually Measures' },
+      { id: 'entropy-formula', title: '2. The Mathematical Entropy Formula' },
+      { id: 'length-vs-complexity', title: '3. Why Length Beats Symbol Complexity' },
+      { id: 'cracking-time-table', title: '4. Modern GPU Brute-Force Benchmarks' },
+      { id: 'prng-security', title: '5. Pseudo-Random vs. Cryptographic Randomness' }
+    ],
+    contentSections: [
+      {
+        id: 'what-is-entropy',
+        title: '1. What Password Entropy Actually Measures',
+        paragraphs: [
+          'Password entropy is a mathematical measure of randomness, expressed in bits. It quantifies how many guesses an attacker would need in the worst-case scenario to crack a credential through systematic brute-force exhaustion.',
+          'A password with 40 bits of entropy has 2^40 possible permutations (roughly 1.1 trillion). A password with 80 bits of entropy has 2^80 permutations (over 1.2 septillion), rendering offline brute force physically impossible with current computational hardware.'
+        ]
+      },
+      {
+        id: 'entropy-formula',
+        title: '2. The Mathematical Entropy Formula',
+        paragraphs: [
+          'The Shannon entropy of a randomly selected password is calculated by multiplying its character length (L) by the binary logarithm of the character pool size (R):',
+          'If you generate a 16-character password using lowercase letters, uppercase letters, digits, and standard symbols (pool size = 26 + 26 + 10 + 33 = 95 characters), your entropy is: 16 * log2(95) = 16 * 6.57 = 105.1 bits of security.'
+        ],
+        callout: {
+          type: 'formula',
+          title: 'Shannon Entropy Formula',
+          text: 'Entropy (Bits) = L * log2(R)\nWhere L = Password Length, R = Pool Size of Unique Characters'
+        }
+      },
+      {
+        id: 'length-vs-complexity',
+        title: '3. Why Length Beats Symbol Complexity',
+        paragraphs: [
+          'For decades, corporate IT rules forced users to create 8-character passwords with symbols and numbers (e.g., "P@ssw0rd"). This led users to predictable leetspeak substitutions that modern dictionary cracking algorithms like Hashcat solve in seconds.',
+          'Increasing password length expands the permutation space exponentially. A simple four-word diceware passphrase (e.g., "correct horse battery staple") selected from a dictionary of 7,776 words yields 4 * log2(7776) = 51.7 bits of pure entropy and is trivial to memorize.'
+        ]
+      },
+      {
+        id: 'cracking-time-table',
+        title: '4. Modern GPU Brute-Force Benchmarks',
+        paragraphs: [
+          'High-end graphics card rigs (e.g., 8x NVIDIA RTX 4090) test billions of NTLM or MD5 hashes every second. Here is how password length and pool variety dictate theoretical offline cracking survival:'
+        ],
+        table: {
+          headers: ['Password Composition', 'Length', 'Total Combinations', 'Time to Crack (100 Billion Hashes/sec)'],
+          rows: [
+            ['Numbers Only', '8 digits', '10^8 (100M)', 'Instant (< 1 millisecond)'],
+            ['Lowercase Letters', '8 chars', '26^8 (208B)', '2 seconds'],
+            ['Mixed Case + Digits', '8 chars', '62^8 (218T)', '36 minutes'],
+            ['Mixed Case + Digits + Symbols', '10 chars', '95^10 (59 quintillion)', '18.7 years'],
+            ['Mixed Case + Digits + Symbols', '16 chars', '95^16 (4.4e31)', '14 billion years'],
+            ['Alphanumeric Passphrase', '24 chars', '62^24 (3.7e42)', 'Trillions of centuries']
+          ]
+        }
+      },
+      {
+        id: 'prng-security',
+        title: '5. Pseudo-Random vs. Cryptographic Randomness',
+        paragraphs: [
+          'Never use JavaScript\'s standard Math.random() for passwords or security keys. Math.random() is a deterministic pseudo-random number generator (PRNG) typically powered by the xorshift128+ algorithm, which allows an observer to predict future values after observing a few outputs.',
+          'TTech utilizes the browser\'s native Web Crypto API (crypto.getRandomValues()), which collects hardware entropy from OS-level thermal fluctuations, mouse movements, and CPU timing interrupts to provide CSPRNG guarantees.'
+        ],
+        codeSnippet: {
+          language: 'typescript',
+          code: '// Cryptographically secure buffer generation\nconst buffer = new Uint32Array(length);\nwindow.crypto.getRandomValues(buffer);',
+          caption: 'CSPRNG generation compliant with FIPS 140-2 standards.'
+        }
+      }
+    ],
+    faqs: [
+      {
+        question: 'What is the minimum recommended password length today?',
+        answer: 'The National Institute of Standards and Technology (NIST SP 800-63B) recommends a minimum length of 16 characters for critical administrative accounts and personal password managers.'
+      },
+      {
+        question: 'Do regular password expirations every 90 days make accounts safer?',
+        answer: 'No. NIST and Microsoft actively advise against mandatory periodic expirations because they encourage employees to make minor predictable variations (e.g., Summer2025! to Autumn2025!) rather than using strong unique credentials.'
+      },
+      {
+        question: 'Does multi-factor authentication (MFA) replace the need for strong passwords?',
+        answer: 'MFA adds an essential second layer of defense, but credential stuffing and session hijacking attacks can still succeed against compromised weak passwords on accounts that do not strictly enforce FIDO2 WebAuthn keys.'
+      }
+    ]
+  },
+  {
+    id: 'post-6',
+    slug: 'compound-interest-formula-vs-simple-interest-guide',
+    title: 'Compound Interest vs. Simple Interest (Formulas, Compounding Frequencies & Growth)',
+    subtitle: 'The mathematical difference between linear and exponential interest, compounding frequencies, APY vs APR, and the Rule of 72.',
+    excerpt: 'Understand how compound interest accelerates wealth accumulation. Discover the exact compounding formulas, how monthly compounding differs from annual, and how to project investment returns.',
+    author: {
+      name: 'Marcus Vance',
+      role: 'Staff Quantitative Analyst, TTech'
+    },
+    publishedAt: '2026-10-10',
+    updatedAt: '2026-10-14',
+    readingTime: '7 min read',
+    category: 'Calculators',
+    targetKeywords: [
+      'compound interest formula explained',
+      'compound interest vs simple interest',
+      'how to calculate compounding monthly',
+      'difference between apr and apy',
+      'rule of 72 formula examples'
+    ],
+    searchQuestionsAnswered: [
+      'What is the mathematical difference between simple and compound interest?',
+      'How does compounding frequency (daily, monthly, annually) affect total returns?',
+      'What is the formula for compound interest with regular monthly contributions?',
+      'What is the difference between APR and APY in banking?'
+    ],
+    relatedToolSlugs: [
+      'compound-interest-calculator',
+      'loan-amortization-calculator',
+      'investment-return-calculator',
+      'percentage-calculator'
+    ],
+    tableOfContents: [
+      { id: 'linear-vs-exponential', title: '1. Linear vs. Exponential Growth' },
+      { id: 'simple-interest-formula', title: '2. The Simple Interest Formula' },
+      { id: 'compound-interest-formula', title: '3. The Compound Interest Formula' },
+      { id: 'compounding-frequencies', title: '4. Impact of Compounding Frequencies' },
+      { id: 'apr-vs-apy', title: '5. APR vs. APY (Nominal vs. Effective Rate)' },
+      { id: 'rule-of-72', title: '6. The Rule of 72 Mental Shortcut' }
+    ],
+    contentSections: [
+      {
+        id: 'linear-vs-exponential',
+        title: '1. Linear vs. Exponential Growth',
+        paragraphs: [
+          'Simple interest produces linear growth: you earn a fixed return based strictly on your original principal deposit. Compound interest produces exponential growth: earnings generated in previous periods are reinvested, meaning you earn interest on top of past interest.',
+          'Over short horizons (such as a 6-month certificate of deposit), the distinction appears minor. Over 10 to 30 years, compounding dwarfs simple interest, creating vast divergence in retirement accounts and loan balances.'
+        ]
+      },
+      {
+        id: 'simple-interest-formula',
+        title: '2. The Simple Interest Formula',
+        paragraphs: [
+          'Simple interest (I) is calculated by multiplying the starting principal (P) by the annual interest rate in decimal form (r) and the duration in years (t):',
+          'If you invest $10,000 at a 6% simple annual interest rate for 10 years, you earn: $10,000 * 0.06 * 10 = $6,000 in interest, for a final balance of $16,000.'
+        ],
+        callout: {
+          type: 'formula',
+          title: 'Simple Interest Formula',
+          text: 'I = P * r * t\nTotal Future Value = P + (P * r * t)'
+        }
+      },
+      {
+        id: 'compound-interest-formula',
+        title: '3. The Compound Interest Formula',
+        paragraphs: [
+          'When interest is compounded periodically (n times per year), the formula divides the annual rate by the number of compounding cycles and raises the base to the power of total periods (n * t):',
+          'Investing that same $10,000 at 6% compounded monthly (n = 12) over 10 years yields: 10,000 * (1 + 0.06/12)^(12 * 10) = 10,000 * (1.005)^120 = $18,193.97.\nCompounding generates an extra $2,193.97 in pure profit compared to simple interest on the same $10,000 deposit.'
+        ],
+        callout: {
+          type: 'formula',
+          title: 'Compound Interest Formula',
+          text: 'A = P * (1 + r/n)^(n*t)\nWhere:\nA = Final Accrued Amount\nP = Principal Initial Deposit\nr = Annual Nominal Interest Rate (decimal)\nn = Compounding Frequency per Year (e.g., 12 for monthly)\nt = Total Time in Years'
+        }
+      },
+      {
+        id: 'compounding-frequencies',
+        title: '4. Impact of Compounding Frequencies',
+        paragraphs: [
+          'How much does compounding frequency matter? Consider $50,000 invested at 7% annual return over 20 years across varying cycles:'
+        ],
+        table: {
+          headers: ['Compounding Cycle', 'Formula (n)', 'Final Balance after 20 Years', 'Total Interest Generated'],
+          rows: [
+            ['Simple Interest (No compounding)', 'N/A', '$120,000.00', '$70,000.00'],
+            ['Annually', 'n = 1', '$193,484.22', '$143,484.22'],
+            ['Quarterly', 'n = 4', '$200,320.17', '$150,320.17'],
+            ['Monthly', 'n = 12', '$201,937.19', '$151,937.19'],
+            ['Daily', 'n = 365', '$202,735.63', '$152,735.63'],
+            ['Continuous', 'A = P * e^(rt)', '$202,760.00', '$152,760.00']
+          ]
+        }
+      },
+      {
+        id: 'apr-vs-apy',
+        title: '5. APR vs. APY (Nominal vs. Effective Rate)',
+        paragraphs: [
+          'Under United States banking regulations (Truth in Savings Act), financial institutions must disclose both the Annual Percentage Rate (APR) and the Annual Percentage Yield (APY).',
+          'APR represents the simple annualized interest rate without taking compounding into account. APY accounts for compounding frequency and reflects the real annual percentage you will actually earn (or pay). An investment with a 6.00% APR compounded daily has an effective APY of 6.18%.'
+        ]
+      },
+      {
+        id: 'rule-of-72',
+        title: '6. The Rule of 72 Mental Shortcut',
+        paragraphs: [
+          'To quickly estimate how many years it will take for your investment to double at a fixed annual compound rate, divide 72 by the interest rate percentage.'
+        ],
+        callout: {
+          type: 'tip',
+          title: 'Rule of 72 Quick Calculation',
+          text: 'Years to Double ≈ 72 / Interest Rate\nExample: At 8% annual return, your money doubles in approximately 72 / 8 = 9.0 years (exact mathematical formula gives 9.006 years).'
+        }
+      }
+    ],
+    faqs: [
+      {
+        question: 'Does compound interest work against you on credit card debt?',
+        answer: 'Yes. Credit card issuers compound interest daily based on your average daily balance. A 24% APR compounded daily yields an effective APY of 27.11%, causing unpaid balances to escalate rapidly if only minimum payments are made.'
+      },
+      {
+        question: 'How do regular monthly deposits alter the compound interest calculation?',
+        answer: 'Regular contributions turn the equation into the Future Value of a Series: A = P(1 + r/n)^(nt) + PMT * [((1 + r/n)^(nt) - 1) / (r/n)]. Even modest recurring monthly deposits frequently surpass initial principal growth.'
+      },
+      {
+        question: 'What is continuous compounding?',
+        answer: 'Continuous compounding represents the mathematical upper limit of compounding frequency as the time interval approaches zero. It is calculated using the natural base e: A = P * e^(r*t).'
+      }
+    ]
+  },
+  {
+    id: 'post-7',
+    slug: 'how-to-calculate-mortgage-payments-amortization-formula-guide',
+    title: 'How to Calculate Monthly Mortgage Payments: The Complete Amortization Formula',
+    subtitle: 'The exact mathematical breakdown of fixed-rate mortgage payments, principal vs. interest amortization, PITI escrow, and spreadsheet formulas.',
+    excerpt: 'Step-by-step mathematical guide to calculating monthly fixed-rate mortgage payments. Learn how amortization curves work, how property tax and insurance affect PITI, and how extra principal payments slash interest.',
+    author: {
+      name: 'Marcus Vance',
+      role: 'Staff Quantitative Analyst, TTech'
+    },
+    publishedAt: '2026-10-16',
+    updatedAt: '2026-10-19',
+    readingTime: '7 min read',
+    category: 'Calculators',
+    targetKeywords: [
+      'how to calculate mortgage payment formula',
+      'mortgage amortization formula excel',
+      'piti mortgage payment calculation',
+      'principal vs interest breakdown',
+      'fixed rate mortgage amortization schedule'
+    ],
+    searchQuestionsAnswered: [
+      'What is the formula to calculate a monthly mortgage payment?',
+      'What does PITI stand for and how is it calculated?',
+      'How does an amortization schedule change over 30 years?',
+      'How much interest do extra mortgage principal payments save?'
+    ],
+    relatedToolSlugs: [
+      'mortgage-calculator',
+      'loan-calculator',
+      'compound-interest-calculator',
+      'refinance-calculator'
+    ],
+    tableOfContents: [
+      { id: 'mortgage-formula', title: '1. The Standard Mortgage Amortization Formula' },
+      { id: 'worked-example', title: '2. Worked Example: $400,000 Loan at 6.5%' },
+      { id: 'piti-breakdown', title: '3. Understanding PITI (Taxes and Insurance Escrow)' },
+      { id: 'extra-principal-power', title: '4. How Extra Principal Payments Slash Total Interest' },
+      { id: 'spreadsheet-formula', title: '5. Excel and Google Sheets PMT Formula' }
+    ],
+    contentSections: [
+      {
+        id: 'mortgage-formula',
+        title: '1. The Standard Mortgage Amortization Formula',
+        paragraphs: [
+          'To calculate the fixed monthly principal and interest payment on a mortgage, lenders use the standard annuity amortization formula.',
+          'In this formula, M is your monthly payment, P is the principal loan amount, r is your monthly interest rate (annual interest rate divided by 12), and n is the total number of monthly payments (loan term in years multiplied by 12).'
+        ],
+        callout: {
+          type: 'formula',
+          title: 'Fixed-Rate Mortgage Payment Formula',
+          text: 'M = P * [r(1 + r)^n] / [(1 + r)^n - 1]'
+        }
+      },
+      {
+        id: 'worked-example',
+        title: '2. Worked Example: $400,000 Loan at 6.5%',
+        paragraphs: [
+          'Consider a homebuyer taking out a $400,000 loan on a 30-year fixed term at 6.50% annual interest.',
+          'Step 1: Convert the annual rate to a monthly decimal: 0.065 / 12 = 0.0054167.\nStep 2: Calculate total monthly periods: 30 * 12 = 360 months.\nStep 3: Solve the annuity fraction: [0.0054167 * (1.0054167)^360] / [(1.0054167)^360 - 1] = 0.0063207.\nStep 4: Multiply by principal: $400,000 * 0.0063207 = $2,528.27 monthly payment.'
+        ],
+        table: {
+          headers: ['Year Milestone', 'Monthly Payment', 'Principal Paid', 'Interest Paid', 'Remaining Loan Balance'],
+          rows: [
+            ['Month 1', '$2,528.27', '$361.60', '$2,166.67', '$399,638.40'],
+            ['Year 5 (Month 60)', '$2,528.27', '$473.19', '$2,055.08', '$378,941.52'],
+            ['Year 15 (Month 180)', '$2,528.27', '$899.41', '$1,628.86', '$299,842.18'],
+            ['Year 25 (Month 300)', '$2,528.27', '$1,709.61', '$818.66', '$150,912.44'],
+            ['Final (Month 360)', '$2,528.27', '$2,514.65', '$13.62', '$0.00']
+          ]
+        }
+      },
+      {
+        id: 'piti-breakdown',
+        title: '3. Understanding PITI (Taxes and Insurance Escrow)',
+        paragraphs: [
+          'Your actual monthly check to the mortgage servicer is almost always higher than just principal and interest. Lenders collect property taxes and homeowners insurance in an escrow account.',
+          'PITI stands for Principal, Interest, Taxes, and Insurance. If your annual property taxes are $6,000 ($500/month) and homeowners insurance is $1,800 ($150/month), your total monthly housing obligation is $2,528.27 + $500.00 + $150.00 = $3,178.27.'
+        ]
+      },
+      {
+        id: 'extra-principal-power',
+        title: '4. How Extra Principal Payments Slash Total Interest',
+        paragraphs: [
+          'Because monthly interest is calculated against your remaining balance, every extra dollar paid directly toward principal permanently reduces interest in all future months.',
+          'Paying an extra $150 per month toward principal on this $400,000 loan cuts your payoff timeline from 30 years down to 25.5 years, saving over $78,000 in lifetime interest.'
+        ],
+        callout: {
+          type: 'tip',
+          title: 'Extra Principal Tip',
+          text: 'Always specify to your loan servicer that extra payments should be applied directly to Principal Reduction rather than prepaid future monthly payments.'
+        }
+      },
+      {
+        id: 'spreadsheet-formula',
+        title: '5. Excel and Google Sheets PMT Formula',
+        paragraphs: [
+          'In Microsoft Excel or Google Sheets, calculate your monthly payment with the built-in PMT function:'
+        ],
+        codeSnippet: {
+          language: 'excel',
+          code: '=PMT(6.5% / 12, 30 * 12, -400000)',
+          caption: 'Enter annual rate divided by 12, total months, and negative loan amount to return a positive payment amount.'
+        }
+      }
+    ],
+    faqs: [
+      {
+        question: 'How does loan amortization work?',
+        answer: 'In the early years of a mortgage, the majority of your monthly payment goes toward interest. As your balance drops, the interest portion shrinks and the principal portion expands until the loan is fully retired.'
+      },
+      {
+        question: 'What is Private Mortgage Insurance (PMI)?',
+        answer: 'If your down payment is less than 20% on a conventional loan, lenders require PMI to protect against default. PMI typically costs 0.5% to 1.5% of the original loan amount annually until you reach 20% equity.'
+      },
+      {
+        question: 'What is the difference between a 15-year and a 30-year mortgage?',
+        answer: 'A 15-year mortgage has higher monthly payments but lower interest rates. Over the life of the loan, a 15-year mortgage saves tens of thousands of dollars in total interest compared to a 30-year loan.'
+      }
+    ]
+  },
+  {
+    id: 'post-8',
+    slug: 'webp-vs-png-vs-jpg-image-format-comparison-guide',
+    title: 'WebP vs PNG vs JPG: The Complete Image Format and Compression Guide',
+    subtitle: 'Technical comparison of raster compression, transparency alpha channels, file size benchmarks, and Core Web Vitals optimization.',
+    excerpt: 'Compare WebP, PNG, JPG, and AVIF image formats. Learn which format to choose for photos, vector logos, transparent graphics, and Google PageSpeed Core Web Vitals.',
+    author: {
+      name: 'Elena Rostova',
+      role: 'Document Systems Engineer, TTech'
+    },
+    publishedAt: '2026-10-16',
+    updatedAt: '2026-10-19',
+    readingTime: '6 min read',
+    category: 'PDF & Files',
+    targetKeywords: [
+      'webp vs png vs jpg',
+      'best image format for website',
+      'convert png to webp quality',
+      'image compression core web vitals',
+      'lossy vs lossless image compression'
+    ],
+    searchQuestionsAnswered: [
+      'Is WebP better quality and smaller than PNG and JPG?',
+      'Does WebP support transparent backgrounds like PNG?',
+      'How does converting images to WebP improve Google PageSpeed?',
+      'When should you still use PNG instead of WebP?'
+    ],
+    relatedToolSlugs: [
+      'image-compressor',
+      'image-format-converter',
+      'image-resizer',
+      'color-picker-from-image'
+    ],
+    tableOfContents: [
+      { id: 'format-architecture', title: '1. Image Format Architecture Overview' },
+      { id: 'file-size-benchmarks', title: '2. File Size and Compression Benchmarks' },
+      { id: 'when-to-use-each', title: '3. When to Use Each Format on the Web' },
+      { id: 'core-web-vitals', title: '4. Google Core Web Vitals & LCP Impact' },
+      { id: 'webp-lossless-lossy', title: '5. WebP Lossless vs. Lossy Modes' }
+    ],
+    contentSections: [
+      {
+        id: 'format-architecture',
+        title: '1. Image Format Architecture Overview',
+        paragraphs: [
+          'Different image formats solve different mathematical compression challenges. PNG is designed around lossless deflate compression and 8-bit alpha transparency.',
+          'JPEG relies on lossy discrete cosine transform (DCT) compression tailored for complex photographic gradations. WebP unifies both worlds by offering modern predictive coding that outperforms both legacy formats.'
+        ]
+      },
+      {
+        id: 'file-size-benchmarks',
+        title: '2. File Size and Compression Benchmarks',
+        paragraphs: [
+          'In standardized tests across millions of web assets, WebP consistently beats PNG and JPEG across every major file category while preserving visual fidelity.'
+        ],
+        table: {
+          headers: ['Asset Type', 'Original PNG / JPG', 'WebP (Lossy 85%)', 'WebP (Lossless)', 'Size Reduction'],
+          rows: [
+            ['Hero Photo (2400x1600)', '1,840 KB (JPG)', '260 KB', '920 KB', '85.8% savings'],
+            ['Transparent Logo (800x800)', '420 KB (PNG)', '48 KB', '76 KB', '81.9% savings'],
+            ['UI Screenshot (1920x1080)', '1,220 KB (PNG)', '140 KB', '210 KB', '82.7% savings'],
+            ['E-Commerce Thumbnail', '85 KB (JPG)', '18 KB', '32 KB', '78.8% savings']
+          ]
+        }
+      },
+      {
+        id: 'when-to-use-each',
+        title: '3. When to Use Each Format on the Web',
+        paragraphs: [
+          'Use WebP as your default web format for photos, graphics, and transparent UI elements across all modern production applications.',
+          'Reserve uncompressed PNG for source master files, print assets, or specialized workflows that require pixel-perfect lossless preservation during repetitive editing cycles.'
+        ]
+      },
+      {
+        id: 'core-web-vitals',
+        title: '4. Google Core Web Vitals & LCP Impact',
+        paragraphs: [
+          'Google evaluates Largest Contentful Paint (LCP) as a key organic ranking factor. In most page layouts, the LCP element is a hero banner image.',
+          'Converting a 1.5 MB JPEG hero image to a 200 KB WebP file slashes image load time from 2.8 seconds down to 0.4 seconds on mobile connections, turning a failing LCP score into a passing green metric.'
+        ],
+        callout: {
+          type: 'tip',
+          title: 'Google PageSpeed Recommendation',
+          text: 'Google Lighthouse explicitly warns sites with "Serve images in next-gen formats". Converting images to WebP immediately resolves this warning.'
+        }
+      },
+      {
+        id: 'webp-lossless-lossy',
+        title: '5. WebP Lossless vs. Lossy Modes',
+        paragraphs: [
+          'Lossy WebP uses predictive coding similar to VP8 video keyframes to predict pixel values from neighboring blocks. It achieves remarkable compression with imperceptible quality loss.',
+          'Lossless WebP uses localized color transforms and entropy coding. It supports full alpha channel transparency and is on average 26% smaller than traditional PNG files.'
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: 'Is WebP universally supported in modern web browsers?',
+        answer: 'Yes. WebP is supported across Chrome, Safari, Firefox, Edge, iOS Safari, and Android browsers, representing over 97% global browser coverage.'
+      },
+      {
+        question: 'Does converting PNG to WebP preserve transparent backgrounds?',
+        answer: 'Yes. WebP natively supports 8-bit alpha transparency with smooth anti-aliased edges, just like PNG-24.'
+      },
+      {
+        question: 'What is the optimal WebP quality setting for websites?',
+        answer: 'A quality setting between 80% and 85% provides the optimal balance between visual sharpness and minimal file size for most photographic content.'
+      }
+    ]
+  },
+  {
+    id: 'post-9',
+    slug: 'how-to-calculate-weighted-gpa-high-school-college-guide',
+    title: 'How to Calculate Weighted GPA: High School vs. College Formulas with Examples',
+    subtitle: 'The complete math behind unweighted 4.0 scales, AP/IB 5.0 honor weights, and semester credit hour calculations.',
+    excerpt: 'Learn the exact mathematical formulas for calculating unweighted and weighted GPA. Includes worked examples for AP/IB courses, 4.0 vs 5.0 grade scales, and college credit-hour weighting.',
+    author: {
+      name: 'Sarah Jenkins',
+      role: 'Academic Data Specialist, TTech'
+    },
+    publishedAt: '2026-10-17',
+    updatedAt: '2026-10-19',
+    readingTime: '6 min read',
+    category: 'Everyday Math',
+    targetKeywords: [
+      'how to calculate weighted gpa',
+      'weighted vs unweighted gpa formula',
+      'ap honors gpa 5.0 scale',
+      'college gpa credit hours calculation',
+      'gpa conversion chart'
+    ],
+    searchQuestionsAnswered: [
+      'What is the formula for calculating a weighted GPA?',
+      'What is the difference between a 4.0 and 5.0 GPA scale?',
+      'How do course credit hours affect college GPA?',
+      'Can a high school weighted GPA exceed 4.0?'
+    ],
+    relatedToolSlugs: [
+      'gpa-calculator',
+      'weighted-grade-calculator',
+      'final-grade-calculator',
+      'grade-percentage-calculator'
+    ],
+    tableOfContents: [
+      { id: 'core-gpa-formula', title: '1. The Core GPA Formula' },
+      { id: 'high-school-scales', title: '2. High School 4.0 vs. 5.0 Scale' },
+      { id: 'high-school-example', title: '3. Worked High School Example' },
+      { id: 'college-credit-hours', title: '4. College Credit-Hour Weighting' },
+      { id: 'cumulative-gpa', title: '5. Cumulative GPA Calculation' }
+    ],
+    contentSections: [
+      {
+        id: 'core-gpa-formula',
+        title: '1. The Core GPA Formula',
+        paragraphs: [
+          'Grade Point Average (GPA) is a weighted mathematical average that converts letter grades into numerical quality points divided by the total credit hours or course count.',
+          'In an unweighted system, every course carries the same maximum value of 4.0 points regardless of academic difficulty.'
+        ],
+        callout: {
+          type: 'formula',
+          title: 'General GPA Formula',
+          text: 'GPA = Sum of (Course Grade Points * Course Credits) / Total Credits'
+        }
+      },
+      {
+        id: 'high-school-scales',
+        title: '2. High School 4.0 vs. 5.0 Scale',
+        paragraphs: [
+          'Most American high schools use weighted systems to reward students who challenge themselves with advanced coursework.',
+          'Standard regular classes use the 4.0 scale (A=4, B=3, C=2, D=1). Honors classes add 0.5 points (A=4.5). Advanced Placement (AP) and International Baccalaureate (IB) classes add 1.0 full point (A=5.0).'
+        ],
+        table: {
+          headers: ['Letter Grade', 'Standard (4.0)', 'Honors (4.5 Scale)', 'AP / IB (5.0 Scale)'],
+          rows: [
+            ['A / A+', '4.0', '4.5', '5.0'],
+            ['A-', '3.7', '4.2', '4.7'],
+            ['B+', '3.3', '3.8', '4.3'],
+            ['B', '3.0', '3.5', '4.0'],
+            ['B-', '2.7', '3.2', '3.7'],
+            ['C+', '2.3', '2.8', '3.3'],
+            ['C', '2.0', '2.5', '3.0'],
+            ['D', '1.0', '1.0', '1.0'],
+            ['F', '0.0', '0.0', '0.0']
+          ]
+        }
+      },
+      {
+        id: 'high-school-example',
+        title: '3. Worked High School Example',
+        paragraphs: [
+          'Suppose a high school junior takes 6 classes: 4 regular courses (two As, two Bs) and 2 AP courses (one A, one B).',
+          'Unweighted Calculation: (4.0 + 4.0 + 3.0 + 3.0 + 4.0 + 3.0) / 6 = 21.0 / 6 = 3.50 Unweighted GPA.\nWeighted Calculation: (4.0 + 4.0 + 3.0 + 3.0 + 5.0 + 4.0) / 6 = 23.0 / 6 = 3.83 Weighted GPA.'
+        ]
+      },
+      {
+        id: 'college-credit-hours',
+        title: '4. College Credit-Hour Weighting',
+        paragraphs: [
+          'In university settings, courses carry different credit hours (e.g. 4-credit chemistry lab vs. 1-credit seminar). You must multiply each grade by its credit hours before dividing by total credits.',
+          'An A (4.0) in a 4-credit lecture produces 16.0 grade points, while an A (4.0) in a 1-credit seminar produces only 4.0 grade points.'
+        ]
+      },
+      {
+        id: 'cumulative-gpa',
+        title: '5. Cumulative GPA Calculation',
+        paragraphs: [
+          'Never average semester GPAs directly unless every semester had the exact same number of completed credit hours.',
+          'Always sum total quality points across all completed semesters and divide by cumulative credit hours.'
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: 'Can a high school weighted GPA exceed 4.0?',
+        answer: 'Yes. If a student takes rigorous AP or IB coursework and earns high grades, their weighted GPA can reach 4.5, 4.8, or even higher.'
+      },
+      {
+        question: 'Do college admissions officers look at weighted or unweighted GPA?',
+        answer: 'Colleges evaluate both. Unweighted GPA establishes baseline consistency across schools, while weighted GPA demonstrates course rigor and willingness to take advanced classes.'
+      },
+      {
+        question: 'How does an F grade impact your GPA?',
+        answer: 'An F awards 0 quality points but adds full credit hours to the denominator, dragging down your average significantly.'
+      }
+    ]
+  },
+  {
+    id: 'post-10',
+    slug: 'how-to-calculate-business-days-turnaround-time-guide',
+    title: 'How to Calculate Business Days: Turnaround Times, SLA Deadlines & Holiday Rules',
+    subtitle: 'Understanding calendar days vs. business days in commercial contracts, banking settlement periods, and spreadsheet formulas.',
+    excerpt: 'Understand the difference between calendar days and business days. Learn how to calculate contract SLAs, exclude US federal holidays, and write Excel NETWORKDAYS formulas.',
+    author: {
+      name: 'Marcus Vance',
+      role: 'Staff Quantitative Analyst, TTech'
+    },
+    publishedAt: '2026-10-17',
+    updatedAt: '2026-10-19',
+    readingTime: '6 min read',
+    category: 'Everyday Math',
+    targetKeywords: [
+      'how to calculate business days',
+      'business days vs calendar days',
+      'exclude weekends and holidays calculation',
+      'excel networkdays formula',
+      'sla deadline business days'
+    ],
+    searchQuestionsAnswered: [
+      'What constitutes a business day under US law and banking?',
+      'How do you calculate 30 business days from a given date?',
+      'Which US federal holidays are excluded from business day calculations?',
+      'How do you write a business day formula in Excel or Google Sheets?'
+    ],
+    relatedToolSlugs: [
+      'business-days-calculator',
+      'days-between-dates-calculator',
+      'work-hours-calculator',
+      'date-difference-calculator'
+    ],
+    tableOfContents: [
+      { id: 'definition-business-days', title: '1. The Definition of a Business Day' },
+      { id: 'mathematical-counter', title: '2. The Mathematical Day Counting Method' },
+      { id: 'federal-holidays-rules', title: '3. US Federal Holiday Observation Rules' },
+      { id: 'contract-sla-deadlines', title: '4. Turnaround Times and Contract SLAs' },
+      { id: 'excel-networkdays', title: '5. Spreadsheet Formulas (NETWORKDAYS and WORKDAY)' }
+    ],
+    contentSections: [
+      {
+        id: 'definition-business-days',
+        title: '1. The Definition of a Business Day',
+        paragraphs: [
+          'Under standard United States commercial and banking conventions, a business day is defined as any official working day from Monday through Friday, excluding statutory federal bank holidays.',
+          'Calendar days include every consecutive 24-hour day without interruption. Confusing the two terms in commercial agreements can cause contract disputes and missed delivery deadlines.'
+        ]
+      },
+      {
+        id: 'mathematical-counter',
+        title: '2. The Mathematical Day Counting Method',
+        paragraphs: [
+          'To determine the number of business days between any two dates, count the total calendar days, subtract all weekend days (Saturday and Sunday), and subtract any scheduled federal holidays that occur on weekdays.',
+          'For example, a 30-calendar-day month typically contains 20 to 22 working business days.'
+        ],
+        callout: {
+          type: 'formula',
+          title: 'Business Day Equation',
+          text: 'Business Days = Total Elapsed Days - Weekend Days (Saturdays & Sundays) - Observed Federal Holidays'
+        }
+      },
+      {
+        id: 'federal-holidays-rules',
+        title: '3. US Federal Holiday Observation Rules',
+        paragraphs: [
+          'Federal law (Title 5 United States Code Section 6103) establishes 11 permanent statutory federal holidays.',
+          'When a fixed-date federal holiday falls on a Saturday, the preceding Friday is observed as the official non-working holiday. When a holiday falls on a Sunday, the following Monday is observed.'
+        ],
+        table: {
+          headers: ['Federal Holiday', 'Date / Schedule Rule', 'Banking & Government Status'],
+          rows: [
+            ['New Year Day', 'January 1', 'Closed (Observed Fri if Sat, Mon if Sun)'],
+            ['Martin Luther King Jr. Day', 'Third Monday in January', 'Closed'],
+            ['Washington Birthday (Presidents Day)', 'Third Monday in February', 'Closed'],
+            ['Memorial Day', 'Last Monday in May', 'Closed'],
+            ['Juneteenth National Independence Day', 'June 19', 'Closed'],
+            ['Independence Day', 'July 4', 'Closed'],
+            ['Labor Day', 'First Monday in September', 'Closed'],
+            ['Columbus Day / Indigenous Peoples Day', 'Second Monday in October', 'Federal Offices Closed'],
+            ['Veterans Day', 'November 11', 'Closed'],
+            ['Thanksgiving Day', 'Fourth Thursday in November', 'Closed'],
+            ['Christmas Day', 'December 25', 'Closed']
+          ]
+        }
+      },
+      {
+        id: 'contract-sla-deadlines',
+        title: '4. Turnaround Times and Contract SLAs',
+        paragraphs: [
+          'If a vendor contract stipulates a "10 business day turnaround time" starting on a Monday, the deadline falls on the second Friday thereafter, assuming no federal holidays intervene.',
+          'If a holiday like Memorial Day occurs during that period, the delivery deadline automatically shifts to the following Monday.'
+        ]
+      },
+      {
+        id: 'excel-networkdays',
+        title: '5. Spreadsheet Formulas (NETWORKDAYS and WORKDAY)',
+        paragraphs: [
+          'In Microsoft Excel or Google Sheets, calculate business days between dates using NETWORKDAYS, or calculate a target end date using WORKDAY:'
+        ],
+        codeSnippet: {
+          language: 'excel',
+          code: '=NETWORKDAYS(A2, B2, $H$2:$H$12)',
+          caption: 'Cell A2 is start date, B2 is end date, and H2:H12 is a list of holiday dates to exclude.'
+        }
+      }
+    ],
+    faqs: [
+      {
+        question: 'What happens if a legal deadline falls on a weekend or federal holiday?',
+        answer: 'Under Federal Rule of Civil Procedure 6(a), if the last day of a statutory deadline falls on a Saturday, Sunday, or legal holiday, the period continues to run until the end of the next day that is not a weekend or holiday.'
+      },
+      {
+        question: 'Are bank business days different from corporate business days?',
+        answer: 'Banks strictly observe all 11 federal holidays and close Federal Reserve ACH settlement windows. Some private corporations remain open on minor federal holidays like Columbus Day or Veterans Day.'
+      },
+      {
+        question: 'How do you calculate 30 business days from today?',
+        answer: 'Count forward 6 full weeks (5 business days per week = 30 days) and add extra days for any observed federal holidays that fall within that 6-week window.'
+      }
+    ]
+  },
+  {
+    id: 'post-11',
+    slug: 'base64-encoding-explained-binary-to-text-guide',
+    title: 'Base64 Encoding Explained: How Binary Converts to Text & Why Size Increases 33%',
+    subtitle: 'The mathematical mechanics of 6-bit radix-64 representation, padding rules with "=", URL-safe variants, and data URIs.',
+    excerpt: 'Deep dive into Base64 encoding. Understand how 8-bit binary octets convert into 6-bit ASCII characters, why Base64 introduces a 33% size overhead, and how URL-safe Base64 works.',
+    author: {
+      name: 'David Chen',
+      role: 'Senior Infrastructure Architect, TTech'
+    },
+    publishedAt: '2026-10-18',
+    updatedAt: '2026-10-19',
+    readingTime: '7 min read',
+    category: 'Developer & Data',
+    targetKeywords: [
+      'base64 encoding explained',
+      'why base64 increases size 33 percent',
+      'how does base64 work step by step',
+      'base64 vs url safe base64',
+      'data uri image embedding performance'
+    ],
+    searchQuestionsAnswered: [
+      'Why does Base64 encoding increase file size by 33%?',
+      'How does the 6-bit chunking algorithm work?',
+      'What does the equal sign (=) at the end of a Base64 string mean?',
+      'What is the difference between standard Base64 and URL-safe Base64?'
+    ],
+    relatedToolSlugs: [
+      'base64-encoder',
+      'base64-decoder',
+      'jwt-decoder',
+      'url-encoder-decoder'
+    ],
+    tableOfContents: [
+      { id: 'why-base64', title: '1. Why Base64 Encoding Exists' },
+      { id: 'how-algorithm-works', title: '2. The 6-Bit Chunking Algorithm' },
+      { id: 'size-overhead', title: '3. Why File Size Increases by Exactly 33.3%' },
+      { id: 'padding-mechanics', title: '4. Understanding Equal Sign (=) Padding' },
+      { id: 'url-safe-base64', title: '5. Standard vs. URL-Safe Base64 (RFC 4648)' }
+    ],
+    contentSections: [
+      {
+        id: 'why-base64',
+        title: '1. Why Base64 Encoding Exists',
+        paragraphs: [
+          'Early computer network protocols like SMTP email and Usenet were engineered strictly for 7-bit ASCII text. When binary data (such as photos, ZIP files, or encrypted keys) was transmitted, transmission gateways frequently corrupted raw 8-bit bytes.',
+          'Base64 was developed to safely represent any arbitrary binary stream using an index of 64 universally printable ASCII characters (A-Z, a-z, 0-9, +, and /).'
+        ]
+      },
+      {
+        id: 'how-algorithm-works',
+        title: '2. The 6-Bit Chunking Algorithm',
+        paragraphs: [
+          'Computer memory stores data in 8-bit bytes. Base64 groups three consecutive 8-bit bytes together to form a 24-bit sequence (3 * 8 = 24 bits).',
+          'That 24-bit sequence is then partitioned into four 6-bit numbers (4 * 6 = 24 bits). Each 6-bit value (ranging from 0 to 63) maps directly to an ASCII character in the Base64 alphabet.'
+        ],
+        table: {
+          headers: ['Step', 'Byte 1 ("M")', 'Byte 2 ("a")', 'Byte 3 ("n")'],
+          rows: [
+            ['ASCII Character', 'M', 'a', 'n'],
+            ['Decimal Code', '77', '97', '110'],
+            ['8-Bit Binary', '01001101', '01100001', '01101110'],
+            ['Combined 24-Bit Stream', '01001101', '01100001', '01101110'],
+            ['Divided into 4 x 6-bit chunks', '010011 (19)', '010110 (22)', '000101 (5)', '101110 (46)'],
+            ['Base64 Output Characters', 'T', 'W', 'F', 'u']
+          ]
+        }
+      },
+      {
+        id: 'size-overhead',
+        title: '3. Why File Size Increases by Exactly 33.3%',
+        paragraphs: [
+          'Because every 3 raw input bytes are translated into 4 encoded output characters, the output stream is mathematically 4/3 the size of the original data.',
+          'This represents an unavoidable 33.33% file size expansion. A 300 KB image file converted into a Base64 string will always weigh approximately 400 KB.'
+        ],
+        callout: {
+          type: 'warning',
+          title: 'Performance Warning on Data URIs',
+          text: 'Avoid embedding large images (> 15 KB) as Base64 Data URIs in HTML or CSS. The 33% size inflation bloats your initial DOM and prevents browser caching of the asset.'
+        }
+      },
+      {
+        id: 'padding-mechanics',
+        title: '4. Understanding Equal Sign (=) Padding',
+        paragraphs: [
+          'What happens when the input data length is not evenly divisible by 3 bytes? Base64 uses the equal sign (=) as padding.',
+          'If 1 byte remains at the end, two zero-padding bits are appended and two equal signs (==) are added. If 2 bytes remain, four zero bits are appended and one equal sign (=) is added.'
+        ]
+      },
+      {
+        id: 'url-safe-base64',
+        title: '5. Standard vs. URL-Safe Base64 (RFC 4648)',
+        paragraphs: [
+          'Standard Base64 contains the plus sign (+) and forward slash (/), which have reserved functional meanings in URL query strings and URI path segments.',
+          'URL-Safe Base64 (RFC 4648 Section 5) replaces + with a hyphen (-) and / with an underscore (_), allowing Base64 tokens and JWT signatures to pass through URLs without percent-encoding.'
+        ],
+        codeSnippet: {
+          language: 'javascript',
+          code: '// Standard to URL-safe Base64 conversion\nconst urlSafe = base64Str.replace(/\\+/g, "-").replace(/\\//g, "_").replace(/=+$/, "");',
+          caption: 'Converts standard Base64 to URL-safe format and strips trailing padding.'
+        }
+      }
+    ],
+    faqs: [
+      {
+        question: 'Is Base64 an encryption algorithm?',
+        answer: 'No. Base64 is an encoding format, not encryption. Anyone can decode a Base64 string instantly with no secret key required.'
+      },
+      {
+        question: 'Can you encode UTF-8 emojis or non-English characters in Base64?',
+        answer: 'Yes, provided the text is first converted into UTF-8 binary bytes before encoding. Browser btoa() requires encoding string characters via TextEncoder first.'
+      },
+      {
+        question: 'What is the Base64 character alphabet?',
+        answer: 'Indices 0-25 are uppercase A-Z, 26-51 are lowercase a-z, 52-61 are digits 0-9, 62 is +, and 63 is /.'
+      }
+    ]
+  },
+  {
+    id: 'post-12',
+    slug: 'how-to-calculate-sales-tax-tip-split-bills-guide',
+    title: 'How to Calculate Sales Tax and Tips: Formulas, Reverse Tax & Bill Splitting',
+    subtitle: 'The exact math for combined state and local sales taxes, pre-tax vs. post-tax gratuity, and fair restaurant bill division.',
+    excerpt: 'Master sales tax and tipping calculations. Learn the mathematical formula to find pre-tax prices from totals, how state and municipal tax rates combine, and how to calculate tips accurately.',
+    author: {
+      name: 'Marcus Vance',
+      role: 'Staff Quantitative Analyst, TTech'
+    },
+    publishedAt: '2026-10-18',
+    updatedAt: '2026-10-19',
+    readingTime: '6 min read',
+    category: 'Calculators',
+    targetKeywords: [
+      'how to calculate sales tax formula',
+      'calculate price before tax reverse',
+      'tip on pre-tax or post-tax total',
+      'restaurant bill split formula with tax and tip',
+      'combined sales tax rate calculation'
+    ],
+    searchQuestionsAnswered: [
+      'What is the formula to calculate sales tax from a price?',
+      'How do you calculate the original price before tax (reverse tax)?',
+      'Should a restaurant tip be calculated on the pre-tax or post-tax amount?',
+      'How do state, county, and city sales taxes combine in the United States?'
+    ],
+    relatedToolSlugs: [
+      'sales-tax-calculator',
+      'tip-calculator',
+      'split-bill-calculator',
+      'discount-calculator'
+    ],
+    tableOfContents: [
+      { id: 'forward-tax-formula', title: '1. The Standard Sales Tax Formula' },
+      { id: 'reverse-tax-formula', title: '2. Reverse Sales Tax (Price Before Tax)' },
+      { id: 'pre-tax-vs-post-tax-tip', title: '3. Pre-Tax vs. Post-Tax Tipping Etiquette' },
+      { id: 'combined-us-tax-rates', title: '4. Combined State and Local Tax Rates' },
+      { id: 'bill-splitting-math', title: '5. Splitting Bills Fairly with Proportional Tax and Tip' }
+    ],
+    contentSections: [
+      {
+        id: 'forward-tax-formula',
+        title: '1. The Standard Sales Tax Formula',
+        paragraphs: [
+          'To calculate sales tax on any item or invoice, multiply the subtotal price by the sales tax rate expressed as a decimal.',
+          'For instance, if your purchase subtotal is $85.00 and your combined sales tax rate is 8.25%, convert 8.25% to decimal form (0.0825): $85.00 * 0.0825 = $7.01 sales tax. Total invoice = $85.00 + $7.01 = $92.01.'
+        ],
+        callout: {
+          type: 'formula',
+          title: 'Sales Tax Formula',
+          text: 'Sales Tax = Pre-Tax Price * (Tax Rate Percentage / 100)\nTotal Amount = Pre-Tax Price * (1 + Tax Rate Decimal)'
+        }
+      },
+      {
+        id: 'reverse-tax-formula',
+        title: '2. Reverse Sales Tax (Price Before Tax)',
+        paragraphs: [
+          'If you have an all-inclusive receipt or total amount and need to determine how much the merchant charged before sales tax, do not multiply the total by the tax rate.',
+          'Instead, divide the final total by 1 plus the tax rate in decimal format.'
+        ],
+        callout: {
+          type: 'formula',
+          title: 'Reverse Sales Tax Formula',
+          text: 'Pre-Tax Price = Final Total Paid / (1 + Tax Rate Decimal)'
+        }
+      },
+      {
+        id: 'pre-tax-vs-post-tax-tip',
+        title: '3. Pre-Tax vs. Post-Tax Tipping Etiquette',
+        paragraphs: [
+          'Standard financial etiquette and restaurant industry accounting conventions dictate that tips should be calculated on the pre-tax food and beverage subtotal.',
+          'Sales tax is a mandatory government levy, not a service provided by your server. On a $100 subtotal with $10 sales tax ($110 total), a 20% tip is $20.00, not $22.00.'
+        ]
+      },
+      {
+        id: 'combined-us-tax-rates',
+        title: '4. Combined State and Local Tax Rates',
+        paragraphs: [
+          'In the United States, sales taxes are decentralized. There is no national federal sales tax.',
+          'Your final receipt tax rate is typically an aggregate of three distinct levels: State sales tax + County sales tax + City municipal or special district transit tax.'
+        ],
+        table: {
+          headers: ['State', 'State Base Rate', 'Avg Local Add-On', 'Average Combined Rate'],
+          rows: [
+            ['California', '7.25%', '1.60%', '8.85%'],
+            ['Texas', '6.25%', '1.95%', '8.20%'],
+            ['New York', '4.00%', '4.52%', '8.52%'],
+            ['Florida', '6.00%', '1.02%', '7.02%'],
+            ['Oregon / Montana / NH / DE', '0.00%', '0.00%', '0.00% (No statewide tax)']
+          ]
+        }
+      },
+      {
+        id: 'bill-splitting-math',
+        title: '5. Splitting Bills Fairly with Proportional Tax and Tip',
+        paragraphs: [
+          'When dining with a group where different people order items of unequal prices, splitting the bill evenly penalizes light spenders.',
+          'Calculate each diner proportional percentage of the pre-tax food subtotal, then apply that same percentage to the total tax and tip.'
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: 'What is the fastest mental math trick to calculate a 20% tip?',
+        answer: 'Find 10% of the bill by moving the decimal point one place to the left, then double that number. For a $64.00 bill, 10% is $6.40; doubled is $12.80.'
+      },
+      {
+        question: 'Which US states do not have a statewide sales tax?',
+        answer: 'Five states have no statewide sales tax: Alaska, Delaware, Montana, New Hampshire, and Oregon (often remembered by the acronym NOMAD).'
+      },
+      {
+        question: 'Can you write off sales tax on federal income taxes?',
+        answer: 'Yes. Taxpayers who itemize deductions on IRS Schedule A can choose to deduct either state and local income taxes OR state and local sales taxes (subject to the SALT deduction limit).'
+      }
+    ]
+  }
+]
+
+export function getAllPosts(): BlogPost[] {
+  return BLOG_POSTS
+}
+
+export function getPostBySlug(slug: string): BlogPost | undefined {
+  return BLOG_POSTS.find(p => p.slug === slug)
+}
+
+export function getPostsByCategory(category: string): BlogPost[] {
+  return BLOG_POSTS.filter(p => p.category.toLowerCase() === category.toLowerCase())
+}
+

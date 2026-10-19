@@ -1,0 +1,142 @@
+import type { Metadata, Viewport } from 'next'
+import { Inter } from 'next/font/google'
+import './globals.css'
+import { ThemeProvider } from '@/components/layout/ThemeContext'
+import Header from '@/components/layout/Header'
+import Footer from '@/components/layout/Footer'
+
+const inter = Inter({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-sans',
+})
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#09090b' },
+  ],
+  width: 'device-width',
+  initialScale: 1,
+}
+
+export const metadata: Metadata = {
+  metadataBase: new URL('https://ttech.bond'),
+  title: {
+    default: 'TTech - Free Online Tools for Everyday Tasks',
+    template: '%s | TTech'
+  },
+  description: 'Use free online tools to calculate, convert, format, compress, and create. 410 fast, private tools for developers, students, freelancers, and businesses.',
+  keywords: [
+    'online tools',
+    'free calculator',
+    'pdf tools',
+    'unit converter',
+    'developer tools',
+    'seo tools',
+    'image editor',
+    'free online tools',
+    'utility website'
+  ],
+  authors: [{ name: 'TTech Team', url: 'https://ttech.bond' }],
+  creator: 'TTech',
+  publisher: 'TTech',
+  alternates: {
+    canonical: 'https://ttech.bond',
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    url: 'https://ttech.bond',
+    siteName: 'TTech',
+    title: 'TTech - Free Online Tools for Everyday Tasks',
+    description: '410 fast, private online tools for calculations, conversions, image editing, PDF management, and development. 100% free with client-side execution.',
+    images: [
+      {
+        url: '/opengraph-image',
+        width: 1200,
+        height: 630,
+        alt: 'TTech - Free Online Tools for Everyday Tasks',
+      }
+    ]
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'TTech - Free Online Tools for Everyday Tasks',
+    description: 'Free, fast online tools for calculations, conversions, and document processing.',
+    images: ['/twitter-image'],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
+}
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
+  // Global Structured Data: Organization & WebSite with Sitelinks SearchBox
+  const rootJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': 'https://ttech.bond/#website',
+        'url': 'https://ttech.bond',
+        'name': 'TTech',
+        'description': 'Free Online Tools for Everyday Tasks',
+        'publisher': {
+          '@id': 'https://ttech.bond/#organization'
+        },
+        'potentialAction': {
+          '@type': 'SearchAction',
+          'target': {
+            '@type': 'EntryPoint',
+            'urlTemplate': 'https://ttech.bond/tools?q={search_term_string}'
+          },
+          'query-input': 'required name=search_term_string'
+        }
+      },
+      {
+        '@type': 'Organization',
+        '@id': 'https://ttech.bond/#organization',
+        'name': 'TTech',
+        'url': 'https://ttech.bond',
+        'logo': 'https://ttech.bond/icon.png',
+        'description': 'Practical online toolkit offering free, private tools for everyday digital tasks.',
+        'contactPoint': {
+          '@type': 'ContactPoint',
+          'email': 'support@ttech.bond',
+          'contactType': 'customer support'
+        }
+      }
+    ]
+  }
+
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(rootJsonLd) }}
+        />
+      </head>
+      <body className={`${inter.className} min-h-screen flex flex-col bg-background text-foreground transition-colors overflow-x-hidden`}>
+        <ThemeProvider>
+          <Header />
+          <main className="flex-1 w-full max-w-full overflow-x-hidden">{children}</main>
+          <Footer />
+        </ThemeProvider>
+      </body>
+    </html>
+  )
+}

@@ -1,0 +1,154 @@
+import React from 'react'
+import { Metadata } from 'next'
+import { notFound } from 'next/navigation'
+import Link from 'next/link'
+import { CATEGORIES, getCategoryBySlug } from '@/lib/tools/categories'
+import { getToolsByCategory } from '@/lib/tools/registry'
+import { ToolCard } from '@/components/tools/ToolCard'
+import { Breadcrumbs } from '@/components/navigation/Breadcrumbs'
+import { ArrowRight, HelpCircle } from 'lucide-react'
+
+interface CategoryPageProps {
+  params: {
+    slug: string
+  }
+}
+
+export async function generateStaticParams() {
+  return CATEGORIES.map(c => ({
+    slug: c.slug
+  }))
+}
+
+export async function generateMetadata({ params }: CategoryPageProps): Promise<Metadata> {
+  const category = getCategoryBySlug(params.slug)
+  if (!category) {
+    return { title: 'Category Not Found' }
+  }
+
+  return {
+    title: `${category.name} - Free Online Tools`,
+    description: category.description,
+    keywords: [category.name, `${category.name} online`, 'free tools', 'calculators', 'converters'],
+    alternates: {
+      canonical: `https://ttech.bond/category/${category.slug}`
+    },
+    openGraph: {
+      title: `${category.name} - Free Online Tools | TTech`,
+      description: category.description,
+      url: `https://ttech.bond/category/${category.slug}`
+    }
+  }
+}
+
+export default function CategoryPage({ params }: CategoryPageProps) {
+  const category = getCategoryBySlug(params.slug)
+
+  if (!category) {
+    notFound()
+  }
+
+  const tools = getToolsByCategory(category.id)
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    'name': `${category.name} - TTech`,
+    'description': category.description,
+    'url': `https://ttech.bond/category/${category.slug}`
+  }
+
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
+      {/* Breadcrumbs */}
+      <Breadcrumbs
+        items={[
+          { label: 'Tools', href: '/tools' },
+          { label: category.name }
+        ]}
+      />
+
+      {/* Category Hero */}
+      <div className="relative overflow-hidden p-8 sm:p-10 rounded-2xl bg-card border border-border space-y-4 shadow-xs">
+        <div className="absolute inset-0 bg-grid-subtle opacity-40 pointer-events-none [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
+
+        <div className="relative z-10 space-y-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-mono font-medium px-2 py-0.5 rounded-md bg-secondary text-foreground border border-border">
+              {tools.length} Tools Available
+            </span>
+            <span className="text-xs font-mono font-medium px-2 py-0.5 rounded-md bg-secondary text-muted-foreground border border-border/60">
+              100% Free &amp; Client-Side
+            </span>
+          </div>
+
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground tracking-tight">
+            {category.name}
+          </h1>
+
+          <p className="text-sm sm:text-base text-muted-foreground max-w-3xl leading-relaxed">
+            {category.description}
+          </p>
+        </div>
+      </div>
+
+      {/* Tool Cards Grid */}
+      <section className="space-y-6">
+        <div className="flex items-center justify-between border-b border-border pb-3">
+          <h2 className="text-lg font-bold text-foreground">
+            Tools in {category.name} ({tools.length})
+          </h2>
+          <span className="text-xs font-mono text-muted-foreground">Alphabetical &amp; Popular</span>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          {tools.map((tool) => (
+            <ToolCard key={tool.id} tool={tool} />
+          ))}
+        </div>
+      </section>
+
+      {/* Category FAQs */}
+      <section className="bg-card border border-border rounded-xl p-6 sm:p-8 space-y-6">
+        <div className="flex items-center gap-2">
+          <HelpCircle className="w-4 h-4 text-foreground/80" />
+          <h2 className="text-base font-bold text-foreground">
+            About {category.name} on TTech
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+          <div className="space-y-1.5">
+            <h3 className="font-semibold text-xs sm:text-sm text-foreground">Are these tools private and secure?</h3>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              Yes. All {category.name.toLowerCase()} are engineered to execute calculations and processing within your local web browser, protecting your privacy and confidential data.
+            </p>
+          </div>
+          <div className="space-y-1.5">
+            <h3 className="font-semibold text-xs sm:text-sm text-foreground">Can I use these tools on mobile devices?</h3>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              Every tool is responsive and optimized for mobile screens, tablets, laptops, and desktop computers.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Other Categories Link */}
+      <div className="flex justify-between items-center pt-4 border-t border-border">
+        <span className="text-xs text-muted-foreground">Looking for something else?</span>
+        <Link
+          href="/categories"
+          className="text-xs font-medium text-foreground hover:underline flex items-center gap-1 transition-colors"
+        >
+          <span>Browse all 15 categories</span>
+          <ArrowRight className="w-3.5 h-3.5" />
+        </Link>
+      </div>
+    </div>
+  )
+}

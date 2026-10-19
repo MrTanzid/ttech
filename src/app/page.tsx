@@ -1,0 +1,367 @@
+import React from 'react'
+import Link from 'next/link'
+import {
+  Search, ArrowRight, Shield, Zap, Terminal, CheckCircle2,
+  Lock, Laptop, HelpCircle, BookOpen, Clock, ArrowUpRight
+} from 'lucide-react'
+import { CATEGORIES } from '@/lib/tools/categories'
+import { getPopularTools, getFeaturedTools } from '@/lib/tools/registry'
+import { getAllPosts } from '@/lib/blog/posts'
+import { ToolCard } from '@/components/tools/ToolCard'
+import { CategoryCard } from '@/components/tools/CategoryCard'
+import RecentToolsSection from '@/components/tools/RecentToolsTracker'
+import { Button } from '@/components/ui/Button'
+import { Badge } from '@/components/ui/Badge'
+import { FadeIn, StaggerContainer, StaggerItem } from '@/components/ui/MotionWrapper'
+
+export default function HomePage() {
+  const popularTools = getPopularTools(8)
+  const featuredTools = getFeaturedTools().slice(0, 6)
+  const featuredPosts = getAllPosts().slice(0, 3)
+
+  return (
+    <div className="space-y-16 lg:space-y-24 pb-20">
+      {/* Hero Section */}
+      <section className="relative overflow-hidden pt-16 pb-20 md:pt-24 md:pb-28 border-b border-border">
+        {/* Subtle geometric grid background */}
+        <div className="absolute inset-0 bg-grid-subtle pointer-events-none opacity-60 dark:opacity-40 [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
+
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-6">
+          <FadeIn>
+            {/* Eyebrow badge */}
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-secondary text-secondary-foreground border border-border shadow-sm">
+              <span className="w-1.5 h-1.5 rounded-full bg-foreground" />
+              <span>410 Free Online Tools</span>
+            </div>
+          </FadeIn>
+
+          {/* Main Hero Headline */}
+          <FadeIn delay={0.08}>
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-foreground leading-[1.1]">
+              Calculate, convert, and format <br className="hidden sm:inline" />
+              without leaving your browser.
+            </h1>
+          </FadeIn>
+
+          {/* Supporting Description */}
+          <FadeIn delay={0.16}>
+            <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+              Fast, private digital tools running entirely on your computer. Your files and data never touch our servers, and you never have to sign up.
+            </p>
+          </FadeIn>
+
+          {/* Quick Search Trigger */}
+          <FadeIn delay={0.24}>
+            <div className="max-w-xl mx-auto pt-2">
+              <Link
+                href="/tools"
+                className="group flex items-center justify-between w-full bg-card border border-border hover:border-zinc-400 dark:hover:border-zinc-600 rounded-xl px-4 py-3 shadow-sm transition-all text-left"
+              >
+                <div className="flex items-center gap-3 text-muted-foreground group-hover:text-foreground transition-colors min-w-0">
+                  <Search className="w-4 h-4 text-muted-foreground shrink-0" />
+                  <span className="text-sm truncate">Search 410 calculators, converters, PDF tools...</span>
+                </div>
+                <div className="hidden sm:flex items-center gap-1.5 bg-secondary border border-border/80 px-2.5 py-1 rounded-md text-xs font-mono text-muted-foreground shrink-0">
+                  <span>Ctrl + K</span>
+                </div>
+              </Link>
+            </div>
+          </FadeIn>
+
+          {/* CTA Buttons */}
+          <FadeIn delay={0.32}>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-3 max-w-sm sm:max-w-none mx-auto">
+              <Button asChild size="lg" className="rounded-xl shadow-sm w-full sm:w-auto">
+                <Link href="/tools">
+                  <span>Open 410 Free Tools</span>
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </Link>
+              </Button>
+              <Button asChild variant="outline" size="lg" className="rounded-xl w-full sm:w-auto">
+                <a href="#categories">
+                  Browse 15 Categories
+                </a>
+              </Button>
+            </div>
+          </FadeIn>
+
+          {/* Feature Highlights Pills */}
+          <FadeIn delay={0.4}>
+            <div className="pt-8 flex flex-wrap items-center justify-center gap-6 sm:gap-8 text-xs text-muted-foreground font-mono">
+              <span className="flex items-center gap-2">
+                <CheckCircle2 className="w-3.5 h-3.5 text-foreground/80" /> 100% Free
+              </span>
+              <span className="flex items-center gap-2">
+                <Shield className="w-3.5 h-3.5 text-foreground/80" /> Client-Side Privacy
+              </span>
+              <span className="flex items-center gap-2">
+                <Zap className="w-3.5 h-3.5 text-foreground/80" /> In-Browser Execution
+              </span>
+              <span className="flex items-center gap-2">
+                <Laptop className="w-3.5 h-3.5 text-foreground/80" /> No Account Required
+              </span>
+            </div>
+          </FadeIn>
+        </div>
+      </section>
+
+      {/* Recently Used Tools (Stored locally in user browser) */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <RecentToolsSection />
+      </div>
+
+      {/* Popular Tools Section */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div className="flex items-end justify-between border-b border-border pb-4">
+          <div>
+            <h2 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">
+              Popular Tools
+            </h2>
+            <p className="text-xs sm:text-sm text-muted-foreground mt-1">
+              Top calculators, converters, and formatters opened most this week
+            </p>
+          </div>
+          <Link
+            href="/tools"
+            className="text-xs font-medium text-muted-foreground hover:text-foreground flex items-center gap-1 transition-colors"
+          >
+            <span>Browse all 410 tools</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {popularTools.map((tool) => (
+            <ToolCard key={tool.id} tool={tool} />
+          ))}
+        </div>
+      </section>
+
+      {/* Browse by Category Section */}
+      <section id="categories" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 scroll-mt-20">
+        <div className="text-center max-w-2xl mx-auto space-y-2">
+          <h2 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight">
+            Browse by Category
+          </h2>
+          <p className="text-xs sm:text-sm text-muted-foreground">
+            15 focused categories. Jump straight to the task you need done.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {CATEGORIES.map((category) => (
+            <CategoryCard key={category.id} category={category} />
+          ))}
+        </div>
+      </section>
+
+      {/* Featured Tools Showcase */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div className="flex items-end justify-between border-b border-border pb-4">
+          <div>
+            <h2 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">
+              Featured Tools
+            </h2>
+            <p className="text-xs sm:text-sm text-muted-foreground mt-1">
+              Handpicked tools for finance, file conversion, and developer tasks
+            </p>
+          </div>
+          <Link
+            href="/tools"
+            className="text-xs font-medium text-muted-foreground hover:text-foreground flex items-center gap-1 transition-colors"
+          >
+            <span>Open tool directory</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {featuredTools.map((tool) => (
+            <ToolCard key={tool.id} tool={tool} />
+          ))}
+        </div>
+      </section>
+
+      {/* What TTech Offers / Value Propositions */}
+      <section className="bg-surface-1/50 border-y border-border py-16 lg:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          <div className="text-center max-w-2xl mx-auto space-y-2">
+            <h2 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight">
+              Why process your files in your browser?
+            </h2>
+            <p className="text-xs sm:text-sm text-muted-foreground">
+              Most online tools upload your files to remote servers. TTech runs locally on your computer.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="p-6 rounded-xl border border-border bg-card text-card-foreground space-y-3">
+              <div className="w-10 h-10 rounded-lg bg-secondary border border-border flex items-center justify-center text-foreground">
+                <Lock className="w-5 h-5" />
+              </div>
+              <h3 className="font-semibold text-base text-foreground">Your data stays on your machine</h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                PDFs, images, spreadsheets, and passwords run inside your browser sandbox. We never see, transmit, or store your inputs.
+              </p>
+            </div>
+
+            <div className="p-6 rounded-xl border border-border bg-card text-card-foreground space-y-3">
+              <div className="w-10 h-10 rounded-lg bg-secondary border border-border flex items-center justify-center text-foreground">
+                <Zap className="w-5 h-5" />
+              </div>
+              <h3 className="font-semibold text-base text-foreground">Zero upload delay</h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Calculations and conversions start instantly. No upload queues, no server lag, and no file size timeouts.
+              </p>
+            </div>
+
+            <div className="p-6 rounded-xl border border-border bg-card text-card-foreground space-y-3">
+              <div className="w-10 h-10 rounded-lg bg-secondary border border-border flex items-center justify-center text-foreground">
+                <Terminal className="w-5 h-5" />
+              </div>
+              <h3 className="font-semibold text-base text-foreground">Standard US calculation formulas</h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Financial, tax, and measurement tools follow IRS tax brackets, standard mortgage formulas, and US customary units.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Practical Guides & Tutorials Section */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-muted-foreground">
+              <BookOpen className="w-3.5 h-3.5" />
+              <span>Step-by-Step Guides</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight">
+              Practical Guides and Formulas
+            </h2>
+            <p className="text-xs sm:text-sm text-muted-foreground">
+              Exact math, document guidelines, and developer references to verify your numbers.
+            </p>
+          </div>
+          <Link
+            href="/blog"
+            className="text-xs font-medium text-muted-foreground hover:text-foreground flex items-center gap-1 transition-colors"
+          >
+            <span>Read all 12 guides</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {featuredPosts.map((post) => (
+            <article
+              key={post.id}
+              className="p-6 rounded-xl border border-border bg-card flex flex-col justify-between hover:border-zinc-400 dark:hover:border-zinc-600 transition-all group"
+            >
+              <div className="space-y-3">
+                <div className="flex items-center justify-between text-xs text-muted-foreground">
+                  <span className="px-2 py-0.5 rounded-md bg-secondary border border-border/60 text-muted-foreground font-mono text-[11px]">
+                    {post.category}
+                  </span>
+                  <span className="flex items-center gap-1 font-mono text-[11px]">
+                    <Clock className="w-3 h-3" /> {post.readingTime}
+                  </span>
+                </div>
+                <h3 className="font-semibold text-base text-foreground group-hover:underline transition-colors leading-snug">
+                  <Link href={`/blog/${post.slug}`}>
+                    {post.title}
+                  </Link>
+                </h3>
+                <p className="text-xs text-muted-foreground line-clamp-3 leading-relaxed">
+                  {post.excerpt}
+                </p>
+              </div>
+
+              <div className="pt-4 mt-4 border-t border-border/50 flex items-center justify-between text-xs">
+                <span className="text-muted-foreground font-mono text-[11px]">
+                  {new Date(post.publishedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                </span>
+                <Link
+                  href={`/blog/${post.slug}`}
+                  className="font-medium text-foreground inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform"
+                >
+                  Read guide &rarr;
+                </Link>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Frequently Asked Questions (Objections Handled Before CTA) */}
+      <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div className="text-center space-y-2">
+          <div className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-muted-foreground">
+            <HelpCircle className="w-3.5 h-3.5" />
+            <span>Quick Answers</span>
+          </div>
+          <h2 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight">
+            Common questions before you start
+          </h2>
+          <p className="text-xs sm:text-sm text-muted-foreground">
+            Everything you need to know about pricing, privacy, and file handling.
+          </p>
+        </div>
+
+        <div className="space-y-3">
+          <div className="p-5 rounded-xl border border-border bg-card space-y-2">
+            <h3 className="font-semibold text-sm sm:text-base text-foreground">Are these tools really free or is there a paywall?</h3>
+            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+              Every tool is 100% free. There are no subscriptions, daily quotas, watermarks, or credit card requirements.
+            </p>
+          </div>
+
+          <div className="p-5 rounded-xl border border-border bg-card space-y-2">
+            <h3 className="font-semibold text-sm sm:text-base text-foreground">Do my files get uploaded to a server?</h3>
+            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+              No. File conversions, PDF edits, image resizing, and data formatting execute locally in your browser sandbox using modern Web APIs. Your confidential files never touch our servers.
+            </p>
+          </div>
+
+          <div className="p-5 rounded-xl border border-border bg-card space-y-2">
+            <h3 className="font-semibold text-sm sm:text-base text-foreground">Do I need to create an account?</h3>
+            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+              No. You can open any tool and start working immediately without providing an email address or creating a password.
+            </p>
+          </div>
+
+          <div className="p-5 rounded-xl border border-border bg-card space-y-2">
+            <h3 className="font-semibold text-sm sm:text-base text-foreground">Does this work on phones and tablets?</h3>
+            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+              Yes. All 410 tools adapt to iOS, Android, macOS, and Windows screens.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Final Call to Action */}
+      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="relative overflow-hidden p-8 sm:p-12 rounded-2xl border border-border bg-card text-card-foreground shadow-sm text-center space-y-6">
+          <div className="absolute inset-0 bg-grid-subtle opacity-50 pointer-events-none [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
+
+          <div className="relative z-10 space-y-4 max-w-xl mx-auto">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+              Open any tool and start working.
+            </h2>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              410 free tools ready in your browser. No signup, no fees, no delays.
+            </p>
+            <div className="pt-2">
+              <Button asChild size="lg" className="rounded-xl shadow-sm">
+                <Link href="/tools">
+                  <span>Open 410 Free Tools</span>
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  )
+}

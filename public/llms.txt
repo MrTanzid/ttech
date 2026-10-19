@@ -1,0 +1,69 @@
+# TTech - Free Online Tools for Everyday Tasks
+
+> TTech (https://ttech.bond) is a fast, free, private online utility platform offering over 400 client-side digital tools for everyday tasks, calculations, conversions, image processing, PDF manipulation, and developer utilities.
+
+## Core System Architecture
+- Primary URL: https://ttech.bond
+- Support Email: support@ttech.bond
+- Market & Conventions: United States (USD $, US customary units, Fahrenheit, RFC standards, WCAG compliance). International conversion toggles supported.
+- Privacy & Execution Model: 100% client-side in-browser execution wherever technically possible using Web Crypto API, Canvas API, pdf-lib, JSZip, and PapaParse. Zero tracking of confidential inputs.
+
+## Tool Categories
+- [Calculator Tools](https://ttech.bond/category/calculators): Precision calculators for math, personal finance, loans, mortgages, investments, health, and fitness metrics. (42 tools)
+- [Date, Time and Age Tools](https://ttech.bond/category/date-time): Calculate ages, business days, work hours, overtime, time duration between dates, and world timezone conversions. (21 tools)
+- [Text and Writing Tools](https://ttech.bond/category/text-writing): Format, clean, count, sort, and inspect text. Analyze word counts, convert cases, detect diffs, and generate placeholder copy. (41 tools)
+- [PDF and Document Tools](https://ttech.bond/category/pdf-documents): Merge, split, compress, watermark, rotate, protect, and convert PDF documents directly in your web browser securely. (25 tools)
+- [Image Tools](https://ttech.bond/category/image-tools): Compress, resize, crop, filter, convert formats, extract colors, inspect EXIF metadata, and generate social media images. (50 tools)
+- [File Conversion and Compression](https://ttech.bond/category/file-conversion): Extract and build ZIP archives, convert CSV, JSON, XML, Markdown, HTML, images, and inspect file hashes and MIME types. (41 tools)
+- [Developer Tools](https://ttech.bond/category/developer-tools): Essential utilities for programmers: code formatters, validators, regex testing, encoders, JWT decoder, and token generators. (98 tools)
+- [Unit and Measurement Converters](https://ttech.bond/category/unit-converters): Instant conversions for length, weight, temperature, cooking, speed, pressure, energy, and US Customary to Metric units. (32 tools)
+- [QR Codes, Passwords and Generators](https://ttech.bond/category/generators): Generate high-resolution QR codes, barcodes, cryptographically secure passwords, random data, and CSS styles. (36 tools)
+- [SEO and Website Tools](https://ttech.bond/category/seo-website): Inspect meta tags, preview Google SERP snippets, analyze keyword density, generate sitemaps, and test site headers. (54 tools)
+- [Business and Work Tools](https://ttech.bond/category/business-work): Generate invoices, receipts, quotes, calculate profit margins, break-even thresholds, freelance rates, and billable hours. (64 tools)
+- [Student and Education Tools](https://ttech.bond/category/education): Calculate GPA, weighted grades, exam scores, format citations in APA/MLA, study with Pomodoro timers and flashcards. (43 tools)
+- [Everyday Life Tools](https://ttech.bond/category/everyday-life): Split bills, calculate tips, estimate fuel costs, plan home renovation supplies, scale recipes, and manage pet ages. (72 tools)
+- [Social Media and Content Tools](https://ttech.bond/category/social-media): Resize assets for YouTube, Instagram, TikTok, and LinkedIn. Generate hashtags, captions, and track character limits. (45 tools)
+- [Privacy and Security Tools](https://ttech.bond/category/privacy-security): Evaluate password strength, encrypt and decrypt text, calculate IP subnets, scrub image metadata, and compute hashes. (40 tools)
+
+## Comprehensive Guides & Technical Documentation
+- [How to Calculate Percentage Increase and Decrease (Formulas & Real Examples)](https://ttech.bond/blog/how-to-calculate-percentage-increase-decrease-formula-examples): Learn the exact mathematical formula to calculate percentage increase and decrease between two numbers. Includes worked financial examples, negative number handling, and Excel syntax.
+- [How to Compress a PDF Without Losing Text Sharpness (Technical Guide)](https://ttech.bond/blog/how-to-compress-pdf-without-losing-quality-free-guide): Detailed breakdown of PDF compression techniques. Learn how to downsample high-DPI scan images, strip unreferenced font metadata, and protect document privacy.
+- [Understanding WHOIS Domain Data, Expiration Lifecycles, and SEO Impact](https://ttech.bond/blog/understanding-whois-domain-lookup-expiration-seo-guide): Comprehensive breakdown of domain registration data. Learn how to interpret WHOIS records, read ICANN EPP status codes, track redemption periods, and assess domain trust.
+- [How to Format and Validate JSON (Common Syntax Errors & Security)](https://ttech.bond/blog/how-to-format-validate-json-clean-data-guide): Master JSON formatting and schema validation. Learn how to fix syntax errors, eliminate illegal characters, and parse minified data without exposing confidential API keys.
+- [How Password Entropy Works (Why Length Beats Complexity)](https://ttech.bond/blog/how-to-generate-secure-passwords-entropy-guide): Explore the mathematical foundation of password security. Learn why password length provides exponentially more entropy than symbol substitution and how to evaluate brute-force resistance.
+- [Compound Interest vs. Simple Interest (Formulas, Compounding Frequencies & Growth)](https://ttech.bond/blog/compound-interest-formula-vs-simple-interest-guide): Understand how compound interest accelerates wealth accumulation. Discover the exact compounding formulas, how monthly compounding differs from annual, and how to project investment returns.
+
+## Popular Utilities
+- [Percentage Calculator](https://ttech.bond/tools/percentage-calculator): Calculate percentages, percentage increase or decrease, and find what percent one number is of another.
+- [Scientific Calculator](https://ttech.bond/tools/scientific-calculator): Advanced scientific calculator with trigonometry, logarithms, powers, roots, and constants.
+- [Mortgage Calculator](https://ttech.bond/tools/mortgage-calculator): Calculate monthly mortgage payments (PITI) including principal, interest, property taxes, and home insurance.
+- [Compound Interest Calculator](https://ttech.bond/tools/compound-interest-calculator): Simulate long-term investment growth with monthly contributions and annual compound interest.
+- [Tip Calculator](https://ttech.bond/tools/tip-calculator): Calculate restaurant tips, service gratuity, and split the bill evenly between multiple guests.
+- [BMI Calculator](https://ttech.bond/tools/bmi-calculator): Calculate Body Mass Index (BMI) using US Customary (lbs, ft/in) or Metric units with CDC classification ranges.
+- [Age Calculator](https://ttech.bond/tools/age-calculator): Calculate your exact age in years, months, weeks, days, hours, and minutes from your date of birth.
+- [Business Days Calculator](https://ttech.bond/tools/business-days-calculator): Calculate working business days (Monday–Friday) between dates, excluding weekends and US federal holidays.
+- [Work Hours Calculator](https://ttech.bond/tools/work-hours-calculator): Calculate daily and weekly work hours, deducting unpaid lunch breaks, for timesheet tracking.
+- [Time Zone Converter](https://ttech.bond/tools/time-zone-converter): Convert time between US time zones (ET, CT, MT, PT, AK, HI) and international global zones (UTC, GMT, CET, JST).
+- [Word Counter](https://ttech.bond/tools/word-counter): Count words, characters (with and without spaces), sentences, paragraphs, and reading time in real-time.
+- [Text Case Converter](https://ttech.bond/tools/text-case-converter): Convert text between UPPERCASE, lowercase, Title Case, camelCase, snake_case, and kebab-case.
+- [Text Diff Checker](https://ttech.bond/tools/text-diff-checker): Compare two text blocks side-by-side to highlight added, removed, and modified text.
+- [Lorem Ipsum Generator](https://ttech.bond/tools/lorem-ipsum-generator): Generate customizable dummy Latin placeholder text by paragraphs, sentences, words, or lists.
+- [PDF to JPG Converter](https://ttech.bond/tools/pdf-to-jpg-converter): Convert PDF document pages into high-resolution JPG images directly in your browser.
+- [JPG to PDF Converter](https://ttech.bond/tools/jpg-to-pdf-converter): Combine multiple JPG photos and scans into a single organized PDF document.
+- [PDF Merger](https://ttech.bond/tools/pdf-merger): Merge multiple PDF files into a single consolidated document in any order.
+- [PDF Compressor](https://ttech.bond/tools/pdf-compressor): Reduce the file size of PDF documents while preserving document readability and images.
+- [Image Compressor](https://ttech.bond/tools/image-compressor): Compress JPG, PNG, and WebP images to drastically reduce file size while maintaining visual clarity.
+- [Image Resizer](https://ttech.bond/tools/image-resizer): Resize images by exact pixel width and height, or scale by percentage with locked aspect ratio.
+- [Color Picker from Image](https://ttech.bond/tools/color-picker-from-image): Upload any image and click any pixel to sample exact HEX, RGB, and HSL color values.
+- [Favicon Generator](https://ttech.bond/tools/favicon-generator): Generate complete browser favicon packages (16x16, 32x32, 48x48, 180x180 Apple Touch, 192x192 Android) from one image.
+- [Social Media Image Resizer](https://ttech.bond/tools/social-media-image-resizer): Resize photos for Instagram posts, Stories, YouTube thumbnails, Facebook covers, LinkedIn banners, and TikTok.
+- [ZIP File Creator](https://ttech.bond/tools/zip-file-creator): Compress and bundle multiple files or folders into a downloadable ZIP archive in your browser.
+- [CSV to JSON Converter](https://ttech.bond/tools/csv-to-json-converter): Convert tabular CSV and TSV spreadsheets into structured JSON arrays or key-value object trees.
+- [JSON to CSV Converter](https://ttech.bond/tools/json-to-csv-converter): Convert JSON data arrays into clean, downloadable CSV or Excel spreadsheet format.
+- [Markdown to HTML Converter](https://ttech.bond/tools/markdown-to-html-converter): Convert GitHub-Flavored Markdown (GFM) with tables, headers, and code blocks into clean HTML.
+- [HEIC to JPG Converter](https://ttech.bond/tools/heic-to-jpg-converter): Convert Apple iPhone HEIC and HEIF photos into universally compatible JPG format.
+- [File Hash Generator](https://ttech.bond/tools/file-hash-generator): Calculate cryptographic SHA-256, SHA-1, SHA-512, and MD5 hashes for any local file to verify integrity.
+- [JSON Formatter](https://ttech.bond/tools/json-formatter): Beautify, indent, format, and inspect JSON payloads with collapsible tree view and error highlighting.
+
+## Full Index
+For the complete list of all 400+ utilities with technical specifications, see [llms-full.txt](https://ttech.bond/llms-full.txt).

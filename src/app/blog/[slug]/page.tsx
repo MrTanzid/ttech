@@ -1,0 +1,391 @@
+import React from 'react'
+import { Metadata } from 'next'
+import { notFound } from 'next/navigation'
+import Link from 'next/link'
+import { getAllPosts, getPostBySlug } from '@/lib/blog/posts'
+import { getToolBySlug } from '@/lib/tools/registry'
+import { Breadcrumbs } from '@/components/navigation/Breadcrumbs'
+import {
+  Clock, ArrowLeft, ArrowRight, CheckCircle2,
+  AlertTriangle, Lightbulb, Calculator, HelpCircle, Wrench
+} from 'lucide-react'
+
+interface BlogPostPageProps {
+  params: {
+    slug: string
+  }
+}
+
+export async function generateStaticParams() {
+  return getAllPosts().map(p => ({
+    slug: p.slug
+  }))
+}
+
+export async function generateMetadata({ params }: BlogPostPageProps): Promise<Metadata> {
+  const post = getPostBySlug(params.slug)
+  if (!post) {
+    return { title: 'Post Not Found - TTech Blog' }
+  }
+
+  const canonicalUrl = `https://ttech.bond/blog/${post.slug}`
+
+  return {
+    title: `${post.title} - TTech Guide`,
+    description: post.excerpt,
+    keywords: post.targetKeywords,
+    alternates: {
+      canonical: canonicalUrl
+    },
+    openGraph: {
+      title: `${post.title} | TTech`,
+      description: post.excerpt,
+      url: canonicalUrl,
+      siteName: 'TTech',
+      type: 'article',
+      publishedTime: post.publishedAt,
+      modifiedTime: post.updatedAt,
+      authors: [post.author.name],
+      tags: post.targetKeywords
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${post.title} | TTech`,
+      description: post.excerpt
+    }
+  }
+}
+
+export default function BlogPostPage({ params }: BlogPostPageProps) {
+  const post = getPostBySlug(params.slug)
+
+  if (!post) {
+    notFound()
+  }
+
+  const relatedTools = post.relatedToolSlugs
+    .map(slug => getToolBySlug(slug))
+    .filter(Boolean)
+
+  // JSON-LD Structured Data: BlogPosting + FAQPage + BreadcrumbList
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BlogPosting',
+        'headline': post.title,
+        'description': post.excerpt,
+        'datePublished': post.publishedAt,
+        'dateModified': post.updatedAt,
+        'author': {
+          '@type': 'Person',
+          'name': post.author.name,
+          'jobTitle': post.author.role
+        },
+        'publisher': {
+          '@type': 'Organization',
+          'name': 'TTech',
+          'url': 'https://ttech.bond',
+          'logo': {
+            '@type': 'ImageObject',
+            'url': 'https://ttech.bond/icon.png'
+          }
+        },
+        'mainEntityOfPage': {
+          '@type': 'WebPage',
+          '@id': `https://ttech.bond/blog/${post.slug}`
+        }
+      },
+      {
+        '@type': 'FAQPage',
+        'mainEntity': post.faqs.map(faq => ({
+          '@type': 'Question',
+          'name': faq.question,
+          'acceptedAnswer': {
+            '@type': 'Answer',
+            'text': faq.answer
+          }
+        }))
+      },
+      {
+        '@type': 'BreadcrumbList',
+        'itemListElement': [
+          {
+            '@type': 'ListItem',
+            'position': 1,
+            'name': 'Home',
+            'item': 'https://ttech.bond'
+          },
+          {
+            '@type': 'ListItem',
+            'position': 2,
+            'name': 'Guides & Blog',
+            'item': 'https://ttech.bond/blog'
+          },
+          {
+            '@type': 'ListItem',
+            'position': 3,
+            'name': post.title,
+            'item': `https://ttech.bond/blog/${post.slug}`
+          }
+        ]
+      }
+    ]
+  }
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+        {/* Breadcrumb Navigation */}
+        <Breadcrumbs
+          items={[
+            { label: 'Guides & Blog', href: '/blog' },
+            { label: post.title }
+          ]}
+        />
+
+        {/* Article Header */}
+        <header className="space-y-4 border-b border-border pb-8">
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            <span className="px-2 py-0.5 rounded-md bg-secondary text-foreground font-mono font-medium border border-border">
+              {post.category}
+            </span>
+            <span className="text-muted-foreground font-mono flex items-center gap-1">
+              <Clock className="w-3.5 h-3.5" /> {post.readingTime}
+            </span>
+            <span className="text-muted-foreground font-mono">
+              Updated {new Date(post.updatedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+            </span>
+          </div>
+
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground tracking-tight leading-tight">
+            {post.title}
+          </h1>
+
+          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
+            {post.subtitle}
+          </p>
+
+          <div className="flex items-center gap-3 pt-2 text-xs text-muted-foreground">
+            <div className="w-7 h-7 rounded-md bg-secondary border border-border flex items-center justify-center font-bold font-mono text-foreground">
+              {post.author.name.charAt(0)}
+            </div>
+            <div>
+              <div className="font-medium text-foreground">{post.author.name}</div>
+              <div className="text-muted-foreground">{post.author.role}</div>
+            </div>
+          </div>
+        </header>
+
+        {/* Main Content Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+          {/* Article Body */}
+          <div className="lg:col-span-3 space-y-8">
+            {/* Quick Summary / Key Takeaways Box */}
+            <div className="p-6 bg-card border border-border rounded-xl space-y-3">
+              <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
+                <Lightbulb className="w-4 h-4 text-foreground/80" />
+                <span>Key Questions Answered in this Guide</span>
+              </div>
+              <ul className="space-y-2 text-xs sm:text-sm text-muted-foreground list-disc pl-5">
+                {post.searchQuestionsAnswered.map((q, idx) => (
+                  <li key={idx} className="leading-relaxed">
+                    <strong className="text-foreground font-medium">{q}</strong>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Content Sections */}
+            <div className="space-y-8 text-foreground text-sm sm:text-base leading-relaxed">
+              {post.contentSections.map((section) => (
+                <section key={section.id} id={section.id} className="space-y-4 scroll-mt-20">
+                  <h2 className="text-xl sm:text-2xl font-bold text-foreground pt-2 border-b border-border/40 pb-2">
+                    {section.title}
+                  </h2>
+
+                  {section.paragraphs.map((p, pIdx) => (
+                    <p key={pIdx} className="text-muted-foreground leading-relaxed whitespace-pre-line text-sm sm:text-base">
+                      {p}
+                    </p>
+                  ))}
+
+                  {/* Callout Blocks */}
+                  {section.callout && (
+                    <div className={`p-5 rounded-xl border text-xs sm:text-sm ${
+                      section.callout.type === 'formula'
+                        ? 'bg-secondary/60 border-border text-foreground font-mono'
+                        : section.callout.type === 'warning'
+                        ? 'bg-amber-500/10 border-amber-500/30 text-foreground'
+                        : section.callout.type === 'tip'
+                        ? 'bg-emerald-500/10 border-emerald-500/30 text-foreground'
+                        : 'bg-card border-border text-foreground'
+                    }`}>
+                      <div className="font-semibold mb-1 flex items-center gap-2 text-foreground font-sans">
+                        {section.callout.type === 'warning' && <AlertTriangle className="w-4 h-4 text-amber-500" />}
+                        {section.callout.type === 'tip' && <CheckCircle2 className="w-4 h-4 text-emerald-500" />}
+                        {section.callout.type === 'formula' && <Calculator className="w-4 h-4 text-foreground/80" />}
+                        <span>{section.callout.title}</span>
+                      </div>
+                      <div className="whitespace-pre-line text-xs sm:text-sm text-muted-foreground">
+                        {section.callout.text}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Bullet points */}
+                  {section.bulletPoints && section.bulletPoints.length > 0 && (
+                    <ul className="space-y-2 list-disc pl-5 text-xs sm:text-sm text-muted-foreground">
+                      {section.bulletPoints.map((bp, bpIdx) => (
+                        <li key={bpIdx} className="leading-relaxed">
+                          {bp}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {/* Table */}
+                  {section.table && (
+                    <div className="overflow-x-auto border border-border rounded-xl">
+                      <table className="w-full text-xs sm:text-sm text-left">
+                        <thead className="bg-secondary text-foreground font-semibold border-b border-border">
+                          <tr>
+                            {section.table.headers.map((h, hIdx) => (
+                              <th key={hIdx} className="px-4 py-3 font-mono">
+                                {h}
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-border/60">
+                          {section.table.rows.map((row, rIdx) => (
+                            <tr key={rIdx} className="hover:bg-secondary/40 transition-colors">
+                              {row.map((cell, cIdx) => (
+                                <td key={cIdx} className="px-4 py-3 text-muted-foreground font-mono">
+                                  {cell}
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+
+                  {/* Code snippet */}
+                  {section.codeSnippet && (
+                    <div className="space-y-1">
+                      <div className="p-4 bg-secondary border border-border rounded-xl font-mono text-xs overflow-x-auto text-foreground">
+                        <code>{section.codeSnippet.code}</code>
+                      </div>
+                      {section.codeSnippet.caption && (
+                        <p className="text-xs text-muted-foreground italic">
+                          {section.codeSnippet.caption}
+                        </p>
+                      )}
+                    </div>
+                  )}
+                </section>
+              ))}
+            </div>
+
+            {/* Google People Also Ask / FAQ Section */}
+            {post.faqs.length > 0 && (
+              <section className="pt-8 border-t border-border space-y-6">
+                <div className="space-y-1">
+                  <h2 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-2">
+                    <HelpCircle className="w-4 h-4 text-foreground/80" />
+                    Frequently Asked Questions
+                  </h2>
+                  <p className="text-xs sm:text-sm text-muted-foreground">
+                    Direct answers to the most common questions people ask online about this topic.
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  {post.faqs.map((faq, idx) => (
+                    <div key={idx} className="p-5 bg-card border border-border rounded-xl space-y-2">
+                      <h3 className="font-semibold text-sm sm:text-base text-foreground">
+                        {faq.question}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                        {faq.answer}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {/* Back to Blog & All Tools */}
+            <div className="pt-6 border-t border-border flex flex-wrap items-center justify-between gap-4">
+              <Link
+                href="/blog"
+                className="text-xs font-medium text-foreground inline-flex items-center gap-1.5 hover:underline transition-colors"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" /> Back to all guides
+              </Link>
+              <Link
+                href="/tools"
+                className="text-xs font-medium text-foreground inline-flex items-center gap-1.5 hover:underline transition-colors"
+              >
+                Browse all 410 online tools <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </div>
+
+          {/* Right Sidebar: Table of Contents & Related Interactive Tools */}
+          <aside className="space-y-6">
+            {/* Table of Contents */}
+            <div className="p-5 bg-card border border-border rounded-xl space-y-3 sticky top-24">
+              <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground font-mono">
+                Table of Contents
+              </div>
+              <nav className="space-y-1 text-xs">
+                {post.tableOfContents.map((item) => (
+                  <a
+                    key={item.id}
+                    href={`#${item.id}`}
+                    className="block text-muted-foreground hover:text-foreground transition-colors py-1 truncate"
+                  >
+                    {item.title}
+                  </a>
+                ))}
+              </nav>
+
+              {/* Related Interactive Tools Box */}
+              {relatedTools.length > 0 && (
+                <div className="pt-4 border-t border-border/60 space-y-3">
+                  <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5 font-mono">
+                    <Wrench className="w-3.5 h-3.5 text-foreground/80" />
+                    <span>Try Related Tools</span>
+                  </div>
+                  <div className="space-y-2">
+                    {relatedTools.map((t: any) => (
+                      <Link
+                        key={t.id}
+                        href={`/tools/${t.slug}`}
+                        className="block p-3 rounded-lg bg-secondary hover:bg-secondary/80 border border-border text-xs group transition-colors"
+                      >
+                        <div className="font-medium text-foreground group-hover:underline transition-colors truncate">
+                          {t.name}
+                        </div>
+                        <p className="text-[11px] text-muted-foreground truncate mt-0.5">
+                          {t.description}
+                        </p>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </aside>
+        </div>
+      </div>
+    </>
+  )
+}
