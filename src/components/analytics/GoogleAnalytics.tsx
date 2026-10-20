@@ -8,7 +8,7 @@ interface GoogleAnalyticsProps {
 }
 
 export function GoogleAnalytics({ gaId }: GoogleAnalyticsProps) {
-  const measurementId = gaId || process.env.NEXT_PUBLIC_GA_ID
+  const measurementId = gaId || process.env.NEXT_PUBLIC_GA_ID || 'G-JHH2895DW9'
 
   if (!measurementId) return null
 
