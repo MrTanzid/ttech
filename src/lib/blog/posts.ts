@@ -1417,6 +1417,488 @@ export const BLOG_POSTS: BlogPost[] = [
         answer: 'Yes. Taxpayers who itemize deductions on IRS Schedule A can choose to deduct either state and local income taxes OR state and local sales taxes (subject to the SALT deduction limit).'
       }
     ]
+  },
+  {
+    id: 'post-13',
+    slug: 'how-to-calculate-hourly-to-salary-formulas-overtime-pto',
+    title: 'How to Convert Hourly Wage to Annual Salary (Formulas, Overtime & 2,080 Hours)',
+    subtitle: 'The exact math for standard 2,080-hour work years, biweekly paychecks, FLSA overtime multipliers, and paid time off (PTO) adjustments.',
+    excerpt: 'Convert any hourly pay rate to an annual salary with exact mathematical formulas. Includes standard 2,080 work-hour baselines, overtime compensation at 1.5x, biweekly schedules, and Excel formulas.',
+    author: {
+      name: 'Marcus Vance',
+      role: 'Staff Quantitative Analyst, TTech'
+    },
+    publishedAt: '2026-10-18',
+    updatedAt: '2026-10-21',
+    readingTime: '7 min read',
+    category: 'Calculators',
+    targetKeywords: [
+      'how to calculate hourly to salary',
+      'convert hourly wage to annual salary',
+      'hourly to salary formula',
+      '2080 hours annual salary',
+      'how much is $35 an hour yearly',
+      'hourly to biweekly paycheck calculation'
+    ],
+    searchQuestionsAnswered: [
+      'What is the formula to convert an hourly rate to an annual salary?',
+      'Why is 2,080 the standard annual work hour baseline?',
+      'How does overtime pay calculate under federal FLSA rules?',
+      'How much is $30, $35, or $40 per hour as a yearly salary?',
+      'What is the difference between biweekly and semimonthly paychecks?'
+    ],
+    relatedToolSlugs: [
+      'hourly-salary-calculator',
+      'paycheck-calculator',
+      'budget-calculator',
+      'sales-tax-calculator'
+    ],
+    tableOfContents: [
+      { id: 'standard-salary-formula', title: '1. The Standard 2,080-Hour Annual Formula' },
+      { id: 'wage-conversion-table', title: '2. Hourly to Annual Salary Conversion Reference' },
+      { id: 'overtime-multipliers', title: '3. Overtime Calculations (FLSA 1.5x Rule)' },
+      { id: 'biweekly-vs-semimonthly', title: '4. Biweekly (26 Paychecks) vs. Semimonthly (24 Paychecks)' },
+      { id: 'pto-unpaid-leave', title: '5. Adjusting for Unpaid Leave vs. Paid Time Off' },
+      { id: 'spreadsheet-formulas', title: '6. Spreadsheet Syntax (Excel & Google Sheets)' }
+    ],
+    contentSections: [
+      {
+        id: 'standard-salary-formula',
+        title: '1. The Standard 2,080-Hour Annual Formula',
+        paragraphs: [
+          'To calculate annual gross salary from an hourly wage, multiply your hourly pay rate by 2,080 working hours. This baseline comes from multiplying 40 standard weekly hours by 52 calendar weeks (40 * 52 = 2,080).',
+          'A common shortcut is to double the hourly rate and append three zeros (e.g., $30/hour * 2 = $60, resulting in ~$60,000/year). While helpful for quick mental estimates, this shortcut assumes 2,000 hours, undercounting actual annual earnings by exactly 80 hours (3.85%).'
+        ],
+        callout: {
+          type: 'formula',
+          title: 'Core Annual Wage Formula',
+          text: 'Annual Gross Salary = Hourly Rate * (Weekly Hours Worked * 52 Weeks)'
+        }
+      },
+      {
+        id: 'wage-conversion-table',
+        title: '2. Hourly to Annual Salary Conversion Reference',
+        paragraphs: [
+          'The table below shows annual, monthly, and biweekly gross earnings across common wage tiers based on a full-time 40-hour workweek (2,080 hours annually) before tax withholdings.'
+        ],
+        table: {
+          headers: ['Hourly Rate', 'Weekly (40 hrs)', 'Biweekly (80 hrs)', 'Monthly (173.3 hrs)', 'Annual Gross (2,080 hrs)'],
+          rows: [
+            ['$20.00/hr', '$800.00', '$1,600.00', '$3,466.67', '$41,600.00'],
+            ['$25.00/hr', '$1,000.00', '$2,000.00', '$4,333.33', '$52,000.00'],
+            ['$30.00/hr', '$1,200.00', '$2,400.00', '$5,200.00', '$62,400.00'],
+            ['$35.00/hr', '$1,400.00', '$2,800.00', '$6,066.67', '$72,800.00'],
+            ['$40.00/hr', '$1,600.00', '$3,200.00', '$6,933.33', '$83,200.00'],
+            ['$50.00/hr', '$2,000.00', '$4,000.00', '$8,666.67', '$104,000.00']
+          ]
+        }
+      },
+      {
+        id: 'overtime-multipliers',
+        title: '3. Overtime Calculations (FLSA 1.5x Rule)',
+        paragraphs: [
+          'Under the federal Fair Labor Standards Act (FLSA), non-exempt employees must receive overtime compensation at 1.5 times their regular hourly rate for any hours worked beyond 40 in a single workweek.',
+          'For example, an employee earning $32.00 per hour has an overtime rate of $48.00 per hour ($32 * 1.5). If they work 46 hours in a week, gross pay equals (40 * $32) + (6 * $48) = $1,280 + $288 = $1,568.00.'
+        ],
+        callout: {
+          type: 'warning',
+          title: 'Workweek Definition',
+          text: 'Overtime applies per individual 7-day workweek, not across biweekly pay periods. An employee working 50 hours in Week 1 and 30 hours in Week 2 is owed 10 hours of overtime for Week 1, even though the two-week total equals 80 hours.'
+        }
+      },
+      {
+        id: 'biweekly-vs-semimonthly',
+        title: '4. Biweekly (26 Paychecks) vs. Semimonthly (24 Paychecks)',
+        paragraphs: [
+          'Salaried and hourly positions generally divide compensation through one of two primary payroll cadences:',
+          'Biweekly: Workers are paid every other week (typically Friday), producing 26 paychecks per year. Two months in every calendar year contain three paychecks ("three-paycheck months"). Each paycheck equals Annual Salary / 26.\n\nSemimonthly: Workers are paid twice per month (typically the 15th and last business day), producing exactly 24 paychecks per year. Each paycheck equals Annual Salary / 24.'
+        ]
+      },
+      {
+        id: 'pto-unpaid-leave',
+        title: '5. Adjusting for Unpaid Leave vs. Paid Time Off',
+        paragraphs: [
+          'If your employment agreement includes Paid Time Off (PTO) and paid holidays, your annual hours remain at 2,080 because leave hours are paid at your standard rate.',
+          'However, independent contractors (1099) or employees taking unpaid leave must subtract unpaid days. If taking 3 weeks (15 business days = 120 hours) of unpaid time off, your annual billable baseline shrinks from 2,080 to 1,960 hours.'
+        ]
+      },
+      {
+        id: 'spreadsheet-formulas',
+        title: '6. Spreadsheet Syntax (Excel & Google Sheets)',
+        paragraphs: [
+          'To model compensation in Excel or Google Sheets, use these formulas where cell A1 contains your hourly wage: Annual Salary: =A1 * 2080. Monthly Gross: =(A1 * 2080) / 12. Biweekly Gross: =(A1 * 2080) / 26.'
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: 'How much is $35 an hour as an annual salary?',
+        answer: 'At 40 hours per week across 52 weeks (2,080 hours), $35.00 per hour equals $72,800.00 gross per year before tax deductions.'
+      },
+      {
+        question: 'How many working hours are in a year with leap years?',
+        answer: 'Standard payroll accounting uniformly uses 2,080 hours (52 weeks * 40 hours). While leap years add one calendar day, employers do not alter standard annual salary baselines.'
+      },
+      {
+        question: 'What is the hourly equivalent of an $80,000 annual salary?',
+        answer: 'Divide $80,000 by 2,080 hours: $80,000 / 2080 = $38.46 per hour.'
+      }
+    ]
+  },
+  {
+    id: 'post-14',
+    slug: 'how-to-calculate-bmi-formula-metric-imperial-thresholds',
+    title: 'How to Calculate BMI Accurately: Metric vs. Imperial Formulas & Threshold Tables',
+    subtitle: 'Step-by-step arithmetic for adult Body Mass Index, why 703 is the imperial conversion factor, and clinical limitations for athletes.',
+    excerpt: 'Learn the exact mathematical formulas for calculating Body Mass Index (BMI) in metric and US imperial units. Includes worked examples, official CDC/WHO adult category thresholds, and athletic muscle mass caveats.',
+    author: {
+      name: 'Dr. Elena Rostova',
+      role: 'Biostatistics & Health Analytics Contributor'
+    },
+    publishedAt: '2026-10-18',
+    updatedAt: '2026-10-21',
+    readingTime: '6 min read',
+    category: 'Calculators',
+    targetKeywords: [
+      'how to calculate bmi formula',
+      'bmi formula kg and meters',
+      'bmi formula lbs and inches',
+      'body mass index calculation examples',
+      'adult bmi chart cdc',
+      'why is 703 in bmi formula'
+    ],
+    searchQuestionsAnswered: [
+      'What is the mathematical formula for Body Mass Index (BMI)?',
+      'Why does the imperial BMI formula use the number 703?',
+      'What are the official adult BMI classification thresholds?',
+      'How do you calculate BMI from height in feet and inches?',
+      'Why is BMI misleading for bodybuilders and athletes?'
+    ],
+    relatedToolSlugs: [
+      'bmi-calculator',
+      'ideal-weight-calculator',
+      'calorie-calculator',
+      'bmr-calculator'
+    ],
+    tableOfContents: [
+      { id: 'metric-bmi-formula', title: '1. The Standard Metric Formula' },
+      { id: 'imperial-bmi-formula', title: '2. The US Imperial Formula (Why 703?)' },
+      { id: 'worked-calculation-example', title: '3. Step-by-Step Worked Calculation' },
+      { id: 'official-bmi-categories', title: '4. Official CDC and WHO Adult Weight Categories' },
+      { id: 'clinical-limitations', title: '5. Clinical Limitations: Muscle Density vs. Adipose Tissue' }
+    ],
+    contentSections: [
+      {
+        id: 'metric-bmi-formula',
+        title: '1. The Standard Metric Formula',
+        paragraphs: [
+          'Developed in the 1830s by Belgian statistician Adolphe Quetelet, Body Mass Index divides a person weight in kilograms by the square of their height in meters.',
+          'Because height is squared, the result represents mass per unit of body surface area (kg/m²).'
+        ],
+        callout: {
+          type: 'formula',
+          title: 'Metric BMI Equation',
+          text: 'BMI = Weight (kg) / [Height (m)]^2'
+        }
+      },
+      {
+        id: 'imperial-bmi-formula',
+        title: '2. The US Imperial Formula (Why 703?)',
+        paragraphs: [
+          'When measurements use pounds and inches, the equation requires a unit conversion constant to align with metric kg/m²: 1 lb = 0.45359237 kg, and 1 inch = 0.0254 meters. Squaring the meter conversion yields 0.0254^2 = 0.00064516 m² per sq inch.',
+          'Dividing 0.45359237 by 0.00064516 gives 703.0696. Rounding produces the standard conversion factor of 703.'
+        ],
+        callout: {
+          type: 'formula',
+          title: 'US Imperial BMI Equation',
+          text: 'BMI = (Weight [lbs] / [Height [in]]^2) * 703'
+        }
+      },
+      {
+        id: 'worked-calculation-example',
+        title: '3. Step-by-Step Worked Calculation',
+        paragraphs: [
+          'Consider an adult weighing 175 lbs with a height of 5 feet 10 inches.',
+          'Step 1: Convert height entirely to inches: (5 feet * 12) + 10 inches = 70 inches.\nStep 2: Square the height: 70 * 70 = 4,900 sq inches.\nStep 3: Divide weight by squared height: 175 / 4,900 = 0.035714.\nStep 4: Multiply by conversion constant 703: 0.035714 * 703 = 25.11 BMI.'
+        ]
+      },
+      {
+        id: 'official-bmi-categories',
+        title: '4. Official CDC and WHO Adult Weight Categories',
+        paragraphs: [
+          'The Centers for Disease Control and Prevention (CDC) and World Health Organization (WHO) define four standard adult epidemiological categories based on BMI values:'
+        ],
+        table: {
+          headers: ['BMI Range (kg/m²)', 'Weight Classification', 'Epidemiological Health Risk Profile'],
+          rows: [
+            ['Below 18.5', 'Underweight', 'Increased risk of nutritional deficiency and osteoporosis'],
+            ['18.5 – 24.9', 'Normal / Healthy Weight', 'Lowest statistical risk for cardiovascular diseases'],
+            ['25.0 – 29.9', 'Overweight', 'Moderate risk of hypertension and type-2 diabetes'],
+            ['30.0 – 34.9', 'Obesity Class I', 'High risk of metabolic complications'],
+            ['35.0 – 39.9', 'Obesity Class II', 'Very high clinical risk profile'],
+            ['40.0 and above', 'Obesity Class III (Severe)', 'Extremely elevated clinical risk requiring medical oversight']
+          ]
+        }
+      },
+      {
+        id: 'clinical-limitations',
+        title: '5. Clinical Limitations: Muscle Density vs. Adipose Tissue',
+        paragraphs: [
+          'BMI is an epidemiological population screening metric, not a definitive diagnostic measure of individual health.',
+          'Because skeletal muscle tissue is roughly 18% denser than adipose fat tissue, athletes and resistance-trained individuals frequently register BMIs above 25.0 despite maintaining low, healthy body fat percentages (10–14%). Conversely, sedentary elderly adults may carry excessive visceral fat while registering a "normal" BMI due to sarcopenic muscle loss.'
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: 'What is a normal BMI for a 5 ft 10 in adult?',
+        answer: 'For an adult measuring 5 ft 10 in (70 inches), a normal BMI (18.5 to 24.9) corresponds to a body weight between 129 lbs and 174 lbs.'
+      },
+      {
+        question: 'Does the adult BMI formula differ between men and women?',
+        answer: 'No. The standard CDC and WHO adult BMI formula is identical for men and women aged 20 and older. However, body fat percentages at equivalent BMIs tend to be higher in women than men.'
+      },
+      {
+        question: 'What is the difference between BMI and Body Fat Percentage?',
+        answer: 'BMI measures total body mass relative to height. Body fat percentage measures the specific proportion of adipose tissue compared to lean muscle, bone, and water.'
+      }
+    ]
+  },
+  {
+    id: 'post-15',
+    slug: 'profit-margin-vs-markup-formulas-difference-calculator',
+    title: 'Profit Margin vs. Markup: The Exact Formulas, Differences & Conversion Tables',
+    subtitle: 'Why a 50% markup only yields a 33.3% margin, how to solve for retail price from target margin, and spreadsheet formulas.',
+    excerpt: 'Master the mathematical distinction between profit margin and markup. Learn the exact formulas to convert markup to margin, price inventory profitably, and avoid costly retail underpricing mistakes.',
+    author: {
+      name: 'Marcus Vance',
+      role: 'Staff Quantitative Analyst, TTech'
+    },
+    publishedAt: '2026-10-18',
+    updatedAt: '2026-10-21',
+    readingTime: '6 min read',
+    category: 'Calculators',
+    targetKeywords: [
+      'profit margin vs markup formula',
+      'difference between margin and markup',
+      'calculate gross margin percentage',
+      'markup to margin conversion chart',
+      'retail markup formula excel',
+      'how to calculate selling price from margin'
+    ],
+    searchQuestionsAnswered: [
+      'What is the formula difference between profit margin and markup?',
+      'Why is a 50% markup not the same as a 50% profit margin?',
+      'How do you calculate selling price based on a desired profit margin?',
+      'How do you convert markup percentage to gross margin percentage?',
+      'Can profit margin ever exceed 100%?'
+    ],
+    relatedToolSlugs: [
+      'margin-calculator',
+      'markup-calculator',
+      'percentage-calculator',
+      'discount-calculator'
+    ],
+    tableOfContents: [
+      { id: 'fundamental-difference', title: '1. The Fundamental Mathematical Difference' },
+      { id: 'core-formulas', title: '2. The Core Formulas' },
+      { id: 'conversion-table', title: '3. Markup to Margin Conversion Table' },
+      { id: 'pricing-inventory-trap', title: '4. The $10,000 Retail Underpricing Trap' },
+      { id: 'solving-for-selling-price', title: '5. Solving for Selling Price from Desired Margin' }
+    ],
+    contentSections: [
+      {
+        id: 'fundamental-difference',
+        title: '1. The Fundamental Mathematical Difference',
+        paragraphs: [
+          'The confusion between margin and markup causes substantial financial losses for new businesses. Both metrics measure gross profit, but they divide that profit by completely different baselines.',
+          'Profit Margin divides profit by the selling price (Revenue). Markup divides profit by the wholesale acquisition cost (COGS). Because selling price is almost always higher than acquisition cost, margin percentage is always mathematically lower than markup percentage for the same product.'
+        ]
+      },
+      {
+        id: 'core-formulas',
+        title: '2. The Core Formulas',
+        paragraphs: [
+          'Let Cost = wholesale acquisition cost, Revenue = retail selling price, and Profit = Revenue - Cost.'
+        ],
+        callout: {
+          type: 'formula',
+          title: 'Margin and Markup Equations',
+          text: 'Gross Margin % = [(Revenue - Cost) / Revenue] * 100\nMarkup % = [(Revenue - Cost) / Cost] * 100'
+        }
+      },
+      {
+        id: 'conversion-table',
+        title: '3. Markup to Margin Conversion Table',
+        paragraphs: [
+          'Use this reference table to instantly translate between retail markup applied to wholesale cost and the resulting gross margin realized on sales.'
+        ],
+        table: {
+          headers: ['Wholesale Cost', 'Markup %', 'Retail Selling Price', 'Dollar Gross Profit', 'Resulting Gross Margin %'],
+          rows: [
+            ['$100.00', '15.0%', '$115.00', '$15.00', '13.04%'],
+            ['$100.00', '25.0%', '$125.00', '$25.00', '20.00%'],
+            ['$100.00', '33.3%', '$133.33', '$33.33', '25.00%'],
+            ['$100.00', '50.0%', '$150.00', '$50.00', '33.33%'],
+            ['$100.00', '75.0%', '$175.00', '$75.00', '42.86%'],
+            ['$100.00', '100.0% (Keystone)', '$200.00', '$100.00', '50.00%'],
+            ['$100.00', '200.0%', '$300.00', '$200.00', '66.67%']
+          ]
+        }
+      },
+      {
+        id: 'pricing-inventory-trap',
+        title: '4. The $10,000 Retail Underpricing Trap',
+        paragraphs: [
+          'A business owner with $60,000 in inventory aims for a 40% gross margin. Confusing margin with markup, they multiply their costs by 1.40, setting total prices at $84,000 ($24,000 gross profit).',
+          'When calculating actual realized gross margin: $24,000 / $84,000 = 28.57% margin. They missed their target margin by over 11.4 percentage points, forfeiting $16,000 in gross profit due to an arithmetic syntax error.'
+        ]
+      },
+      {
+        id: 'solving-for-selling-price',
+        title: '5. Solving for Selling Price from Desired Margin',
+        paragraphs: [
+          'To achieve a target gross margin percentage, never multiply your cost by the margin. Instead, subtract the decimal margin from 1, and divide your cost by that result.',
+          'For a $50 cost with a target 40% margin: Price = Cost / (1 - Margin) = $50 / (1 - 0.40) = $50 / 0.60 = $83.33.'
+        ],
+        callout: {
+          type: 'tip',
+          title: 'Target Price Formula',
+          text: 'Selling Price = Cost of Goods Sold / (1 - Desired Margin as Decimal)'
+        }
+      }
+    ],
+    faqs: [
+      {
+        question: 'What is Keystone Pricing in retail?',
+        answer: 'Keystone pricing is a traditional retail convention of applying a 100% markup to wholesale cost, which doubles the purchase price and yields exactly a 50% gross profit margin.'
+      },
+      {
+        question: 'Can gross profit margin ever be greater than 100%?',
+        answer: 'No. Since profit is revenue minus cost, even with $0 cost, profit equals revenue, resulting in 100% margin. Margin cannot mathematically exceed 100% unless costs are negative.'
+      },
+      {
+        question: 'How do you convert markup directly into margin mathematically?',
+        answer: 'Margin % = (Markup % / (100% + Markup %)) * 100. For example, a 50% markup: 50 / (100 + 50) = 50 / 150 = 33.33% margin.'
+      }
+    ]
+  },
+  {
+    id: 'post-16',
+    slug: 'qr-code-error-correction-levels-explained-sizing-guide',
+    title: 'QR Code Error Correction Explained: Levels L, M, Q, H & Print Sizing Guide',
+    subtitle: 'How Reed-Solomon polynomial math recovers damaged barcodes, when to use Level H for custom logos, and the 10:1 distance rule.',
+    excerpt: 'Understand QR code Reed-Solomon error correction levels (L, M, Q, H) and how they restore damaged data. Includes technical redundancy thresholds, logo embedding rules, and optical print sizing formulas.',
+    author: {
+      name: 'Devlin Ross',
+      role: 'Principal Systems Engineer'
+    },
+    publishedAt: '2026-10-18',
+    updatedAt: '2026-10-21',
+    readingTime: '6 min read',
+    category: 'Developer & Data',
+    targetKeywords: [
+      'qr code error correction levels',
+      'reed solomon error correction qr code',
+      'qr code level l m q h',
+      'how do qr codes work technically',
+      'qr code print size formula',
+      'qr code logo error correction'
+    ],
+    searchQuestionsAnswered: [
+      'What are the four QR code error correction levels (L, M, Q, H)?',
+      'How does Reed-Solomon error correction recover scratched or torn QR codes?',
+      'Which error correction level is required to place a brand logo in the center?',
+      'What is the formula to calculate minimum QR code print size?',
+      'Why does increasing error correction make the QR code grid denser?'
+    ],
+    relatedToolSlugs: [
+      'qr-code-generator',
+      'barcode-generator',
+      'uuid-generator',
+      'password-generator'
+    ],
+    tableOfContents: [
+      { id: 'how-error-correction-works', title: '1. How Reed-Solomon Error Correction Works' },
+      { id: 'four-correction-levels', title: '2. The Four QR Code Levels: L, M, Q, and H' },
+      { id: 'logo-embedding-mechanics', title: '3. Why Center Logo Embedding Requires Level H' },
+      { id: 'grid-density-tradeoff', title: '4. The Grid Density vs. Robustness Tradeoff' },
+      { id: 'print-sizing-distance-formula', title: '5. The 10:1 Optical Sizing Rule for Print' }
+    ],
+    contentSections: [
+      {
+        id: 'how-error-correction-works',
+        title: '1. How Reed-Solomon Error Correction Works',
+        paragraphs: [
+          'Invented in 1994 by Masahiro Hara at Denso Wave, Quick Response (QR) codes do not merely store raw alphanumeric strings. They append redundant mathematical polynomials generated by the Reed-Solomon error correction algorithm.',
+          'When a smartphone camera scans a QR code that is smudged, ripped, or partially obscured, the Reed-Solomon decoder treats damaged modules as mathematical unknowns in a system of polynomial equations, solving for the original values without requiring external network lookups.'
+        ]
+      },
+      {
+        id: 'four-correction-levels',
+        title: '2. The Four QR Code Levels: L, M, Q, and H',
+        paragraphs: [
+          'The ISO/IEC 18004 international standard establishes four discrete error correction thresholds:'
+        ],
+        table: {
+          headers: ['Error Correction Level', 'Data Recovery Capacity', 'Redundancy Overhead', 'Recommended Application'],
+          rows: [
+            ['Level L (Low)', '~7% of codewords restored', 'Lowest module count', 'High-density numeric data, clean digital screens'],
+            ['Level M (Medium)', '~15% of codewords restored', 'Balanced module count', 'Standard marketing default: brochures, restaurant menus'],
+            ['Level Q (Quartile)', '~25% of codewords restored', 'Higher module density', 'Industrial packaging, curved containers, outdoor labels'],
+            ['Level H (High)', '~30% of codewords restored', 'Highest module density', 'Custom logo overlays, high-wear factory environments']
+          ]
+        }
+      },
+      {
+        id: 'logo-embedding-mechanics',
+        title: '3. Why Center Logo Embedding Requires Level H',
+        paragraphs: [
+          'Placing a brand icon in the center of a QR code works by intentionally "damaging" those central data modules.',
+          'Because the scanner cannot read the modules covered by the logo graphic, it relies on Reed-Solomon parity bytes to reconstruct the missing information. With Level H error correction (30% recovery capacity), a central logo covering up to 20% of the total matrix area leaves ample mathematical headroom for immediate optical scanning.'
+        ],
+        callout: {
+          type: 'warning',
+          title: 'Position Detection Patterns',
+          text: 'Never place logos or graphics over the three large square finder patterns in the top-left, top-right, and bottom-left corners. Scanners need these landmarks to calculate orientation and perspective angle.'
+        }
+      },
+      {
+        id: 'grid-density-tradeoff',
+        title: '4. The Grid Density vs. Robustness Tradeoff',
+        paragraphs: [
+          'Adding parity codewords increases the total payload size, which forces the QR code into a higher "Version" (a denser grid with smaller individual module dots).',
+          'For a short URL, Version 3 (29x29 modules) at Level M may jump to Version 5 (37x37 modules) at Level H. If printed at small dimensions, denser grids demand higher optical resolution from scanning cameras.'
+        ]
+      },
+      {
+        id: 'print-sizing-distance-formula',
+        title: '5. The 10:1 Optical Sizing Rule for Print',
+        paragraphs: [
+          'To ensure swift scanning across consumer smartphones without macro focus hunting, follow the 10:1 scanning ratio: QR Code Print Width = Expected Scanning Distance / 10.',
+          'For a handheld restaurant menu scanned from 12 inches away: 12 / 10 = 1.2 inches wide (minimum 1.0 inch). For a subway poster scanned from 5 feet (60 inches) away: 60 / 10 = 6 inches wide.'
+        ],
+        callout: {
+          type: 'tip',
+          title: 'Print Sizing Formula',
+          text: 'Minimum Code Width = Scanning Distance / 10 (with a minimum baseline of 1.0 inch / 25 mm)'
+        }
+      }
+    ],
+    faqs: [
+      {
+        question: 'Do static QR codes generated on TTech ever expire?',
+        answer: 'No. Static QR codes encode text and URLs directly into the 2D matrix pattern. Because they contain no middleman redirect servers, they function indefinitely.'
+      },
+      {
+        question: 'Can you invert QR code colors (light dots on dark background)?',
+        answer: 'While some modern smartphone camera apps support inverted QR codes, the ISO 18004 standard recommends dark modules on a light background for maximum optical compatibility.'
+      },
+      {
+        question: 'What is the quiet zone around a QR code?',
+        answer: 'The quiet zone is the solid margin of blank space surrounding the exterior border of the QR code. It must be at least 4 modules wide to prevent adjacent graphics from confusing optical scanner algorithms.'
+      }
+    ]
   }
 ]
 

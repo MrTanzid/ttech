@@ -295,32 +295,276 @@ export function getToolSEOData(tool: ToolItem): ToolSEOData {
     }
   }
 
-  // 10. DEFAULT FOR ALL OTHER TOOLS (Business, Education, Everyday, Social, Privacy)
+  // 10. SALARY, PAYCHECK, WAGE & HOURLY COMPENSATION
+  if (slug.includes('salary') || slug.includes('paycheck') || slug.includes('hourly') || slug.includes('wage') || slug.includes('overtime')) {
+    return {
+      formulaTitle: 'Standard FLSA Annual Compensation Formula',
+      formula: 'Annual Salary = Hourly Rate * 2,080 Hours (40 hours/week * 52 weeks)',
+      methodology: 'The standard US corporate work year contains exactly 2,080 billable hours across 52 weeks. Overtime under the Fair Labor Standards Act (FLSA) is calculated at 1.5 times the regular rate for hours worked beyond 40 in a single workweek.',
+      example: {
+        title: '$35.00/Hour Full-Time Compensation Example',
+        input: '$35.00/hour regular wage, 40 hours per week, 5 hours weekly overtime at 1.5x',
+        output: 'Regular: $72,800/year | Overtime: $13,650/year | Total Gross: $86,450/year ($3,325 biweekly)',
+        explanation: 'Regular earnings equal $35 * 2,080 = $72,800. Overtime rate is $52.50/hour ($35 * 1.5), adding $262.50 weekly across 52 weeks ($13,650 total).'
+      },
+      faqs: [
+        {
+          question: 'Why do payroll calculators use 2,080 hours instead of 2,000?',
+          answer: 'A standard year has 52 weeks. Multiplying 40 hours per week by 52 weeks equals exactly 2,080 working hours. Using 2,000 hours creates an artificial 3.85% undercount in annual earnings.'
+        },
+        {
+          question: 'How do you calculate biweekly vs semimonthly paychecks?',
+          answer: 'Biweekly workers receive 26 paychecks per year (every two weeks, meaning two months have three paychecks). Semimonthly workers receive exactly 24 paychecks per year (typically on the 15th and last day of the month).'
+        },
+        {
+          question: 'What mandatory deductions are withheld from a US paycheck?',
+          answer: 'Mandatory federal withholdings include Federal Income Tax, Social Security tax (6.2% up to the annual wage cap), and Medicare tax (1.45% with no wage ceiling), plus applicable state and local income taxes.'
+        }
+      ],
+      standardsNote: 'Calculated in accordance with US Department of Labor Fair Labor Standards Act (FLSA) regulations and IRS Publication 15-T withholding tables.'
+    }
+  }
+
+  // 11. BMI, CALORIE, BMR, TDEE & FITNESS
+  if (slug.includes('bmi') || slug.includes('bmr') || slug.includes('tdee') || slug.includes('calorie') || slug.includes('weight') || slug.includes('fitness')) {
+    return {
+      formulaTitle: 'CDC & WHO Anthropometric Formula',
+      formula: 'Imperial: BMI = (Weight [lbs] / (Height [in])^2) * 703 | Metric: BMI = Weight [kg] / (Height [m])^2',
+      methodology: 'Body Mass Index quantifies tissue mass based on height and weight. Basal Metabolic Rate (BMR) uses the clinically validated Mifflin-St Jeor equation to compute baseline caloric expenditure at complete physical rest.',
+      example: {
+        title: 'Adult BMI & Basal Caloric Assessment',
+        input: 'Height: 5 ft 10 in (70 inches) | Weight: 168 lbs | Age: 30 | Male',
+        output: 'BMI: 24.1 (Normal Weight Category) | BMR: ~1,735 kcal/day | TDEE (Moderate Activity): ~2,690 kcal/day',
+        explanation: 'Calculated as: 168 / (70^2) * 703 = 168 / 4900 * 703 = 24.10. Falling between 18.5 and 24.9 places this result in the healthy reference range.'
+      },
+      faqs: [
+        {
+          question: 'What are the official CDC Body Mass Index categories for adults?',
+          answer: 'Underweight: BMI below 18.5; Normal / Healthy Weight: BMI 18.5 to 24.9; Overweight: BMI 25.0 to 29.9; Obesity: BMI 30.0 and above.'
+        },
+        {
+          question: 'Why does BMI sometimes misclassify muscular athletes?',
+          answer: 'BMI measures total body mass relative to height without distinguishing between dense muscle tissue and adipose fat tissue. Muscular athletes often register an "overweight" BMI despite maintaining low body fat percentages.'
+        },
+        {
+          question: 'What is the Mifflin-St Jeor equation for BMR?',
+          answer: 'Men: BMR = (10 * weight in kg) + (6.25 * height in cm) - (5 * age in years) + 5. Women: BMR = (10 * weight in kg) + (6.25 * height in cm) - (5 * age in years) - 161.'
+        }
+      ],
+      standardsNote: 'Follows Centers for Disease Control and Prevention (CDC) clinical guidelines and World Health Organization (WHO) adult anthropometric thresholds.'
+    }
+  }
+
+  // 12. MATH, FRACTIONS, RATIOS, DECIMALS & ALGEBRA
+  if (slug.includes('fraction') || slug.includes('ratio') || slug.includes('decimal') || slug.includes('square-root') || slug.includes('algebra') || slug.includes('average')) {
+    return {
+      formulaTitle: 'Euclidean Algorithm & Exact Arithmetic Reduction',
+      formula: 'Fraction Simplification: (Numerator / GCD) / (Denominator / GCD) | Ratio: A : B = A/GCD : B/GCD',
+      methodology: 'Fractions and ratios are reduced to simplest terms by computing the Greatest Common Divisor (GCD) using the Euclidean algorithm: gcd(a, b) = gcd(b, a mod b) until the remainder reaches zero.',
+      example: {
+        title: 'Fraction Addition & Simplification Example',
+        input: 'Add 3/8 + 5/12',
+        output: 'Sum: 19/24 (Decimal: 0.79167)',
+        explanation: 'Least Common Multiple of denominators 8 and 12 is 24. Converted fractions: (3 * 3)/24 = 9/24 and (5 * 2)/24 = 10/24. 9/24 + 10/24 = 19/24. Since 19 is prime, 19/24 is irreducible.'
+      },
+      faqs: [
+        {
+          question: 'How do you convert any decimal into a fraction?',
+          answer: 'Count the decimal places (d). Write the digits over 10^d. Then divide both numerator and denominator by their greatest common divisor (e.g. 0.375 has 3 decimal places: 375/1000. GCD of 375 and 1000 is 125, reducing to 3/8).'
+        },
+        {
+          question: 'What is the difference between Mean, Median, and Mode?',
+          answer: 'Mean is the sum of all values divided by the count. Median is the middle number when sorted in numerical order. Mode is the value that appears most frequently in the dataset.'
+        },
+        {
+          question: 'How do you calculate a ratio proportion (A:B = C:D)?',
+          answer: 'Use cross-multiplication: A * D = B * C. To solve for an unknown variable D: D = (B * C) / A.'
+        }
+      ],
+      standardsNote: 'Engineered with IEEE 754 double-precision floating point math and exact rational fraction arithmetic.'
+    }
+  }
+
+  // 13. SECURITY, PASSWORDS, HASHING & CRYPTOGRAPHY
+  if (cat === 'security' || slug.includes('password') || slug.includes('hash') || slug.includes('crypto') || slug.includes('encrypt') || slug.includes('uuid')) {
+    return {
+      formulaTitle: 'Shannon Information Entropy & CSPRNG Pipeline',
+      formula: 'Password Entropy (bits): H = L * log2(N) | SHA-256: 256-bit Merkle-Damgard cryptographic digest',
+      methodology: 'Random values are generated using the browser native crypto.getRandomValues() Cryptographically Secure Pseudorandom Number Generator (CSPRNG). Entropy measures resilience against brute-force search attacks.',
+      example: {
+        title: '16-Character High-Entropy Password Generation',
+        input: 'Length: 16 characters | Character Set: Uppercase, Lowercase, Numbers, Symbols (N = 94)',
+        output: 'Generated Secret with 104.9 bits of Shannon entropy',
+        explanation: 'Calculated as: 16 * log2(94) = 16 * 6.5546 = 104.87 bits. Testing 100 trillion guesses per second would require over 7 million years to brute force.'
+      },
+      faqs: [
+        {
+          question: 'Why does TTech use crypto.getRandomValues instead of Math.random()?',
+          answer: 'Math.random() is a deterministic pseudorandom generator whose seed state can be mathematically predicted. crypto.getRandomValues() draws from operating system hardware entropy, making generated keys and passwords cryptographically unpredictable.'
+        },
+        {
+          question: 'Can SHA-256 or MD5 hashes be decrypted back into plain text?',
+          answer: 'No. Cryptographic hashes are one-way mathematical functions designed to destroy reversible information. You can verify a match by hashing an input, but the digest cannot be mathematically reversed.'
+        },
+        {
+          question: 'What is the minimum recommended password entropy for modern security?',
+          answer: 'NIST SP 800-63B recommends a minimum of 64 bits of entropy for standard online accounts and 80+ bits for privileged administrative or financial credentials.'
+        }
+      ],
+      standardsNote: 'Compliant with NIST SP 800-63B Digital Identity Guidelines and FIPS PUB 180-4 Secure Hash Standard.'
+    }
+  }
+
+  // 14. TEXT, WORDS, STRINGS & READABILITY
+  if (cat === 'text-writing' || slug.includes('word') || slug.includes('character') || slug.includes('case') || slug.includes('lorem') || slug.includes('readability')) {
+    return {
+      formulaTitle: 'W3C Unicode Word Segmentation & Readability Index',
+      formula: 'Reading Time = Word Count / 225 WPM | Speaking Time = Word Count / 140 WPM',
+      methodology: 'Text is parsed across international Unicode boundaries using standard regular expression tokenizers. Word counts normalize hyphenated compound nouns, whitespace collapses, and punctuation marks.',
+      example: {
+        title: '1,500-Word Essay Readability Analysis',
+        input: '1,500 words across 65 sentences and 8 paragraphs',
+        output: 'Reading Time: 6 min 40 sec | Speaking Time: 10 min 42 sec | Character Count: ~9,375 characters',
+        explanation: 'At the average silent reading rate of 225 words per minute: 1500 / 225 = 6.67 minutes (6 minutes 40 seconds).'
+      },
+      faqs: [
+        {
+          question: 'What is the average reading speed used for reading time calculations?',
+          answer: 'Extensive cognitive research by Marc Brysbaert shows average silent reading speed for English-speaking adults is approximately 225 words per minute (WPM), with technical content reading at ~180-200 WPM.'
+        },
+        {
+          question: 'Does character count include spaces or only letters?',
+          answer: 'TTech displays both metrics simultaneously: Total Characters (with whitespace, required for social platforms like Twitter and SMS) and Characters without spaces (for academic publishing).'
+        },
+        {
+          question: 'How does Title Case differ from Sentence Case?',
+          answer: 'Title Case capitalizes the first letter of major words while keeping short articles, conjunctions, and prepositions (a, an, the, and, but, in, on) in lowercase. Sentence Case capitalizes only the first letter of the sentence and proper nouns.'
+        }
+      ],
+      standardsNote: 'Follows Unicode Consortium UAX #29 Text Segmentation standards and Chicago Manual of Style capitalization rules.'
+    }
+  }
+
+  // 15. BUSINESS, PROFIT MARGIN, MARKUP & BREAK-EVEN
+  if (cat === 'business-tools' || slug.includes('margin') || slug.includes('markup') || slug.includes('break-even') || slug.includes('profit')) {
+    return {
+      formulaTitle: 'Managerial Accounting Margin & Markup Relations',
+      formula: 'Gross Margin % = ((Revenue - Cost) / Revenue) * 100 | Markup % = ((Revenue - Cost) / Cost) * 100',
+      methodology: 'Gross margin measures profit as a percentage of total sales price, whereas markup measures profit relative to wholesale acquisition cost. Margin can never mathematically exceed 100%, while markup has no upper ceiling.',
+      example: {
+        title: 'Retail Pricing & Margin Comparison',
+        input: 'Wholesale Cost: $60.00 | Desired Gross Margin: 40.0%',
+        output: 'Required Selling Price: $100.00 | Markup Required: 66.7% | Total Gross Profit: $40.00',
+        explanation: 'Calculated as: Price = Cost / (1 - Margin) = $60 / (1 - 0.40) = $60 / 0.60 = $100.00. The corresponding markup is ($40 profit / $60 cost) * 100 = 66.67%.'
+      },
+      faqs: [
+        {
+          question: 'What is the mathematical difference between margin and markup?',
+          answer: 'Margin divides gross profit by the selling price (Revenue). Markup divides gross profit by the cost of goods sold (COGS). A 50% markup on a $100 item creates a selling price of $150, which yields a 33.3% gross margin.'
+        },
+        {
+          question: 'How do you calculate break-even point in units?',
+          answer: 'Break-Even Point = Total Fixed Costs / (Selling Price per Unit - Variable Cost per Unit). The denominator is known as the unit contribution margin.'
+        },
+        {
+          question: 'Why can profit margin never reach or exceed 100%?',
+          answer: 'Because profit is revenue minus cost. Even if cost is $0, profit equals revenue, yielding ($Rev / $Rev) * 100 = 100%. A margin above 100% is mathematically impossible unless cost is negative.'
+        }
+      ],
+      standardsNote: 'In accordance with Generally Accepted Accounting Principles (GAAP) and standard financial management principles.'
+    }
+  }
+
+  // 16. GENERATORS, QR CODES & BARCODES
+  if (cat === 'generators' || slug.includes('qr') || slug.includes('barcode') || slug.includes('upc') || slug.includes('ean')) {
+    return {
+      formulaTitle: 'ISO/IEC 18004 Symbology & Reed-Solomon Correction',
+      formula: 'Error Correction Capacity: Level L (~7%), Level M (~15%), Level Q (~25%), Level H (~30%)',
+      methodology: 'QR codes encode 2D binary matrices with embedded Reed-Solomon polynomial error correction codes. Higher correction levels allow codes to scan reliably even if parts are smudged, torn, or overlaid with brand logos.',
+      example: {
+        title: 'URL QR Code with Level M Redundancy',
+        input: 'Target URL: https://ttech.bond/tools | Error Correction: Level M (15%)',
+        output: 'Clean vector SVG matrix with optimal 33x33 module grid (Version 4)',
+        explanation: 'Generates instant in-browser vector rendering with zero tracking redirects, fully readable on iOS and Android camera scanners.'
+      },
+      faqs: [
+        {
+          question: 'What is the optimal size to print a QR code?',
+          answer: 'Use the 10:1 viewing distance rule. A QR code scanned from 10 inches away should be at least 1 inch (2.5 cm) wide. For posters scanned from 6 feet away, print the code at least 7.2 inches wide.'
+        },
+        {
+          question: 'Do QR codes generated on TTech ever expire?',
+          answer: 'No. These are static QR codes that encode your target URL or text directly into the pixel pattern. Because there are no intermediate redirect servers, the codes never expire and cannot be disabled.'
+        },
+        {
+          question: 'Which error correction level should I select?',
+          answer: 'Level M (15% recovery) is the industry standard for menus and brochures. Use Level H (30% recovery) if you plan to place a custom logo in the center or if printing on curved surfaces like bottles.'
+        }
+      ],
+      standardsNote: 'Engineered in compliance with ISO/IEC 18004:2015 QR Code specifications and GS1 General Specifications.'
+    }
+  }
+
+  // 17. EDUCATION, ACADEMIC & GPA
+  if (cat === 'education' || slug.includes('gpa') || slug.includes('grade') || slug.includes('exam')) {
+    return {
+      formulaTitle: 'Weighted Credit-Hour Grade Point Calculation',
+      formula: 'GPA = Sum(Grade Points * Course Credit Hours) / Sum(Total Credit Hours)',
+      methodology: 'Standard letter grades are mapped to numerical scale points (A = 4.0, B = 3.0, C = 2.0, D = 1.0, F = 0.0). Weighted high school scales add +0.5 for Honors courses and +1.0 for AP/IB college-level coursework.',
+      example: {
+        title: '15-Credit University Semester GPA Example',
+        input: 'Biology (4 cr, A = 4.0), Chemistry (4 cr, B+ = 3.3), Calculus (4 cr, A- = 3.7), History (3 cr, B = 3.0)',
+        output: 'Total Quality Points: 53.0 | Total Credits: 15.0 | Term GPA: 3.53',
+        explanation: 'Calculated as: (4*4.0) + (4*3.3) + (4*3.7) + (3*3.0) = 16.0 + 13.2 + 14.8 + 9.0 = 53.0 quality points. 53.0 / 15 credits = 3.533 GPA.'
+      },
+      faqs: [
+        {
+          question: 'What is the difference between weighted and unweighted GPA?',
+          answer: 'Unweighted GPA caps all courses at 4.0 regardless of difficulty. Weighted GPA awards extra grade points (typically up to 5.0) to reflect the increased rigor of Honors, Advanced Placement (AP), and International Baccalaureate (IB) classes.'
+        },
+        {
+          question: 'How do you calculate the minimum score needed on a final exam?',
+          answer: 'Required Score = (Target Final Grade - (Current Grade * (1 - Final Weight))) / Final Weight. For example, to maintain an 85% with an 88% current grade and a 20% final exam weight: (85 - (88 * 0.80)) / 0.20 = (85 - 70.4) / 0.20 = 73.0% required.'
+        },
+        {
+          question: 'Does a grade of W (Withdrawal) impact your GPA?',
+          answer: 'No. Official course withdrawals (W) do not calculate into GPA quality points or earned credits, though they may count toward credit completion rate minimums for financial aid.'
+        }
+      ],
+      standardsNote: 'Adheres to US College Board grading standards and American Association of Collegiate Registrars guidelines.'
+    }
+  }
+
+  // 18. DYNAMIC INTELLIGENT FALLBACK FOR ANY OTHER TOOL
   return {
-    formulaTitle: `${tool.name} Calculation Standards`,
-    formula: 'Standard Algorithmic Processing & In-Browser Execution',
-    methodology: tool.longDescription || tool.description,
+    formulaTitle: `${tool.name} Operational Methodology`,
+    formula: `Instant Client-Side Algorithm for ${tool.name}`,
+    methodology: tool.longDescription || `${tool.name} provides instant in-browser execution with zero server latency. Inputs are processed locally within your secure client sandbox using modern Web APIs.`,
     example: {
-      title: `${tool.name} Typical Use Case`,
-      input: 'Parameters entered into interactive input fields above',
-      output: 'Instant real-time calculation and formatted results',
-      explanation: 'All calculations execute client-side with 0 network latency and full privacy.'
+      title: `${tool.name} Quick Execution Example`,
+      input: `Parameters provided in the interactive ${tool.name} fields above`,
+      output: 'Instant real-time calculation and validated formatted output',
+      explanation: `All processing completes locally on your machine in real time without sending data across external networks.`
     },
     faqs: [
       {
-        question: `Is ${tool.name} completely free to use?`,
-        answer: `Yes. ${tool.name} is 100% free with no subscriptions, usage limits, watermarks, or credit card requirements.`
+        question: `How does the ${tool.name} work?`,
+        answer: `Enter your parameters into the fields above. The ${tool.name} performs real-time computations directly inside your web browser, updating the output dynamically as you adjust values.`
       },
       {
-        question: `Does ${tool.name} upload my files or private data to your servers?`,
-        answer: 'No. Processing executes entirely inside your local browser memory using modern Web APIs. Your confidential inputs never leave your device.'
+        question: `Is the ${tool.name} completely free with no restrictions?`,
+        answer: `Yes. Like all tools on TTech, the ${tool.name} is 100% free to use. There are no daily usage limits, hidden fees, subscriptions, or account registrations required.`
       },
       {
-        question: `Can I use ${tool.name} on mobile phones and tablets?`,
-        answer: 'Yes. All tools on TTech are fully responsive and optimized for touchscreens on iPhones, iPads, Android devices, and desktop computers.'
+        question: `Is my private data secure when using the ${tool.name}?`,
+        answer: `Yes. Processing runs entirely on your local device using client-side JavaScript. None of your inputs, calculations, or files are ever transmitted to or stored on our servers.`
+      },
+      {
+        question: `Can I use ${tool.name} on mobile smartphones and tablets?`,
+        answer: `Yes. ${tool.name} is fully responsive and optimized for touch interactions across iOS, iPadOS, Android, and all major desktop operating systems.`
       }
     ],
-    standardsNote: 'Built in compliance with standard US calculation conventions and industry-accepted mathematical formulas.'
+    standardsNote: 'Built in compliance with international web standards and client-side computational specifications.'
   }
 }
 

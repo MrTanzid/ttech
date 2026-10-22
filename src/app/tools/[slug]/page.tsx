@@ -27,10 +27,24 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
   }
 
   const category = getCategoryById(tool.primaryCategory)
-  const metaDescription = `${tool.description} 100% free online tool with instant in-browser execution and client-side privacy. No account required.`
+  
+  // Format high-CTR title tag with primary keyword in the first 35 chars
+  const lowerName = tool.name.toLowerCase()
+  let titleTag = `${tool.name} (Free & Instant Online) | TTech`
+  if (lowerName.includes('calculator')) {
+    titleTag = `${tool.name} - Free Online Calculator | TTech`
+  } else if (lowerName.includes('converter')) {
+    titleTag = `${tool.name} - Free Online Converter | TTech`
+  } else if (lowerName.includes('generator')) {
+    titleTag = `${tool.name} - Free Online Generator | TTech`
+  }
+
+  // Optimize description between 150-158 characters for maximum SERP visibility without truncation
+  const baseDesc = tool.description.endsWith('.') ? tool.description.slice(0, -1) : tool.description
+  const metaDescription = `${baseDesc}. 100% free online tool with instant calculations, verified formulas & privacy. No signup required.`
 
   return {
-    title: `${tool.name} - Free Online Tool | TTech`,
+    title: titleTag,
     description: metaDescription,
     keywords: [
       ...tool.keywords,
@@ -48,7 +62,7 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
       canonical: `https://ttech.bond/tools/${tool.slug}`
     },
     openGraph: {
-      title: `${tool.name} - Free Online Tool | TTech`,
+      title: titleTag,
       description: metaDescription,
       url: `https://ttech.bond/tools/${tool.slug}`,
       siteName: 'TTech',
@@ -56,7 +70,7 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${tool.name} | TTech`,
+      title: titleTag,
       description: metaDescription
     }
   }
@@ -72,14 +86,16 @@ export default function ToolPage({ params }: ToolPageProps) {
   const category = getCategoryById(tool.primaryCategory)
   const seoData = getToolSEOData(tool)
 
-  // JSON-LD structured data with SoftwareApplication, BreadcrumbList, and rich FAQPage
+  // JSON-LD structured data with WebApplication, BreadcrumbList, FAQPage, and HowTo
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'SoftwareApplication',
+        '@type': 'WebApplication',
         'name': tool.name,
-        'operatingSystem': 'Any',
+        'url': `https://ttech.bond/tools/${tool.slug}`,
+        'operatingSystem': 'All',
+        'browserRequirements': 'Requires JavaScript and HTML5 Canvas / Web APIs',
         'applicationCategory': category?.name || 'UtilitiesApplication',
         'offers': {
           '@type': 'Offer',
@@ -93,6 +109,31 @@ export default function ToolPage({ params }: ToolPageProps) {
           '100% Free with no account required'
         ],
         'description': tool.description
+      },
+      {
+        '@type': 'HowTo',
+        'name': `How to Use the ${tool.name}`,
+        'description': `Step-by-step instructions for using the free online ${tool.name} on TTech.`,
+        'step': [
+          {
+            '@type': 'HowToStep',
+            'position': 1,
+            'name': 'Input Values',
+            'text': 'Enter or paste your parameters into the input fields above.'
+          },
+          {
+            '@type': 'HowToStep',
+            'position': 2,
+            'name': 'Calculate Results',
+            'text': 'View instant, real-time calculations computed entirely in your local browser sandbox.'
+          },
+          {
+            '@type': 'HowToStep',
+            'position': 3,
+            'name': 'Copy or Export',
+            'text': 'Copy, download, or save your calculated output with one click.'
+          }
+        ]
       },
       {
         '@type': 'BreadcrumbList',

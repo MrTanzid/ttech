@@ -45,6 +45,42 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* High-Contrast Interactive Controls for Tools & Engines */
+.dark .bg-brand-600 {
+  background-color: var(--primary) !important;
+  color: var(--primary-foreground) !important;
+}
+
+.dark .bg-brand-600:hover {
+  opacity: 0.9 !important;
+}
+
+.dark .text-brand-600 {
+  color: var(--foreground) !important;
+}
+
+.dark .text-brand-500 {
+  color: var(--foreground) !important;
+}
+
+.dark .text-brand-400 {
+  color: var(--foreground) !important;
+}
+
+.dark .border-brand-600 {
+  border-color: var(--primary) !important;
+}
+
+/* Interactive accessibility enhancements */
+button, input, select, textarea {
+  touch-action: manipulation;
+}
+
+input:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 1px;
+}
+
 @layer utilities {
   .no-scrollbar::-webkit-scrollbar {
     display: none;
