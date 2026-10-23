@@ -3,32 +3,32 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #090a09;
-  --surface-1: #ffffff;
-  --surface-2: #f4f5f4;
-  --surface-3: #e8eae8;
-  --border: #e2e5e2;
-  --muted-foreground: #666c67;
-  --primary: #090a09;
-  --primary-foreground: #ffffff;
-  --ring: #3b8f7b;
-  --accent: #f4f5f4;
-  --accent-foreground: #090a09;
+  --background: #050505;
+  --foreground: #f4f5f4;
+  --surface-1: #0c0e0c;
+  --surface-2: #131613;
+  --surface-3: #1a1e1a;
+  --border: #212521;
+  --muted-foreground: #949a94;
+  --primary: #a7f432;
+  --primary-foreground: #050505;
+  --ring: #a7f432;
+  --accent: #131613;
+  --accent-foreground: #f4f5f4;
 }
 
 .dark {
-  --background: #090a09;
+  --background: #050505;
   --foreground: #f4f5f4;
-  --surface-1: #111311;
-  --surface-2: #171917;
-  --surface-3: #202320;
-  --border: #222622;
-  --muted-foreground: #8e948f;
+  --surface-1: #0c0e0c;
+  --surface-2: #131613;
+  --surface-3: #1a1e1a;
+  --border: #212521;
+  --muted-foreground: #949a94;
   --primary: #a7f432;
-  --primary-foreground: #090a09;
+  --primary-foreground: #050505;
   --ring: #a7f432;
-  --accent: #171917;
+  --accent: #131613;
   --accent-foreground: #f4f5f4;
 }
 
@@ -46,25 +46,59 @@ body {
 }
 
 /* High-Contrast Interactive Controls for Tools & Engines */
+.bg-brand-600,
 .dark .bg-brand-600 {
   background-color: var(--primary) !important;
   color: var(--primary-foreground) !important;
   font-weight: 600 !important;
 }
 
+.bg-brand-600:hover,
 .dark .bg-brand-600:hover {
-  opacity: 0.9 !important;
+  opacity: 0.92 !important;
 }
 
+.text-brand-600,
+.text-brand-500,
+.text-brand-400,
 .dark .text-brand-600,
 .dark .text-brand-500,
 .dark .text-brand-400 {
   color: var(--primary) !important;
 }
 
+.border-brand-600,
+.border-brand-500,
 .dark .border-brand-600,
 .dark .border-brand-500 {
   border-color: var(--primary) !important;
+}
+
+/* Deep dark layout enforcement for legacy utility classes in engines */
+.bg-white {
+  background-color: var(--surface-1) !important;
+}
+
+.bg-slate-50,
+.bg-slate-100 {
+  background-color: var(--surface-2) !important;
+}
+
+.border-slate-200,
+.border-slate-300,
+.border-slate-700,
+.border-slate-800 {
+  border-color: var(--border) !important;
+}
+
+.text-slate-900 {
+  color: var(--foreground) !important;
+}
+
+.text-slate-700,
+.text-slate-600,
+.text-slate-500 {
+  color: var(--muted-foreground) !important;
 }
 
 /* Interactive accessibility enhancements */
@@ -90,28 +124,28 @@ input:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-
 /* Refined architectural faint line pattern (Luxury neutral grid) */
 .bg-grid-subtle {
   background-size: 40px 40px;
-  background-image: linear-gradient(to right, rgba(0, 0, 0, 0.06) 1px, transparent 1px),
-                    linear-gradient(to bottom, rgba(0, 0, 0, 0.06) 1px, transparent 1px);
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
 }
 
 .dark .bg-grid-subtle {
-  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
-                    linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
 }
 
 /* Subtle dot pattern */
 .bg-dots-subtle {
   background-size: 24px 24px;
-  background-image: radial-gradient(circle, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
 }
 
 .dark .bg-dots-subtle {
-  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
 }
 
 /* Atmospheric luxury spotlight glow (soft jade ambient light from top) */
 .ambient-glow {
-  background: radial-gradient(ellipse 70% 45% at 50% 0%, rgba(59, 143, 123, 0.12) 0%, rgba(167, 244, 50, 0.02) 40%, transparent 70%);
+  background: radial-gradient(ellipse 70% 50% at 50% -10%, rgba(59, 143, 123, 0.16) 0%, rgba(167, 244, 50, 0.04) 45%, transparent 75%);
 }
 
 .glow-lime {

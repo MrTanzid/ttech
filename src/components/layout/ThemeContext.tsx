@@ -18,31 +18,17 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<Theme>('dark')
 
   useEffect(() => {
-    // Read saved theme from localStorage or default to dark
-    const saved = localStorage.getItem('ttech_theme') as Theme | null
-    if (saved === 'light' || saved === 'dark') {
-      setTheme(saved)
-      if (saved === 'dark') {
-        document.documentElement.classList.add('dark')
-      } else {
-        document.documentElement.classList.remove('dark')
-      }
-    } else {
-      // Default to dark mode inspired by developer tools
-      document.documentElement.classList.add('dark')
-      setTheme('dark')
-    }
+    // Enforce deep dark layout
+    document.documentElement.classList.add('dark')
+    setTheme('dark')
+    localStorage.setItem('ttech_theme', 'dark')
   }, [])
 
   const toggleTheme = () => {
-    const next = theme === 'dark' ? 'light' : 'dark'
-    setTheme(next)
-    localStorage.setItem('ttech_theme', next)
-    if (next === 'dark') {
-      document.documentElement.classList.add('dark')
-    } else {
-      document.documentElement.classList.remove('dark')
-    }
+    // Always maintain deep dark layout
+    document.documentElement.classList.add('dark')
+    setTheme('dark')
+    localStorage.setItem('ttech_theme', 'dark')
   }
 
   return (

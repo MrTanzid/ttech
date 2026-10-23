@@ -111,11 +111,11 @@ module.exports = {
           950: '#090A09',
         },
         dark: {
-          bg: '#090A09',
-          surface: '#161916',
-          card: '#111311',
-          border: '#222722',
-          muted: '#8E968F',
+          bg: '#050505',
+          surface: '#131613',
+          card: '#0C0E0C',
+          border: '#212521',
+          muted: '#949A94',
         }
       },
       fontFamily: {

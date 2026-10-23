@@ -6,8 +6,6 @@ import { usePathname } from 'next/navigation'
 import {
   Wrench,
   Search,
-  Sun,
-  Moon,
   Menu,
   X,
   Layers,
@@ -16,13 +14,11 @@ import {
   FileText,
   BookOpen
 } from 'lucide-react'
-import { useTheme } from './ThemeContext'
 import Logo from '@/components/brand/Logo'
 import GlobalSearchModal from '../search/GlobalSearchModal'
 
 export default function Header() {
   const pathname = usePathname()
-  const { theme, toggleTheme } = useTheme()
   const [searchOpen, setSearchOpen] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
@@ -120,18 +116,6 @@ export default function Header() {
             </button>
 
             <button
-              onClick={toggleTheme}
-              aria-label="Toggle theme mode"
-              className="w-10 h-10 rounded-xl flex items-center justify-center text-muted-foreground hover:text-foreground bg-surface-2/60 border border-border/60 hover:bg-surface-2 transition-colors active:scale-95"
-            >
-              {theme === 'dark' ? (
-                <Sun className="w-4 h-4 text-amber-400" />
-              ) : (
-                <Moon className="w-4 h-4 text-zinc-700" />
-              )}
-            </button>
-
-            <button
               onClick={() => setMobileMenuOpen(prev => !prev)}
               aria-label="Toggle mobile menu"
               className="md:hidden w-10 h-10 rounded-xl flex items-center justify-center text-muted-foreground hover:text-foreground bg-surface-2/60 border border-border/60 hover:bg-surface-2 transition-colors active:scale-95"
@@ -194,16 +178,6 @@ export default function Header() {
                 </span>
                 <span className="text-xs text-muted-foreground font-mono">tlink.bond ↗</span>
               </a>
-            </div>
-
-            <div className="pt-3 border-t border-border flex justify-between items-center text-xs text-muted-foreground px-1">
-              <span>Theme: <strong className="text-foreground font-medium">{theme === 'dark' ? 'Dark' : 'Light'}</strong></span>
-              <button
-                onClick={toggleTheme}
-                className="text-foreground font-semibold px-3 py-1.5 rounded-lg bg-secondary border border-border/80 hover:bg-secondary/80 transition-colors"
-              >
-                Switch to {theme === 'dark' ? 'Light' : 'Dark'}
-              </button>
             </div>
           </div>
         )}
