@@ -23,6 +23,8 @@ export default function HomePage() {
     <div className="space-y-16 lg:space-y-24 pb-20">
       {/* Hero Section */}
       <section className="relative overflow-hidden pt-16 pb-20 md:pt-24 md:pb-28 border-b border-border">
+        {/* Faint luxury architectural line pattern */}
+        <div className="absolute inset-0 bg-grid-subtle pointer-events-none opacity-90 [mask-image:radial-gradient(ellipse_80%_65%_at_50%_25%,#000_65%,transparent_100%)]" />
         {/* Atmospheric luxury spotlight glow (soft jade ambient light from top) */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[340px] ambient-glow pointer-events-none opacity-80 blur-3xl" />
 

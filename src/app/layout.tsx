@@ -13,10 +13,7 @@ const inter = Inter({
 })
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#09090b' },
-  ],
+  themeColor: '#090a09',
   width: 'device-width',
   initialScale: 1,
 }
@@ -130,7 +127,7 @@ export default function RootLayout({
   }
 
   return (
-    <html lang="en" className={inter.variable} suppressHydrationWarning>
+    <html lang="en" className={`dark ${inter.variable}`} style={{ colorScheme: 'dark' }} suppressHydrationWarning>
       <head>
         <script
           async
