@@ -75,7 +75,7 @@ export default function CategoryPage({ params }: CategoryPageProps) {
 
       {/* Category Hero */}
       <div className="relative overflow-hidden p-8 sm:p-10 rounded-2xl bg-card border border-border space-y-4 shadow-xs">
-        <div className="absolute inset-0 bg-grid-subtle opacity-40 pointer-events-none [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
+        <div className="absolute top-0 right-0 w-80 h-80 bg-jade/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 space-y-3">
           <div className="flex flex-wrap items-center gap-2">

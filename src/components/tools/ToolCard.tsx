@@ -11,7 +11,7 @@ export function ToolCard({ tool }: ToolCardProps) {
   return (
     <Link
       href={`/tools/${tool.slug}`}
-      className="group relative flex flex-col justify-between p-5 rounded-xl border border-border bg-card text-card-foreground hover:border-jade/60 dark:hover:border-lime/40 dark:hover:shadow-[0_0_20px_rgba(167,244,50,0.08)] transition-all duration-200 active:scale-[0.99]"
+      className="group relative flex flex-col justify-between p-5 rounded-xl border border-border bg-card text-card-foreground hover:border-zinc-500/80 hover:shadow-subtle transition-all duration-200 active:scale-[0.99]"
     >
       <div>
         <div className="flex items-center justify-between gap-2 mb-3">

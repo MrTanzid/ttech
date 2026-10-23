@@ -22,7 +22,7 @@ export function buttonVariants({
   const variantStyles = {
     default: 'bg-primary text-primary-foreground font-semibold hover:opacity-95 dark:hover:shadow-[0_0_20px_rgba(167,244,50,0.3)] shadow-xs',
     secondary: 'bg-surface-2 text-foreground hover:bg-surface-3 border border-border/80',
-    outline: 'bg-transparent text-foreground border border-border/80 hover:bg-surface-2 hover:border-jade/60 transition-colors',
+    outline: 'bg-transparent text-foreground border border-border/80 hover:bg-surface-2 hover:border-zinc-500 transition-colors',
     ghost: 'bg-transparent text-muted-foreground hover:text-foreground hover:bg-surface-2',
     destructive: 'bg-red-600 text-white hover:bg-red-700 shadow-xs',
     link: 'text-foreground underline-offset-4 hover:underline p-0 h-auto'

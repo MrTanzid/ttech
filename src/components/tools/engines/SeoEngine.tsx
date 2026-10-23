@@ -1338,8 +1338,8 @@ function UrlShortenerTool({ onCopy, copied }: { onCopy: (t: string) => void; cop
   return (
     <div className="space-y-6">
       {/* TLink Official Platform Banner */}
-      <div className="relative overflow-hidden rounded-2xl border border-jade/40 bg-gradient-to-br from-surface-1 via-surface-2 to-surface-1 p-6 shadow-sm">
-        <div className="absolute top-0 right-0 w-64 h-64 bg-lime/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="relative overflow-hidden rounded-2xl border border-border bg-card p-6 shadow-sm">
+        <div className="absolute top-0 right-0 w-64 h-64 bg-jade/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1">

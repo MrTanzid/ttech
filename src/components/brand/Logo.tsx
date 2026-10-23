@@ -32,7 +32,7 @@ export function Logo({
     <div className={`inline-flex items-center gap-2.5 select-none ${className}`}>
       {/* Engineered High-Precision Geometric 'T' Mark */}
       <div
-        className={`${markSize} relative rounded-xl bg-pine dark:bg-pine text-mist dark:text-lime border border-border dark:border-jade/30 flex items-center justify-center shadow-xs shrink-0 overflow-hidden group-hover:scale-105 group-hover:border-lime/50 dark:group-hover:shadow-[0_0_15px_rgba(167,244,50,0.25)] transition-all`}
+        className={`${markSize} relative rounded-xl bg-surface-2 text-foreground border border-border/80 flex items-center justify-center shadow-xs shrink-0 overflow-hidden group-hover:scale-105 group-hover:border-zinc-500 transition-all`}
       >
         <svg
           viewBox="0 0 32 32"
@@ -58,7 +58,6 @@ export function Logo({
             width="3"
             height="3"
             rx="1"
-            className="text-lime fill-lime"
             fill="#A7F432"
           />
         </svg>

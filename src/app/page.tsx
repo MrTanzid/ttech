@@ -23,14 +23,14 @@ export default function HomePage() {
     <div className="space-y-16 lg:space-y-24 pb-20">
       {/* Hero Section */}
       <section className="relative overflow-hidden pt-16 pb-20 md:pt-24 md:pb-28 border-b border-border">
-        {/* Subtle geometric grid background */}
-        <div className="absolute inset-0 bg-grid-subtle pointer-events-none opacity-60 dark:opacity-40 [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
+        {/* Atmospheric luxury spotlight glow (soft jade ambient light from top) */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[340px] ambient-glow pointer-events-none opacity-80 blur-3xl" />
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-6">
           <FadeIn>
             {/* Eyebrow badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-secondary text-secondary-foreground border border-border shadow-sm">
-              <span className="w-1.5 h-1.5 rounded-full bg-foreground" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-surface-2 text-foreground border border-border shadow-2xs">
+              <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
               <span>410 Free Online Tools</span>
             </div>
           </FadeIn>
@@ -55,13 +55,13 @@ export default function HomePage() {
             <div className="max-w-xl mx-auto pt-2">
               <Link
                 href="/tools"
-                className="group flex items-center justify-between w-full bg-card border border-border hover:border-zinc-400 dark:hover:border-zinc-600 rounded-xl px-4 py-3 shadow-sm transition-all text-left"
+                className="group flex items-center justify-between w-full bg-surface-1 border border-border hover:border-zinc-500 rounded-xl px-4 py-3 shadow-2xs hover:shadow-subtle transition-all text-left"
               >
                 <div className="flex items-center gap-3 text-muted-foreground group-hover:text-foreground transition-colors min-w-0">
-                  <Search className="w-4 h-4 text-muted-foreground shrink-0" />
+                  <Search className="w-4 h-4 text-muted-foreground group-hover:text-foreground shrink-0 transition-colors" />
                   <span className="text-sm truncate">Search 410 calculators, converters, PDF tools...</span>
                 </div>
-                <div className="hidden sm:flex items-center gap-1.5 bg-secondary border border-border/80 px-2.5 py-1 rounded-md text-xs font-mono text-muted-foreground shrink-0">
+                <div className="hidden sm:flex items-center gap-1.5 bg-surface-2 border border-border px-2.5 py-1 rounded-md text-xs font-mono text-muted-foreground shrink-0">
                   <span>Ctrl + K</span>
                 </div>
               </Link>
@@ -71,13 +71,13 @@ export default function HomePage() {
           {/* CTA Buttons */}
           <FadeIn delay={0.32}>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-3 max-w-sm sm:max-w-none mx-auto">
-              <Button asChild size="lg" className="rounded-xl shadow-sm w-full sm:w-auto">
+              <Button asChild size="lg" className="rounded-full px-7 font-semibold glow-lime w-full sm:w-auto">
                 <Link href="/tools">
                   <span>Open 410 Free Tools</span>
                   <ArrowRight className="w-4 h-4 ml-2" />
                 </Link>
               </Button>
-              <Button asChild variant="outline" size="lg" className="rounded-xl w-full sm:w-auto">
+              <Button asChild variant="outline" size="lg" className="rounded-full px-7 w-full sm:w-auto hover:border-zinc-500">
                 <a href="#categories">
                   Browse 15 Categories
                 </a>
@@ -89,16 +89,16 @@ export default function HomePage() {
           <FadeIn delay={0.4}>
             <div className="pt-8 flex flex-wrap items-center justify-center gap-6 sm:gap-8 text-xs text-muted-foreground font-mono">
               <span className="flex items-center gap-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-foreground/80" /> 100% Free
+                <CheckCircle2 className="w-3.5 h-3.5 text-lime" /> 100% Free
               </span>
               <span className="flex items-center gap-2">
-                <Shield className="w-3.5 h-3.5 text-foreground/80" /> Client-Side Privacy
+                <Shield className="w-3.5 h-3.5 text-lime" /> Client-Side Privacy
               </span>
               <span className="flex items-center gap-2">
-                <Zap className="w-3.5 h-3.5 text-foreground/80" /> In-Browser Execution
+                <Zap className="w-3.5 h-3.5 text-lime" /> In-Browser Execution
               </span>
               <span className="flex items-center gap-2">
-                <Laptop className="w-3.5 h-3.5 text-foreground/80" /> No Account Required
+                <Laptop className="w-3.5 h-3.5 text-lime" /> No Account Required
               </span>
             </div>
           </FadeIn>
@@ -230,18 +230,17 @@ export default function HomePage() {
 
       {/* Ecosystem Showcase: TLink URL Shortener */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl border border-jade/30 bg-gradient-to-br from-pine-900 via-pine to-[#09150E] p-8 sm:p-12 shadow-elevated">
-          {/* Ambient Lighting Accents */}
-          <div className="absolute top-0 right-0 -mt-16 -mr-16 w-96 h-96 bg-lime/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-0 -mb-16 -ml-16 w-96 h-96 bg-jade/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-8 sm:p-12 shadow-elevated">
+          {/* Subtle ambient lighting accent from corner */}
+          <div className="absolute top-0 right-0 w-80 h-80 bg-jade/10 rounded-full blur-3xl pointer-events-none" />
 
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8 space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-surface-2/80 text-foreground border border-jade/30">
-                <span className="w-2 h-2 rounded-full bg-lime animate-pulse" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-surface-2 text-foreground border border-border">
+                <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
                 <span>Featured Ecosystem Platform</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-mist">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-foreground">
                 Need to shorten, customize &amp; track links? Meet <span className="text-lime">TLink</span>.
               </h2>
               <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-2xl">
@@ -260,7 +259,7 @@ export default function HomePage() {
                 href="https://tlink.bond"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold bg-lime text-pine hover:bg-lime/90 hover:shadow-[0_0_25px_rgba(167,244,50,0.4)] transition-all text-sm group"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold bg-primary text-primary-foreground hover:opacity-90 shadow-xs transition-all text-sm group"
               >
                 <span>Launch TLink Shortener</span>
                 <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -290,7 +289,7 @@ export default function HomePage() {
             href="/blog"
             className="text-xs font-medium text-muted-foreground hover:text-foreground flex items-center gap-1 transition-colors"
           >
-            <span>Read all 12 guides</span>
+            <span>Read all 16 guides</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
@@ -384,8 +383,8 @@ export default function HomePage() {
 
       {/* Final Call to Action */}
       <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden p-8 sm:p-12 rounded-2xl border border-border bg-card text-card-foreground shadow-sm text-center space-y-6">
-          <div className="absolute inset-0 bg-grid-subtle opacity-50 pointer-events-none [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
+        <div className="relative overflow-hidden p-8 sm:p-12 rounded-3xl border border-border bg-card text-card-foreground shadow-sm text-center space-y-6">
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-jade/10 rounded-full blur-3xl pointer-events-none" />
 
           <div className="relative z-10 space-y-4 max-w-xl mx-auto">
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
@@ -395,7 +394,7 @@ export default function HomePage() {
               410 free tools ready in your browser. No signup, no fees, no delays.
             </p>
             <div className="pt-2">
-              <Button asChild size="lg" className="rounded-xl shadow-sm">
+              <Button asChild size="lg" className="rounded-full px-8 font-semibold glow-lime shadow-sm">
                 <Link href="/tools">
                   <span>Open 410 Free Tools</span>
                   <ArrowRight className="w-4 h-4 ml-2" />

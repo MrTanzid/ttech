@@ -3,33 +3,33 @@
 @tailwind utilities;
 
 :root {
-  --background: #f6faf5;
-  --foreground: #0f1f16;
+  --background: #ffffff;
+  --foreground: #090a09;
   --surface-1: #ffffff;
-  --surface-2: #edf4eb;
-  --surface-3: #ddeade;
-  --border: #d4e3d6;
-  --muted-foreground: #4e6659;
-  --primary: #0f1f16;
-  --primary-foreground: #eaf3e7;
+  --surface-2: #f4f5f4;
+  --surface-3: #e8eae8;
+  --border: #e2e5e2;
+  --muted-foreground: #666c67;
+  --primary: #090a09;
+  --primary-foreground: #ffffff;
   --ring: #3b8f7b;
-  --accent: #edf4eb;
-  --accent-foreground: #0f1f16;
+  --accent: #f4f5f4;
+  --accent-foreground: #090a09;
 }
 
 .dark {
-  --background: #09130d;
-  --foreground: #eaf3e7;
-  --surface-1: #0f1f16;
-  --surface-2: #152b1f;
-  --surface-3: #1d3b2b;
-  --border: #1e3d2c;
-  --muted-foreground: #94b0a0;
+  --background: #090a09;
+  --foreground: #f4f5f4;
+  --surface-1: #111311;
+  --surface-2: #171917;
+  --surface-3: #202320;
+  --border: #222622;
+  --muted-foreground: #8e948f;
   --primary: #a7f432;
-  --primary-foreground: #09130d;
+  --primary-foreground: #090a09;
   --ring: #a7f432;
-  --accent: #152b1f;
-  --accent-foreground: #a7f432;
+  --accent: #171917;
+  --accent-foreground: #f4f5f4;
 }
 
 html {
@@ -40,7 +40,7 @@ html {
 body {
   background-color: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
+  font-family: var(--font-sans), Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -49,25 +49,21 @@ body {
 .dark .bg-brand-600 {
   background-color: var(--primary) !important;
   color: var(--primary-foreground) !important;
+  font-weight: 600 !important;
 }
 
 .dark .bg-brand-600:hover {
   opacity: 0.9 !important;
 }
 
-.dark .text-brand-600 {
-  color: var(--foreground) !important;
-}
-
-.dark .text-brand-500 {
-  color: var(--foreground) !important;
-}
-
+.dark .text-brand-600,
+.dark .text-brand-500,
 .dark .text-brand-400 {
-  color: var(--foreground) !important;
+  color: var(--primary) !important;
 }
 
-.dark .border-brand-600 {
+.dark .border-brand-600,
+.dark .border-brand-500 {
   border-color: var(--primary) !important;
 }
 
@@ -91,39 +87,39 @@ input:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-
   }
 }
 
-/* Developer-grade subtle grid background with atmospheric green highlights */
+/* Developer-grade subtle grid background (Neutral monochrome, pristine luxury) */
 .bg-grid-subtle {
   background-size: 32px 32px;
-  background-image: linear-gradient(to right, rgba(15, 31, 22, 0.05) 1px, transparent 1px),
-                    linear-gradient(to bottom, rgba(15, 31, 22, 0.05) 1px, transparent 1px);
+  background-image: linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
 }
 
 .dark .bg-grid-subtle {
-  background-image: linear-gradient(to right, rgba(59, 143, 123, 0.12) 1px, transparent 1px),
-                    linear-gradient(to bottom, rgba(59, 143, 123, 0.12) 1px, transparent 1px);
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
 }
 
 /* Subtle dot pattern */
 .bg-dots-subtle {
   background-size: 24px 24px;
-  background-image: radial-gradient(circle, rgba(15, 31, 22, 0.08) 1px, transparent 1px);
+  background-image: radial-gradient(circle, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
 }
 
 .dark .bg-dots-subtle {
-  background-image: radial-gradient(circle, rgba(167, 244, 50, 0.12) 1px, transparent 1px);
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
 }
 
-/* Atmospheric luxury green glow */
+/* Atmospheric luxury spotlight glow (soft jade ambient light from top) */
 .ambient-glow {
-  background: radial-gradient(circle at 50% 0%, rgba(59, 143, 123, 0.18) 0%, rgba(167, 244, 50, 0.06) 40%, transparent 75%);
+  background: radial-gradient(ellipse 70% 45% at 50% 0%, rgba(59, 143, 123, 0.12) 0%, rgba(167, 244, 50, 0.02) 40%, transparent 70%);
 }
 
 .glow-lime {
-  box-shadow: 0 0 25px -4px rgba(167, 244, 50, 0.35);
+  box-shadow: 0 0 20px -2px rgba(167, 244, 50, 0.25);
 }
 
 .glow-jade {
-  box-shadow: 0 0 25px -4px rgba(59, 143, 123, 0.3);
+  box-shadow: 0 0 20px -2px rgba(59, 143, 123, 0.2);
 }
 
 /* Precision scrollbars */

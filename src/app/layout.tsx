@@ -130,7 +130,7 @@ export default function RootLayout({
   }
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={inter.variable} suppressHydrationWarning>
       <head>
         <script
           async
@@ -142,7 +142,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(rootJsonLd) }}
         />
       </head>
-      <body className={`${inter.className} min-h-screen flex flex-col bg-background text-foreground transition-colors overflow-x-hidden`}>
+      <body className={`${inter.className} font-sans min-h-screen flex flex-col bg-background text-foreground antialiased selection:bg-lime selection:text-black transition-colors overflow-x-hidden`}>
         <ThemeProvider>
           <GoogleAnalytics />
           <Header />
