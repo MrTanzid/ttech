@@ -3,33 +3,33 @@
 @tailwind utilities;
 
 :root {
-  --background: #050505;
-  --foreground: #f4f5f4;
-  --surface-1: #0c0e0c;
-  --surface-2: #131613;
-  --surface-3: #1a1e1a;
-  --border: #212521;
-  --muted-foreground: #949a94;
+  --background: #000000;
+  --foreground: #ffffff;
+  --surface-1: #0a0a0a;
+  --surface-2: #121212;
+  --surface-3: #1a1a1a;
+  --border: #222222;
+  --muted-foreground: #a1a1a1;
   --primary: #a7f432;
-  --primary-foreground: #050505;
+  --primary-foreground: #000000;
   --ring: #a7f432;
-  --accent: #131613;
-  --accent-foreground: #f4f5f4;
+  --accent: #121212;
+  --accent-foreground: #ffffff;
 }
 
 .dark {
-  --background: #050505;
-  --foreground: #f4f5f4;
-  --surface-1: #0c0e0c;
-  --surface-2: #131613;
-  --surface-3: #1a1e1a;
-  --border: #212521;
-  --muted-foreground: #949a94;
+  --background: #000000;
+  --foreground: #ffffff;
+  --surface-1: #0a0a0a;
+  --surface-2: #121212;
+  --surface-3: #1a1a1a;
+  --border: #222222;
+  --muted-foreground: #a1a1a1;
   --primary: #a7f432;
-  --primary-foreground: #050505;
+  --primary-foreground: #000000;
   --ring: #a7f432;
-  --accent: #131613;
-  --accent-foreground: #f4f5f4;
+  --accent: #121212;
+  --accent-foreground: #ffffff;
 }
 
 html {
