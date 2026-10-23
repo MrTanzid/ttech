@@ -3,33 +3,33 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #09090b;
+  --background: #f6faf5;
+  --foreground: #0f1f16;
   --surface-1: #ffffff;
-  --surface-2: #f4f4f5;
-  --surface-3: #e4e4e7;
-  --border: #e4e4e7;
-  --muted-foreground: #71717a;
-  --primary: #18181b;
-  --primary-foreground: #fafafa;
-  --ring: #a1a1aa;
-  --accent: #f4f4f5;
-  --accent-foreground: #18181b;
+  --surface-2: #edf4eb;
+  --surface-3: #ddeade;
+  --border: #d4e3d6;
+  --muted-foreground: #4e6659;
+  --primary: #0f1f16;
+  --primary-foreground: #eaf3e7;
+  --ring: #3b8f7b;
+  --accent: #edf4eb;
+  --accent-foreground: #0f1f16;
 }
 
 .dark {
-  --background: #09090b;
-  --foreground: #fafafa;
-  --surface-1: #121215;
-  --surface-2: #18181b;
-  --surface-3: #27272a;
-  --border: #27272a;
-  --muted-foreground: #a1a1aa;
-  --primary: #fafafa;
-  --primary-foreground: #09090b;
-  --ring: #52525b;
-  --accent: #18181b;
-  --accent-foreground: #fafafa;
+  --background: #09130d;
+  --foreground: #eaf3e7;
+  --surface-1: #0f1f16;
+  --surface-2: #152b1f;
+  --surface-3: #1d3b2b;
+  --border: #1e3d2c;
+  --muted-foreground: #94b0a0;
+  --primary: #a7f432;
+  --primary-foreground: #09130d;
+  --ring: #a7f432;
+  --accent: #152b1f;
+  --accent-foreground: #a7f432;
 }
 
 html {
@@ -91,26 +91,39 @@ input:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-
   }
 }
 
-/* Developer-grade subtle grid background (React Bits style) */
+/* Developer-grade subtle grid background with atmospheric green highlights */
 .bg-grid-subtle {
   background-size: 32px 32px;
-  background-image: linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
-                    linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+  background-image: linear-gradient(to right, rgba(15, 31, 22, 0.05) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(15, 31, 22, 0.05) 1px, transparent 1px);
 }
 
 .dark .bg-grid-subtle {
-  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-                    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-image: linear-gradient(to right, rgba(59, 143, 123, 0.12) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(59, 143, 123, 0.12) 1px, transparent 1px);
 }
 
 /* Subtle dot pattern */
 .bg-dots-subtle {
   background-size: 24px 24px;
-  background-image: radial-gradient(circle, rgba(0, 0, 0, 0.08) 1px, transparent 1px);
+  background-image: radial-gradient(circle, rgba(15, 31, 22, 0.08) 1px, transparent 1px);
 }
 
 .dark .bg-dots-subtle {
-  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-image: radial-gradient(circle, rgba(167, 244, 50, 0.12) 1px, transparent 1px);
+}
+
+/* Atmospheric luxury green glow */
+.ambient-glow {
+  background: radial-gradient(circle at 50% 0%, rgba(59, 143, 123, 0.18) 0%, rgba(167, 244, 50, 0.06) 40%, transparent 75%);
+}
+
+.glow-lime {
+  box-shadow: 0 0 25px -4px rgba(167, 244, 50, 0.35);
+}
+
+.glow-jade {
+  box-shadow: 0 0 25px -4px rgba(59, 143, 123, 0.3);
 }
 
 /* Precision scrollbars */

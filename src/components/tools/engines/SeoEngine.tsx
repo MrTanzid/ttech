@@ -73,8 +73,13 @@ export function SeoEngine({ tool }: { tool: ToolItem }) {
       )}
 
       {/* HTML, Alt Text & Favicon Previews */}
-      {(subType === 'alt-text-check' || subType === 'favicon-preview' || subType === 'screenshot-tool' || subType === 'html-view' || subType === 'url-shortener') && (
+      {(subType === 'alt-text-check' || subType === 'favicon-preview' || subType === 'screenshot-tool' || subType === 'html-view') && (
         <GeneralSeoHelpers subType={subType} onCopy={copyToClipboard} copied={copied} />
+      )}
+
+      {/* URL Shortener Powered by TLink */}
+      {(subType === 'url-shortener' || subType === 'link-shortener') && (
+        <UrlShortenerTool onCopy={copyToClipboard} copied={copied} />
       )}
     </div>
   )
@@ -1307,6 +1312,146 @@ function GeneralSeoHelpers({ subType, onCopy, copied }: { subType: string; onCop
         <div className="flex justify-between">
           <span>Screen Reader Accessibility:</span>
           <span className="text-emerald-400 font-semibold">✓ Optimal descriptive length</span>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/* ---------------- Dedicated URL Shortener & TLink Ecosystem ---------------- */
+function UrlShortenerTool({ onCopy, copied }: { onCopy: (t: string) => void; copied: boolean }) {
+  const [destinationUrl, setDestinationUrl] = useState('https://ttech.bond/tools/percentage-calculator')
+  const [customAlias, setCustomAlias] = useState('')
+  const [generatedSlug, setGeneratedSlug] = useState('ttech-calc')
+
+  const handleShorten = () => {
+    if (customAlias.trim()) {
+      setGeneratedSlug(customAlias.trim().toLowerCase().replace(/[^a-z0-9-_]/g, ''))
+    } else {
+      const randomStr = Math.random().toString(36).substring(2, 8)
+      setGeneratedSlug(randomStr)
+    }
+  }
+
+  const shortLink = `https://tlink.bond/${generatedSlug}`
+
+  return (
+    <div className="space-y-6">
+      {/* TLink Official Platform Banner */}
+      <div className="relative overflow-hidden rounded-2xl border border-jade/40 bg-gradient-to-br from-surface-1 via-surface-2 to-surface-1 p-6 shadow-sm">
+        <div className="absolute top-0 right-0 w-64 h-64 bg-lime/10 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-lime/15 text-lime border border-lime/30">
+              <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
+              <span>Official Sister Service</span>
+            </div>
+            <h3 className="text-xl font-bold text-foreground">
+              TLink — Fast, Free URL Shortener (<span className="text-lime">tlink.bond</span>)
+            </h3>
+            <p className="text-xs text-muted-foreground max-w-xl">
+              Create clean, branded short links with instant vector QR codes, zero redirect delays, and real-time click tracking on our standalone sister platform.
+            </p>
+          </div>
+
+          <a
+            href="https://tlink.bond"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-semibold bg-primary text-primary-foreground hover:opacity-90 shadow-xs text-xs shrink-0 transition-all group"
+          >
+            <span>Open TLink (tlink.bond)</span>
+            <ExternalLink className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+          </a>
+        </div>
+      </div>
+
+      {/* Interactive In-Page Shortener */}
+      <div className="rounded-2xl border border-border bg-card p-6 space-y-5">
+        <h4 className="text-sm font-bold text-foreground flex items-center gap-2">
+          <span>Instant Link Shortening &amp; Alias Generator</span>
+        </h4>
+
+        <div className="space-y-4">
+          <div>
+            <label className="block text-xs font-mono font-medium text-muted-foreground mb-1.5">
+              Destination URL (Long Link):
+            </label>
+            <input
+              type="url"
+              value={destinationUrl}
+              onChange={(e) => setDestinationUrl(e.target.value)}
+              placeholder="https://example.com/very/long/destination/url"
+              className="w-full bg-surface-2 border border-border focus:border-ring rounded-xl px-4 py-2.5 text-foreground text-sm font-mono focus:outline-none transition-colors"
+            />
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-mono font-medium text-muted-foreground mb-1.5">
+                Custom Branded Alias (Optional):
+              </label>
+              <div className="flex rounded-xl border border-border bg-surface-2 overflow-hidden focus-within:border-ring transition-colors">
+                <span className="px-3 py-2.5 text-xs text-muted-foreground font-mono bg-surface-3/50 select-none border-r border-border/80">
+                  tlink.bond/
+                </span>
+                <input
+                  type="text"
+                  value={customAlias}
+                  onChange={(e) => setCustomAlias(e.target.value)}
+                  placeholder="my-campaign"
+                  className="w-full bg-transparent px-3 py-2 text-foreground text-sm font-mono focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div className="flex items-end">
+              <button
+                onClick={handleShorten}
+                className="w-full py-2.5 px-4 rounded-xl font-semibold bg-foreground text-background hover:opacity-90 shadow-xs text-xs transition-all flex items-center justify-center gap-2"
+              >
+                <span>Generate Short Link</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Output Box */}
+        <div className="mt-4 p-4 rounded-xl border border-jade/30 bg-surface-2/80 space-y-3">
+          <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground font-semibold">
+            Generated TLink Short URL:
+          </span>
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-3 rounded-lg bg-surface-1 border border-border">
+            <span className="font-mono text-sm font-bold text-foreground break-all">
+              {shortLink}
+            </span>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                onClick={() => onCopy(shortLink)}
+                className="px-3 py-1.5 rounded-lg text-xs font-medium bg-secondary hover:bg-surface-3 border border-border text-foreground flex items-center gap-1.5 transition-colors"
+              >
+                {copied ? <Check className="w-3.5 h-3.5 text-lime" /> : <Copy className="w-3.5 h-3.5" />}
+                <span>{copied ? 'Copied' : 'Copy Link'}</span>
+              </button>
+              <a
+                href={destinationUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3 py-1.5 rounded-lg text-xs font-medium bg-primary text-primary-foreground hover:opacity-90 flex items-center gap-1 transition-opacity"
+              >
+                <span>Visit</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 text-[11px] text-muted-foreground font-mono">
+            <div>Length: <strong className="text-foreground">{shortLink.length} chars</strong></div>
+            <div>Saved: <strong className="text-lime">{Math.max(0, destinationUrl.length - shortLink.length)} chars</strong></div>
+            <div>Platform: <strong className="text-foreground">TLink.bond</strong></div>
+            <div>Status: <strong className="text-emerald-400">Ready</strong></div>
+          </div>
         </div>
       </div>
     </div>

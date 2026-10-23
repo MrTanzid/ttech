@@ -228,6 +228,49 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Ecosystem Showcase: TLink URL Shortener */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="relative overflow-hidden rounded-3xl border border-jade/30 bg-gradient-to-br from-pine-900 via-pine to-[#09150E] p-8 sm:p-12 shadow-elevated">
+          {/* Ambient Lighting Accents */}
+          <div className="absolute top-0 right-0 -mt-16 -mr-16 w-96 h-96 bg-lime/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute bottom-0 left-0 -mb-16 -ml-16 w-96 h-96 bg-jade/20 rounded-full blur-3xl pointer-events-none" />
+
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-8 space-y-4">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-surface-2/80 text-foreground border border-jade/30">
+                <span className="w-2 h-2 rounded-full bg-lime animate-pulse" />
+                <span>Featured Ecosystem Platform</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-mist">
+                Need to shorten, customize &amp; track links? Meet <span className="text-lime">TLink</span>.
+              </h2>
+              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-2xl">
+                TLink is our fast, privacy-first URL shortener built for creators, marketers, and developers. Create custom branded links, generate vector QR codes, and track real-time analytics with zero wait-screen redirects.
+              </p>
+              <div className="pt-2 flex flex-wrap items-center gap-4 text-xs font-mono text-muted-foreground">
+                <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-lime" /> Custom Branded Slugs</span>
+                <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-lime" /> Built-in QR Codes</span>
+                <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-lime" /> Real-time Analytics</span>
+                <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-lime" /> Zero Delay Redirects</span>
+              </div>
+            </div>
+
+            <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col items-start lg:items-end justify-center gap-3">
+              <a
+                href="https://tlink.bond"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold bg-lime text-pine hover:bg-lime/90 hover:shadow-[0_0_25px_rgba(167,244,50,0.4)] transition-all text-sm group"
+              >
+                <span>Launch TLink Shortener</span>
+                <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              </a>
+              <span className="text-xs text-muted-foreground font-mono">100% Free at tlink.bond &bull; No sign-up required</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Practical Guides & Tutorials Section */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">

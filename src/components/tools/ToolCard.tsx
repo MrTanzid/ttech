@@ -11,7 +11,7 @@ export function ToolCard({ tool }: ToolCardProps) {
   return (
     <Link
       href={`/tools/${tool.slug}`}
-      className="group relative flex flex-col justify-between p-5 rounded-xl border border-border bg-card text-card-foreground hover:border-zinc-400 dark:hover:border-zinc-600 hover:shadow-sm transition-all duration-200 active:scale-[0.99]"
+      className="group relative flex flex-col justify-between p-5 rounded-xl border border-border bg-card text-card-foreground hover:border-jade/60 dark:hover:border-lime/40 dark:hover:shadow-[0_0_20px_rgba(167,244,50,0.08)] transition-all duration-200 active:scale-[0.99]"
     >
       <div>
         <div className="flex items-center justify-between gap-2 mb-3">
@@ -20,14 +20,14 @@ export function ToolCard({ tool }: ToolCardProps) {
           </span>
           {tool.isFeatured && (
             <span className="flex items-center gap-1 text-[10px] font-medium text-foreground bg-secondary px-1.5 py-0.5 rounded-md border border-border">
-              <Sparkles className="w-3 h-3 text-muted-foreground" /> Popular
+              <Sparkles className="w-3 h-3 text-lime" /> Popular
             </span>
           )}
         </div>
 
         <h3 className="font-semibold text-sm sm:text-base text-foreground transition-colors flex items-center justify-between">
-          <span>{tool.name}</span>
-          <ArrowUpRight className="w-3.5 h-3.5 text-muted-foreground group-hover:text-foreground group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0 ml-1" />
+          <span className="group-hover:text-foreground transition-colors">{tool.name}</span>
+          <ArrowUpRight className="w-3.5 h-3.5 text-muted-foreground group-hover:text-lime group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0 ml-1" />
         </h3>
 
         <p className="text-xs leading-relaxed text-muted-foreground mt-2 line-clamp-2">
@@ -36,8 +36,8 @@ export function ToolCard({ tool }: ToolCardProps) {
       </div>
 
       <div className="mt-4 pt-3 border-t border-border/50 flex items-center justify-between text-[11px] text-muted-foreground">
-        <span className="capitalize">{tool.engine} engine</span>
-        <span className="font-medium text-muted-foreground group-hover:text-foreground transition-colors">
+        <span className="capitalize font-mono">{tool.engine} engine</span>
+        <span className="font-medium text-muted-foreground group-hover:text-lime transition-colors">
           Use Tool &rarr;
         </span>
       </div>

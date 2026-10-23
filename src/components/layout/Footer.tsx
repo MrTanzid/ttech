@@ -30,6 +30,25 @@ export default function Footer() {
                 <span>US Standard Units &amp; Currency Formats</span>
               </div>
             </div>
+
+            {/* Sister platform TLink */}
+            <div className="pt-2">
+              <a
+                href="https://tlink.bond"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center justify-between p-3 rounded-xl bg-surface-2/90 border border-border/80 hover:border-lime/60 transition-all max-w-sm shadow-2xs"
+              >
+                <div className="space-y-0.5">
+                  <div className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
+                    <span className="text-xs font-semibold text-foreground group-hover:text-lime transition-colors">TLink — URL Shortener</span>
+                  </div>
+                  <p className="text-[11px] text-muted-foreground">Shorten, brand &amp; track custom links with instant QR codes.</p>
+                </div>
+                <span className="text-xs text-muted-foreground group-hover:text-foreground font-mono ml-2 shrink-0">tlink.bond ↗</span>
+              </a>
+            </div>
           </div>
 
           {/* Primary Categories */}

@@ -94,6 +94,19 @@ export default function Header() {
                 </Link>
               )
             })}
+
+            {/* TLink Ecosystem Pill */}
+            <a
+              href="https://tlink.bond"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ml-2 px-2.5 py-1 rounded-lg text-xs font-mono font-medium text-foreground bg-surface-2 hover:bg-surface-3 border border-border/80 hover:border-lime/60 dark:hover:border-lime/60 flex items-center gap-1.5 transition-all group shadow-2xs"
+              title="TLink - Fast, Free URL Shortener & Link Management"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
+              <span>TLink Shortener</span>
+              <span className="text-[10px] text-muted-foreground group-hover:text-foreground transition-colors">↗</span>
+            </a>
           </nav>
 
           {/* Right Actions: Theme Toggle & Search on Mobile */}
@@ -167,6 +180,20 @@ export default function Header() {
                   </Link>
                 )
               })}
+
+              {/* TLink Mobile Drawer Entry */}
+              <a
+                href="https://tlink.bond"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-medium text-foreground bg-surface-2 border border-border/80 hover:border-lime/60 transition-colors mt-2"
+              >
+                <span className="flex items-center gap-2.5">
+                  <span className="w-2 h-2 rounded-full bg-lime animate-pulse" />
+                  <span>TLink URL Shortener</span>
+                </span>
+                <span className="text-xs text-muted-foreground font-mono">tlink.bond ↗</span>
+              </a>
             </div>
 
             <div className="pt-3 border-t border-border flex justify-between items-center text-xs text-muted-foreground px-1">
