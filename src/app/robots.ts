@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ['/api/'],
       },
       {
-        userAgent: ['Googlebot', 'Bingbot', 'Applebot', 'DuckDuckBot'],
+        userAgent: ['Googlebot', 'Mediapartners-Google', 'Google-Adwords-DisplayAds-Web', 'Bingbot', 'Applebot', 'DuckDuckBot'],
         allow: '/',
         disallow: ['/api/'],
       }
