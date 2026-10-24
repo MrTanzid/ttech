@@ -40,6 +40,17 @@ export default function Header() {
     setMobileMenuOpen(false)
   }, [pathname])
 
+  // Lock body scroll when mobile drawer is open to prevent background jitter
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      const prev = document.body.style.overflow
+      document.body.style.overflow = 'hidden'
+      return () => {
+        document.body.style.overflow = prev
+      }
+    }
+  }, [mobileMenuOpen])
+
   const navLinks = [
     { name: 'All Tools', href: '/tools', icon: Wrench },
     { name: 'Categories', href: '/categories', icon: Layers },
@@ -113,7 +124,7 @@ export default function Header() {
             <button
               onClick={() => setSearchOpen(true)}
               aria-label="Open search"
-              className="md:hidden w-10 h-10 rounded-xl flex items-center justify-center text-zinc-400 hover:text-[#a7f432] bg-surface-2/60 border border-border/60 hover:border-[#a7f432]/40 hover:bg-surface-2 transition-all active:scale-95"
+              className="md:hidden w-11 h-11 rounded-xl flex items-center justify-center text-zinc-400 hover:text-[#a7f432] bg-surface-2/60 border border-border/60 hover:border-[#a7f432]/40 hover:bg-surface-2 transition-all active:scale-95"
             >
               <Search className="w-4 h-4" />
             </button>
@@ -121,76 +132,91 @@ export default function Header() {
             <button
               onClick={() => setMobileMenuOpen(prev => !prev)}
               aria-label="Toggle mobile menu"
-              className="md:hidden w-10 h-10 rounded-xl flex items-center justify-center text-zinc-400 hover:text-[#a7f432] bg-surface-2/60 border border-border/60 hover:border-[#a7f432]/40 hover:bg-surface-2 transition-all active:scale-95"
+              className="md:hidden w-11 h-11 rounded-xl flex items-center justify-center text-zinc-400 hover:text-[#a7f432] bg-surface-2/60 border border-border/60 hover:border-[#a7f432]/40 hover:bg-surface-2 transition-all active:scale-95"
             >
               {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
           </div>
         </div>
 
-        {/* Smooth Mobile Navigation Drawer */}
+        {/* Smooth Butter Mobile Navigation Drawer */}
         <AnimatePresence>
           {mobileMenuOpen && (
-            <motion.div
-              key="mobile-nav-drawer"
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-              className="overflow-hidden md:hidden border-b border-border bg-[#0a0a0a]/98 backdrop-blur-xl px-4 py-4 space-y-2 shadow-2xl"
-            >
-              {/* Quick search button inside drawer */}
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false)
-                  setSearchOpen(true)
-                }}
-                className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-border bg-surface-2/80 hover:bg-surface-2 hover:border-[#a7f432]/40 text-muted-foreground text-xs font-medium mb-1 active:scale-[0.985] transition-all duration-200"
+            <>
+              {/* Tap-to-dismiss Backdrop */}
+              <motion.div
+                key="mobile-nav-backdrop"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.16 }}
+                onClick={() => setMobileMenuOpen(false)}
+                className="fixed inset-0 top-16 z-30 bg-black/75 md:hidden"
+              />
+
+              {/* Hardware-Accelerated 60/120fps Drawer */}
+              <motion.div
+                key="mobile-nav-drawer"
+                initial={{ opacity: 0, y: -6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                className="relative z-40 md:hidden border-b border-border bg-[#0a0a0a] px-4 py-4 space-y-2.5 shadow-2xl transform-gpu will-change-transform"
               >
-                <span className="flex items-center gap-2 text-foreground">
-                  <Search className="w-3.5 h-3.5 text-[#a7f432]" />
-                  <span>Search 426 tools...</span>
-                </span>
-                <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-surface-1 border border-border text-muted-foreground">
-                  Find
-                </span>
-              </button>
-
-              <div className="space-y-1">
-                {navLinks.map(link => {
-                  const Icon = link.icon
-                  const active = pathname === link.href || (link.href !== '/' && pathname.startsWith(link.href))
-                  return (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      className={`flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium transition-all duration-200 ${
-                        active
-                          ? 'text-[#a7f432] bg-[#a7f432]/10 font-semibold border-l-2 border-[#a7f432] pl-4'
-                          : 'text-zinc-400 hover:text-white hover:bg-surface-2'
-                      }`}
-                    >
-                      <Icon className={`w-4 h-4 shrink-0 transition-colors ${active ? 'text-[#a7f432]' : 'text-zinc-400'}`} />
-                      <span>{link.name}</span>
-                    </Link>
-                  )
-                })}
-
-                {/* TLink Mobile Drawer Entry */}
-                <a
-                  href="https://tlink.bond"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-medium text-foreground bg-surface-2 border border-border/80 hover:border-lime/60 transition-all duration-200 mt-2"
+                {/* Quick search button inside drawer */}
+                <button
+                  onClick={() => {
+                    setMobileMenuOpen(false)
+                    setSearchOpen(true)
+                  }}
+                  className="w-full flex items-center justify-between px-3.5 py-3 rounded-xl border border-border bg-surface-2/80 hover:bg-surface-2 hover:border-[#a7f432]/40 text-muted-foreground text-xs font-medium mb-1 active:scale-[0.985] transition-all duration-200"
                 >
-                  <span className="flex items-center gap-2.5">
-                    <span className="w-2 h-2 rounded-full bg-lime animate-pulse" />
-                    <span>TLink URL Shortener</span>
+                  <span className="flex items-center gap-2 text-foreground">
+                    <Search className="w-3.5 h-3.5 text-[#a7f432]" />
+                    <span>Search 426 tools...</span>
                   </span>
-                  <span className="text-xs text-muted-foreground font-mono">tlink.bond ↗</span>
-                </a>
-              </div>
-            </motion.div>
+                  <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-surface-1 border border-border text-muted-foreground">
+                    Find
+                  </span>
+                </button>
+
+                <div className="space-y-1">
+                  {navLinks.map(link => {
+                    const Icon = link.icon
+                    const active = pathname === link.href || (link.href !== '/' && pathname.startsWith(link.href))
+                    return (
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className={`flex items-center gap-3 px-3.5 py-3.5 rounded-xl text-sm font-medium transition-all duration-200 active:scale-[0.985] ${
+                          active
+                            ? 'text-[#a7f432] bg-[#a7f432]/10 font-semibold border-l-2 border-[#a7f432] pl-4 shadow-[0_0_15px_rgba(167,244,50,0.08)]'
+                            : 'text-zinc-400 hover:text-white hover:bg-surface-2'
+                        }`}
+                      >
+                        <Icon className={`w-4 h-4 shrink-0 transition-colors ${active ? 'text-[#a7f432]' : 'text-zinc-400'}`} />
+                        <span>{link.name}</span>
+                      </Link>
+                    )
+                  })}
+
+                  {/* TLink Mobile Drawer Entry */}
+                  <a
+                    href="https://tlink.bond"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-medium text-foreground bg-surface-2 border border-border/80 hover:border-lime/60 transition-all duration-200 mt-2 active:scale-[0.985]"
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <span className="w-2 h-2 rounded-full bg-lime animate-pulse" />
+                      <span>TLink URL Shortener</span>
+                    </span>
+                    <span className="text-xs text-muted-foreground font-mono">tlink.bond ↗</span>
+                  </a>
+                </div>
+              </motion.div>
+            </>
           )}
         </AnimatePresence>
       </header>

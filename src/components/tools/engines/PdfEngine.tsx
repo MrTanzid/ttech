@@ -217,7 +217,7 @@ export default function PdfEngine({ tool }: EngineProps) {
     }
   }
 
-  // Signature canvas handlers
+  // Signature canvas handlers with high-DPI & mobile touch coordinate scaling
   const startDrawing = (e: React.MouseEvent<HTMLCanvasElement> | React.TouchEvent<HTMLCanvasElement>) => {
     setIsDrawing(true)
     const canvas = canvasRef.current
@@ -226,9 +226,11 @@ export default function PdfEngine({ tool }: EngineProps) {
     const ctx = canvas.getContext('2d')
     if (!ctx) return
     ctx.beginPath()
-    const clientX = 'touches' in e ? e.touches[0].clientX : e.clientX
-    const clientY = 'touches' in e ? e.touches[0].clientY : e.clientY
-    ctx.moveTo(clientX - rect.left, clientY - rect.top)
+    const scaleX = rect.width ? canvas.width / rect.width : 1
+    const scaleY = rect.height ? canvas.height / rect.height : 1
+    const clientX = 'touches' in e && e.touches[0] ? e.touches[0].clientX : ('clientX' in e ? e.clientX : 0)
+    const clientY = 'touches' in e && e.touches[0] ? e.touches[0].clientY : ('clientY' in e ? e.clientY : 0)
+    ctx.moveTo((clientX - rect.left) * scaleX, (clientY - rect.top) * scaleY)
   }
 
   const draw = (e: React.MouseEvent<HTMLCanvasElement> | React.TouchEvent<HTMLCanvasElement>) => {
@@ -241,9 +243,11 @@ export default function PdfEngine({ tool }: EngineProps) {
     ctx.lineWidth = 2.5
     ctx.lineCap = 'round'
     ctx.strokeStyle = '#a7f432' // Electric lime signature
-    const clientX = 'touches' in e ? e.touches[0].clientX : e.clientX
-    const clientY = 'touches' in e ? e.touches[0].clientY : e.clientY
-    ctx.lineTo(clientX - rect.left, clientY - rect.top)
+    const scaleX = rect.width ? canvas.width / rect.width : 1
+    const scaleY = rect.height ? canvas.height / rect.height : 1
+    const clientX = 'touches' in e && e.touches[0] ? e.touches[0].clientX : ('clientX' in e ? e.clientX : 0)
+    const clientY = 'touches' in e && e.touches[0] ? e.touches[0].clientY : ('clientY' in e ? e.clientY : 0)
+    ctx.lineTo((clientX - rect.left) * scaleX, (clientY - rect.top) * scaleY)
     ctx.stroke()
   }
 

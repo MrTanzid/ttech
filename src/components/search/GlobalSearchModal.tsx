@@ -90,6 +90,17 @@ export default function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModal
     }
   }, [isOpen])
 
+  // Lock body scroll while search modal is open on mobile and desktop
+  useEffect(() => {
+    if (isOpen) {
+      const prevOverflow = document.body.style.overflow
+      document.body.style.overflow = 'hidden'
+      return () => {
+        document.body.style.overflow = prevOverflow
+      }
+    }
+  }, [isOpen])
+
   // Reset selected index on query/category change
   useEffect(() => {
     setSelectedIndex(0)
@@ -160,7 +171,7 @@ export default function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModal
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.98, y: -6 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 w-full max-w-2xl bg-[#0a0a0a] border border-[#222222] rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh] sm:max-h-[82vh] will-change-transform"
+            className="relative z-10 w-full max-w-2xl bg-[#0a0a0a] border border-[#222222] rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[calc(100dvh-1.25rem)] sm:max-h-[82vh] transform-gpu will-change-transform"
           >
             {/* Search Input Box */}
             <div className="flex items-center px-4 py-3.5 border-b border-[#222222] gap-3 bg-[#0d0d0d]">
@@ -171,14 +182,14 @@ export default function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModal
                 value={query}
                 onChange={e => setQuery(e.target.value)}
                 placeholder="Search 426 free tools by name, keyword, or action..."
-                className="flex-1 bg-transparent text-white placeholder:text-[#777777] text-sm outline-none min-w-0 font-sans"
+                className="flex-1 bg-transparent text-white placeholder:text-[#777777] text-base sm:text-sm outline-none min-w-0 font-sans"
               />
               {query && (
                 <button
                   type="button"
                   onClick={() => setQuery('')}
                   aria-label="Clear search input"
-                  className="p-1.5 text-[#888888] hover:text-white transition-colors duration-150 min-h-[32px] min-w-[32px] flex items-center justify-center rounded-lg hover:bg-[#1a1a1a]"
+                  className="p-1.5 text-[#888888] hover:text-white transition-colors duration-150 min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg hover:bg-[#1a1a1a] active:scale-95"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -187,19 +198,19 @@ export default function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModal
                 type="button"
                 onClick={onClose}
                 aria-label="Close search"
-                className="px-2.5 py-1 text-xs font-mono text-[#888888] hover:text-white border border-[#222222] rounded-lg bg-[#141414] hover:bg-[#1e1e1e] transition-colors duration-150 min-h-[32px] flex items-center justify-center shrink-0"
+                className="px-2.5 py-1 text-xs font-mono text-[#888888] hover:text-white border border-[#222222] rounded-lg bg-[#141414] hover:bg-[#1e1e1e] transition-colors duration-150 min-h-[36px] min-w-[36px] flex items-center justify-center shrink-0 active:scale-95"
               >
                 <span className="hidden sm:inline">ESC</span>
-                <X className="w-3.5 h-3.5 sm:hidden" />
+                <X className="w-4 h-4 sm:hidden" />
               </button>
             </div>
 
             {/* Category Pills Bar */}
-            <div className="px-4 py-2.5 border-b border-[#1f1f1f] flex items-center gap-1.5 overflow-x-auto text-xs bg-[#090909] [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+            <div className="px-4 py-2.5 border-b border-[#1f1f1f] flex items-center gap-1.5 overflow-x-auto text-xs bg-[#090909] overscroll-contain [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
               <button
                 type="button"
                 onClick={() => setSelectedCategory('all')}
-                className={`px-3 py-1.5 rounded-lg whitespace-nowrap transition-all duration-150 font-mono font-medium text-xs min-h-[30px] active:scale-[0.98] ${
+                className={`px-3 py-1.5 rounded-lg whitespace-nowrap transition-all duration-150 font-mono font-medium text-xs min-h-[32px] active:scale-[0.98] ${
                   selectedCategory === 'all'
                     ? 'bg-[#a7f432] text-black shadow-[0_0_15px_rgba(167,244,50,0.25)] font-semibold border border-[#a7f432]'
                     : 'bg-[#141414] text-[#888888] hover:text-white border border-[#222222] hover:bg-[#1c1c1c]'
@@ -212,7 +223,7 @@ export default function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModal
                   key={cat.id}
                   type="button"
                   onClick={() => setSelectedCategory(cat.id)}
-                  className={`px-3 py-1.5 rounded-lg whitespace-nowrap transition-all duration-150 font-mono font-medium text-xs min-h-[30px] active:scale-[0.98] ${
+                  className={`px-3 py-1.5 rounded-lg whitespace-nowrap transition-all duration-150 font-mono font-medium text-xs min-h-[32px] active:scale-[0.98] ${
                     selectedCategory === cat.id
                       ? 'bg-[#a7f432] text-black shadow-[0_0_15px_rgba(167,244,50,0.25)] font-semibold border border-[#a7f432]'
                       : 'bg-[#141414] text-[#888888] hover:text-white border border-[#222222] hover:bg-[#1c1c1c]'
@@ -226,7 +237,7 @@ export default function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModal
             {/* Search Results List */}
             <div
               ref={resultsContainerRef}
-              className="flex-1 overflow-y-auto p-2.5 divide-y divide-[#181818]"
+              className="flex-1 overflow-y-auto p-2.5 divide-y divide-[#181818] overscroll-contain [-webkit-overflow-scrolling:touch]"
               onMouseMove={() => {
                 if (navigatedViaKeyboard) setNavigatedViaKeyboard(false)
               }}
@@ -238,7 +249,7 @@ export default function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModal
                     <div
                       key={tool.slug}
                       onClick={() => handleSelectTool(tool.slug)}
-                      className={`p-3 rounded-xl cursor-pointer flex items-center justify-between gap-3 transition-colors duration-150 group ${
+                      className={`p-3 rounded-xl cursor-pointer flex items-center justify-between gap-3 transition-colors duration-150 group active:scale-[0.99] min-h-[48px] ${
                         isSelected
                           ? 'bg-[#161616] text-white border-l-2 border-[#a7f432] pl-3.5'
                           : 'hover:bg-[#141414] text-zinc-300'

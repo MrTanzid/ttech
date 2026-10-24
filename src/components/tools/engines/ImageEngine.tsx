@@ -175,13 +175,15 @@ export default function ImageEngine({ tool }: EngineProps) {
     }
   }, [imageSrc, targetWidth, targetHeight, quality, format, filter, blurRadius, pixelSize, watermark, bgColor])
 
-  // Color picker eyedropper click
+  // Color picker eyedropper click with high-DPI & responsive touch scale
   const handleCanvasClick = (e: React.MouseEvent<HTMLCanvasElement>) => {
     const canvas = canvasRef.current
     if (!canvas) return
     const rect = canvas.getBoundingClientRect()
-    const x = Math.floor(e.clientX - rect.left)
-    const y = Math.floor(e.clientY - rect.top)
+    const scaleX = rect.width ? canvas.width / rect.width : 1
+    const scaleY = rect.height ? canvas.height / rect.height : 1
+    const x = Math.floor((e.clientX - rect.left) * scaleX)
+    const y = Math.floor((e.clientY - rect.top) * scaleY)
     const ctx = canvas.getContext('2d')
     if (!ctx) return
     const pixel = ctx.getImageData(x, y, 1, 1).data
