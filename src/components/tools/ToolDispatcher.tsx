@@ -29,7 +29,6 @@ import { SecurityEngine } from './engines/SecurityEngine'
 
 import { HelpCircle, Sparkles, BookOpen, AlertCircle, ArrowRight, ShieldCheck, Calculator, CheckCircle2 } from 'lucide-react'
 import { getToolSEOData } from '@/lib/tools/seo-content'
-import AdSenseUnit from '@/components/ads/AdSenseUnit'
 
 export function ToolDispatcher({ tool }: { tool: ToolItem }) {
   useEffect(() => {
@@ -293,9 +292,6 @@ export function ToolDispatcher({ tool }: { tool: ToolItem }) {
           </div>
         </div>
       </div>
-
-      {/* Non-Intrusive, CLS-Protected AdSense Placement */}
-      <AdSenseUnit minHeight={120} className="pt-2 pb-4" />
 
       {/* Related Tools Grid */}
       {relatedTools.length > 0 && (

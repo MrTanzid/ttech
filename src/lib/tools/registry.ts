@@ -144,7 +144,18 @@ export function searchTools(query: string, categoryId?: string): ToolItem[] {
     const keywordMatch = tool.keywords.some(k => k.toLowerCase().includes(clean))
     const engineMatch = tool.engine.toLowerCase().includes(clean)
 
-    return nameMatch || descMatch || keywordMatch || engineMatch
+    if (nameMatch || descMatch || keywordMatch || engineMatch) return true
+
+    const words = clean.split(/\s+/).filter(Boolean)
+    if (words.length > 1) {
+      return words.every(w =>
+        tool.name.toLowerCase().includes(w) ||
+        tool.keywords.some(k => k.toLowerCase().includes(w)) ||
+        tool.description.toLowerCase().includes(w)
+      )
+    }
+
+    return false
   })
 }
 

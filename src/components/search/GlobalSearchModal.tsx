@@ -53,6 +53,18 @@ export default function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModal
         score = 30
       } else if (tool.description.toLowerCase().includes(clean)) {
         score = 10
+      } else {
+        const words = clean.split(/\s+/).filter(Boolean)
+        if (words.length > 1) {
+          const allMatch = words.every(w =>
+            name.includes(w) ||
+            tool.keywords.some(k => k.toLowerCase().includes(w)) ||
+            tool.description.toLowerCase().includes(w)
+          )
+          if (allMatch) {
+            score = 25
+          }
+        }
       }
 
       if (score > 0) {
