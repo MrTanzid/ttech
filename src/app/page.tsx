@@ -291,7 +291,7 @@ export default function HomePage() {
             href="/blog"
             className="text-xs font-medium text-muted-foreground hover:text-foreground flex items-center gap-1 transition-colors"
           >
-            <span>Read all 16 guides</span>
+            <span>Read all 21 guides</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
