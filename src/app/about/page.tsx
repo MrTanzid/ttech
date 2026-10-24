@@ -43,7 +43,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
             <div className="p-4 rounded-xl border border-border bg-card space-y-1.5">
               <div className="flex items-center gap-2 font-semibold text-foreground text-sm">
-                <CheckCircle2 className="w-4 h-4 text-foreground/80 shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-lime shrink-0" />
                 <span>100% Free Forever</span>
               </div>
               <p className="text-xs text-muted-foreground">
@@ -53,7 +53,7 @@ export default function AboutPage() {
 
             <div className="p-4 rounded-xl border border-border bg-card space-y-1.5">
               <div className="flex items-center gap-2 font-semibold text-foreground text-sm">
-                <CheckCircle2 className="w-4 h-4 text-foreground/80 shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-lime shrink-0" />
                 <span>Client-Side Privacy</span>
               </div>
               <p className="text-xs text-muted-foreground">
@@ -63,7 +63,7 @@ export default function AboutPage() {
 
             <div className="p-4 rounded-xl border border-border bg-card space-y-1.5">
               <div className="flex items-center gap-2 font-semibold text-foreground text-sm">
-                <CheckCircle2 className="w-4 h-4 text-foreground/80 shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-lime shrink-0" />
                 <span>Official US Standards</span>
               </div>
               <p className="text-xs text-muted-foreground">
@@ -73,7 +73,7 @@ export default function AboutPage() {
 
             <div className="p-4 rounded-xl border border-border bg-card space-y-1.5">
               <div className="flex items-center gap-2 font-semibold text-foreground text-sm">
-                <CheckCircle2 className="w-4 h-4 text-foreground/80 shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-lime shrink-0" />
                 <span>Zero Account Friction</span>
               </div>
               <p className="text-xs text-muted-foreground">

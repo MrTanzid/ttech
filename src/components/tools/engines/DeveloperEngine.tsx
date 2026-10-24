@@ -354,7 +354,7 @@ function RegexTesterSub({ onCopy, copied }: any) {
         <div className="flex flex-wrap gap-2">
           {matches.length > 0 ? (
             matches.map((m, i) => (
-              <span key={i} className="px-2 py-1 bg-emerald-100 dark:bg-emerald-950 text-emerald-600 rounded border border-emerald-300 font-bold">
+              <span key={i} className="px-2.5 py-1 bg-surface-2 text-lime rounded-lg border border-border font-mono font-semibold text-xs">
                 {m}
               </span>
             ))

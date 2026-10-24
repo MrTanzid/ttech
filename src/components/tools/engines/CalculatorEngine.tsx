@@ -1325,24 +1325,29 @@ function BudgetCalculator({ onCopy, copied }: { onCopy: (s: string) => void; cop
   const num = parseFloat(income) || 0
 
   return (
-    <div className="bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm font-mono">
-      <label className="block text-xs text-slate-500 mb-1">Monthly Take-Home Income ($)</label>
-      <input type="number" value={income} onChange={e => setIncome(e.target.value)} className="w-full max-w-sm p-2 border rounded mb-6" />
+    <div className="bg-surface-1 border border-border rounded-2xl p-6 shadow-sm font-mono">
+      <label className="block text-xs text-muted-foreground mb-1.5 font-sans">Monthly Take-Home Income ($)</label>
+      <input
+        type="number"
+        value={income}
+        onChange={e => setIncome(e.target.value)}
+        className="w-full max-w-sm px-3.5 py-2.5 rounded-xl border border-border bg-surface-2 text-foreground font-mono text-sm focus:outline-none focus:border-primary mb-6 transition-all"
+      />
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="p-4 rounded-xl bg-blue-50 dark:bg-dark-surface border border-blue-200">
-          <span className="text-xs font-bold text-blue-600">50% Needs</span>
-          <div className="text-2xl font-bold">{formatUSD(num * 0.5)}</div>
-          <p className="text-[10px] text-slate-400 mt-1">Rent, groceries, utilities, debt minimums</p>
+        <div className="p-4 rounded-xl bg-surface-2 border border-border">
+          <span className="text-xs font-bold text-lime">50% Needs</span>
+          <div className="text-2xl font-bold text-foreground mt-1">{formatUSD(num * 0.5)}</div>
+          <p className="text-[10px] text-muted-foreground mt-1">Rent, groceries, utilities, debt minimums</p>
         </div>
-        <div className="p-4 rounded-xl bg-purple-50 dark:bg-dark-surface border border-purple-200">
-          <span className="text-xs font-bold text-purple-600">30% Wants</span>
-          <div className="text-2xl font-bold">{formatUSD(num * 0.3)}</div>
-          <p className="text-[10px] text-slate-400 mt-1">Dining out, entertainment, shopping</p>
+        <div className="p-4 rounded-xl bg-surface-2 border border-border">
+          <span className="text-xs font-bold text-foreground">30% Wants</span>
+          <div className="text-2xl font-bold text-foreground mt-1">{formatUSD(num * 0.3)}</div>
+          <p className="text-[10px] text-muted-foreground mt-1">Dining out, entertainment, shopping</p>
         </div>
-        <div className="p-4 rounded-xl bg-emerald-50 dark:bg-dark-surface border border-emerald-200">
-          <span className="text-xs font-bold text-emerald-600">20% Savings</span>
-          <div className="text-2xl font-bold">{formatUSD(num * 0.2)}</div>
-          <p className="text-[10px] text-slate-400 mt-1">Emergency fund, 401k, extra debt payments</p>
+        <div className="p-4 rounded-xl bg-surface-2 border border-border">
+          <span className="text-xs font-bold text-lime">20% Savings</span>
+          <div className="text-2xl font-bold text-foreground mt-1">{formatUSD(num * 0.2)}</div>
+          <p className="text-[10px] text-muted-foreground mt-1">Emergency fund, 401k, extra debt payments</p>
         </div>
       </div>
     </div>

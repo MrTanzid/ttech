@@ -131,7 +131,7 @@ function SocialResizerTool({ subType, onCopy, copied }: { subType: string; onCop
           <a
             href={resizedUrl}
             download={`social-${targetWidth}x${targetHeight}.jpg`}
-            className="px-4 py-2 bg-emerald-600 text-white font-medium rounded-lg text-sm flex items-center gap-1.5 hover:bg-emerald-500"
+            className="px-4 py-2 bg-primary hover:bg-[#b8ff3e] text-black font-semibold rounded-lg text-sm flex items-center gap-1.5 hover:shadow-[0_0_20px_rgba(167,244,50,0.3)] active:scale-[0.98] transition-all duration-200"
           >
             <Download className="w-4 h-4" /> Download JPG
           </a>

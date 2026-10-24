@@ -254,7 +254,7 @@ function AesEncryptionTool({ mode, onCopy, copied }: { mode: string; onCopy: (t:
           />
           <button
             onClick={decrypt}
-            className="px-4 py-2 bg-emerald-600 text-white font-medium rounded-lg text-xs flex items-center gap-1.5 hover:bg-emerald-500"
+            className="px-4 py-2 bg-primary hover:bg-[#b8ff3e] text-black font-semibold rounded-lg text-xs flex items-center gap-1.5 hover:shadow-[0_0_20px_rgba(167,244,50,0.3)] active:scale-[0.98] transition-all duration-200"
           >
             <Key className="w-3.5 h-3.5" /> Decrypt with Password
           </button>

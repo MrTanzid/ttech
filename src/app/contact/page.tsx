@@ -66,7 +66,7 @@ export default function ContactPage() {
 
       {submitted ? (
         <div className="p-8 rounded-xl bg-card border border-border text-center space-y-3 shadow-xs">
-          <CheckCircle2 className="w-10 h-10 text-foreground mx-auto" />
+          <CheckCircle2 className="w-10 h-10 text-lime mx-auto" />
           <h2 className="text-xl font-bold text-foreground">Message Sent</h2>
           <p className="text-xs sm:text-sm text-muted-foreground max-w-sm mx-auto leading-relaxed">
             Thanks for reaching out. We review tool requests and bug reports daily.
@@ -130,7 +130,7 @@ export default function ContactPage() {
               rows={5}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              className="w-full bg-background border border-border rounded-lg p-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-foreground transition-all resize-none shadow-xs"
+              className="w-full bg-surface-1 border border-border rounded-lg p-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30 transition-all duration-200 resize-none shadow-xs"
               placeholder="How can we help or what feature would you like to see added?"
             />
           </div>

@@ -133,9 +133,9 @@ export default function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModal
             <div className="px-4 py-2.5 border-b border-[#1f1f1f] flex items-center gap-1.5 overflow-x-auto text-xs bg-[#090909] [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
               <button
                 onClick={() => setSelectedCategory('all')}
-                className={`px-3 py-1.5 rounded-lg whitespace-nowrap transition-all duration-200 font-mono font-medium text-xs min-h-[30px] ${
+                className={`px-3 py-1.5 rounded-lg whitespace-nowrap transition-all duration-200 font-mono font-medium text-xs min-h-[30px] active:scale-[0.98] ${
                   selectedCategory === 'all'
-                    ? 'bg-[#a7f432] text-black shadow-sm font-semibold'
+                    ? 'bg-[#a7f432] text-black shadow-[0_0_15px_rgba(167,244,50,0.25)] font-semibold border border-[#a7f432]'
                     : 'bg-[#141414] text-[#888888] hover:text-white border border-[#222222] hover:bg-[#1c1c1c]'
                 }`}
               >
@@ -145,9 +145,9 @@ export default function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModal
                 <button
                   key={cat.id}
                   onClick={() => setSelectedCategory(cat.id)}
-                  className={`px-3 py-1.5 rounded-lg whitespace-nowrap transition-all duration-200 font-mono font-medium text-xs min-h-[30px] ${
+                  className={`px-3 py-1.5 rounded-lg whitespace-nowrap transition-all duration-200 font-mono font-medium text-xs min-h-[30px] active:scale-[0.98] ${
                     selectedCategory === cat.id
-                      ? 'bg-[#a7f432] text-black shadow-sm font-semibold'
+                      ? 'bg-[#a7f432] text-black shadow-[0_0_15px_rgba(167,244,50,0.25)] font-semibold border border-[#a7f432]'
                       : 'bg-[#141414] text-[#888888] hover:text-white border border-[#222222] hover:bg-[#1c1c1c]'
                   }`}
                 >
@@ -175,14 +175,14 @@ export default function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModal
                       className={`p-3 rounded-xl cursor-pointer flex items-center justify-between gap-3 transition-all duration-150 ease-out ${
                         isSelected
                           ? 'bg-[#161616] text-white border-l-2 border-[#a7f432] pl-3.5 translate-x-0.5'
-                          : 'hover:bg-[#121212] text-slate-300'
+                          : 'hover:bg-[#121212] text-zinc-300'
                       }`}
                     >
                       <div className="flex items-start gap-3 flex-1 min-w-0">
                         <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 mt-0.5 transition-colors duration-200 ${
                           isSelected
                             ? 'bg-[#a7f432]/10 text-[#a7f432] border border-[#a7f432]/30'
-                            : 'bg-[#181818] border border-[#262626] text-slate-400'
+                            : 'bg-[#181818] border border-[#262626] text-zinc-400'
                         }`}>
                           <Wrench className="w-3.5 h-3.5" />
                         </div>
@@ -226,16 +226,16 @@ export default function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModal
             <div className="px-4 py-2.5 bg-[#0d0d0d] border-t border-[#1f1f1f] text-[11px] text-[#888888] flex items-center justify-between">
               <div className="hidden sm:flex items-center gap-4">
                 <span className="flex items-center gap-1">
-                  <kbd className="px-1.5 py-0.5 bg-[#181818] border border-[#262626] rounded font-mono text-[10px] text-slate-300">
+                  <kbd className="px-1.5 py-0.5 bg-[#181818] border border-[#262626] rounded font-mono text-[10px] text-zinc-300">
                     &uarr;
                   </kbd>
-                  <kbd className="px-1.5 py-0.5 bg-[#181818] border border-[#262626] rounded font-mono text-[10px] text-slate-300">
+                  <kbd className="px-1.5 py-0.5 bg-[#181818] border border-[#262626] rounded font-mono text-[10px] text-zinc-300">
                     &darr;
                   </kbd>{' '}
                   Navigate
                 </span>
                 <span className="flex items-center gap-1">
-                  <kbd className="px-1.5 py-0.5 bg-[#181818] border border-[#262626] rounded font-mono text-[10px] text-slate-300">
+                  <kbd className="px-1.5 py-0.5 bg-[#181818] border border-[#262626] rounded font-mono text-[10px] text-zinc-300">
                     Enter
                   </kbd>{' '}
                   Select

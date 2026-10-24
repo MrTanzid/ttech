@@ -50,19 +50,19 @@ export function CategoryCard({ category }: CategoryCardProps) {
   return (
     <Link
       href={`/category/${category.slug}`}
-      className="group relative flex flex-col justify-between p-6 rounded-2xl border border-border bg-card text-card-foreground hover:border-zinc-500/80 hover:shadow-subtle transition-all duration-200 active:scale-[0.99]"
+      className="group relative flex flex-col justify-between p-6 rounded-2xl border border-border/80 bg-[#0a0a0a] hover:bg-[#0f1f16]/30 hover:border-[#a7f432]/40 hover:-translate-y-1 hover:shadow-[0_8px_30px_rgba(167,244,50,0.06)] transition-all duration-300 ease-out active:scale-[0.985]"
     >
       <div>
         <div className="flex items-center justify-between mb-4">
-          <div className="w-10 h-10 rounded-xl bg-surface-2 border border-border/80 flex items-center justify-center text-foreground group-hover:bg-primary group-hover:text-primary-foreground group-hover:border-lime/40 transition-all duration-200">
+          <div className="w-10 h-10 rounded-xl bg-surface-2 border border-border/80 flex items-center justify-center text-foreground group-hover:bg-primary group-hover:text-primary-foreground group-hover:border-lime/40 group-hover:scale-105 transition-all duration-300 ease-out">
             <Icon className="w-5 h-5" />
           </div>
-          <span className="text-xs font-mono font-medium px-2 py-0.5 rounded-md bg-secondary text-muted-foreground border border-border/60 group-hover:border-lime/30 group-hover:text-foreground transition-colors">
+          <span className="text-xs font-mono font-medium px-2 py-0.5 rounded-md bg-secondary text-muted-foreground border border-border/60 group-hover:border-[#a7f432]/30 group-hover:text-foreground transition-colors duration-200">
             {toolCount} tools
           </span>
         </div>
 
-        <h3 className="text-base font-semibold text-foreground transition-colors">
+        <h3 className="text-base font-semibold text-foreground group-hover:text-white transition-colors duration-200">
           {category.name}
         </h3>
 
@@ -71,9 +71,9 @@ export function CategoryCard({ category }: CategoryCardProps) {
         </p>
       </div>
 
-      <div className="mt-6 pt-4 border-t border-border/50 flex items-center justify-between text-xs font-medium text-muted-foreground group-hover:text-lime transition-colors">
+      <div className="mt-6 pt-4 border-t border-border/50 flex items-center justify-between text-xs font-medium text-muted-foreground group-hover:text-[#a7f432] transition-colors duration-200">
         <span>Browse category</span>
-        <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+        <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-300 ease-out" />
       </div>
     </Link>
   )

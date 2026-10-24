@@ -150,7 +150,7 @@ export default function FileEngine({ tool }: EngineProps) {
           <div className="flex gap-3">
             <button
               onClick={handleCreateZip}
-              className="px-5 py-2.5 bg-brand-600 hover:bg-brand-500 text-white font-semibold text-xs rounded-xl flex items-center gap-2"
+              className="px-5 py-2.5 bg-primary hover:bg-[#b8ff3e] text-black font-semibold text-xs rounded-xl flex items-center gap-2 hover:shadow-[0_0_20px_rgba(167,244,50,0.3)] active:scale-[0.98] transition-all duration-200"
             >
               <Archive className="w-4 h-4" /> Create &amp; Compress ZIP
             </button>
@@ -158,7 +158,7 @@ export default function FileEngine({ tool }: EngineProps) {
               <a
                 href={downloadBlobUrl}
                 download={downloadFilename}
-                className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs rounded-xl flex items-center gap-2"
+                className="px-5 py-2.5 bg-primary hover:bg-[#b8ff3e] text-black font-semibold text-xs rounded-xl flex items-center gap-2 hover:shadow-[0_0_20px_rgba(167,244,50,0.3)] active:scale-[0.98] transition-all duration-200"
               >
                 <Download className="w-4 h-4" /> Download ZIP
               </a>
@@ -230,7 +230,7 @@ export default function FileEngine({ tool }: EngineProps) {
           <div className="flex justify-between items-center">
             <button
               onClick={subType === 'csv-to-json' ? handleCsvToJson : handleJsonToCsv}
-              className="px-5 py-2.5 bg-brand-600 hover:bg-brand-500 text-white font-semibold text-xs rounded-xl"
+              className="px-5 py-2.5 bg-primary hover:bg-[#b8ff3e] text-black font-semibold text-xs rounded-xl hover:shadow-[0_0_20px_rgba(167,244,50,0.3)] active:scale-[0.98] transition-all duration-200"
             >
               Convert Now
             </button>

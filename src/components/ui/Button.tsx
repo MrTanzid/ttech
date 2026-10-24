@@ -17,14 +17,14 @@ export function buttonVariants({
   size?: 'default' | 'sm' | 'lg' | 'icon'
   className?: string
 } = {}) {
-  const baseStyles = 'inline-flex items-center justify-center font-medium rounded-lg transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 disabled:opacity-50 disabled:pointer-events-none select-none active:scale-[0.98]'
+  const baseStyles = 'inline-flex items-center justify-center font-medium rounded-lg transition-all duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 disabled:opacity-50 disabled:pointer-events-none select-none active:scale-[0.98]'
 
   const variantStyles = {
-    default: 'bg-primary text-primary-foreground font-semibold hover:opacity-95 dark:hover:shadow-[0_0_20px_rgba(167,244,50,0.3)] shadow-xs',
-    secondary: 'bg-surface-2 text-foreground hover:bg-surface-3 border border-border/80',
-    outline: 'bg-transparent text-foreground border border-border/80 hover:bg-surface-2 hover:border-zinc-500 transition-colors',
-    ghost: 'bg-transparent text-muted-foreground hover:text-foreground hover:bg-surface-2',
-    destructive: 'bg-red-600 text-white hover:bg-red-700 shadow-xs',
+    default: 'bg-primary text-primary-foreground font-semibold hover:bg-[#b8ff3e] hover:shadow-[0_0_22px_rgba(167,244,50,0.35)] shadow-xs',
+    secondary: 'bg-surface-2 text-foreground hover:bg-surface-3 border border-border/80 hover:border-zinc-700',
+    outline: 'bg-transparent text-foreground border border-border hover:bg-surface-2 hover:border-[#a7f432]/50 hover:text-foreground transition-all duration-200',
+    ghost: 'bg-transparent text-muted-foreground hover:text-foreground hover:bg-surface-2 transition-colors duration-200',
+    destructive: 'bg-red-500/10 text-red-400 border border-red-500/30 hover:bg-red-500/20 shadow-xs',
     link: 'text-foreground underline-offset-4 hover:underline p-0 h-auto'
   }
 

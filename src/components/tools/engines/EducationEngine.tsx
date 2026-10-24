@@ -273,19 +273,19 @@ function PomodoroTimerTool() {
       <div className="flex gap-2">
         <button
           onClick={() => selectMode('work')}
-          className={`px-4 py-1.5 rounded-lg text-xs font-semibold ${mode === 'work' ? 'bg-primary text-primary-foreground' : 'bg-surface-3 text-muted-foreground'}`}
+          className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 ${mode === 'work' ? 'bg-primary text-primary-foreground shadow-[0_0_15px_rgba(167,244,50,0.2)]' : 'bg-surface-3 text-muted-foreground hover:text-foreground'}`}
         >
           Focus (25m)
         </button>
         <button
           onClick={() => selectMode('shortBreak')}
-          className={`px-4 py-1.5 rounded-lg text-xs font-semibold ${mode === 'shortBreak' ? 'bg-emerald-600 text-white' : 'bg-surface-3 text-muted-foreground'}`}
+          className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 ${mode === 'shortBreak' ? 'bg-primary text-primary-foreground shadow-[0_0_15px_rgba(167,244,50,0.2)]' : 'bg-surface-3 text-muted-foreground hover:text-foreground'}`}
         >
           Short Break (5m)
         </button>
         <button
           onClick={() => selectMode('longBreak')}
-          className={`px-4 py-1.5 rounded-lg text-xs font-semibold ${mode === 'longBreak' ? 'bg-blue-600 text-white' : 'bg-surface-3 text-muted-foreground'}`}
+          className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 ${mode === 'longBreak' ? 'bg-primary text-primary-foreground shadow-[0_0_15px_rgba(167,244,50,0.2)]' : 'bg-surface-3 text-muted-foreground hover:text-foreground'}`}
         >
           Long Break (15m)
         </button>
@@ -298,7 +298,7 @@ function PomodoroTimerTool() {
       <div className="flex items-center gap-4">
         <button
           onClick={() => setIsRunning(!isRunning)}
-          className="px-6 py-2.5 bg-primary text-primary-foreground font-semibold rounded-xl text-sm flex items-center gap-2 hover:opacity-90 shadow-md"
+          className="px-6 py-2.5 bg-primary text-primary-foreground font-semibold rounded-xl text-sm flex items-center gap-2 hover:bg-[#b8ff3e] hover:shadow-[0_0_20px_rgba(167,244,50,0.3)] active:scale-[0.98] transition-all duration-200 shadow-xs"
         >
           {isRunning ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5" />}
           {isRunning ? 'Pause' : 'Start Focus'}

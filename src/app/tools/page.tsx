@@ -74,7 +74,7 @@ export default function AllToolsPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by tool name, purpose, or keyword..."
-              className="w-full bg-card border border-border rounded-lg pl-10 pr-12 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-foreground transition-all shadow-xs"
+              className="w-full bg-card border border-border rounded-lg pl-10 pr-12 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30 transition-all shadow-xs"
             />
             {searchQuery && (
               <button
@@ -90,7 +90,7 @@ export default function AllToolsPage() {
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as any)}
-              className="w-full bg-card border border-border rounded-lg px-3.5 py-2 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-foreground transition-all appearance-none cursor-pointer shadow-xs"
+              className="w-full bg-card border border-border rounded-lg px-3.5 py-2 text-sm text-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30 transition-all appearance-none cursor-pointer shadow-xs"
             >
               <option value="popularity">Sort: Most Popular</option>
               <option value="name-asc">Sort: Name (A to Z)</option>
@@ -106,8 +106,8 @@ export default function AllToolsPage() {
             onClick={() => setSelectedCategory('all')}
             className={`px-3 py-1.5 rounded-md text-xs font-mono font-medium whitespace-nowrap min-h-[32px] transition-all active:scale-[0.98] ${
               selectedCategory === 'all'
-                ? 'bg-foreground text-background shadow-xs'
-                : 'bg-secondary text-muted-foreground hover:text-foreground border border-border/60'
+                ? 'bg-primary text-primary-foreground font-semibold shadow-[0_0_15px_rgba(167,244,50,0.25)] border border-primary'
+                : 'bg-secondary text-muted-foreground hover:text-foreground border border-border/60 hover:border-zinc-700'
             }`}
           >
             All ({ALL_TOOLS.length})
@@ -118,8 +118,8 @@ export default function AllToolsPage() {
               onClick={() => setSelectedCategory(cat.id)}
               className={`px-3 py-1.5 rounded-md text-xs font-mono font-medium whitespace-nowrap min-h-[32px] transition-all active:scale-[0.98] ${
                 selectedCategory === cat.id
-                  ? 'bg-foreground text-background shadow-xs'
-                  : 'bg-secondary text-muted-foreground hover:text-foreground border border-border/60'
+                  ? 'bg-primary text-primary-foreground font-semibold shadow-[0_0_15px_rgba(167,244,50,0.25)] border border-primary'
+                  : 'bg-secondary text-muted-foreground hover:text-foreground border border-border/60 hover:border-zinc-700'
               }`}
             >
               {cat.name}
