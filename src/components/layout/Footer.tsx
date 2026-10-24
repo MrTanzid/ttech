@@ -22,11 +22,11 @@ export default function Footer() {
             </p>
             <div className="flex flex-col gap-2 pt-2 text-xs text-muted-foreground">
               <div className="flex items-center gap-2">
-                <Shield className="w-4 h-4 text-foreground/80" />
+                <Shield className="w-4 h-4 text-lime" />
                 <span>100% Client-Side Privacy for supported tools</span>
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle className="w-4 h-4 text-foreground/80" />
+                <CheckCircle className="w-4 h-4 text-lime" />
                 <span>US Standard Units &amp; Currency Formats</span>
               </div>
             </div>

@@ -74,7 +74,7 @@ export default function Header() {
           </button>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-1">
+          <nav className="hidden md:flex items-center gap-1.5">
             {navLinks.map(link => {
               const active = pathname === link.href || (link.href !== '/' && pathname.startsWith(link.href))
               const Icon = link.icon
@@ -82,14 +82,14 @@ export default function Header() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5 ${
+                  className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 flex items-center gap-1.5 ${
                     active
-                      ? 'text-foreground bg-surface-2 font-semibold'
-                      : 'text-muted-foreground hover:text-foreground hover:bg-surface-2'
+                      ? 'text-[#a7f432] bg-[#a7f432]/10 border border-[#a7f432]/30 font-semibold shadow-[0_0_14px_rgba(167,244,50,0.12)]'
+                      : 'text-zinc-400 hover:text-white hover:bg-surface-2 border border-transparent'
                   }`}
                 >
-                  <Icon className="w-4 h-4" />
-                  {link.name}
+                  <Icon className={`w-4 h-4 transition-colors ${active ? 'text-[#a7f432]' : 'text-zinc-400'}`} />
+                  <span>{link.name}</span>
                 </Link>
               )
             })}
@@ -99,7 +99,7 @@ export default function Header() {
               href="https://tlink.bond"
               target="_blank"
               rel="noopener noreferrer"
-              className="ml-2 px-2.5 py-1 rounded-lg text-xs font-mono font-medium text-foreground bg-surface-2 hover:bg-surface-3 border border-border/80 hover:border-lime/60 dark:hover:border-lime/60 flex items-center gap-1.5 transition-all group shadow-2xs"
+              className="ml-2 px-2.5 py-1 rounded-lg text-xs font-mono font-medium text-foreground bg-surface-2 hover:bg-surface-3 border border-border/80 hover:border-lime/60 flex items-center gap-1.5 transition-all group shadow-2xs"
               title="TLink - Fast, Free URL Shortener & Link Management"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
@@ -113,7 +113,7 @@ export default function Header() {
             <button
               onClick={() => setSearchOpen(true)}
               aria-label="Open search"
-              className="md:hidden w-10 h-10 rounded-xl flex items-center justify-center text-muted-foreground hover:text-foreground bg-surface-2/60 border border-border/60 hover:bg-surface-2 transition-colors active:scale-95"
+              className="md:hidden w-10 h-10 rounded-xl flex items-center justify-center text-zinc-400 hover:text-[#a7f432] bg-surface-2/60 border border-border/60 hover:border-[#a7f432]/40 hover:bg-surface-2 transition-all active:scale-95"
             >
               <Search className="w-4 h-4" />
             </button>
@@ -121,7 +121,7 @@ export default function Header() {
             <button
               onClick={() => setMobileMenuOpen(prev => !prev)}
               aria-label="Toggle mobile menu"
-              className="md:hidden w-10 h-10 rounded-xl flex items-center justify-center text-muted-foreground hover:text-foreground bg-surface-2/60 border border-border/60 hover:bg-surface-2 transition-colors active:scale-95"
+              className="md:hidden w-10 h-10 rounded-xl flex items-center justify-center text-zinc-400 hover:text-[#a7f432] bg-surface-2/60 border border-border/60 hover:border-[#a7f432]/40 hover:bg-surface-2 transition-all active:scale-95"
             >
               {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
@@ -137,7 +137,7 @@ export default function Header() {
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-              className="overflow-hidden md:hidden border-b border-border bg-card/95 backdrop-blur-xl px-4 py-4 space-y-2 shadow-2xl"
+              className="overflow-hidden md:hidden border-b border-border bg-[#0a0a0a]/98 backdrop-blur-xl px-4 py-4 space-y-2 shadow-2xl"
             >
               {/* Quick search button inside drawer */}
               <button
@@ -145,13 +145,13 @@ export default function Header() {
                   setMobileMenuOpen(false)
                   setSearchOpen(true)
                 }}
-                className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-border bg-secondary/80 hover:bg-secondary text-muted-foreground text-xs font-medium mb-1 active:scale-[0.985] transition-all duration-200"
+                className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-border bg-surface-2/80 hover:bg-surface-2 hover:border-[#a7f432]/40 text-muted-foreground text-xs font-medium mb-1 active:scale-[0.985] transition-all duration-200"
               >
                 <span className="flex items-center gap-2 text-foreground">
                   <Search className="w-3.5 h-3.5 text-[#a7f432]" />
                   <span>Search 426 tools...</span>
                 </span>
-                <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-card border border-border text-muted-foreground">
+                <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-surface-1 border border-border text-muted-foreground">
                   Find
                 </span>
               </button>
@@ -159,18 +159,18 @@ export default function Header() {
               <div className="space-y-1">
                 {navLinks.map(link => {
                   const Icon = link.icon
-                  const active = pathname === link.href
+                  const active = pathname === link.href || (link.href !== '/' && pathname.startsWith(link.href))
                   return (
                     <Link
                       key={link.href}
                       href={link.href}
                       className={`flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium transition-all duration-200 ${
                         active
-                          ? 'text-foreground bg-secondary font-semibold border-l-2 border-[#a7f432] pl-4'
-                          : 'text-muted-foreground hover:text-foreground hover:bg-secondary/60'
+                          ? 'text-[#a7f432] bg-[#a7f432]/10 font-semibold border-l-2 border-[#a7f432] pl-4'
+                          : 'text-zinc-400 hover:text-white hover:bg-surface-2'
                       }`}
                     >
-                      <Icon className="w-4 h-4 text-foreground/80 shrink-0" />
+                      <Icon className={`w-4 h-4 shrink-0 transition-colors ${active ? 'text-[#a7f432]' : 'text-zinc-400'}`} />
                       <span>{link.name}</span>
                     </Link>
                   )

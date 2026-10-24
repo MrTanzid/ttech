@@ -80,8 +80,9 @@ export default function CategoryPage({ params }: CategoryPageProps) {
 
         <div className="relative z-10 space-y-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-mono font-medium px-2 py-0.5 rounded-md bg-secondary text-foreground border border-border">
-              {tools.length} Tools Available
+            <span className="text-xs font-mono font-medium px-2.5 py-1 rounded-md bg-secondary text-foreground border border-border flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
+              <span>{tools.length} Tools Available</span>
             </span>
             <span className="text-xs font-mono font-medium px-2 py-0.5 rounded-md bg-secondary text-muted-foreground border border-border/60">
               100% Free &amp; Client-Side
@@ -115,9 +116,9 @@ export default function CategoryPage({ params }: CategoryPageProps) {
       </section>
 
       {/* Category FAQs */}
-      <section className="bg-card border border-border rounded-xl p-6 sm:p-8 space-y-6">
+      <section className="bg-[#0a0a0a] border border-border/80 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xs">
         <div className="flex items-center gap-2">
-          <HelpCircle className="w-4 h-4 text-foreground/80" />
+          <HelpCircle className="w-4 h-4 text-lime" />
           <h2 className="text-base font-bold text-foreground">
             About {category.name} on TTech
           </h2>
@@ -144,7 +145,7 @@ export default function CategoryPage({ params }: CategoryPageProps) {
         <span className="text-xs text-muted-foreground">Looking for something else?</span>
         <Link
           href="/categories"
-          className="text-xs font-medium text-foreground hover:underline flex items-center gap-1 transition-colors"
+          className="text-xs font-medium text-muted-foreground hover:text-[#a7f432] flex items-center gap-1 transition-colors"
         >
           <span>Browse all 15 categories</span>
           <ArrowRight className="w-3.5 h-3.5" />

@@ -69,7 +69,7 @@ export default function PrivacyPolicyPage() {
       </div>
 
       <div className="p-5 rounded-xl bg-card border border-border shadow-xs flex items-start gap-3.5 text-sm text-foreground">
-        <ShieldCheck className="w-5 h-5 text-foreground shrink-0 mt-0.5" />
+        <ShieldCheck className="w-5 h-5 text-lime shrink-0 mt-0.5" />
         <div>
           <strong className="block font-semibold mb-0.5 text-foreground">Our Core Privacy Guarantee:</strong>
           <span className="text-muted-foreground text-xs sm:text-sm">

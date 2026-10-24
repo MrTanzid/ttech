@@ -186,9 +186,9 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
           {/* Article Body */}
           <div className="lg:col-span-3 space-y-8">
             {/* Quick Summary / Key Takeaways Box */}
-            <div className="p-6 bg-card border border-border rounded-xl space-y-3">
+            <div className="p-6 bg-[#0a0a0a] border border-border/80 rounded-2xl space-y-3 shadow-xs">
               <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
-                <Lightbulb className="w-4 h-4 text-foreground/80" />
+                <Lightbulb className="w-4 h-4 text-lime" />
                 <span>Key Questions Answered in this Guide</span>
               </div>
               <ul className="space-y-2 text-xs sm:text-sm text-muted-foreground list-disc pl-5">
@@ -222,12 +222,12 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
                         : section.callout.type === 'warning'
                         ? 'bg-amber-500/10 border-amber-500/30 text-foreground'
                         : section.callout.type === 'tip'
-                        ? 'bg-emerald-500/10 border-emerald-500/30 text-foreground'
+                        ? 'bg-[#0f1f16]/60 border-[#a7f432]/30 text-foreground'
                         : 'bg-card border-border text-foreground'
                     }`}>
                       <div className="font-semibold mb-1 flex items-center gap-2 text-foreground font-sans">
                         {section.callout.type === 'warning' && <AlertTriangle className="w-4 h-4 text-amber-500" />}
-                        {section.callout.type === 'tip' && <CheckCircle2 className="w-4 h-4 text-emerald-500" />}
+                        {section.callout.type === 'tip' && <CheckCircle2 className="w-4 h-4 text-lime" />}
                         {section.callout.type === 'formula' && <Calculator className="w-4 h-4 text-foreground/80" />}
                         <span>{section.callout.title}</span>
                       </div>
@@ -298,7 +298,7 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
               <section className="pt-8 border-t border-border space-y-6">
                 <div className="space-y-1">
                   <h2 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-2">
-                    <HelpCircle className="w-4 h-4 text-foreground/80" />
+                    <HelpCircle className="w-4 h-4 text-lime" />
                     Frequently Asked Questions
                   </h2>
                   <p className="text-xs sm:text-sm text-muted-foreground">
@@ -308,7 +308,7 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
 
                 <div className="space-y-3">
                   {post.faqs.map((faq, idx) => (
-                    <div key={idx} className="p-5 bg-card border border-border rounded-xl space-y-2">
+                    <div key={idx} className="p-5 bg-[#0a0a0a] border border-border/80 rounded-2xl space-y-2">
                       <h3 className="font-semibold text-sm sm:text-base text-foreground">
                         {faq.question}
                       </h3>
@@ -325,15 +325,16 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
             <div className="pt-6 border-t border-border flex flex-wrap items-center justify-between gap-4">
               <Link
                 href="/blog"
-                className="text-xs font-medium text-foreground inline-flex items-center gap-1.5 hover:underline transition-colors"
+                className="text-xs font-medium text-muted-foreground hover:text-[#a7f432] inline-flex items-center gap-1.5 transition-colors"
               >
                 <ArrowLeft className="w-3.5 h-3.5" /> Back to all guides
               </Link>
               <Link
                 href="/tools"
-                className="text-xs font-medium text-foreground inline-flex items-center gap-1.5 hover:underline transition-colors"
+                className="text-xs font-medium text-muted-foreground hover:text-[#a7f432] inline-flex items-center gap-1.5 transition-colors"
               >
-                Browse all 426 online tools <ArrowRight className="w-3.5 h-3.5" />
+                <span>Browse all 426 online tools</span>
+                <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
           </div>
@@ -341,16 +342,17 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
           {/* Right Sidebar: Table of Contents & Related Interactive Tools */}
           <aside className="space-y-6">
             {/* Table of Contents */}
-            <div className="p-5 bg-card border border-border rounded-xl space-y-3 sticky top-24">
-              <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground font-mono">
-                Table of Contents
+            <div className="p-5 bg-[#0a0a0a] border border-border/80 rounded-2xl space-y-3 sticky top-24 shadow-sm">
+              <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground font-mono flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-lime" />
+                <span>Table of Contents</span>
               </div>
               <nav className="space-y-1 text-xs">
                 {post.tableOfContents.map((item) => (
                   <a
                     key={item.id}
                     href={`#${item.id}`}
-                    className="block text-muted-foreground hover:text-foreground transition-colors py-1 truncate"
+                    className="block text-muted-foreground hover:text-[#a7f432] transition-colors py-1 truncate"
                   >
                     {item.title}
                   </a>
@@ -361,7 +363,7 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
               {relatedTools.length > 0 && (
                 <div className="pt-4 border-t border-border/60 space-y-3">
                   <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5 font-mono">
-                    <Wrench className="w-3.5 h-3.5 text-foreground/80" />
+                    <Wrench className="w-3.5 h-3.5 text-lime" />
                     <span>Try Related Tools</span>
                   </div>
                   <div className="space-y-2">
@@ -369,10 +371,11 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
                       <Link
                         key={t.id}
                         href={`/tools/${t.slug}`}
-                        className="block p-3 rounded-lg bg-secondary hover:bg-secondary/80 border border-border text-xs group transition-colors"
+                        className="block p-3 rounded-xl bg-surface-2 hover:bg-[#0f1f16]/30 border border-border/80 hover:border-[#a7f432]/40 text-xs group transition-all duration-200"
                       >
-                        <div className="font-medium text-foreground group-hover:underline transition-colors truncate">
-                          {t.name}
+                        <div className="font-medium text-foreground group-hover:text-white transition-colors truncate flex items-center justify-between">
+                          <span>{t.name}</span>
+                          <span className="text-muted-foreground group-hover:text-[#a7f432] transition-colors">↗</span>
                         </div>
                         <p className="text-[11px] text-muted-foreground truncate mt-0.5">
                           {t.description}

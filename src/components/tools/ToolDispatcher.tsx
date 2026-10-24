@@ -133,9 +133,9 @@ export function ToolDispatcher({ tool }: { tool: ToolItem }) {
         {/* Left Column: How to Use, Guidelines, Features */}
         <div className="lg:col-span-2 space-y-6">
           {/* How to use */}
-          <section className="bg-card border border-border rounded-xl p-6 space-y-4">
+          <section className="bg-[#0a0a0a] border border-border/80 rounded-2xl p-6 space-y-4 shadow-xs">
             <div className="flex items-center gap-2 text-foreground font-semibold text-base">
-              <BookOpen className="w-4 h-4 text-foreground/80" />
+              <BookOpen className="w-4 h-4 text-lime" />
               <h2>How to Use the {tool.name}</h2>
             </div>
             <ol className="space-y-2.5 text-xs sm:text-sm text-muted-foreground list-decimal pl-5 leading-relaxed">
@@ -152,9 +152,9 @@ export function ToolDispatcher({ tool }: { tool: ToolItem }) {
           </section>
 
           {/* About / Context */}
-          <section className="bg-card border border-border rounded-xl p-6 space-y-3">
+          <section className="bg-[#0a0a0a] border border-border/80 rounded-2xl p-6 space-y-3 shadow-xs">
             <div className="flex items-center gap-2 text-foreground font-semibold text-base">
-              <Sparkles className="w-4 h-4 text-foreground/80" />
+              <Sparkles className="w-4 h-4 text-lime" />
               <h2>About this Tool</h2>
             </div>
             <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
@@ -163,9 +163,9 @@ export function ToolDispatcher({ tool }: { tool: ToolItem }) {
           </section>
 
           {/* Formula & Calculation Logic */}
-          <section className="bg-card border border-border rounded-xl p-6 space-y-3">
+          <section className="bg-[#0a0a0a] border border-border/80 rounded-2xl p-6 space-y-3 shadow-xs">
             <div className="flex items-center gap-2 text-foreground font-semibold text-base">
-              <Calculator className="w-4 h-4 text-foreground/80" />
+              <Calculator className="w-4 h-4 text-lime" />
               <h2>{seoData.formulaTitle}</h2>
             </div>
             <div className="p-3 bg-secondary/80 border border-border rounded-lg font-mono text-xs text-foreground overflow-x-auto shadow-xs">
@@ -177,9 +177,9 @@ export function ToolDispatcher({ tool }: { tool: ToolItem }) {
           </section>
 
           {/* Worked Example */}
-          <section className="bg-card border border-border rounded-xl p-6 space-y-4">
+          <section className="bg-[#0a0a0a] border border-border/80 rounded-2xl p-6 space-y-4 shadow-xs">
             <div className="flex items-center gap-2 text-foreground font-semibold text-base">
-              <CheckCircle2 className="w-4 h-4 text-foreground/80" />
+              <CheckCircle2 className="w-4 h-4 text-lime" />
               <h2>Worked Example: {seoData.example.title}</h2>
             </div>
             <div className="space-y-2.5 text-xs">
@@ -200,9 +200,9 @@ export function ToolDispatcher({ tool }: { tool: ToolItem }) {
           </section>
 
           {/* FAQ Section (People Also Ask) */}
-          <section className="bg-card border border-border rounded-xl p-6 space-y-4">
+          <section className="bg-[#0a0a0a] border border-border/80 rounded-2xl p-6 space-y-4 shadow-xs">
             <div className="flex items-center gap-2 text-foreground font-semibold text-base">
-              <HelpCircle className="w-4 h-4 text-foreground/80" />
+              <HelpCircle className="w-4 h-4 text-lime" />
               <h2>Frequently Asked Questions</h2>
             </div>
             <div className="space-y-4">
@@ -218,9 +218,9 @@ export function ToolDispatcher({ tool }: { tool: ToolItem }) {
 
         {/* Right Sidebar: Limitations & Category Links */}
         <div className="space-y-6">
-          <div className="bg-card border border-border rounded-xl p-6 space-y-3">
+          <div className="bg-[#0a0a0a] border border-border/80 rounded-2xl p-6 space-y-3 shadow-xs">
             <div className="flex items-center gap-2 text-foreground font-semibold text-sm">
-              <AlertCircle className="w-4 h-4 text-foreground/80" />
+              <AlertCircle className="w-4 h-4 text-lime" />
               <h3>Calculation Standards</h3>
             </div>
             <p className="text-xs text-muted-foreground leading-relaxed">
@@ -229,9 +229,9 @@ export function ToolDispatcher({ tool }: { tool: ToolItem }) {
           </div>
 
           {matchingPosts.length > 0 && (
-            <div className="bg-card border border-border rounded-xl p-6 space-y-3">
+            <div className="bg-[#0a0a0a] border border-border/80 rounded-2xl p-6 space-y-3 shadow-xs">
               <div className="flex items-center gap-2 text-foreground font-semibold text-sm">
-                <BookOpen className="w-4 h-4 text-foreground/80" />
+                <BookOpen className="w-4 h-4 text-lime" />
                 <h3>Related Practical Guide</h3>
               </div>
               <div className="space-y-2.5">
@@ -239,15 +239,16 @@ export function ToolDispatcher({ tool }: { tool: ToolItem }) {
                   <Link
                     key={post.id}
                     href={`/blog/${post.slug}`}
-                    className="block p-3 rounded-lg bg-secondary hover:bg-secondary/80 border border-border text-xs group transition-colors"
+                    className="block p-3.5 rounded-xl bg-surface-2 hover:bg-[#0f1f16]/30 border border-border/80 hover:border-[#a7f432]/40 text-xs group transition-all duration-200"
                   >
-                    <div className="font-medium text-foreground group-hover:underline transition-colors leading-snug">
-                      {post.title}
+                    <div className="font-medium text-foreground group-hover:text-white transition-colors leading-snug flex items-center justify-between">
+                      <span>{post.title}</span>
+                      <span className="text-muted-foreground group-hover:text-[#a7f432] transition-colors shrink-0 ml-1">↗</span>
                     </div>
                     <p className="text-[11px] text-muted-foreground line-clamp-2 mt-1">
                       {post.excerpt}
                     </p>
-                    <span className="text-[11px] font-medium text-foreground mt-2 inline-flex items-center gap-1">
+                    <span className="text-[11px] font-medium text-muted-foreground group-hover:text-[#a7f432] mt-2 inline-flex items-center gap-1 transition-colors">
                       Read tutorial &rarr;
                     </span>
                   </Link>
@@ -257,14 +258,14 @@ export function ToolDispatcher({ tool }: { tool: ToolItem }) {
           )}
 
           {category && (
-            <div className="bg-card border border-border rounded-xl p-6 space-y-3">
+            <div className="bg-[#0a0a0a] border border-border/80 rounded-2xl p-6 space-y-3 shadow-xs">
               <h3 className="font-semibold text-sm text-foreground">Explore More in {category.name}</h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
                 Find more online utilities for {category.name.toLowerCase()}.
               </p>
               <Link
                 href={`/category/${category.slug}`}
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-foreground hover:underline pt-1"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-[#a7f432] pt-1 transition-colors"
               >
                 Browse all {category.name} tools <ArrowRight className="w-3.5 h-3.5" />
               </Link>

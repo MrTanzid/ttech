@@ -68,7 +68,7 @@ export default function DmcaPage() {
 
         <div className="space-y-3">
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-secondary text-foreground text-xs font-mono font-medium border border-border">
-            <Shield className="w-3.5 h-3.5" />
+            <Shield className="w-3.5 h-3.5 text-lime" />
             <span>Intellectual Property Protection</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-bold text-foreground tracking-tight">
@@ -78,7 +78,7 @@ export default function DmcaPage() {
         </div>
 
         <div className="p-5 rounded-xl bg-card border border-border shadow-xs flex items-start gap-3.5 text-sm text-foreground">
-          <FileCheck className="w-5 h-5 text-foreground shrink-0 mt-0.5" />
+          <FileCheck className="w-5 h-5 text-lime shrink-0 mt-0.5" />
           <div className="space-y-1">
             <strong className="block font-semibold text-foreground">17 U.S.C. § 512 Compliance</strong>
             <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
