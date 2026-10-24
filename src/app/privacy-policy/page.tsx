@@ -100,15 +100,45 @@ export default function PrivacyPolicyPage() {
           </p>
         </section>
 
+        <section className="space-y-3">
+          <h2 className="text-lg font-bold text-foreground">3. Google AdSense &amp; Third-Party Advertising Disclosures</h2>
+          <p>
+            To keep our 426+ online tools completely free, we may partner with third-party advertising networks, including Google AdSense. In compliance with Google Publisher Policies, we disclose the following:
+          </p>
+          <ul className="list-disc pl-5 space-y-2">
+            <li>
+              <strong>Third-Party Vendor Cookies:</strong> Third-party vendors, including Google, use cookies to serve ads based on a user&apos;s prior visits to this website or other websites on the Internet.
+            </li>
+            <li>
+              <strong>Google Advertising Cookies:</strong> Google&apos;s use of advertising cookies (such as DoubleClick / DART cookies) enables it and its partners to serve ads to our users based on their visit to our sites and/or other sites on the Internet.
+            </li>
+            <li>
+              <strong>Opt-Out of Personalized Advertising:</strong> Users may opt out of personalized advertising at any time by visiting Google&apos;s <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-medium">Ads Settings</a>. You may also opt out of third-party advertising cookies by visiting <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-medium">www.aboutads.info</a> or the Network Advertising Initiative (NAI) consumer opt-out page.
+            </li>
+          </ul>
+        </section>
+
         <section className="space-y-2">
-          <h2 className="text-lg font-bold text-foreground">3. External Queries (DNS &amp; HTTP Checks)</h2>
+          <h2 className="text-lg font-bold text-foreground">4. CCPA &amp; GDPR Privacy Rights</h2>
+          <p>
+            In compliance with the California Consumer Privacy Act (CCPA/CPRA) and European General Data Protection Regulation (GDPR):
+          </p>
+          <ul className="list-disc pl-5 space-y-1">
+            <li><strong>Right to Know &amp; Access:</strong> You may request confirmation of what data is processed. As our tools execute client-side, your files and inputs are never stored on our servers.</li>
+            <li><strong>Do Not Sell My Personal Information:</strong> We do not sell, rent, or monetize your personal files, calculations, or identity.</li>
+            <li><strong>Right to Erasure:</strong> You can purge all interface history and cached preferences at any time by clearing your browser cache.</li>
+          </ul>
+        </section>
+
+        <section className="space-y-2">
+          <h2 className="text-lg font-bold text-foreground">5. External Diagnostic Queries (DNS &amp; HTTP Checks)</h2>
           <p>
             Certain diagnostic network tools (such as DNS Lookup and HTTP Header Inspector) require querying external servers to resolve hostnames. These requests are routed through secure, rate-limited APIs with strict Server-Side Request Forgery (SSRF) filters. No personal identification information is logged.
           </p>
         </section>
 
         <section className="space-y-2">
-          <h2 className="text-lg font-bold text-foreground">4. Contact Inquiries</h2>
+          <h2 className="text-lg font-bold text-foreground">6. Contact Inquiries</h2>
           <p>
             If you submit our contact form or have questions regarding this privacy policy or our data practices, reach us directly at <a href="mailto:support@ttech.bond" className="text-primary hover:underline font-medium">support@ttech.bond</a>. We never share or sell contact information.
           </p>

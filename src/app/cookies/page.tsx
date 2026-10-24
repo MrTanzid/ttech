@@ -123,20 +123,36 @@ export default function CookiePolicyPage() {
                     <td className="p-3">Stores the slugs of the last 6 tools you used for the homepage shortcut dock.</td>
                     <td className="p-3">Persistent until cleared</td>
                   </tr>
+                  <tr>
+                    <td className="p-3 font-mono text-primary">__gads / __gpi</td>
+                    <td className="p-3">HTTP Cookie</td>
+                    <td className="p-3">Google AdSense: Ad measurement, frequency capping, and fraud protection.</td>
+                    <td className="p-3">13 months (Google policy)</td>
+                  </tr>
                 </tbody>
               </table>
             </div>
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-bold text-foreground">3. Third-Party Analytics and Content Delivery</h2>
+            <h2 className="text-xl font-bold text-foreground">3. Google AdSense &amp; Advertising Cookies</h2>
             <p>
-              TTech may deploy privacy-preserving aggregated telemetry or standard content delivery network (CDN) edge routing to protect the platform against Distributed Denial of Service (DDoS) traffic and measure overall site availability. These infrastructure logs do not profile individual user identities or correlate calculations.
+              We may display advertisements provided by Google AdSense to sustain free platform operations. Google and affiliated third-party ad networks use cookies to serve ads tailored to non-identifying technical criteria or prior browsing patterns.
+            </p>
+            <p>
+              You can opt out of personalized ad targeting at any time via <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-medium">Google Ads Settings</a> or through the cross-industry portal <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-medium">AboutAds.info</a>.
             </p>
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-bold text-foreground">4. How You Can Manage or Clear Cookies</h2>
+            <h2 className="text-xl font-bold text-foreground">4. Infrastructure &amp; Security Cookies</h2>
+            <p>
+              TTech may deploy standard content delivery network (CDN) edge routing to protect the platform against Distributed Denial of Service (DDoS) traffic and measure overall site availability. These infrastructure logs do not profile individual user identities or correlate calculations.
+            </p>
+          </section>
+
+          <section className="space-y-3">
+            <h2 className="text-xl font-bold text-foreground">5. How You Can Manage or Clear Cookies</h2>
             <p>
               You maintain total control over your browser storage. You can delete stored cookies and localStorage items at any time through your browser preferences:
             </p>
@@ -149,7 +165,7 @@ export default function CookiePolicyPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-bold text-foreground">5. Policy Updates and Inquiries</h2>
+            <h2 className="text-xl font-bold text-foreground">6. Policy Updates and Inquiries</h2>
             <p>
               We may revise this Cookie Policy periodically to reflect technological or regulatory changes. Inquiries regarding this policy can be directed to our technical compliance team at <a href="mailto:support@ttech.bond" className="text-primary hover:underline font-medium">support@ttech.bond</a>.
             </p>

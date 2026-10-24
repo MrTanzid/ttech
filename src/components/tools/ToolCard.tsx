@@ -11,7 +11,7 @@ export function ToolCard({ tool }: ToolCardProps) {
   return (
     <Link
       href={`/tools/${tool.slug}`}
-      className="group relative flex flex-col justify-between p-5 rounded-xl border border-border bg-card text-card-foreground hover:border-zinc-500/80 hover:shadow-subtle transition-all duration-200 active:scale-[0.99]"
+      className="group relative flex flex-col justify-between p-5 rounded-2xl border border-border/70 bg-[#0a0a0a] hover:bg-[#0f1f16]/30 hover:border-[#a7f432]/40 hover:-translate-y-1 hover:shadow-[0_8px_30px_rgba(167,244,50,0.06)] transition-all duration-300 ease-out active:scale-[0.985]"
     >
       <div>
         <div className="flex items-center justify-between gap-2 mb-3">
@@ -26,8 +26,8 @@ export function ToolCard({ tool }: ToolCardProps) {
         </div>
 
         <h3 className="font-semibold text-sm sm:text-base text-foreground transition-colors flex items-center justify-between">
-          <span className="group-hover:text-foreground transition-colors">{tool.name}</span>
-          <ArrowUpRight className="w-3.5 h-3.5 text-muted-foreground group-hover:text-lime group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0 ml-1" />
+          <span className="group-hover:text-white transition-colors duration-200">{tool.name}</span>
+          <ArrowUpRight className="w-3.5 h-3.5 text-muted-foreground group-hover:text-[#a7f432] group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300 ease-out shrink-0 ml-1" />
         </h3>
 
         <p className="text-xs leading-relaxed text-muted-foreground mt-2 line-clamp-2">
@@ -37,7 +37,7 @@ export function ToolCard({ tool }: ToolCardProps) {
 
       <div className="mt-4 pt-3 border-t border-border/50 flex items-center justify-between text-[11px] text-muted-foreground">
         <span className="capitalize font-mono">{tool.engine} engine</span>
-        <span className="font-medium text-muted-foreground group-hover:text-lime transition-colors">
+        <span className="font-medium text-muted-foreground group-hover:text-[#a7f432] group-hover:translate-x-0.5 transition-all duration-200">
           Use Tool &rarr;
         </span>
       </div>
