@@ -95,7 +95,7 @@ export default function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModal
             type="text"
             value={query}
             onChange={e => setQuery(e.target.value)}
-            placeholder="Search 410 free tools by name, keyword, or action..."
+            placeholder="Search 426 free tools by name, keyword, or action..."
             className="flex-1 bg-transparent text-foreground placeholder:text-muted-foreground text-sm outline-none min-w-0"
           />
           {query && (

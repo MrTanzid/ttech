@@ -28,7 +28,7 @@ console.log('========================================================\n')
 
 // 1. build sitemap.xml
 const sitemapExists = fs.existsSync(path.join(process.cwd(), 'src/app/sitemap.ts'))
-check(1, 'build sitemap.xml', sitemapExists, 'Dynamic sitemap.ts route configured for all static, category, blog, and 410 tool routes.')
+check(1, 'build sitemap.xml', sitemapExists, 'Dynamic sitemap.ts route configured for all static, category, blog, and 426 tool routes.')
 
 // 2. add robots.txt
 const robotsExists = fs.existsSync(path.join(process.cwd(), 'src/app/robots.ts'))

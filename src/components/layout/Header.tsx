@@ -63,7 +63,7 @@ export default function Header() {
           >
             <div className="flex items-center gap-2">
               <Search className="w-4 h-4 text-muted-foreground" />
-              <span>Search 410 online tools...</span>
+              <span>Search 426 online tools...</span>
             </div>
             <kbd className="hidden lg:inline-flex items-center gap-1 px-1.5 py-0.5 text-[11px] font-mono text-muted-foreground bg-surface-1 rounded border border-border">
               <Command className="w-3 h-3" /> K
@@ -138,7 +138,7 @@ export default function Header() {
             >
               <span className="flex items-center gap-2 text-foreground">
                 <Search className="w-3.5 h-3.5 text-muted-foreground" />
-                <span>Search 410 tools...</span>
+                <span>Search 426 tools...</span>
               </span>
               <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-card border border-border text-muted-foreground">
                 Find

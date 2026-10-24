@@ -38,10 +38,10 @@ For the complete list of all 400+ utilities with technical specifications, see [
 fs.writeFileSync(path.join(publicDir, 'llms.txt'), curatedContent, 'utf-8')
 console.log('✓ Generated public/llms.txt')
 
-// 2. Generate full llms-full.txt with all 410 tools
+// 2. Generate full llms-full.txt with all 426 tools
 let fullContent = `# TTech - Complete Free Online Tools Directory (llms-full.txt)
 
-> Complete index of all 410 canonical utilities available on TTech (https://ttech.bond).
+> Complete index of all 426 canonical utilities available on TTech (https://ttech.bond).
 
 `
 

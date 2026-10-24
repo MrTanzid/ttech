@@ -79,7 +79,7 @@ export default async function Image() {
               fontFamily: 'monospace',
             }}
           >
-            410 Free Online Tools
+            426 Free Online Tools
           </span>
         </div>
 

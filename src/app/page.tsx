@@ -33,7 +33,7 @@ export default function HomePage() {
             {/* Eyebrow badge */}
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-surface-2 text-foreground border border-border shadow-2xs">
               <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
-              <span>410 Free Online Tools</span>
+              <span>426 Free Online Tools</span>
             </div>
           </FadeIn>
 
@@ -61,7 +61,7 @@ export default function HomePage() {
               >
                 <div className="flex items-center gap-3 text-muted-foreground group-hover:text-foreground transition-colors min-w-0">
                   <Search className="w-4 h-4 text-muted-foreground group-hover:text-foreground shrink-0 transition-colors" />
-                  <span className="text-sm truncate">Search 410 calculators, converters, PDF tools...</span>
+                  <span className="text-sm truncate">Search 426 calculators, converters, PDF tools...</span>
                 </div>
                 <div className="hidden sm:flex items-center gap-1.5 bg-surface-2 border border-border px-2.5 py-1 rounded-md text-xs font-mono text-muted-foreground shrink-0">
                   <span>Ctrl + K</span>
@@ -75,7 +75,7 @@ export default function HomePage() {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-3 max-w-sm sm:max-w-none mx-auto">
               <Button asChild size="lg" className="rounded-full px-7 font-semibold glow-lime w-full sm:w-auto">
                 <Link href="/tools">
-                  <span>Open 410 Free Tools</span>
+                  <span>Open 426 Free Tools</span>
                   <ArrowRight className="w-4 h-4 ml-2" />
                 </Link>
               </Button>
@@ -127,7 +127,7 @@ export default function HomePage() {
             href="/tools"
             className="text-xs font-medium text-muted-foreground hover:text-foreground flex items-center gap-1 transition-colors"
           >
-            <span>Browse all 410 tools</span>
+            <span>Browse all 426 tools</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
@@ -377,7 +377,7 @@ export default function HomePage() {
           <div className="p-5 rounded-xl border border-border bg-card space-y-2">
             <h3 className="font-semibold text-sm sm:text-base text-foreground">Does this work on phones and tablets?</h3>
             <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-              Yes. All 410 tools adapt to iOS, Android, macOS, and Windows screens.
+              Yes. All 426 tools adapt to iOS, Android, macOS, and Windows screens.
             </p>
           </div>
         </div>
@@ -393,12 +393,12 @@ export default function HomePage() {
               Open any tool and start working.
             </h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              410 free tools ready in your browser. No signup, no fees, no delays.
+              426 free tools ready in your browser. No signup, no fees, no delays.
             </p>
             <div className="pt-2">
               <Button asChild size="lg" className="rounded-full px-8 font-semibold glow-lime shadow-sm">
                 <Link href="/tools">
-                  <span>Open 410 Free Tools</span>
+                  <span>Open 426 Free Tools</span>
                   <ArrowRight className="w-4 h-4 ml-2" />
                 </Link>
               </Button>

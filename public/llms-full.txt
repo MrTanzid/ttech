@@ -1,6 +1,6 @@
 # TTech - Complete Free Online Tools Directory (llms-full.txt)
 
-> Complete index of all 410 canonical utilities available on TTech (https://ttech.bond).
+> Complete index of all 426 canonical utilities available on TTech (https://ttech.bond).
 
 
 ## Category: Calculator Tools (42 tools)
@@ -288,7 +288,7 @@ Category URL: https://ttech.bond/category/date-time
 
 ### [Business Days Calculator](https://ttech.bond/tools/business-days-calculator)
 - URL: https://ttech.bond/tools/business-days-calculator
-- Description: Calculate working business days (Monday–Friday) between dates, excluding weekends and US federal holidays.
+- Description: Calculate working business days (Monday to Friday) between dates, excluding weekends and US federal holidays.
 - Engine: datetime
 - Keywords: business days, working days, weekdays count, project deadline, sla calculator
 
@@ -389,7 +389,7 @@ Category URL: https://ttech.bond/category/date-time
 - Keywords: billable hours calculator, lawyer billing tenths, client billing hours, timesheet invoice
 
 
-## Category: Text and Writing Tools (41 tools)
+## Category: Text and Writing Tools (42 tools)
 Category URL: https://ttech.bond/category/text-writing
 
 ### [Word Counter](https://ttech.bond/tools/word-counter)
@@ -548,6 +548,12 @@ Category URL: https://ttech.bond/category/text-writing
 - Engine: pdf
 - Keywords: pdf to text, extract text from pdf, pdf to txt, read pdf text
 
+### [OCR PDF Converter](https://ttech.bond/tools/ocr-pdf)
+- URL: https://ttech.bond/tools/ocr-pdf
+- Description: Convert scanned documents and non-selectable PDFs into searchable, selectable PDF text.
+- Engine: pdf
+- Keywords: ocr pdf, searchable pdf, recognize text in pdf, scanned pdf to text
+
 ### [Markdown to HTML Converter](https://ttech.bond/tools/markdown-to-html-converter)
 - URL: https://ttech.bond/tools/markdown-to-html-converter
 - Description: Convert GitHub-Flavored Markdown (GFM) with tables, headers, and code blocks into clean HTML.
@@ -639,7 +645,7 @@ Category URL: https://ttech.bond/category/text-writing
 - Keywords: data redaction tool, redact text, redact ssn, sanitize pii, redact credit card numbers
 
 
-## Category: PDF and Document Tools (25 tools)
+## Category: PDF and Document Tools (41 tools)
 Category URL: https://ttech.bond/category/pdf-documents
 
 ### [PDF to JPG Converter](https://ttech.bond/tools/pdf-to-jpg-converter)
@@ -774,11 +780,107 @@ Category URL: https://ttech.bond/category/pdf-documents
 - Engine: pdf
 - Keywords: pdf page counter, count pdf pages, document page count
 
+### [Remove PDF Pages](https://ttech.bond/tools/remove-pdf-pages)
+- URL: https://ttech.bond/tools/remove-pdf-pages
+- Description: Delete unwanted pages from your PDF file and save a clean document online.
+- Engine: pdf
+- Keywords: remove pages from pdf, delete pdf pages, delete page from pdf, remove pdf pages free
+
+### [Scan to PDF](https://ttech.bond/tools/scan-to-pdf)
+- URL: https://ttech.bond/tools/scan-to-pdf
+- Description: Scan paper documents using your camera or phone and convert them into high-quality PDFs.
+- Engine: pdf
+- Keywords: scan to pdf, camera to pdf, scan document to pdf, online document scanner
+
+### [Repair PDF](https://ttech.bond/tools/repair-pdf)
+- URL: https://ttech.bond/tools/repair-pdf
+- Description: Repair corrupted, damaged, or unreadable PDF files and recover pages online.
+- Engine: pdf
+- Keywords: repair pdf, fix corrupt pdf, recover damaged pdf, restore pdf file
+
+### [OCR PDF Converter](https://ttech.bond/tools/ocr-pdf)
+- URL: https://ttech.bond/tools/ocr-pdf
+- Description: Convert scanned documents and non-selectable PDFs into searchable, selectable PDF text.
+- Engine: pdf
+- Keywords: ocr pdf, searchable pdf, recognize text in pdf, scanned pdf to text
+
 ### [HTML to PDF Converter](https://ttech.bond/tools/html-to-pdf-converter)
 - URL: https://ttech.bond/tools/html-to-pdf-converter
-- Description: Render and convert HTML markup or web text into a clean, downloadable PDF document.
-- Engine: file
-- Keywords: html to pdf, webpage to pdf, convert html, html document to pdf
+- Description: Convert HTML code, styled web pages, and web markup directly into printable PDF documents.
+- Engine: pdf
+- Keywords: html to pdf, convert webpage to pdf, webpage to pdf converter, render html to pdf, webpage to pdf, convert html, html document to pdf
+
+### [PDF to PowerPoint Converter](https://ttech.bond/tools/pdf-to-powerpoint-converter)
+- URL: https://ttech.bond/tools/pdf-to-powerpoint-converter
+- Description: Convert PDF presentation slides into editable Microsoft PowerPoint (.pptx) slide decks.
+- Engine: pdf
+- Keywords: pdf to powerpoint, pdf to ppt, pdf to pptx, convert pdf slides to ppt
+
+### [PDF to Excel Converter](https://ttech.bond/tools/pdf-to-excel-converter)
+- URL: https://ttech.bond/tools/pdf-to-excel-converter
+- Description: Extract tables and structured financial data from PDF files into editable Excel spreadsheets (.xlsx, .csv).
+- Engine: pdf
+- Keywords: pdf to excel, extract tables from pdf, pdf to xlsx, convert pdf table to spreadsheet
+
+### [PDF to PDF/A Converter](https://ttech.bond/tools/pdf-to-pdfa-converter)
+- URL: https://ttech.bond/tools/pdf-to-pdfa-converter
+- Description: Convert PDF files to ISO-standardized PDF/A format for legal compliance and long-term archiving.
+- Engine: pdf
+- Keywords: pdf to pdfa, pdf/a converter, archive pdf, iso 19005-1 pdf
+
+### [Crop PDF](https://ttech.bond/tools/crop-pdf)
+- URL: https://ttech.bond/tools/crop-pdf
+- Description: Trim margins, remove white space borders, or adjust the visible page area of PDF documents.
+- Engine: pdf
+- Keywords: crop pdf, trim pdf margins, cut pdf pages, resize pdf page size
+
+### [Edit PDF](https://ttech.bond/tools/edit-pdf)
+- URL: https://ttech.bond/tools/edit-pdf
+- Description: Add text annotations, shapes, freehand drawings, and highlights directly onto PDF pages.
+- Engine: pdf
+- Keywords: edit pdf, online pdf editor, add text to pdf, draw on pdf free
+
+### [PDF Forms Filler](https://ttech.bond/tools/pdf-forms-filler)
+- URL: https://ttech.bond/tools/pdf-forms-filler
+- Description: Fill out interactive PDF forms, check boxes, type text into form fields, and export filled documents.
+- Engine: pdf
+- Keywords: fill pdf forms, pdf form filler, complete pdf form online, interactive pdf form
+
+### [Sign PDF](https://ttech.bond/tools/sign-pdf)
+- URL: https://ttech.bond/tools/sign-pdf
+- Description: Create and stamp electronic signatures on contracts, agreements, and PDF documents.
+- Engine: pdf
+- Keywords: sign pdf, e-sign pdf, electronic signature pdf, sign contract online free
+
+### [Redact PDF](https://ttech.bond/tools/redact-pdf)
+- URL: https://ttech.bond/tools/redact-pdf
+- Description: Permanently black out and sanitize sensitive personal information, SSNs, and private text in PDFs.
+- Engine: pdf
+- Keywords: redact pdf, black out text pdf, sanitize pdf, hide sensitive info pdf
+
+### [Compare PDF](https://ttech.bond/tools/compare-pdf)
+- URL: https://ttech.bond/tools/compare-pdf
+- Description: Compare two PDF files side-by-side to highlight differences, changed text, and modified pages.
+- Engine: pdf
+- Keywords: compare pdf, pdf diff tool, find differences in pdf, compare two pdf documents
+
+### [AI PDF Summarizer](https://ttech.bond/tools/ai-pdf-summarizer)
+- URL: https://ttech.bond/tools/ai-pdf-summarizer
+- Description: Summarize lengthy PDF reports, academic papers, and contracts into key bullet points and executive takeaways.
+- Engine: pdf
+- Keywords: ai pdf summarizer, summarize pdf, pdf summary tool, read pdf fast
+
+### [Translate PDF](https://ttech.bond/tools/translate-pdf)
+- URL: https://ttech.bond/tools/translate-pdf
+- Description: Translate PDF document contents into Spanish, French, German, Chinese, and 30+ other languages.
+- Engine: pdf
+- Keywords: translate pdf, pdf translator, translate document online, multilingual pdf
+
+### [PDF to Markdown Converter](https://ttech.bond/tools/pdf-to-markdown-converter)
+- URL: https://ttech.bond/tools/pdf-to-markdown-converter
+- Description: Convert PDF documentation, technical papers, and articles into clean GitHub Flavored Markdown (.md).
+- Engine: pdf
+- Keywords: pdf to markdown, pdf to md, convert pdf to markdown, pdf to llm context
 
 ### [TXT to PDF Converter](https://ttech.bond/tools/txt-to-pdf-converter)
 - URL: https://ttech.bond/tools/txt-to-pdf-converter
@@ -793,7 +895,7 @@ Category URL: https://ttech.bond/category/pdf-documents
 - Keywords: epub to pdf, ebook to pdf, convert epub, read epub as pdf
 
 
-## Category: Image Tools (50 tools)
+## Category: Image Tools (51 tools)
 Category URL: https://ttech.bond/category/image-tools
 
 ### [PDF to JPG Converter](https://ttech.bond/tools/pdf-to-jpg-converter)
@@ -825,6 +927,12 @@ Category URL: https://ttech.bond/category/image-tools
 - Description: Extract all embedded graphics, photos, and figures from a PDF document.
 - Engine: pdf
 - Keywords: extract images from pdf, pdf image extractor, save pictures from pdf
+
+### [Scan to PDF](https://ttech.bond/tools/scan-to-pdf)
+- URL: https://ttech.bond/tools/scan-to-pdf
+- Description: Scan paper documents using your camera or phone and convert them into high-quality PDFs.
+- Engine: pdf
+- Keywords: scan to pdf, camera to pdf, scan document to pdf, online document scanner
 
 ### [Image Compressor](https://ttech.bond/tools/image-compressor)
 - URL: https://ttech.bond/tools/image-compressor
@@ -1097,7 +1205,7 @@ Category URL: https://ttech.bond/category/image-tools
 - Keywords: exif data remover, remove exif, delete exif tags, strip exif from jpg
 
 
-## Category: File Conversion and Compression (41 tools)
+## Category: File Conversion and Compression (42 tools)
 Category URL: https://ttech.bond/category/file-conversion
 
 ### [PDF to JPG Converter](https://ttech.bond/tools/pdf-to-jpg-converter)
@@ -1135,6 +1243,18 @@ Category URL: https://ttech.bond/category/file-conversion
 - Description: Reduce the file size of PDF documents while preserving document readability and images.
 - Engine: pdf
 - Keywords: pdf compressor, compress pdf, reduce pdf size, shrink pdf
+
+### [Repair PDF](https://ttech.bond/tools/repair-pdf)
+- URL: https://ttech.bond/tools/repair-pdf
+- Description: Repair corrupted, damaged, or unreadable PDF files and recover pages online.
+- Engine: pdf
+- Keywords: repair pdf, fix corrupt pdf, recover damaged pdf, restore pdf file
+
+### [HTML to PDF Converter](https://ttech.bond/tools/html-to-pdf-converter)
+- URL: https://ttech.bond/tools/html-to-pdf-converter
+- Description: Convert HTML code, styled web pages, and web markup directly into printable PDF documents.
+- Engine: pdf
+- Keywords: html to pdf, convert webpage to pdf, webpage to pdf converter, render html to pdf, webpage to pdf, convert html, html document to pdf
 
 ### [Image Compressor](https://ttech.bond/tools/image-compressor)
 - URL: https://ttech.bond/tools/image-compressor
@@ -1231,12 +1351,6 @@ Category URL: https://ttech.bond/category/file-conversion
 - Description: Convert rich HTML webpage markup and blog posts into clean, portable Markdown syntax.
 - Engine: file
 - Keywords: html to markdown, convert html to md, html to gfm
-
-### [HTML to PDF Converter](https://ttech.bond/tools/html-to-pdf-converter)
-- URL: https://ttech.bond/tools/html-to-pdf-converter
-- Description: Render and convert HTML markup or web text into a clean, downloadable PDF document.
-- Engine: file
-- Keywords: html to pdf, webpage to pdf, convert html, html document to pdf
 
 ### [TXT to PDF Converter](https://ttech.bond/tools/txt-to-pdf-converter)
 - URL: https://ttech.bond/tools/txt-to-pdf-converter
@@ -1347,7 +1461,7 @@ Category URL: https://ttech.bond/category/file-conversion
 - Keywords: file hash checker, verify checksum, sha256 verify, md5 check file
 
 
-## Category: Developer Tools (98 tools)
+## Category: Developer Tools (100 tools)
 Category URL: https://ttech.bond/category/developer-tools
 
 ### [Unix Timestamp Converter](https://ttech.bond/tools/unix-timestamp-converter)
@@ -1397,6 +1511,18 @@ Category URL: https://ttech.bond/category/developer-tools
 - Description: Inspect Unicode codepoints (U+XXXX), UTF-8 bytes, and HTML entity codes for any character.
 - Engine: text
 - Keywords: unicode inspector, unicode codepoint, utf-8 inspector, char code
+
+### [HTML to PDF Converter](https://ttech.bond/tools/html-to-pdf-converter)
+- URL: https://ttech.bond/tools/html-to-pdf-converter
+- Description: Convert HTML code, styled web pages, and web markup directly into printable PDF documents.
+- Engine: pdf
+- Keywords: html to pdf, convert webpage to pdf, webpage to pdf converter, render html to pdf, webpage to pdf, convert html, html document to pdf
+
+### [PDF to Markdown Converter](https://ttech.bond/tools/pdf-to-markdown-converter)
+- URL: https://ttech.bond/tools/pdf-to-markdown-converter
+- Description: Convert PDF documentation, technical papers, and articles into clean GitHub Flavored Markdown (.md).
+- Engine: pdf
+- Keywords: pdf to markdown, pdf to md, convert pdf to markdown, pdf to llm context
 
 ### [Image to Base64 Converter](https://ttech.bond/tools/image-to-base64-converter)
 - URL: https://ttech.bond/tools/image-to-base64-converter
@@ -2456,13 +2582,13 @@ Category URL: https://ttech.bond/category/seo-website
 
 ### [Meta Title Checker](https://ttech.bond/tools/meta-title-checker)
 - URL: https://ttech.bond/tools/meta-title-checker
-- Description: Check meta title tag pixel length (max ~580px) and character count (50–60 chars) to prevent Google truncation.
+- Description: Check meta title tag pixel length (max ~580px) and character count (50-60 chars) to prevent Google truncation.
 - Engine: seo
 - Keywords: meta title checker, title tag length, google title pixel width, seo title optimizer
 
 ### [Meta Description Checker](https://ttech.bond/tools/meta-description-checker)
 - URL: https://ttech.bond/tools/meta-description-checker
-- Description: Analyze meta description length (150–160 chars / ~960px) to maximize organic search click-through rates (CTR).
+- Description: Analyze meta description length (150-160 chars / ~960px) to maximize organic search click-through rates (CTR).
 - Engine: seo
 - Keywords: meta description checker, meta description length, serp description, seo description tool
 
@@ -2683,7 +2809,7 @@ Category URL: https://ttech.bond/category/seo-website
 - Keywords: http header checker, security headers test, csp checker, hsts test, x-frame-options check
 
 
-## Category: Business and Work Tools (64 tools)
+## Category: Business and Work Tools (71 tools)
 Category URL: https://ttech.bond/category/business-work
 
 ### [Percentage Calculator](https://ttech.bond/tools/percentage-calculator)
@@ -2790,7 +2916,7 @@ Category URL: https://ttech.bond/category/business-work
 
 ### [Business Days Calculator](https://ttech.bond/tools/business-days-calculator)
 - URL: https://ttech.bond/tools/business-days-calculator
-- Description: Calculate working business days (Monday–Friday) between dates, excluding weekends and US federal holidays.
+- Description: Calculate working business days (Monday to Friday) between dates, excluding weekends and US federal holidays.
 - Engine: datetime
 - Keywords: business days, working days, weekdays count, project deadline, sla calculator
 
@@ -2853,6 +2979,48 @@ Category URL: https://ttech.bond/category/business-work
 - Description: Check total page counts, page dimensions, and orientations for one or multiple PDF documents.
 - Engine: pdf
 - Keywords: pdf page counter, count pdf pages, document page count
+
+### [PDF to PowerPoint Converter](https://ttech.bond/tools/pdf-to-powerpoint-converter)
+- URL: https://ttech.bond/tools/pdf-to-powerpoint-converter
+- Description: Convert PDF presentation slides into editable Microsoft PowerPoint (.pptx) slide decks.
+- Engine: pdf
+- Keywords: pdf to powerpoint, pdf to ppt, pdf to pptx, convert pdf slides to ppt
+
+### [PDF to Excel Converter](https://ttech.bond/tools/pdf-to-excel-converter)
+- URL: https://ttech.bond/tools/pdf-to-excel-converter
+- Description: Extract tables and structured financial data from PDF files into editable Excel spreadsheets (.xlsx, .csv).
+- Engine: pdf
+- Keywords: pdf to excel, extract tables from pdf, pdf to xlsx, convert pdf table to spreadsheet
+
+### [PDF to PDF/A Converter](https://ttech.bond/tools/pdf-to-pdfa-converter)
+- URL: https://ttech.bond/tools/pdf-to-pdfa-converter
+- Description: Convert PDF files to ISO-standardized PDF/A format for legal compliance and long-term archiving.
+- Engine: pdf
+- Keywords: pdf to pdfa, pdf/a converter, archive pdf, iso 19005-1 pdf
+
+### [Edit PDF](https://ttech.bond/tools/edit-pdf)
+- URL: https://ttech.bond/tools/edit-pdf
+- Description: Add text annotations, shapes, freehand drawings, and highlights directly onto PDF pages.
+- Engine: pdf
+- Keywords: edit pdf, online pdf editor, add text to pdf, draw on pdf free
+
+### [PDF Forms Filler](https://ttech.bond/tools/pdf-forms-filler)
+- URL: https://ttech.bond/tools/pdf-forms-filler
+- Description: Fill out interactive PDF forms, check boxes, type text into form fields, and export filled documents.
+- Engine: pdf
+- Keywords: fill pdf forms, pdf form filler, complete pdf form online, interactive pdf form
+
+### [Sign PDF](https://ttech.bond/tools/sign-pdf)
+- URL: https://ttech.bond/tools/sign-pdf
+- Description: Create and stamp electronic signatures on contracts, agreements, and PDF documents.
+- Engine: pdf
+- Keywords: sign pdf, e-sign pdf, electronic signature pdf, sign contract online free
+
+### [Compare PDF](https://ttech.bond/tools/compare-pdf)
+- URL: https://ttech.bond/tools/compare-pdf
+- Description: Compare two PDF files side-by-side to highlight differences, changed text, and modified pages.
+- Engine: pdf
+- Keywords: compare pdf, pdf diff tool, find differences in pdf, compare two pdf documents
 
 ### [vCard QR Code Generator](https://ttech.bond/tools/vcard-qr-code-generator)
 - URL: https://ttech.bond/tools/vcard-qr-code-generator
@@ -3674,7 +3842,7 @@ Category URL: https://ttech.bond/category/everyday-life
 
 ### [Mulch Calculator](https://ttech.bond/tools/mulch-calculator)
 - URL: https://ttech.bond/tools/mulch-calculator
-- Description: Calculate cubic yards of bulk mulch or 2-cubic-foot bags needed for garden beds at target depths (2–4 inches).
+- Description: Calculate cubic yards of bulk mulch or 2-cubic-foot bags needed for garden beds at target depths (2 to 4 inches).
 - Engine: everyday
 - Keywords: mulch calculator, how much mulch do i need, cubic yards mulch, garden mulch bags
 
@@ -4043,7 +4211,7 @@ Category URL: https://ttech.bond/category/social-media
 - Keywords: influencer rate calculator, how much to charge for sponsored post, influencer pricing, sponsored post rate
 
 
-## Category: Privacy and Security Tools (40 tools)
+## Category: Privacy and Security Tools (41 tools)
 Category URL: https://ttech.bond/category/privacy-security
 
 ### [PDF Metadata Viewer](https://ttech.bond/tools/pdf-metadata-viewer)
@@ -4063,6 +4231,12 @@ Category URL: https://ttech.bond/category/privacy-security
 - Description: Protect confidential PDF files with strong password encryption.
 - Engine: pdf
 - Keywords: protect pdf, encrypt pdf, password protect pdf, secure pdf
+
+### [Redact PDF](https://ttech.bond/tools/redact-pdf)
+- URL: https://ttech.bond/tools/redact-pdf
+- Description: Permanently black out and sanitize sensitive personal information, SSNs, and private text in PDFs.
+- Engine: pdf
+- Keywords: redact pdf, black out text pdf, sanitize pdf, hide sensitive info pdf
 
 ### [Image Blur Tool](https://ttech.bond/tools/image-blur-tool)
 - URL: https://ttech.bond/tools/image-blur-tool
