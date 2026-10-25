@@ -79,9 +79,16 @@ export const metadata: Metadata = {
   },
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+    yandex: '6fe1d833522e6702',
+    other: {
+      'yandex-verification': '6fe1d833522e6702',
+      ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? { 'msvalidate.01': process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } : {})
+    }
   },
   other: {
     'google-adsense-account': 'ca-pub-5610631594838389',
+    'yandex-verification': '6fe1d833522e6702',
+    ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? { 'msvalidate.01': process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } : {})
   },
 }
 
@@ -131,6 +138,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={`dark ${inter.variable}`} style={{ colorScheme: 'dark' }} suppressHydrationWarning>
       <head>
+        <meta name="yandex-verification" content="6fe1d833522e6702" />
+        {process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION && (
+          <meta name="msvalidate.01" content={process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION} />
+        )}
         <script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5610631594838389"
