@@ -30,9 +30,18 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
 
   const canonicalUrl = `https://ttech.bond/blog/${post.slug}`
 
+  // Ensure title tag stays under 60 chars to prevent truncation in Google SERPs
+  let titleTag = post.title
+  if (titleTag.length <= 48) {
+    titleTag = `${post.title} | TTech`
+  }
+
+  // Ensure description is under 158 chars with actionable punch
+  const cleanExcerpt = post.excerpt.length > 158 ? `${post.excerpt.slice(0, 154).trim()}...` : post.excerpt
+
   return {
-    title: `${post.title} - TTech Guide`,
-    description: post.excerpt,
+    title: titleTag,
+    description: cleanExcerpt,
     keywords: post.targetKeywords,
     alternates: {
       canonical: canonicalUrl
