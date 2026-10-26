@@ -26,17 +26,37 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
     return { title: 'Category Not Found' }
   }
 
+  const toolCount = getToolsByCategory(category.id).length
+  const titleTag = `${category.name} - ${toolCount}+ Free Online Tools | TTech`
+  const metaDesc = `Free online ${category.name.toLowerCase()} tools. ${category.description.endsWith('.') ? category.description.slice(0, -1) : category.description}. Fast, private & instant with no signup.`
+  const cleanDesc = metaDesc.length > 158 ? `${category.description.slice(0, 110).trim()}... 100% free & private online tools.` : metaDesc
+
   return {
-    title: `${category.name} - Free Online Tools`,
-    description: category.description,
-    keywords: [category.name, `${category.name} online`, 'free tools', 'calculators', 'converters'],
+    title: titleTag,
+    description: cleanDesc,
+    keywords: [
+      category.name,
+      `${category.name} online`,
+      `free ${category.name.toLowerCase()}`,
+      'free online tools',
+      'calculators',
+      'converters',
+      'ttech tools'
+    ],
     alternates: {
       canonical: `https://ttech.bond/category/${category.slug}`
     },
     openGraph: {
-      title: `${category.name} - Free Online Tools | TTech`,
-      description: category.description,
-      url: `https://ttech.bond/category/${category.slug}`
+      title: titleTag,
+      description: cleanDesc,
+      url: `https://ttech.bond/category/${category.slug}`,
+      siteName: 'TTech',
+      type: 'website'
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: titleTag,
+      description: cleanDesc
     }
   }
 }
@@ -52,10 +72,48 @@ export default function CategoryPage({ params }: CategoryPageProps) {
 
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'CollectionPage',
-    'name': `${category.name} - TTech`,
-    'description': category.description,
-    'url': `https://ttech.bond/category/${category.slug}`
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        'name': `${category.name} Tools - TTech`,
+        'description': category.description,
+        'url': `https://ttech.bond/category/${category.slug}`
+      },
+      {
+        '@type': 'BreadcrumbList',
+        'itemListElement': [
+          {
+            '@type': 'ListItem',
+            'position': 1,
+            'name': 'Home',
+            'item': 'https://ttech.bond'
+          },
+          {
+            '@type': 'ListItem',
+            'position': 2,
+            'name': 'Tools',
+            'item': 'https://ttech.bond/tools'
+          },
+          {
+            '@type': 'ListItem',
+            'position': 3,
+            'name': category.name,
+            'item': `https://ttech.bond/category/${category.slug}`
+          }
+        ]
+      },
+      {
+        '@type': 'ItemList',
+        'name': `${category.name} Tools List`,
+        'numberOfItems': tools.length,
+        'itemListElement': tools.slice(0, 20).map((tool, index) => ({
+          '@type': 'ListItem',
+          'position': index + 1,
+          'name': tool.name,
+          'url': `https://ttech.bond/tools/${tool.slug}`
+        }))
+      }
+    ]
   }
 
   return (

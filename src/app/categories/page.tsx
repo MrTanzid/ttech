@@ -6,16 +6,40 @@ import { Breadcrumbs } from '@/components/navigation/Breadcrumbs'
 import { Layers } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'All Tool Categories - TTech',
-  description: 'Explore all 15 categories of free online tools on TTech: Calculators, Date & Time, Text, PDF, Images, Developer Tools, SEO, Business, and more.',
+  title: '15 Tool Categories (426+ Free Online Tools) | TTech',
+  description: 'Explore 15 categories of 426 free online tools: Calculators, Date & Time, Text, PDF, Images, Developer Tools, and Business. 100% private in-browser utilities.',
   alternates: {
     canonical: 'https://ttech.bond/categories'
+  },
+  openGraph: {
+    title: '15 Tool Categories (426+ Free Online Tools) | TTech',
+    description: 'Explore 15 categories of 426 free online tools for calculations, conversions, and document processing.',
+    url: 'https://ttech.bond/categories',
+    siteName: 'TTech',
+    type: 'website'
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: '15 Tool Categories (426+ Free Online Tools) | TTech',
+    description: 'Explore 15 categories of 426 free online tools.'
   }
 }
 
 export default function CategoriesPage() {
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    'name': '15 Tool Categories - TTech',
+    'description': 'Directory of 15 tool categories encompassing 426 free online tools.',
+    'url': 'https://ttech.bond/categories'
+  }
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* Breadcrumbs */}
       <Breadcrumbs items={[{ label: 'Categories' }]} />
 
