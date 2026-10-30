@@ -23,6 +23,23 @@ export default function Header() {
   const [searchOpen, setSearchOpen] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
+  // On homepage, hide top sticky header until user scrolls past hero
+  const isHome = pathname === '/'
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    if (!isHome) {
+      setScrolled(true)
+      return
+    }
+    const checkScroll = () => {
+      setScrolled(window.scrollY > 60)
+    }
+    window.addEventListener('scroll', checkScroll, { passive: true })
+    checkScroll()
+    return () => window.removeEventListener('scroll', checkScroll)
+  }, [isHome])
+
   // Listen for Cmd+K / Ctrl+K keyboard shortcut
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -60,7 +77,9 @@ export default function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full border-b border-border bg-background/80 backdrop-blur-md transition-colors">
+      <header className={`sticky top-0 z-40 w-full border-b border-border bg-background/80 backdrop-blur-md transition-all duration-300 ${
+        isHome && !scrolled ? '-translate-y-full opacity-0 pointer-events-none' : 'translate-y-0 opacity-100 pointer-events-auto'
+      }`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           {/* Brand Logo */}
           <Link href="/" aria-label="TTech Home" className="flex items-center group">
