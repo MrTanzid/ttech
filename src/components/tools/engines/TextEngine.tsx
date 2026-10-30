@@ -521,15 +521,15 @@ function LoremIpsumSub({ onCopy, copied }: any) {
     'Duis ac tellus et risus vulputate vehicula. Donec lobortis risus a elit. Etiam tempor. Ut ullamcorper, ligula eu tempor congue, eros est euismod turpis, id tincidunt sapien risus a quam. Maecenas fermentum consequat mi.'
   ]
 
-  const handleGen = () => {
+  const handleGen = React.useCallback(() => {
     const p = Math.max(1, parseInt(paragraphs) || 3)
     const res = Array.from({ length: p }, (_, i) => baseText[i % baseText.length]).join('\n\n')
     setGenerated(res)
-  }
+  }, [paragraphs])
 
   React.useEffect(() => {
     handleGen()
-  }, [paragraphs])
+  }, [handleGen])
 
   return (
     <div className="bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm font-mono">

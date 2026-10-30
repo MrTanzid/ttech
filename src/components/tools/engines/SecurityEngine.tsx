@@ -69,7 +69,7 @@ function PassphraseGeneratorTool({ onCopy, copied }: { onCopy: (t: string) => vo
     'meteor', 'vulcan', 'shield', 'cobalt', 'silver', 'breeze', 'stride'
   ]
 
-  const generate = () => {
+  const generate = React.useCallback(() => {
     const words: string[] = []
     for (let i = 0; i < wordCount; i++) {
       let w = wordlist[Math.floor(Math.random() * wordlist.length)]
@@ -79,11 +79,11 @@ function PassphraseGeneratorTool({ onCopy, copied }: { onCopy: (t: string) => vo
     let phrase = words.join(separator)
     if (includeNumber) phrase += `${separator}${Math.floor(Math.random() * 89 + 10)}`
     setPassphrase(phrase)
-  }
+  }, [wordCount, separator, capitalize, includeNumber])
 
   React.useEffect(() => {
     generate()
-  }, [wordCount, separator, capitalize, includeNumber])
+  }, [generate])
 
   return (
     <div className="space-y-6">
@@ -416,7 +416,7 @@ Phone: (555) 345-6789
 Card: 4532-1234-5678-9012`)
   const [redacted, setRedacted] = useState('')
 
-  const redact = () => {
+  const redact = React.useCallback(() => {
     let clean = text
     // Redact SSN: \d{3}-\d{2}-\d{4}
     clean = clean.replace(/\b\d{3}-\d{2}-\d{4}\b/g, '[REDACTED SSN]')
@@ -427,11 +427,11 @@ Card: 4532-1234-5678-9012`)
     // Redact Credit Card
     clean = clean.replace(/\b(?:\d{4}[ -]?){3}\d{4}\b/g, '[REDACTED CARD]')
     setRedacted(clean)
-  }
+  }, [text])
 
   React.useEffect(() => {
     redact()
-  }, [text])
+  }, [redact])
 
   return (
     <div className="space-y-4">

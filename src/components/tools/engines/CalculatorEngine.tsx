@@ -863,14 +863,14 @@ function TipCalculator({ onCopy, copied }: { onCopy: (s: string) => void; copied
    GENERIC MATHEMATICAL & FINANCIAL IMPLEMENTATIONS
 ========================================================================= */
 
+const calculateFractionGcd = (a: number, b: number): number => (b === 0 ? a : calculateFractionGcd(b, a % b))
+
 function FractionCalculator({ onCopy, copied }: { onCopy: (s: string) => void; copied: boolean }) {
   const [n1, setN1] = useState('3')
   const [d1, setD1] = useState('4')
   const [op, setOp] = useState('+')
   const [n2, setN2] = useState('2')
   const [d2, setD2] = useState('5')
-
-  const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b))
 
   const result = useMemo(() => {
     const top1 = parseInt(n1) || 0
@@ -894,7 +894,7 @@ function FractionCalculator({ onCopy, copied }: { onCopy: (s: string) => void; c
 
     if (resBot === 0) return { str: 'Undefined', decimal: '0' }
 
-    const div = Math.abs(gcd(resTop, resBot))
+    const div = Math.abs(calculateFractionGcd(resTop, resBot))
     const simpTop = resTop / div
     const simpBot = resBot / div
 

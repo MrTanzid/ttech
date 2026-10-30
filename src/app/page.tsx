@@ -10,7 +10,6 @@ import { getAllPosts } from '@/lib/blog/posts'
 import { ToolCard } from '@/components/tools/ToolCard'
 import { CategoryCard } from '@/components/tools/CategoryCard'
 import RecentToolsSection from '@/components/tools/RecentToolsTracker'
-import GlassHero from '@/components/home/GlassHero'
 import { Button } from '@/components/ui/Button'
 import { Badge } from '@/components/ui/Badge'
 import { FadeIn, StaggerContainer, StaggerItem } from '@/components/ui/MotionWrapper'
@@ -22,43 +21,91 @@ export default function HomePage() {
 
   return (
     <div className="space-y-16 lg:space-y-24 pb-20">
-      {/* 3D WebGL Smoked Glass Hero */}
-      <GlassHero />
+      {/* Hero Section */}
+      <section className="relative overflow-hidden pt-16 pb-20 md:pt-24 md:pb-28 border-b border-border">
+        {/* Faint luxury architectural line pattern */}
+        <div className="absolute inset-0 bg-grid-subtle pointer-events-none opacity-90 [mask-image:radial-gradient(ellipse_80%_65%_at_50%_25%,#000_65%,transparent_100%)]" />
+        {/* Atmospheric luxury spotlight glow (soft jade ambient light from top) */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[340px] ambient-glow pointer-events-none opacity-80 blur-3xl" />
 
-      {/* Target Anchor for Explore Tools */}
-      <div id="tools" className="scroll-mt-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Quick Search Bar */}
-        <div className="max-w-2xl mx-auto mb-10">
-          <Link
-            href="/tools"
-            className="group flex items-center justify-between w-full bg-surface-1 border border-border hover:border-[#a7f432]/60 rounded-2xl px-5 py-3.5 shadow-sm hover:shadow-[0_0_25px_rgba(167,244,50,0.08)] transition-all text-left"
-          >
-            <div className="flex items-center gap-3.5 text-muted-foreground group-hover:text-foreground transition-colors min-w-0">
-              <Search className="w-5 h-5 text-muted-foreground group-hover:text-[#a7f432] group-hover:scale-110 transition-all shrink-0" />
-              <span className="text-sm font-medium truncate">Search 426 calculators, converters, PDF & security tools...</span>
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-6">
+          <FadeIn>
+            {/* Eyebrow badge */}
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-surface-2 text-foreground border border-border shadow-2xs">
+              <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
+              <span>431 Free Online Tools</span>
             </div>
-            <div className="hidden sm:flex items-center gap-1.5 bg-surface-2 border border-border px-2.5 py-1 rounded-lg text-xs font-mono text-muted-foreground shrink-0">
-              <span>Ctrl + K</span>
-            </div>
-          </Link>
-        </div>
+          </FadeIn>
 
-        {/* Feature Highlights Pills */}
-        <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-xs text-muted-foreground font-mono pb-2">
-          <span className="flex items-center gap-2">
-            <CheckCircle2 className="w-3.5 h-3.5 text-lime" /> 100% Free
-          </span>
-          <span className="flex items-center gap-2">
-            <Shield className="w-3.5 h-3.5 text-lime" /> Client-Side Privacy
-          </span>
-          <span className="flex items-center gap-2">
-            <Zap className="w-3.5 h-3.5 text-lime" /> In-Browser Execution
-          </span>
-          <span className="flex items-center gap-2">
-            <Laptop className="w-3.5 h-3.5 text-lime" /> No Account Required
-          </span>
+          {/* Main Hero Headline */}
+          <FadeIn delay={0.08}>
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-foreground leading-[1.1]">
+              Calculate, convert, and format <br className="hidden sm:inline" />
+              without leaving your browser.
+            </h1>
+          </FadeIn>
+
+          {/* Supporting Description */}
+          <FadeIn delay={0.16}>
+            <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+              Fast, private digital tools running entirely on your computer. Your files and data never touch our servers, and you never have to sign up.
+            </p>
+          </FadeIn>
+
+          {/* Quick Search Trigger */}
+          <FadeIn delay={0.24}>
+            <div className="max-w-xl mx-auto pt-2">
+              <Link
+                href="/tools"
+                className="group flex items-center justify-between w-full bg-surface-1 border border-border hover:border-zinc-500 rounded-xl px-4 py-3 shadow-2xs hover:shadow-subtle transition-all text-left"
+              >
+                <div className="flex items-center gap-3 text-muted-foreground group-hover:text-foreground transition-colors min-w-0">
+                  <Search className="w-4 h-4 text-muted-foreground group-hover:text-foreground shrink-0 transition-colors" />
+                  <span className="text-sm truncate">Search 431 calculators, converters, PDF tools...</span>
+                </div>
+                <div className="hidden sm:flex items-center gap-1.5 bg-surface-2 border border-border px-2.5 py-1 rounded-md text-xs font-mono text-muted-foreground shrink-0">
+                  <span>Ctrl + K</span>
+                </div>
+              </Link>
+            </div>
+          </FadeIn>
+
+          {/* CTA Buttons */}
+          <FadeIn delay={0.32}>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-3 max-w-sm sm:max-w-none mx-auto">
+              <Button asChild size="lg" className="rounded-full px-7 font-semibold glow-lime w-full sm:w-auto">
+                <Link href="/tools">
+                  <span>Open 431 Free Tools</span>
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </Link>
+              </Button>
+              <Button asChild variant="outline" size="lg" className="rounded-full px-7 w-full sm:w-auto hover:border-zinc-500">
+                <a href="#categories">
+                  Browse 15 Categories
+                </a>
+              </Button>
+            </div>
+          </FadeIn>
+
+          {/* Feature Highlights Pills */}
+          <FadeIn delay={0.4}>
+            <div className="pt-8 flex flex-wrap items-center justify-center gap-6 sm:gap-8 text-xs text-muted-foreground font-mono">
+              <span className="flex items-center gap-2">
+                <CheckCircle2 className="w-3.5 h-3.5 text-lime" /> 100% Free
+              </span>
+              <span className="flex items-center gap-2">
+                <Shield className="w-3.5 h-3.5 text-lime" /> Client-Side Privacy
+              </span>
+              <span className="flex items-center gap-2">
+                <Zap className="w-3.5 h-3.5 text-lime" /> In-Browser Execution
+              </span>
+              <span className="flex items-center gap-2">
+                <Laptop className="w-3.5 h-3.5 text-lime" /> No Account Required
+              </span>
+            </div>
+          </FadeIn>
         </div>
-      </div>
+      </section>
 
       {/* Recently Used Tools (Stored locally in user browser) */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -80,7 +127,7 @@ export default function HomePage() {
             href="/tools"
             className="text-xs font-medium text-muted-foreground hover:text-foreground flex items-center gap-1 transition-colors"
           >
-            <span>Browse all 426 tools</span>
+            <span>Browse all 431 tools</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
@@ -331,7 +378,7 @@ export default function HomePage() {
           <div className="p-5 rounded-2xl border border-border/80 bg-[#0a0a0a] space-y-2 shadow-xs">
             <h3 className="font-semibold text-sm sm:text-base text-foreground">Does this work on phones and tablets?</h3>
             <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-              Yes. All 426 tools adapt to iOS, Android, macOS, and Windows screens.
+              Yes. All 431 tools adapt to iOS, Android, macOS, and Windows screens.
             </p>
           </div>
         </div>
@@ -347,12 +394,12 @@ export default function HomePage() {
               Open any tool and start working.
             </h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              426 free tools ready in your browser. No signup, no fees, no delays.
+              431 free tools ready in your browser. No signup, no fees, no delays.
             </p>
             <div className="pt-2">
               <Button asChild size="lg" className="rounded-full px-8 font-semibold glow-lime shadow-sm">
                 <Link href="/tools">
-                  <span>Open 426 Free Tools</span>
+                  <span>Open 431 Free Tools</span>
                   <ArrowRight className="w-4 h-4 ml-2" />
                 </Link>
               </Button>

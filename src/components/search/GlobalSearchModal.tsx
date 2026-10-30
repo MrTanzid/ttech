@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react'
+import React, { useState, useEffect, useRef, useMemo, useCallback, useDeferredValue } from 'react'
 import { useRouter } from 'next/navigation'
 import { Search, X, CornerDownLeft, Wrench, Layers } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -15,15 +15,16 @@ interface GlobalSearchModalProps {
 export default function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModalProps) {
   const router = useRouter()
   const [query, setQuery] = useState('')
+  const deferredQuery = useDeferredValue(query)
   const [selectedCategory, setSelectedCategory] = useState<string>('all')
   const [selectedIndex, setSelectedIndex] = useState(0)
   const [navigatedViaKeyboard, setNavigatedViaKeyboard] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
   const resultsContainerRef = useRef<HTMLDivElement>(null)
 
-  // Smart high-performance ranking filter
+  // Smart high-performance ranking filter using deferred query to eliminate typing lag
   const results = useMemo(() => {
-    const clean = query.trim().toLowerCase()
+    const clean = deferredQuery.trim().toLowerCase()
     
     // 1. Filter by category first if not 'all'
     const pool = selectedCategory === 'all'
@@ -74,7 +75,7 @@ export default function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModal
 
     scored.sort((a, b) => b.score - a.score)
     return scored.slice(0, 30).map(s => s.tool)
-  }, [query, selectedCategory])
+  }, [deferredQuery, selectedCategory])
 
   // Instant autofocus without delay
   useEffect(() => {
@@ -159,18 +160,18 @@ export default function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModal
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.16, ease: 'easeOut' }}
-            className="fixed inset-0 bg-black/80 backdrop-blur-sm"
+            transition={{ duration: 0.15, ease: 'easeOut' }}
+            className="fixed inset-0 bg-black/85 backdrop-blur-[2px] will-change-[opacity]"
             onClick={onClose}
           />
 
           {/* Smooth Butter Modal Box */}
           <motion.div
             key="search-modal-box"
-            initial={{ opacity: 0, scale: 0.98, y: -8 }}
+            initial={{ opacity: 0, scale: 0.985, y: -6 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.98, y: -6 }}
-            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            exit={{ opacity: 0, scale: 0.985, y: -6 }}
+            transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
             className="relative z-10 w-full max-w-2xl bg-[#0a0a0a] border border-[#222222] rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[calc(100dvh-1.25rem)] sm:max-h-[82vh] transform-gpu will-change-transform"
           >
             {/* Search Input Box */}
@@ -181,7 +182,7 @@ export default function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModal
                 type="text"
                 value={query}
                 onChange={e => setQuery(e.target.value)}
-                placeholder="Search 426 free tools by name, keyword, or action..."
+                placeholder={`Search ${ALL_TOOLS.length} free tools by name, keyword, or action...`}
                 className="flex-1 bg-transparent text-white placeholder:text-[#777777] text-base sm:text-sm outline-none min-w-0 font-sans"
               />
               {query && (

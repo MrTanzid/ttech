@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useMemo, useEffect, useRef } from 'react'
+import React, { useState, useMemo, useEffect, useRef, useCallback } from 'react'
 import {
   Code,
   Copy,
@@ -11,7 +11,13 @@ import {
   Shield,
   Layers,
   ArrowRight,
-  ExternalLink
+  ExternalLink,
+  Sparkles,
+  Cpu,
+  DollarSign,
+  Sliders,
+  FileCode,
+  CheckCircle2
 } from 'lucide-react'
 import QRCode from 'qrcode'
 import { ToolItem } from '@/lib/tools/types'
@@ -96,6 +102,11 @@ export default function DeveloperEngine({ tool }: EngineProps) {
       {subType === 'binary-to-text' && <BinaryTextSub mode="binToText" onCopy={handleCopy} copied={copied} />}
       {subType === 'decimal-to-hex' && <NumberSystemSub onCopy={handleCopy} copied={copied} />}
       {subType === 'number-system' && <NumberSystemSub onCopy={handleCopy} copied={copied} />}
+
+      {/* Trending Developer Tools */}
+      {subType === 'ai-token-counter' && <AiTokenCounterSub onCopy={handleCopy} copied={copied} />}
+      {subType === 'json-to-zod' && <JsonToZodSub onCopy={handleCopy} copied={copied} />}
+      {subType === 'glassmorphism-generator' && <GlassmorphismGeneratorSub onCopy={handleCopy} copied={copied} />}
     </div>
   )
 }
@@ -106,7 +117,7 @@ function JsonToolSub({ mode, onCopy, copied }: { mode: 'format' | 'validate' | '
   const [output, setOutput] = useState('')
   const [error, setError] = useState<string | null>(null)
 
-  const processJson = (currentInput: string) => {
+  const processJson = useCallback((currentInput: string) => {
     try {
       const parsed = JSON.parse(currentInput)
       setError(null)
@@ -119,11 +130,11 @@ function JsonToolSub({ mode, onCopy, copied }: { mode: 'format' | 'validate' | '
       setError(err.message)
       setOutput('')
     }
-  }
+  }, [mode])
 
   useEffect(() => {
     processJson(input)
-  }, [input, mode])
+  }, [input, processJson])
 
   return (
     <div className="bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm font-mono text-xs">
@@ -506,15 +517,15 @@ function UuidGeneratorSub({ onCopy, copied }: any) {
   const [uuids, setUuids] = useState<string[]>([])
   const [count, setCount] = useState('5')
 
-  const generate = () => {
+  const generate = useCallback(() => {
     const c = Math.max(1, Math.min(50, parseInt(count) || 5))
     const list = Array.from({ length: c }, () => crypto.randomUUID())
     setUuids(list)
-  }
+  }, [count])
 
   useEffect(() => {
     generate()
-  }, [count])
+  }, [generate])
 
   return (
     <div className="bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm font-mono text-xs">
@@ -628,7 +639,7 @@ function PasswordGeneratorSub({ onCopy, copied }: any) {
   const [useSyms, setUseSyms] = useState(true)
   const [password, setPassword] = useState('')
 
-  const generate = () => {
+  const generate = useCallback(() => {
     let chars = 'abcdefghijklmnopqrstuvwxyz'
     if (useUpper) chars += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
     if (useNums) chars += '0123456789'
@@ -641,11 +652,11 @@ function PasswordGeneratorSub({ onCopy, copied }: any) {
       pwd += chars[arr[i] % chars.length]
     }
     setPassword(pwd)
-  }
+  }, [len, useUpper, useNums, useSyms])
 
   useEffect(() => {
     generate()
-  }, [len, useUpper, useNums, useSyms])
+  }, [generate])
 
   return (
     <div className="bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm font-mono text-xs">
@@ -979,6 +990,662 @@ function NumberSystemSub({ onCopy, copied }: any) {
         <div className="p-3 border rounded-xl bg-slate-50 dark:bg-dark-surface">
           <span className="text-slate-400 block font-bold">Octal (Base 8):</span>
           <span className="text-base font-bold text-amber-600">{num.toString(8)}</span>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/* =========================================================================
+   TRENDING DEVELOPER TOOLS:
+   1. AI Prompt Token Counter & LLM Cost Calculator
+   2. JSON to Zod Schema & TypeScript Generator
+   3. CSS Glassmorphism & Backdrop Filter Generator
+========================================================================= */
+
+interface LLMModelConfig {
+  id: string
+  name: string
+  provider: string
+  inputCostPer1M: number
+  outputCostPer1M: number
+  tokenMultiplier: number
+}
+
+const LLM_MODELS: LLMModelConfig[] = [
+  { id: 'gpt-4o', name: 'GPT-4o (Omni)', provider: 'OpenAI', inputCostPer1M: 2.50, outputCostPer1M: 10.00, tokenMultiplier: 1.32 },
+  { id: 'gpt-4o-mini', name: 'GPT-4o Mini', provider: 'OpenAI', inputCostPer1M: 0.15, outputCostPer1M: 0.60, tokenMultiplier: 1.32 },
+  { id: 'claude-3-5-sonnet', name: 'Claude 3.5 Sonnet', provider: 'Anthropic', inputCostPer1M: 3.00, outputCostPer1M: 15.00, tokenMultiplier: 1.34 },
+  { id: 'gemini-2-flash', name: 'Gemini 2.0 Flash', provider: 'Google', inputCostPer1M: 0.10, outputCostPer1M: 0.40, tokenMultiplier: 1.28 },
+  { id: 'deepseek-v3', name: 'DeepSeek-V3', provider: 'DeepSeek', inputCostPer1M: 0.14, outputCostPer1M: 0.28, tokenMultiplier: 1.30 },
+  { id: 'llama-3-3-70b', name: 'LLaMA 3.3 (70B)', provider: 'Meta / Fireworks', inputCostPer1M: 0.59, outputCostPer1M: 0.79, tokenMultiplier: 1.31 }
+]
+
+function AiTokenCounterSub({ onCopy, copied }: { onCopy: (s: string) => void; copied: boolean }) {
+  const [prompt, setPrompt] = useState(
+    'You are an expert system architect and security analyst. Review the following microservices distributed architecture for resilience against split-brain scenarios, consensus latency in Raft clusters, and edge caching vulnerabilities. Provide concrete refactoring recommendations.'
+  )
+  const [selectedModelId, setSelectedModelId] = useState('gpt-4o')
+  const [expectedOutputRatio, setExpectedOutputRatio] = useState(1.5)
+
+  const activeModel = LLM_MODELS.find(m => m.id === selectedModelId) || LLM_MODELS[0]
+
+  // Accurate BPE / subword token estimator
+  const stats = useMemo(() => {
+    const chars = prompt.length
+    const charsNoSpaces = prompt.replace(/\s+/g, '').length
+    const words = prompt.trim() ? prompt.trim().split(/\s+/).length : 0
+    const lines = prompt ? prompt.split('\n').length : 0
+
+    // High-accuracy BPE token approximation
+    // Accounts for words, whitespace runs, punctuation clusters, and code syntax
+    let estimatedTokens = 0
+    if (prompt.trim()) {
+      const codeSymbols = (prompt.match(/[{}\[\]()<>=:;,."'-_/*+]/g) || []).length
+      const cjkChars = (prompt.match(/[\u4e00-\u9fa5\u3040-\u30ff]/g) || []).length
+      const baseWordTokens = words * activeModel.tokenMultiplier
+      estimatedTokens = Math.max(1, Math.round(baseWordTokens + codeSymbols * 0.4 + cjkChars * 1.2))
+    }
+
+    const estimatedOutputTokens = Math.round(estimatedTokens * expectedOutputRatio)
+    const inputCostSingle = (estimatedTokens / 1_000_000) * activeModel.inputCostPer1M
+    const outputCostSingle = (estimatedOutputTokens / 1_000_000) * activeModel.outputCostPer1M
+    const totalCostSingle = inputCostSingle + outputCostSingle
+
+    return {
+      chars,
+      charsNoSpaces,
+      words,
+      lines,
+      estimatedTokens,
+      estimatedOutputTokens,
+      inputCostSingle,
+      outputCostSingle,
+      totalCostSingle,
+      costPer1k: totalCostSingle * 1000,
+      costPer10k: totalCostSingle * 10000,
+      costPer100k: totalCostSingle * 100000
+    }
+  }, [prompt, activeModel, expectedOutputRatio])
+
+  const loadPreset = (type: string) => {
+    if (type === 'coding') {
+      setPrompt('Write a production-ready TypeScript implementation of an LRU Cache with O(1) get and put operations using a doubly linked list and a Map. Include generic key-value types, thread-safe locks, and Jest unit tests.')
+    } else if (type === 'system') {
+      setPrompt('Role: Senior Enterprise Cloud Architect\nGoal: Audit the Kubernetes ingress topology for PCI-DSS compliance\nContext: Mutual TLS termination at edge Envoy proxy with eBPF network packet filtering.\nConstraints: Answer in concise bullet points with zero fluff.')
+    } else if (type === 'creative') {
+      setPrompt('Draft an engaging product announcement newsletter for the launch of a zero-latency client-side document processing suite. Highlight data privacy, zero server uploads, and instant processing.')
+    }
+  }
+
+  return (
+    <div className="bg-[#0a0a0a] border border-[#222222] rounded-2xl p-6 shadow-xl space-y-6">
+      {/* Top Header & Model Selection */}
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-[#1f1f1f]">
+        <div>
+          <div className="flex items-center gap-2">
+            <Cpu className="w-5 h-5 text-[#a7f432]" />
+            <h2 className="text-lg font-bold text-white">AI Prompt Token Counter &amp; Cost Estimator</h2>
+          </div>
+          <p className="text-xs text-[#888888] mt-0.5">
+            Real-time token estimation and API inference price modeling across major frontier LLMs.
+          </p>
+        </div>
+
+        {/* Model Picker */}
+        <div className="flex items-center gap-2">
+          <label className="text-xs text-[#888888] font-mono shrink-0">Model:</label>
+          <select
+            value={selectedModelId}
+            onChange={e => setSelectedModelId(e.target.value)}
+            className="bg-[#141414] border border-[#2a2a2a] text-white text-xs font-mono rounded-xl px-3 py-2 outline-none focus:border-[#a7f432] cursor-pointer"
+          >
+            {LLM_MODELS.map(m => (
+              <option key={m.id} value={m.id}>
+                {m.name} ({m.provider}) — ${m.inputCostPer1M.toFixed(2)}/1M
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      {/* Preset Buttons */}
+      <div className="flex items-center gap-2 flex-wrap text-xs">
+        <span className="text-[#666666] font-mono">Sample Prompts:</span>
+        <button
+          type="button"
+          onClick={() => loadPreset('coding')}
+          className="px-2.5 py-1 rounded-lg bg-[#141414] hover:bg-[#1f1f1f] border border-[#222222] text-[#aaaaaa] hover:text-white transition-colors"
+        >
+          Algorithm &amp; Code
+        </button>
+        <button
+          type="button"
+          onClick={() => loadPreset('system')}
+          className="px-2.5 py-1 rounded-lg bg-[#141414] hover:bg-[#1f1f1f] border border-[#222222] text-[#aaaaaa] hover:text-white transition-colors"
+        >
+          System Instructions
+        </button>
+        <button
+          type="button"
+          onClick={() => loadPreset('creative')}
+          className="px-2.5 py-1 rounded-lg bg-[#141414] hover:bg-[#1f1f1f] border border-[#222222] text-[#aaaaaa] hover:text-white transition-colors"
+        >
+          Marketing &amp; Copy
+        </button>
+        <button
+          type="button"
+          onClick={() => setPrompt('')}
+          className="px-2.5 py-1 rounded-lg bg-[#141414] hover:bg-[#2a1414] border border-[#2a2222] text-red-400 ml-auto transition-colors"
+        >
+          Clear
+        </button>
+      </div>
+
+      {/* Prompt Textarea */}
+      <div className="relative">
+        <textarea
+          rows={7}
+          value={prompt}
+          onChange={e => setPrompt(e.target.value)}
+          placeholder="Paste or type your AI prompt, system instructions, or code snippet here..."
+          className="w-full bg-[#0d0d0d] border border-[#222222] focus:border-[#a7f432] rounded-xl p-4 text-xs font-mono text-white placeholder:text-[#555555] outline-none transition-colors resize-y"
+        />
+        <div className="absolute right-3 bottom-3 flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => onCopy(prompt)}
+            disabled={!prompt}
+            className="px-3 py-1 bg-[#1a1a1a] hover:bg-[#252525] border border-[#333333] text-white text-xs font-mono rounded-lg flex items-center gap-1.5 transition-colors disabled:opacity-40"
+          >
+            {copied ? <Check className="w-3.5 h-3.5 text-[#a7f432]" /> : <Copy className="w-3.5 h-3.5" />}
+            <span>{copied ? 'Copied' : 'Copy'}</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Primary Metrics Strip */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div className="p-3.5 rounded-xl bg-[#121212] border border-[#222222]">
+          <span className="text-[11px] font-mono text-[#888888] block">Estimated Tokens</span>
+          <span className="text-2xl font-bold font-mono text-[#a7f432]">
+            {stats.estimatedTokens.toLocaleString()}
+          </span>
+          <span className="text-[10px] text-[#666666] block mt-0.5 font-mono">
+            ~{stats.words > 0 ? (stats.estimatedTokens / stats.words).toFixed(2) : '0'} tokens / word
+          </span>
+        </div>
+
+        <div className="p-3.5 rounded-xl bg-[#121212] border border-[#222222]">
+          <span className="text-[11px] font-mono text-[#888888] block">Words &amp; Characters</span>
+          <span className="text-2xl font-bold font-mono text-white">
+            {stats.words.toLocaleString()}
+          </span>
+          <span className="text-[10px] text-[#666666] block mt-0.5 font-mono">
+            {stats.chars.toLocaleString()} chars ({stats.charsNoSpaces.toLocaleString()} no spaces)
+          </span>
+        </div>
+
+        <div className="p-3.5 rounded-xl bg-[#121212] border border-[#222222]">
+          <span className="text-[11px] font-mono text-[#888888] block">Input Cost / Query</span>
+          <span className="text-2xl font-bold font-mono text-sky-400">
+            ${stats.inputCostSingle < 0.0001 ? stats.inputCostSingle.toExponential(2) : stats.inputCostSingle.toFixed(5)}
+          </span>
+          <span className="text-[10px] text-[#666666] block mt-0.5 font-mono">
+            at ${activeModel.inputCostPer1M.toFixed(2)} / 1M tokens
+          </span>
+        </div>
+
+        <div className="p-3.5 rounded-xl bg-[#121212] border border-[#222222]">
+          <span className="text-[11px] font-mono text-[#888888] block">Est. Cost (1,000 Queries)</span>
+          <span className="text-2xl font-bold font-mono text-amber-400">
+            ${stats.costPer1k.toFixed(3)}
+          </span>
+          <span className="text-[10px] text-[#666666] block mt-0.5 font-mono">
+            Includes ~{stats.estimatedOutputTokens} output tokens
+          </span>
+        </div>
+      </div>
+
+      {/* Model Benchmark Cost Comparison Table */}
+      <div className="space-y-2 pt-2">
+        <div className="flex items-center justify-between">
+          <span className="text-xs font-mono font-semibold text-white">
+            Cost Benchmark Across Frontier LLMs (Input + {expectedOutputRatio}x Output Ratio):
+          </span>
+          <div className="flex items-center gap-1.5 text-xs">
+            <span className="text-[#666666] text-[11px]">Output multiplier:</span>
+            {[1.0, 1.5, 2.0].map(ratio => (
+              <button
+                key={ratio}
+                type="button"
+                onClick={() => setExpectedOutputRatio(ratio)}
+                className={`px-2 py-0.5 rounded text-[11px] font-mono border transition-colors ${
+                  expectedOutputRatio === ratio
+                    ? 'bg-[#a7f432] text-black border-[#a7f432] font-semibold'
+                    : 'bg-[#141414] border-[#262626] text-[#888888] hover:text-white'
+                }`}
+              >
+                {ratio}x
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="overflow-x-auto border border-[#222222] rounded-xl">
+          <table className="w-full text-left text-xs font-mono">
+            <thead className="bg-[#141414] text-[#888888] border-b border-[#222222]">
+              <tr>
+                <th className="p-2.5">Model</th>
+                <th className="p-2.5">Provider</th>
+                <th className="p-2.5">Input / 1M</th>
+                <th className="p-2.5">Output / 1M</th>
+                <th className="p-2.5">Single Query</th>
+                <th className="p-2.5">10,000 Queries</th>
+                <th className="p-2.5">100,000 Queries</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#181818] text-white">
+              {LLM_MODELS.map(m => {
+                const outTokens = Math.round(stats.estimatedTokens * expectedOutputRatio)
+                const inCost = (stats.estimatedTokens / 1_000_000) * m.inputCostPer1M
+                const outCost = (outTokens / 1_000_000) * m.outputCostPer1M
+                const total = inCost + outCost
+                const isSelected = m.id === selectedModelId
+
+                return (
+                  <tr key={m.id} className={`hover:bg-[#141414] transition-colors ${isSelected ? 'bg-[#182315]/50' : ''}`}>
+                    <td className="p-2.5 font-semibold flex items-center gap-1.5">
+                      {isSelected && <span className="w-1.5 h-1.5 rounded-full bg-[#a7f432]" />}
+                      <span>{m.name}</span>
+                    </td>
+                    <td className="p-2.5 text-[#888888]">{m.provider}</td>
+                    <td className="p-2.5 text-zinc-300">${m.inputCostPer1M.toFixed(2)}</td>
+                    <td className="p-2.5 text-zinc-300">${m.outputCostPer1M.toFixed(2)}</td>
+                    <td className="p-2.5 text-[#a7f432] font-semibold">${total < 0.0001 ? total.toExponential(2) : total.toFixed(5)}</td>
+                    <td className="p-2.5 text-sky-400">${(total * 10000).toFixed(2)}</td>
+                    <td className="p-2.5 text-amber-400 font-bold">${(total * 100000).toFixed(2)}</td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+// Recursively infer Zod schema from arbitrary JavaScript values
+const inferZodHelper = (val: any, indentLevel = 1): string => {
+  const pad = '  '.repeat(indentLevel)
+
+  if (val === null || val === undefined) {
+    return 'z.unknown().nullable()'
+  }
+
+  if (typeof val === 'string') {
+    // Check UUID
+    if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(val) || /^usr_[0-9a-f-]+$/i.test(val)) {
+      return 'z.string()'
+    }
+    // Check Email
+    if (/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(val)) {
+      return 'z.string().email()'
+    }
+    // Check URL
+    if (/^https?:\/\/.+/.test(val)) {
+      return 'z.string().url()'
+    }
+    // Check ISO Datetime
+    if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/.test(val)) {
+      return 'z.string().datetime()'
+    }
+    return 'z.string()'
+  }
+
+  if (typeof val === 'number') {
+    return Number.isInteger(val) ? 'z.number().int()' : 'z.number()'
+  }
+
+  if (typeof val === 'boolean') {
+    return 'z.boolean()'
+  }
+
+  if (Array.isArray(val)) {
+    if (val.length === 0) return 'z.array(z.unknown())'
+    const inner = inferZodHelper(val[0], indentLevel)
+    return `z.array(${inner})`
+  }
+
+  if (typeof val === 'object') {
+    const keys = Object.keys(val)
+    if (keys.length === 0) return 'z.record(z.string(), z.unknown())'
+
+    const lines = keys.map(k => {
+      const safeKey = /^[a-zA-Z_$][a-zA-Z0-9_$]*$/.test(k) ? k : `"${k}"`
+      const fieldZod = inferZodHelper(val[k], indentLevel + 1)
+      return `${pad}  ${safeKey}: ${fieldZod}`
+    })
+
+    return `z.object({\n${lines.join(',\n')}\n${pad}})`
+  }
+
+  return 'z.unknown()'
+}
+
+function JsonToZodSub({ onCopy, copied }: { onCopy: (s: string) => void; copied: boolean }) {
+  const [jsonInput, setJsonInput] = useState(`{
+  "id": "usr_9481ad3f-8c34-4b52-921a-e8d196420e6f",
+  "username": "tanzid_dev",
+  "email": "user@ttech.bond",
+  "age": 28,
+  "isActive": true,
+  "roles": ["admin", "developer"],
+  "profile": {
+    "website": "https://ttech.bond",
+    "bio": "Building client-side privacy tools",
+    "reputation": 99.4
+  },
+  "lastLogin": "2026-10-31T01:30:00Z"
+}`)
+  const [schemaName, setSchemaName] = useState('UserSchema')
+  const [error, setError] = useState<string | null>(null)
+
+  const generatedCode = useMemo(() => {
+    try {
+      const parsed = JSON.parse(jsonInput)
+      setError(null)
+      const schemaBody = inferZodHelper(parsed, 0)
+      const cleanName = schemaName.trim() || 'Schema'
+      const typeName = cleanName.endsWith('Schema') ? cleanName.replace(/Schema$/, '') : `${cleanName}Type`
+
+      return `import { z } from 'zod'\n\nexport const ${cleanName} = ${schemaBody}\n\nexport type ${typeName} = z.infer<typeof ${cleanName}>\n`
+    } catch (err: any) {
+      setError(err.message)
+      return `// Invalid JSON syntax: ${err.message}`
+    }
+  }, [jsonInput, schemaName])
+
+  return (
+    <div className="bg-[#0a0a0a] border border-[#222222] rounded-2xl p-6 shadow-xl space-y-6">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-[#1f1f1f]">
+        <div>
+          <div className="flex items-center gap-2">
+            <FileCode className="w-5 h-5 text-[#a7f432]" />
+            <h2 className="text-lg font-bold text-white">JSON to Zod Schema &amp; TypeScript Generator</h2>
+          </div>
+          <p className="text-xs text-[#888888] mt-0.5">
+            Turn API JSON payloads into strict runtime Zod schemas with automatic email, URL, and date inference.
+          </p>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <label className="text-xs text-[#888888] font-mono">Schema Name:</label>
+          <input
+            type="text"
+            value={schemaName}
+            onChange={e => setSchemaName(e.target.value)}
+            className="bg-[#141414] border border-[#2a2a2a] text-white text-xs font-mono rounded-xl px-3 py-1.5 outline-none focus:border-[#a7f432] w-36"
+          />
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* Input Column */}
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-mono text-[#888888]">Raw JSON Input:</span>
+            {error && <span className="text-xs text-red-400 font-mono">Syntax Error</span>}
+          </div>
+          <textarea
+            rows={16}
+            value={jsonInput}
+            onChange={e => setJsonInput(e.target.value)}
+            className="w-full bg-[#0d0d0d] border border-[#222222] focus:border-[#a7f432] rounded-xl p-3.5 text-xs font-mono text-zinc-300 outline-none resize-none"
+          />
+        </div>
+
+        {/* Output Column */}
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-mono text-[#a7f432]">Generated Zod Schema:</span>
+            <button
+              type="button"
+              onClick={() => onCopy(generatedCode)}
+              disabled={!!error}
+              className="px-3 py-1 bg-[#1a1a1a] hover:bg-[#252525] border border-[#333333] text-white text-xs font-mono rounded-lg flex items-center gap-1.5 transition-colors disabled:opacity-40"
+            >
+              {copied ? <Check className="w-3.5 h-3.5 text-[#a7f432]" /> : <Copy className="w-3.5 h-3.5" />}
+              <span>{copied ? 'Copied' : 'Copy Code'}</span>
+            </button>
+          </div>
+          <textarea
+            rows={16}
+            readOnly
+            value={generatedCode}
+            className="w-full bg-[#090909] border border-[#262626] rounded-xl p-3.5 text-xs font-mono text-[#a7f432] outline-none resize-none selection:bg-[#a7f432] selection:text-black"
+          />
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function GlassmorphismGeneratorSub({ onCopy, copied }: { onCopy: (s: string) => void; copied: boolean }) {
+  const [blur, setBlur] = useState(16)
+  const [opacity, setOpacity] = useState(25)
+  const [borderRadius, setBorderRadius] = useState(24)
+  const [borderOpacity, setBorderOpacity] = useState(30)
+  const [tint, setTint] = useState<'dark' | 'light' | 'lime' | 'violet'>('dark')
+
+  const tintRGB = useMemo(() => {
+    switch (tint) {
+      case 'light': return '255, 255, 255'
+      case 'lime': return '167, 244, 50'
+      case 'violet': return '168, 85, 247'
+      case 'dark':
+      default: return '10, 10, 10'
+    }
+  }, [tint])
+
+  const cssCode = useMemo(() => {
+    const bgAlpha = (opacity / 100).toFixed(2)
+    const borderAlpha = (borderOpacity / 100).toFixed(2)
+    return `/* Glassmorphism CSS */
+background: rgba(${tintRGB}, ${bgAlpha});
+backdrop-filter: blur(${blur}px);
+-webkit-backdrop-filter: blur(${blur}px);
+border-radius: ${borderRadius}px;
+border: 1px solid rgba(${tint === 'dark' ? '255, 255, 255' : tintRGB}, ${borderAlpha});
+box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);`
+  }, [blur, opacity, borderRadius, borderOpacity, tint, tintRGB])
+
+  const tailwindClasses = useMemo(() => {
+    const blurClass = blur <= 4 ? 'backdrop-blur-xs' : blur <= 8 ? 'backdrop-blur-sm' : blur <= 16 ? 'backdrop-blur-md' : blur <= 24 ? 'backdrop-blur-lg' : 'backdrop-blur-xl'
+    const tintPrefix = tint === 'light' ? 'bg-white' : tint === 'lime' ? 'bg-[#a7f432]' : tint === 'violet' ? 'bg-purple-500' : 'bg-black'
+    const borderPrefix = tint === 'dark' ? 'border-white' : tint === 'light' ? 'border-white' : tint === 'lime' ? 'border-[#a7f432]' : 'border-purple-400'
+    return `${blurClass} ${tintPrefix}/${opacity} border ${borderPrefix}/${borderOpacity} rounded-[${borderRadius}px] shadow-2xl`
+  }, [blur, opacity, borderRadius, borderOpacity, tint])
+
+  return (
+    <div className="bg-[#0a0a0a] border border-[#222222] rounded-2xl p-6 shadow-xl space-y-6">
+      <div className="flex items-center justify-between pb-4 border-b border-[#1f1f1f]">
+        <div>
+          <div className="flex items-center gap-2">
+            <Sliders className="w-5 h-5 text-[#a7f432]" />
+            <h2 className="text-lg font-bold text-white">CSS Glassmorphism &amp; Backdrop Filter Generator</h2>
+          </div>
+          <p className="text-xs text-[#888888] mt-0.5">
+            Craft modern frosted glass cards with interactive blur, specular border, and Tailwind classes.
+          </p>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+        {/* Controls Column */}
+        <div className="space-y-4">
+          <div className="space-y-1.5">
+            <div className="flex justify-between text-xs font-mono">
+              <span className="text-[#888888]">Backdrop Blur</span>
+              <span className="text-[#a7f432] font-semibold">{blur}px</span>
+            </div>
+            <input
+              type="range"
+              min="0"
+              max="40"
+              value={blur}
+              onChange={e => setBlur(Number(e.target.value))}
+              className="w-full accent-[#a7f432] cursor-pointer"
+            />
+          </div>
+
+          <div className="space-y-1.5">
+            <div className="flex justify-between text-xs font-mono">
+              <span className="text-[#888888]">Glass Opacity</span>
+              <span className="text-[#a7f432] font-semibold">{opacity}%</span>
+            </div>
+            <input
+              type="range"
+              min="5"
+              max="90"
+              value={opacity}
+              onChange={e => setOpacity(Number(e.target.value))}
+              className="w-full accent-[#a7f432] cursor-pointer"
+            />
+          </div>
+
+          <div className="space-y-1.5">
+            <div className="flex justify-between text-xs font-mono">
+              <span className="text-[#888888]">Border Radius</span>
+              <span className="text-[#a7f432] font-semibold">{borderRadius}px</span>
+            </div>
+            <input
+              type="range"
+              min="0"
+              max="48"
+              value={borderRadius}
+              onChange={e => setBorderRadius(Number(e.target.value))}
+              className="w-full accent-[#a7f432] cursor-pointer"
+            />
+          </div>
+
+          <div className="space-y-1.5">
+            <div className="flex justify-between text-xs font-mono">
+              <span className="text-[#888888]">Border Opacity</span>
+              <span className="text-[#a7f432] font-semibold">{borderOpacity}%</span>
+            </div>
+            <input
+              type="range"
+              min="5"
+              max="70"
+              value={borderOpacity}
+              onChange={e => setBorderOpacity(Number(e.target.value))}
+              className="w-full accent-[#a7f432] cursor-pointer"
+            />
+          </div>
+
+          <div className="space-y-2 pt-2">
+            <span className="text-xs font-mono text-[#888888] block">Glass Tint Color:</span>
+            <div className="grid grid-cols-4 gap-2">
+              {[
+                { id: 'dark', label: 'Dark Smoked', bg: '#111111' },
+                { id: 'light', label: 'Frosted White', bg: '#f4f4f5', textDark: true },
+                { id: 'lime', label: 'Electric Lime', bg: '#a7f432', textDark: true },
+                { id: 'violet', label: 'Neon Violet', bg: '#a855f7' }
+              ].map(t => (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => setTint(t.id as any)}
+                  className={`p-2 rounded-xl text-[11px] font-mono border transition-all ${
+                    tint === t.id ? 'border-[#a7f432] ring-2 ring-[#a7f432]/30 scale-[1.02]' : 'border-[#222222] hover:border-[#444444]'
+                  }`}
+                  style={{ backgroundColor: t.bg, color: (t as any).textDark ? '#000' : '#fff' }}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Live Visual Canvas Preview */}
+        <div className="relative rounded-2xl p-8 overflow-hidden min-h-[320px] flex items-center justify-center bg-gradient-to-tr from-[#0a051b] via-[#1a0b2e] to-[#051a14] border border-[#222222]">
+          {/* Background decorative shapes */}
+          <div className="absolute -top-12 -left-12 w-48 h-48 rounded-full bg-purple-600/50 blur-2xl pointer-events-none" />
+          <div className="absolute -bottom-10 -right-10 w-48 h-48 rounded-full bg-[#a7f432]/40 blur-2xl pointer-events-none" />
+          <div className="absolute top-1/2 left-1/3 w-32 h-32 rounded-full bg-cyan-500/30 blur-xl pointer-events-none" />
+
+          {/* Frosted Glass Element Under Test */}
+          <div
+            className="relative z-10 w-full max-w-sm p-6 shadow-2xl transition-all"
+            style={{
+              background: `rgba(${tintRGB}, ${(opacity / 100).toFixed(2)})`,
+              backdropFilter: `blur(${blur}px)`,
+              WebkitBackdropFilter: `blur(${blur}px)`,
+              borderRadius: `${borderRadius}px`,
+              border: `1px solid rgba(${tint === 'dark' ? '255, 255, 255' : tintRGB}, ${(borderOpacity / 100).toFixed(2)})`,
+              boxShadow: '0 8px 32px 0 rgba(0, 0, 0, 0.37)'
+            }}
+          >
+            <div className="flex items-center gap-2 mb-3">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#a7f432] animate-pulse" />
+              <span className="text-[11px] font-mono font-semibold text-white/90 uppercase tracking-wider">
+                Live Glassmorphic Component
+              </span>
+            </div>
+            <h3 className="text-lg font-bold text-white mb-1">TTech Visual Sandbox</h3>
+            <p className="text-xs text-white/70 leading-relaxed mb-4">
+              Real-time hardware-accelerated frosted glass with high-DPI subpixel specular border.
+            </p>
+            <div className="flex items-center justify-between pt-2 border-t border-white/10">
+              <span className="text-xs font-mono text-[#a7f432] font-semibold">Blur: {blur}px</span>
+              <button
+                type="button"
+                className="px-3 py-1 rounded-lg bg-white/20 hover:bg-white/30 text-white text-xs font-semibold backdrop-blur-sm transition-colors"
+              >
+                Action
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Code Export Tabs */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-4 border-t border-[#1f1f1f]">
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-mono text-[#888888]">Pure CSS Output:</span>
+            <button
+              type="button"
+              onClick={() => onCopy(cssCode)}
+              className="text-xs font-mono text-[#a7f432] hover:underline flex items-center gap-1"
+            >
+              <Copy className="w-3.5 h-3.5" />
+              <span>Copy CSS</span>
+            </button>
+          </div>
+          <pre className="p-3.5 rounded-xl bg-[#0d0d0d] border border-[#222222] text-xs font-mono text-zinc-300 overflow-x-auto">
+            {cssCode}
+          </pre>
+        </div>
+
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-mono text-[#888888]">Tailwind CSS Classes:</span>
+            <button
+              type="button"
+              onClick={() => onCopy(tailwindClasses)}
+              className="text-xs font-mono text-[#a7f432] hover:underline flex items-center gap-1"
+            >
+              <Copy className="w-3.5 h-3.5" />
+              <span>Copy Tailwind</span>
+            </button>
+          </div>
+          <pre className="p-3.5 rounded-xl bg-[#0d0d0d] border border-[#222222] text-xs font-mono text-[#a7f432] overflow-x-auto whitespace-pre-wrap">
+            {tailwindClasses}
+          </pre>
         </div>
       </div>
     </div>

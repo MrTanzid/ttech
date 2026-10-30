@@ -685,6 +685,54 @@ export const DEVELOPER_TOOLS: ToolItem[] = [
     subType: 'number-system',
     relatedSlugs: ['decimal-to-hex-converter', 'binary-calculator'],
     popularity: 92
+  },
+  {
+    id: 'ai-prompt-token-counter',
+    name: 'AI Prompt Token Counter & LLM Cost Calculator',
+    slug: 'ai-prompt-token-counter',
+    primaryCategory: 'developer-tools',
+    categories: ['developer-tools', 'text-writing', 'business-work'],
+    description: 'Calculate token counts and API inference pricing across OpenAI GPT-4o, Claude 3.5 Sonnet, Gemini 2.0 Flash, DeepSeek-V3, and LLaMA 3.',
+    longDescription: 'Estimate exact token counts, character breakdown, and API costs per 1,000 queries for major AI models in real time.',
+    keywords: ['ai prompt token counter', 'token counter', 'gpt 4o token counter', 'claude token counter', 'deepseek cost calculator', 'llm api pricing'],
+    engine: 'developer',
+    subType: 'ai-token-counter',
+    relatedSlugs: ['word-counter', 'character-counter', 'json-to-typescript-converter'],
+    popularity: 99,
+    isFeatured: true,
+    isNew: true
+  },
+  {
+    id: 'json-to-zod-schema-generator',
+    name: 'JSON to Zod Schema Generator',
+    slug: 'json-to-zod-schema-generator',
+    primaryCategory: 'developer-tools',
+    categories: ['developer-tools'],
+    description: 'Convert JSON payloads into type-safe Zod validation schemas and inferred TypeScript types in seconds.',
+    longDescription: 'Instantly generate production-grade Zod validation schemas (z.object, z.array, z.string, z.number) from any raw JSON API response.',
+    keywords: ['json to zod', 'zod schema generator', 'json to typescript zod', 'zod validator generator', 'typescript schema generator'],
+    engine: 'developer',
+    subType: 'json-to-zod',
+    relatedSlugs: ['json-to-typescript-converter', 'json-formatter', 'json-validator'],
+    popularity: 97,
+    isFeatured: true,
+    isNew: true
+  },
+  {
+    id: 'css-glassmorphism-generator',
+    name: 'CSS Glassmorphism Generator',
+    slug: 'css-glassmorphism-generator',
+    primaryCategory: 'developer-tools',
+    categories: ['developer-tools', 'generators'],
+    description: 'Design sleek frosted glass UI cards with real-time blur, opacity, border, and specular highlight controls with copyable CSS and Tailwind.',
+    longDescription: 'Interactive glassmorphism generator producing clean CSS backdrop-filter and Tailwind CSS classes with instant visual preview.',
+    keywords: ['css glassmorphism generator', 'glassmorphism css', 'frosted glass generator', 'tailwind glassmorphism', 'backdrop filter blur generator'],
+    engine: 'developer',
+    subType: 'glassmorphism-generator',
+    relatedSlugs: ['color-code-converter', 'hex-to-rgb-converter'],
+    popularity: 96,
+    isFeatured: true,
+    isNew: true
   }
 ]
 

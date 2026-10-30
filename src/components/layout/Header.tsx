@@ -23,23 +23,6 @@ export default function Header() {
   const [searchOpen, setSearchOpen] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
-  // On homepage, hide top sticky header until user scrolls past hero
-  const isHome = pathname === '/'
-  const [scrolled, setScrolled] = useState(false)
-
-  useEffect(() => {
-    if (!isHome) {
-      setScrolled(true)
-      return
-    }
-    const checkScroll = () => {
-      setScrolled(window.scrollY > 60)
-    }
-    window.addEventListener('scroll', checkScroll, { passive: true })
-    checkScroll()
-    return () => window.removeEventListener('scroll', checkScroll)
-  }, [isHome])
-
   // Listen for Cmd+K / Ctrl+K keyboard shortcut
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -77,9 +60,7 @@ export default function Header() {
 
   return (
     <>
-      <header className={`sticky top-0 z-40 w-full border-b border-border bg-background/80 backdrop-blur-md transition-all duration-300 ${
-        isHome && !scrolled ? '-translate-y-full opacity-0 pointer-events-none' : 'translate-y-0 opacity-100 pointer-events-auto'
-      }`}>
+      <header className="sticky top-0 z-40 w-full border-b border-border bg-background/80 backdrop-blur-md transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           {/* Brand Logo */}
           <Link href="/" aria-label="TTech Home" className="flex items-center group">
@@ -95,7 +76,7 @@ export default function Header() {
             <div className="flex items-center gap-2.5">
               <Search className="w-4 h-4 text-muted-foreground group-hover:text-[#a7f432] group-hover:scale-110 transition-all duration-300 ease-out" />
               <span className="text-xs sm:text-sm text-muted-foreground group-hover:text-foreground transition-colors duration-200">
-                Search 426 online tools...
+                Search 431 online tools...
               </span>
             </div>
             <kbd className="hidden lg:inline-flex items-center gap-1 px-1.5 py-0.5 text-[10px] font-mono text-muted-foreground group-hover:text-foreground group-hover:border-[#a7f432]/30 bg-surface-1 rounded border border-border transition-all duration-300">
@@ -192,7 +173,7 @@ export default function Header() {
                 >
                   <span className="flex items-center gap-2 text-foreground">
                     <Search className="w-3.5 h-3.5 text-[#a7f432]" />
-                    <span>Search 426 tools...</span>
+                    <span>Search 431 tools...</span>
                   </span>
                   <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-surface-1 border border-border text-muted-foreground">
                     Find

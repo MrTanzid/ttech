@@ -372,6 +372,38 @@ export const SOCIAL_TOOLS: ToolItem[] = [
     subType: 'influencer-rate',
     relatedSlugs: ['engagement-rate-calculator', 'freelance-rate-calculator'],
     popularity: 93
+  },
+  {
+    id: 'youtube-thumbnail-downloader',
+    name: 'YouTube Thumbnail Downloader',
+    slug: 'youtube-thumbnail-downloader',
+    primaryCategory: 'social-media',
+    categories: ['social-media', 'image-tools', 'everyday-life'],
+    description: 'Grab and download high-resolution YouTube video thumbnails in 1080p Full HD MaxRes, SD, HQ, and MQ with one click.',
+    longDescription: 'Extract maximum resolution thumbnail images from any standard YouTube video URL, Short, or youtu.be link directly in your browser.',
+    keywords: ['youtube thumbnail downloader', 'download youtube thumbnail 1080p', 'get youtube thumbnail hd', 'save youtube cover image', 'maxresdefault download'],
+    engine: 'social',
+    subType: 'yt-thumb-downloader',
+    relatedSlugs: ['youtube-thumbnail-resizer', 'thumbnail-file-compressor', 'image-compressor'],
+    popularity: 99,
+    isFeatured: true,
+    isNew: true
+  },
+  {
+    id: 'social-media-hook-analyzer',
+    name: 'Social Media Hook & Viral Headline Analyzer',
+    slug: 'social-media-hook-analyzer',
+    primaryCategory: 'social-media',
+    categories: ['social-media', 'text-writing', 'business-work'],
+    description: 'Score hooks and headlines for viral curiosity, emotional power words, readability grade, and character limits across X, LinkedIn, YouTube, and TikTok.',
+    longDescription: 'Analyze your post openers and titles against proven viral copywriting formulas with real-time scorecards and optimization tips.',
+    keywords: ['social media hook analyzer', 'viral hook analyzer', 'headline analyzer', 'youtube title score', 'hook grader', 'linkedin hook generator'],
+    engine: 'social',
+    subType: 'hook-analyzer',
+    relatedSlugs: ['youtube-title-character-counter', 'x-post-character-counter', 'caption-generator'],
+    popularity: 98,
+    isFeatured: true,
+    isNew: true
   }
 ]
 

@@ -6,22 +6,22 @@ import { Breadcrumbs } from '@/components/navigation/Breadcrumbs'
 import { Layers } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: '15 Tool Categories (426+ Free Online Tools) | TTech',
-  description: 'Explore 15 categories of 426 free online tools: Calculators, Date & Time, Text, PDF, Images, Developer Tools, and Business. 100% private in-browser utilities.',
+  title: '15 Tool Categories (431+ Free Online Tools) | TTech',
+  description: 'Explore 15 categories of 431 free online tools: Calculators, Date & Time, Text, PDF, Images, Developer Tools, and Business. 100% private in-browser utilities.',
   alternates: {
     canonical: 'https://ttech.bond/categories'
   },
   openGraph: {
-    title: '15 Tool Categories (426+ Free Online Tools) | TTech',
-    description: 'Explore 15 categories of 426 free online tools for calculations, conversions, and document processing.',
+    title: '15 Tool Categories (431+ Free Online Tools) | TTech',
+    description: 'Explore 15 categories of 431 free online tools for calculations, conversions, and document processing.',
     url: 'https://ttech.bond/categories',
     siteName: 'TTech',
     type: 'website'
   },
   twitter: {
     card: 'summary_large_image',
-    title: '15 Tool Categories (426+ Free Online Tools) | TTech',
-    description: 'Explore 15 categories of 426 free online tools.'
+    title: '15 Tool Categories (431+ Free Online Tools) | TTech',
+    description: 'Explore 15 categories of 431 free online tools.'
   }
 }
 
@@ -30,7 +30,7 @@ export default function CategoriesPage() {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     'name': '15 Tool Categories - TTech',
-    'description': 'Directory of 15 tool categories encompassing 426 free online tools.',
+    'description': 'Directory of 15 tool categories encompassing 431 free online tools.',
     'url': 'https://ttech.bond/categories'
   }
 

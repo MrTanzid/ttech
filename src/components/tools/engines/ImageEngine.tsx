@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useRef, useEffect } from 'react'
+import React, { useState, useRef, useEffect, useCallback } from 'react'
 import {
   Image as ImageIcon,
   Upload,
@@ -84,7 +84,7 @@ export default function ImageEngine({ tool }: EngineProps) {
   }
 
   // Apply transformations on Canvas
-  const processImage = () => {
+  const processImage = useCallback(() => {
     if (!imageSrc || !canvasRef.current) return
     const canvas = canvasRef.current
     const ctx = canvas.getContext('2d')
@@ -166,14 +166,14 @@ export default function ImageEngine({ tool }: EngineProps) {
       }
     }
     img.src = imageSrc
-  }
+  }, [imageSrc, targetWidth, targetHeight, format, quality, tool.subType, bgColor, filter, blurRadius, pixelSize, watermark])
 
   // Re-process on parameters change
   useEffect(() => {
     if (imageSrc) {
       processImage()
     }
-  }, [imageSrc, targetWidth, targetHeight, quality, format, filter, blurRadius, pixelSize, watermark, bgColor])
+  }, [imageSrc, processImage])
 
   // Color picker eyedropper click with high-DPI & responsive touch scale
   const handleCanvasClick = (e: React.MouseEvent<HTMLCanvasElement>) => {

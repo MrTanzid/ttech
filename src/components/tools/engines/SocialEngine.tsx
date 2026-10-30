@@ -1,9 +1,10 @@
 'use client'
 
-import React, { useState, useRef } from 'react'
+import React, { useState, useRef, useMemo } from 'react'
 import {
   Share2, Youtube, Instagram, Twitter, Linkedin, Image as ImageIcon,
-  Copy, Check, Download, Hash, Sparkles, TrendingUp, DollarSign, Sliders
+  Copy, Check, Download, Hash, Sparkles, TrendingUp, DollarSign, Sliders,
+  ExternalLink, Search, Flame, AlertCircle, ArrowRight
 } from 'lucide-react'
 import { ToolItem } from '@/lib/tools/types'
 
@@ -45,6 +46,16 @@ export function SocialEngine({ tool }: { tool: ToolItem }) {
       {/* Engagement Rate & Influencer Pricing */}
       {(subType === 'engagement-rate' || subType === 'influencer-rate' || subType === 'utm-campaign') && (
         <SocialAnalyticsTool mode={subType} onCopy={copyToClipboard} copied={copied} />
+      )}
+
+      {/* YouTube Thumbnail Downloader */}
+      {subType === 'yt-thumb-downloader' && (
+        <YouTubeThumbnailDownloaderTool onCopy={copyToClipboard} copied={copied} />
+      )}
+
+      {/* Social Hook & Headline Analyzer */}
+      {subType === 'hook-analyzer' && (
+        <SocialHookAnalyzerTool onCopy={copyToClipboard} copied={copied} />
       )}
     </div>
   )
@@ -397,6 +408,447 @@ function SocialAnalyticsTool({ mode, onCopy, copied }: { mode: string; onCopy: (
           <span className="text-4xl font-extrabold font-mono text-emerald-500">${adjustedRate.toFixed(0)}</span>
           <span className="text-xs text-muted-foreground block mt-1">Estimated fair price per sponsored post / reel</span>
         </div>
+      </div>
+    </div>
+  )
+}
+
+/* ---------------- Trending: YouTube Thumbnail Downloader ---------------- */
+function YouTubeThumbnailDownloaderTool({ onCopy, copied }: { onCopy: (t: string) => void; copied: boolean }) {
+  const [urlInput, setUrlInput] = useState('https://www.youtube.com/watch?v=dQw4w9WgXcQ')
+  const [downloadingTier, setDownloadingTier] = useState<string | null>(null)
+
+  const videoId = useMemo(() => {
+    if (!urlInput.trim()) return null
+    const clean = urlInput.trim()
+    if (/^[a-zA-Z0-9_-]{11}$/.test(clean)) return clean
+    const match = clean.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=|shorts\/))([a-zA-Z0-9_-]{11})/)
+    return match ? match[1] : null
+  }, [urlInput])
+
+  const tiers = useMemo(() => {
+    if (!videoId) return []
+    return [
+      {
+        id: 'maxres',
+        label: 'Maximum Resolution (Full HD)',
+        width: 1280,
+        height: 720,
+        url: `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`,
+        badge: '1080p / 720p HD'
+      },
+      {
+        id: 'sd',
+        label: 'Standard Definition (SD)',
+        width: 640,
+        height: 480,
+        url: `https://img.youtube.com/vi/${videoId}/sddefault.jpg`,
+        badge: '640 × 480'
+      },
+      {
+        id: 'hq',
+        label: 'High Quality (HQ)',
+        width: 480,
+        height: 360,
+        url: `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`,
+        badge: '480 × 360'
+      },
+      {
+        id: 'mq',
+        label: 'Medium Quality (MQ)',
+        width: 320,
+        height: 180,
+        url: `https://img.youtube.com/vi/${videoId}/mqdefault.jpg`,
+        badge: '320 × 180'
+      }
+    ]
+  }, [videoId])
+
+  const handleDownload = async (imgUrl: string, tierId: string) => {
+    try {
+      setDownloadingTier(tierId)
+      // Download directly via blob or fallback anchor
+      const res = await fetch(imgUrl)
+      const blob = await res.blob()
+      const blobUrl = URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = blobUrl
+      a.download = `youtube_thumbnail_${videoId || 'video'}_${tierId}.jpg`
+      document.body.appendChild(a)
+      a.click()
+      document.body.removeChild(a)
+      URL.revokeObjectURL(blobUrl)
+    } catch {
+      // Direct tab fallback if CORS restricted
+      window.open(imgUrl, '_blank')
+    } finally {
+      setDownloadingTier(null)
+    }
+  }
+
+  return (
+    <div className="bg-[#0a0a0a] border border-[#222222] rounded-2xl p-6 shadow-xl space-y-6">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-[#1f1f1f]">
+        <div>
+          <div className="flex items-center gap-2">
+            <Youtube className="w-5 h-5 text-red-500" />
+            <h2 className="text-lg font-bold text-white">YouTube Thumbnail Downloader &amp; Grabber</h2>
+          </div>
+          <p className="text-xs text-[#888888] mt-0.5">
+            Extract official high-resolution 1080p Full HD MaxRes, SD, and HQ cover thumbnails with 1-click download.
+          </p>
+        </div>
+      </div>
+
+      {/* Input Field */}
+      <div className="space-y-2">
+        <label className="text-xs font-mono text-[#888888]">Paste YouTube Video or Short Link:</label>
+        <div className="flex items-center gap-3">
+          <div className="relative flex-1">
+            <Search className="w-4 h-4 text-[#666666] absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={urlInput}
+              onChange={e => setUrlInput(e.target.value)}
+              placeholder="e.g. https://www.youtube.com/watch?v=dQw4w9WgXcQ or youtu.be/..."
+              className="w-full bg-[#0d0d0d] border border-[#222222] focus:border-[#a7f432] rounded-xl pl-10 pr-4 py-2.5 text-xs font-mono text-white placeholder:text-[#555555] outline-none"
+            />
+          </div>
+          {urlInput && (
+            <button
+              type="button"
+              onClick={() => setUrlInput('')}
+              className="px-3 py-2.5 bg-[#141414] hover:bg-[#1f1f1f] border border-[#222222] text-[#888888] hover:text-white rounded-xl text-xs font-mono transition-colors"
+            >
+              Clear
+            </button>
+          )}
+        </div>
+        {videoId && (
+          <p className="text-xs text-[#a7f432] font-mono">
+            ✓ Detected Video ID: <span className="font-bold underline">{videoId}</span>
+          </p>
+        )}
+      </div>
+
+      {/* Thumbnail Tiers Grid */}
+      {videoId ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+          {tiers.map(tier => (
+            <div
+              key={tier.id}
+              className="p-4 rounded-xl bg-[#121212] border border-[#222222] hover:border-[#333333] transition-all space-y-3"
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold text-white">{tier.label}</span>
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#181818] text-[#a7f432] border border-[#2a2a2a]">
+                  {tier.badge}
+                </span>
+              </div>
+
+              {/* Thumbnail Image Box */}
+              <div className="relative aspect-video rounded-lg overflow-hidden bg-black/50 border border-[#1f1f1f] group">
+                <img
+                  src={tier.url}
+                  alt={tier.label}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  onError={e => {
+                    // Fallback to hqdefault if maxres not available for older video
+                    if (tier.id === 'maxres') {
+                      ;(e.target as HTMLImageElement).src = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`
+                    }
+                  }}
+                />
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex items-center gap-2 pt-1">
+                <button
+                  type="button"
+                  onClick={() => handleDownload(tier.url, tier.id)}
+                  disabled={downloadingTier === tier.id}
+                  className="flex-1 py-2 px-3 bg-[#a7f432] hover:bg-[#b8f74a] text-black font-semibold text-xs rounded-lg flex items-center justify-center gap-1.5 transition-colors shadow-sm disabled:opacity-50"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>{downloadingTier === tier.id ? 'Downloading...' : 'Download Image'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onCopy(tier.url)}
+                  className="py-2 px-3 bg-[#181818] hover:bg-[#222222] border border-[#2a2a2a] text-[#888888] hover:text-white rounded-lg text-xs font-mono flex items-center gap-1 transition-colors"
+                >
+                  <Copy className="w-3.5 h-3.5" />
+                  <span>Copy URL</span>
+                </button>
+                <a
+                  href={tier.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="p-2 bg-[#181818] hover:bg-[#222222] border border-[#2a2a2a] text-[#888888] hover:text-white rounded-lg transition-colors"
+                  aria-label="Open in new tab"
+                >
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="py-12 text-center text-[#666666] border border-dashed border-[#222222] rounded-xl">
+          <Youtube className="w-10 h-10 mx-auto text-[#444444] mb-2" />
+          <p className="text-xs text-white">Enter any valid YouTube video URL to load high-resolution thumbnails.</p>
+        </div>
+      )}
+    </div>
+  )
+}
+
+/* ---------------- Trending: Social Media Viral Hook Analyzer ---------------- */
+function SocialHookAnalyzerTool({ onCopy, copied }: { onCopy: (t: string) => void; copied: boolean }) {
+  const [hook, setHook] = useState(
+    'How I scaled my side project to $15,000/month with zero paid advertising (3 simple rules)'
+  )
+
+  const analysis = useMemo(() => {
+    const clean = hook.trim()
+    const words = clean ? clean.split(/\s+/).filter(Boolean) : []
+    const wordCount = words.length
+    const charCount = clean.length
+
+    // 1. Curiosity triggers
+    const curiosityKeywords = [
+      'how to', 'how i', 'secret', 'secrets', 'why you', 'stop', 'mistake', 'mistakes',
+      'truth', 'revealed', 'don\'t', 'never', 'hidden', 'nobody', 'without', 'blueprint',
+      'framework', 'rules', 'vs', 'guide', 'lesson', 'lessons', 'reason', 'reasons'
+    ]
+    const matchedCuriosity = curiosityKeywords.filter(k => clean.toLowerCase().includes(k))
+
+    // 2. Emotional power words
+    const powerWords = [
+      'insane', 'proven', 'effortless', 'masterclass', 'ultimate', 'roadmap',
+      'massive', 'warning', 'critical', 'shocking', 'fast', 'simple', 'easy',
+      'genius', 'flawless', 'unlimited', 'game-changing', 'bulletproof'
+    ]
+    const matchedPower = powerWords.filter(p => clean.toLowerCase().includes(p))
+
+    // 3. Numbers / Metrics detection
+    const hasNumbers = /\d+|[$€£¥]\d+|\d+%/i.test(clean)
+    const hasQuestion = clean.includes('?')
+    const hasParentheses = /\([^)]+\)|\[[^\]]+\]/.test(clean)
+
+    // Calculate composite Viral Score (0 - 100)
+    let score = 30
+    if (matchedCuriosity.length > 0) score += Math.min(25, matchedCuriosity.length * 12)
+    if (matchedPower.length > 0) score += Math.min(20, matchedPower.length * 10)
+    if (hasNumbers) score += 15 // numbers increase CTR by 36%
+    if (hasQuestion || hasParentheses) score += 10
+    // Word count sweet spot: 6 to 14 words
+    if (wordCount >= 6 && wordCount <= 14) score += 15
+    else if (wordCount >= 4 && wordCount <= 18) score += 8
+    else score -= 10
+
+    score = Math.max(10, Math.min(99, score))
+
+    // Suggestions list
+    const suggestions: string[] = []
+    if (!hasNumbers) {
+      suggestions.push('Add a specific metric, timeframe, or number (e.g. "$12,400", "in 30 days", "5 steps"). Specific numbers boost click-through rates by up to 36%.')
+    }
+    if (matchedCuriosity.length === 0) {
+      suggestions.push('Add a curiosity gap hook like "How I", "The secret reason", or "Why most people fail".')
+    }
+    if (matchedPower.length === 0) {
+      suggestions.push('Include an emotional power word (e.g. "Proven", "Simple", "Mistake", "Roadmap") to heighten urgency.')
+    }
+    if (charCount > 70) {
+      suggestions.push('Consider front-loading your hook: on mobile screens, titles truncate past 50–60 characters.')
+    }
+    if (suggestions.length === 0) {
+      suggestions.push('Outstanding hook structure! Strong balance of specificity, intrigue, and readability.')
+    }
+
+    return {
+      wordCount,
+      charCount,
+      score,
+      matchedCuriosity,
+      matchedPower,
+      hasNumbers,
+      hasQuestion,
+      hasParentheses,
+      suggestions
+    }
+  }, [hook])
+
+  const setSample = (sample: string) => {
+    setHook(sample)
+  }
+
+  return (
+    <div className="bg-[#0a0a0a] border border-[#222222] rounded-2xl p-6 shadow-xl space-y-6">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-[#1f1f1f]">
+        <div>
+          <div className="flex items-center gap-2">
+            <Flame className="w-5 h-5 text-amber-400" />
+            <h2 className="text-lg font-bold text-white">Social Media Hook &amp; Viral Headline Analyzer</h2>
+          </div>
+          <p className="text-xs text-[#888888] mt-0.5">
+            Evaluate titles and openers against proven viral copywriting formulas for X, YouTube, and LinkedIn.
+          </p>
+        </div>
+      </div>
+
+      {/* Preset Inspirations */}
+      <div className="flex items-center gap-2 flex-wrap text-xs">
+        <span className="text-[#666666] font-mono">Sample Viral Hooks:</span>
+        <button
+          type="button"
+          onClick={() => setSample('Stop making this $10,000 mistake when launching your first software product')}
+          className="px-2.5 py-1 rounded-lg bg-[#141414] hover:bg-[#1f1f1f] border border-[#222222] text-[#aaaaaa] hover:text-white transition-colors"
+        >
+          Mistake / Caution
+        </button>
+        <button
+          type="button"
+          onClick={() => setSample('The exact 4-step framework I used to write 100,000 lines of code without burnout')}
+          className="px-2.5 py-1 rounded-lg bg-[#141414] hover:bg-[#1f1f1f] border border-[#222222] text-[#aaaaaa] hover:text-white transition-colors"
+        >
+          Framework / Result
+        </button>
+        <button
+          type="button"
+          onClick={() => setSample('Why 95% of engineers fail systems design interviews (and how to ace yours)')}
+          className="px-2.5 py-1 rounded-lg bg-[#141414] hover:bg-[#1f1f1f] border border-[#222222] text-[#aaaaaa] hover:text-white transition-colors"
+        >
+          Curiosity / Contrast
+        </button>
+      </div>
+
+      {/* Input Hook Textarea */}
+      <div className="space-y-2">
+        <textarea
+          rows={3}
+          value={hook}
+          onChange={e => setHook(e.target.value)}
+          placeholder="Type or paste your hook, tweet opener, or YouTube video title..."
+          className="w-full bg-[#0d0d0d] border border-[#222222] focus:border-[#a7f432] rounded-xl p-4 text-sm font-sans text-white placeholder:text-[#555555] outline-none"
+        />
+        <div className="flex justify-between items-center text-xs font-mono text-[#888888]">
+          <span>{analysis.wordCount} words | {analysis.charCount} characters</span>
+          <button
+            type="button"
+            onClick={() => onCopy(hook)}
+            className="text-[#a7f432] hover:underline flex items-center gap-1"
+          >
+            <Copy className="w-3.5 h-3.5" />
+            <span>Copy Hook</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Viral Score Badge & Primary Metrics */}
+      <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
+        <div className="p-4 rounded-xl bg-[#121212] border border-[#222222] text-center">
+          <span className="text-[11px] font-mono text-[#888888] block mb-1">Viral CTR Score</span>
+          <span className={`text-4xl font-extrabold font-mono ${
+            analysis.score >= 80 ? 'text-[#a7f432]' : analysis.score >= 60 ? 'text-amber-400' : 'text-red-400'
+          }`}>
+            {analysis.score} / 100
+          </span>
+          <span className="text-[10px] text-[#666666] block mt-1 font-mono">
+            {analysis.score >= 80 ? 'High Viral Potential' : analysis.score >= 60 ? 'Solid Engagement' : 'Needs Hook Power'}
+          </span>
+        </div>
+
+        <div className="p-4 rounded-xl bg-[#121212] border border-[#222222]">
+          <span className="text-[11px] font-mono text-[#888888] block mb-1">Curiosity Triggers</span>
+          <span className="text-xl font-bold font-mono text-white">
+            {analysis.matchedCuriosity.length > 0 ? analysis.matchedCuriosity.join(', ') : 'None detected'}
+          </span>
+          <span className="text-[10px] text-[#666666] block mt-1 font-mono">
+            Cues that spark immediate interest
+          </span>
+        </div>
+
+        <div className="p-4 rounded-xl bg-[#121212] border border-[#222222]">
+          <span className="text-[11px] font-mono text-[#888888] block mb-1">Power Words</span>
+          <span className="text-xl font-bold font-mono text-white">
+            {analysis.matchedPower.length > 0 ? analysis.matchedPower.join(', ') : 'None detected'}
+          </span>
+          <span className="text-[10px] text-[#666666] block mt-1 font-mono">
+            High-converting psychological triggers
+          </span>
+        </div>
+
+        <div className="p-4 rounded-xl bg-[#121212] border border-[#222222]">
+          <span className="text-[11px] font-mono text-[#888888] block mb-1">Quantified Specifics</span>
+          <span className={`text-xl font-bold font-mono ${analysis.hasNumbers ? 'text-[#a7f432]' : 'text-[#666666]'}`}>
+            {analysis.hasNumbers ? 'Yes (Numbers Included)' : 'Missing numbers'}
+          </span>
+          <span className="text-[10px] text-[#666666] block mt-1 font-mono">
+            Data increases trust &amp; clicks
+          </span>
+        </div>
+      </div>
+
+      {/* Platform Mobile Truncation Safeguards */}
+      <div className="space-y-3 pt-2 border-t border-[#1f1f1f]">
+        <span className="text-xs font-mono font-semibold text-white block">
+          Platform Viewport Preview &amp; Truncation Checks:
+        </span>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div className="p-3 bg-[#121212] border border-[#222222] rounded-xl space-y-1">
+            <div className="flex justify-between items-center font-mono">
+              <span className="text-red-400 font-semibold">YouTube Title</span>
+              <span className={analysis.charCount <= 60 ? 'text-[#a7f432]' : 'text-amber-400'}>
+                {analysis.charCount} / 60
+              </span>
+            </div>
+            <p className="text-[11px] text-[#888888]">
+              {analysis.charCount <= 60 ? 'Fully visible on mobile app grids.' : 'Will truncate on mobile video cards.'}
+            </p>
+          </div>
+
+          <div className="p-3 bg-[#121212] border border-[#222222] rounded-xl space-y-1">
+            <div className="flex justify-between items-center font-mono">
+              <span className="text-sky-400 font-semibold">X / Twitter Hook</span>
+              <span className={analysis.charCount <= 120 ? 'text-[#a7f432]' : 'text-zinc-300'}>
+                {analysis.charCount} / 280
+              </span>
+            </div>
+            <p className="text-[11px] text-[#888888]">
+              {analysis.charCount <= 100 ? 'Punchy 1-line hook fits in timeline feed.' : 'Good length for thread opener.'}
+            </p>
+          </div>
+
+          <div className="p-3 bg-[#121212] border border-[#222222] rounded-xl space-y-1">
+            <div className="flex justify-between items-center font-mono">
+              <span className="text-blue-500 font-semibold">LinkedIn Opener</span>
+              <span className={analysis.charCount <= 140 ? 'text-[#a7f432]' : 'text-amber-400'}>
+                {analysis.charCount} / 140
+              </span>
+            </div>
+            <p className="text-[11px] text-[#888888]">
+              {analysis.charCount <= 140 ? 'Visible before "...see more" cutoff.' : 'Truncates before the "...see more" fold.'}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Improvement Suggestions */}
+      <div className="p-4 rounded-xl bg-[#141712] border border-[#233519] space-y-2">
+        <span className="text-xs font-mono font-semibold text-[#a7f432] flex items-center gap-1.5">
+          <Sparkles className="w-3.5 h-3.5" />
+          <span>Actionable Hook Recommendations:</span>
+        </span>
+        <ul className="space-y-1 text-xs text-zinc-300">
+          {analysis.suggestions.map((s, idx) => (
+            <li key={idx} className="flex items-start gap-2">
+              <ArrowRight className="w-3.5 h-3.5 text-[#a7f432] shrink-0 mt-0.5" />
+              <span>{s}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   )
