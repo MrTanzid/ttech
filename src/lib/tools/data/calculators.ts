@@ -10,7 +10,7 @@ export const CALCULATOR_TOOLS: ToolItem[] = [
     categories: ['calculators', 'business-work', 'everyday-life'],
     description: 'Calculate percentages, percentage increase or decrease, and find what percent one number is of another.',
     longDescription: 'The Percentage Calculator is an essential everyday tool for calculating tips, markups, discounts, tax rates, test scores, and financial adjustments. Compute values instantly with step-by-step arithmetic explanations.',
-    keywords: ['percentage', 'percent', 'percentage increase', 'percentage decrease', 'ratio', 'fraction to percent'],
+    keywords: ['percentage calculator', 'percent calculator', 'calculate percentage online', 'percentage increase', 'percentage decrease', 'ratio', 'fraction to percent', 'free percentage calculator'],
     engine: 'calculator',
     subType: 'percentage',
     relatedSlugs: ['average-calculator', 'discount-calculator', 'sales-tax-calculator', 'ratio-calculator'],
@@ -26,7 +26,9 @@ export const CALCULATOR_TOOLS: ToolItem[] = [
       { title: 'Percentage Increase', input: 'From 50 to 75', output: '+50%', explanation: '((75 - 50) / 50) * 100 = 50%' }
     ],
     faqs: [
-      { question: 'How do I calculate a percentage increase?', answer: 'Subtract the original value from the new value, divide the difference by the original value, and multiply by 100.' },
+      { question: 'How do I calculate a percentage increase or decrease?', answer: 'Subtract the original value from the new value, divide the difference by the original value, and multiply by 100.' },
+      { question: 'How do you find what percent one number is of another?', answer: 'Divide the part (numerator) by the whole total (denominator) and multiply by 100. For example, 25 out of 200 is (25 / 200) * 100 = 12.5%.' },
+      { question: 'What is the difference between percentage change and percentage points?', answer: 'Percentage change measures the relative proportion of change from a starting baseline. Percentage points represent the arithmetic difference between two percentage values.' },
       { question: 'Is this calculator free and private?', answer: 'Yes, all calculations run locally in your browser with zero data sent to external servers.' }
     ],
     popularity: 98,

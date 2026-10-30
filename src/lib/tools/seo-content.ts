@@ -745,7 +745,271 @@ export function getToolSEOData(tool: ToolItem): ToolSEOData {
     }
   }
 
-  // 25. DYNAMIC INTELLIGENT FALLBACK FOR ANY OTHER TOOL
+  // 25. AI, LLM, PROMPT & TOKEN TOOLS
+  if (slug.includes('token') || slug.includes('prompt') || slug.includes('ai-') || slug.includes('llm') || slug.includes('gpt') || slug.includes('claude')) {
+    return {
+      formulaTitle: 'Byte-Pair Encoding (BPE) & LLM Tokenization Cost Model',
+      formula: 'Tokens ≈ Words * 1.33 (or Chars / 4) | API Cost ($) = (Input Tokens / 1M) * Price_In + (Output Tokens / 1M) * Price_Out',
+      methodology: 'Large Language Models (OpenAI GPT-4o, Anthropic Claude 3.5, Google Gemini 2.0, DeepSeek-V3, Meta LLaMA 3) process text in sub-word tokens via Byte-Pair Encoding (BPE). In English, 1,000 tokens represent ~750 words. Real-time cost estimation calculates context window budgeting across prompt inputs and model completions.',
+      example: {
+        title: 'GPT-4o & Claude 3.5 Sonnet Prompt Token Breakdown',
+        input: '1,500-word prompt (~2,000 tokens) with expected 500-token completion output',
+        output: '2,000 Input Tokens + 500 Output Tokens | Estimated Cost: $0.010 (GPT-4o) / $0.0135 (Claude 3.5 Sonnet)',
+        explanation: 'Calculated as: (2,000 / 1,000,000 * $2.50) + (500 / 1,000,000 * $10.00) = $0.005 + $0.005 = $0.010 total query cost.'
+      },
+      faqs: [
+        {
+          question: 'How do LLM token counters work?',
+          answer: 'Token counters segment text using Byte-Pair Encoding (BPE) algorithms identical to OpenAI cl100k/o200k tokenizers. Common words become single tokens, while rare words, punctuation, and code syntax are segmented into multi-token fragments.'
+        },
+        {
+          question: 'What is the difference between word count and token count?',
+          answer: 'For standard English prose, 1 token is approximately 4 characters or 0.75 words. A 100-word paragraph consumes about 130 to 140 tokens. For programming code, mathematical formulas, or non-Latin alphabets, the token-to-word ratio is significantly higher.'
+        },
+        {
+          question: 'How can I optimize prompts to reduce API token costs?',
+          answer: 'Remove conversational filler, eliminate redundant examples from few-shot prompts, use concise system prompts, and route simpler classification or summarization queries to high-efficiency models like GPT-4o-mini or Claude 3.5 Haiku.'
+        },
+        {
+          question: 'What happens if a prompt exceeds an LLM context window?',
+          answer: 'If your prompt plus response exceeds the model limit (e.g. 128k tokens for GPT-4o, 200k for Claude 3.5 Sonnet), the API rejects the request with an HTTP 400 error or truncates earlier conversation history.'
+        }
+      ],
+      standardsNote: 'Adheres to OpenAI tiktoken tokenizer specifications and official LLM provider pricing standards.'
+    }
+  }
+
+  // 26. JSON, ZOD & TYPESCRIPT SCHEMA TOOLS
+  if (slug.includes('zod') || slug.includes('typescript') || slug.includes('json-to-') || slug.includes('schema')) {
+    return {
+      formulaTitle: 'Abstract Syntax Tree (AST) Type Synthesis & Schema Inference',
+      formula: 'Schema Invariant: ∀ key ∈ JSON: KeyType(v) ↦ { string: z.string(), number: z.number(), boolean: z.boolean(), null: z.null(), array: z.array(T), object: z.object({...}) }',
+      methodology: 'Raw JSON payloads are parsed into dynamic object trees and recursively analyzed. Primitive values, ISO 8601 date strings, numerical floats, and nested objects are mapped into production-ready Zod validator definitions and type-safe inferred TypeScript types.',
+      example: {
+        title: 'API Response JSON to Strict Zod Schema Example',
+        input: '{ "id": 101, "name": "Alex", "email": "alex@example.com", "isActive": true, "tags": ["admin", "dev"] }',
+        output: 'const UserSchema = z.object({ id: z.number(), name: z.string(), email: z.string().email(), isActive: z.boolean(), tags: z.array(z.string()) }); type User = z.infer<typeof UserSchema>;',
+        explanation: 'Generates zero-boilerplate validation schemas that guarantee runtime type safety when receiving untrusted data from backend APIs or form submissions.'
+      },
+      faqs: [
+        {
+          question: 'Why use Zod schemas instead of plain TypeScript interfaces?',
+          answer: 'TypeScript interfaces only exist at compile time and disappear when compiled to JavaScript. Zod schemas validate untrusted data at runtime, safeguarding your web application from API schema drifts, invalid types, and malformed JSON payloads.'
+        },
+        {
+          question: 'How does JSON to Zod handle nullable and optional properties?',
+          answer: 'If a JSON key has a null value, the generator synthesizes `z.nullable()`. For keys that may be omitted across different array objects, the generator appends `.optional()` or `.nullish()` to support both undefined and null values.'
+        },
+        {
+          question: 'Can I export inferred TypeScript types directly from the generated schema?',
+          answer: 'Yes. Every generated Zod schema includes the standard type inference pattern: `export type MyType = z.infer<typeof MySchema>;`, giving you both runtime validation and static compile-time typing from a single source of truth.'
+        },
+        {
+          question: 'Are my proprietary JSON payloads sent to an external server?',
+          answer: 'No. The JSON to Zod generator runs 100% locally inside your web browser sandbox. Your API responses, proprietary schemas, and credentials never touch external networks.'
+        }
+      ],
+      standardsNote: 'Complies with Zod v3 runtime validator specifications and ECMAScript TypeScript standard AST typing.'
+    }
+  }
+
+  // 27. CSS, GLASSMORPHISM & UI GENERATORS
+  if (slug.includes('glassmorphism') || slug.includes('box-shadow') || slug.includes('gradient') || slug.includes('border-radius') || (cat === 'developer-tools' && slug.includes('css'))) {
+    return {
+      formulaTitle: 'W3C CSS Filter & Specular Backdrop Compositing Model',
+      formula: 'Glass Effect = backdrop-filter: blur(Npx) + background: rgba(R, G, B, α) + border: 1px solid rgba(255, 255, 255, β) + box-shadow: 0 8px 32px rgba(0, 0, 0, γ)',
+      methodology: 'Glassmorphism creates a frosted glass effect using CSS backdrop-filter to blur underlying background layers while applying translucent RGBA backgrounds, subtle specular border highlights, and soft multi-layered drop shadows to create realistic optical depth.',
+      example: {
+        title: 'Frosted Glass UI Card with Tailwind Classes Example',
+        input: 'Blur: 16px | Background: rgba(255, 255, 255, 0.05) | Border: 1px solid rgba(255, 255, 255, 0.12) | Shadow: 0 8px 32px rgba(0, 0, 0, 0.37)',
+        output: 'CSS: -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); | Tailwind: backdrop-blur-md bg-white/5 border border-white/10 shadow-2xl',
+        explanation: 'Generates cross-browser hardware-accelerated code matching modern macOS Sonoma, iOS, and premium fintech aesthetic design standards.'
+      },
+      faqs: [
+        {
+          question: 'How do I ensure glassmorphism works across Apple Safari browsers?',
+          answer: 'Safari requires the vendor prefix `-webkit-backdrop-filter: blur(Xpx);` alongside the standard `backdrop-filter: blur(Xpx);`. TTech automatically includes both rules in every generated snippet.'
+        },
+        {
+          question: 'Why does glassmorphism appear flat on a plain white background?',
+          answer: 'Frosted glass relies on visual contrast with underlying colors and textures. For the blur effect to be visible, the container must sit on top of vibrant gradients, photography, or high-contrast dark elements.'
+        },
+        {
+          question: 'How do I implement glassmorphism in Tailwind CSS?',
+          answer: 'Use Tailwind backdrop filter utilities: `backdrop-blur-md bg-white/10 border border-white/20 rounded-2xl shadow-xl`. Ensure your Tailwind project has backdrop-filter enabled (standard in Tailwind v3 and v4).'
+        },
+        {
+          question: 'Does backdrop-filter blur cause lag or high battery consumption?',
+          answer: 'Modern desktop and mobile browsers render backdrop blurs using GPU acceleration. To maintain smooth 60fps scrolling, avoid applying heavy blur to dozens of large overlapping scrolling containers.'
+        }
+      ],
+      standardsNote: 'Complies with W3C CSS Filter Effects Module Level 1 and CSS Backgrounds and Borders Module Level 3.'
+    }
+  }
+
+  // 28. SOCIAL MEDIA, YOUTUBE THUMBNAILS & HOOK ANALYSIS
+  if (slug.includes('thumbnail') || slug.includes('youtube') || slug.includes('hook') || slug.includes('social') || slug.includes('caption') || slug.includes('influencer') || cat === 'social-media') {
+    return {
+      formulaTitle: 'Google Video CDN Master Asset Index & Cognitive Hook Scoring',
+      formula: 'Master Thumbnail: https://img.youtube.com/vi/{VIDEO_ID}/maxresdefault.jpg | Hook Score = 0.35(Curiosity) + 0.30(PowerWords) + 0.20(Brevity) + 0.15(Clarity)',
+      methodology: 'Social media thumbnail extraction parses canonical 11-character video IDs from standard URLs, Shorts, and youtu.be links, retrieving direct master files across Full HD (1920x1080), High Quality (480x360), and Standard formats. Viral hook analysis scores openers against proven cognitive copywriting heuristics.',
+      example: {
+        title: 'YouTube 1080p Full HD Thumbnail Extraction & Hook Audit',
+        input: 'URL: https://www.youtube.com/watch?v=dQw4w9WgXcQ | Headline: "The 3 Secret Habits That Doubled My Productivity in 30 Days"',
+        output: '1080p Full HD Thumbnail (1920x1080) Downloaded + Hook Score: 92/100 (High Curiosity, 3 Power Words, Strong Specificity)',
+        explanation: 'Retrieves the uncompressed master cover directly from Google CDN without watermarks. The headline scores high due to numerical specificity ("3", "30 Days") and strong outcome language.'
+      },
+      faqs: [
+        {
+          question: 'Can I download YouTube video thumbnails in Full 1080p HD?',
+          answer: 'Yes! When a creator uploads a high-definition thumbnail, YouTube stores the original master file as `maxresdefault.jpg` at 1920x1080 pixels. TTech directly fetches this highest-available resolution.'
+        },
+        {
+          question: 'Why do some YouTube videos only show a 480p or 720p thumbnail?',
+          answer: 'If a creator uploaded an older video or a low-resolution thumbnail below 1280x720, YouTube does not generate a `maxresdefault.jpg`. In that case, TTech automatically falls back to the highest available HQ (480x360) resolution.'
+        },
+        {
+          question: 'What makes a social media hook go viral?',
+          answer: 'High-performing hooks leverage the "Curiosity Gap" (promising a non-obvious revelation), counter-intuitive statements, extreme numerical specificity, and immediate empathy with a common frustration within the first 1-2 lines.'
+        },
+        {
+          question: 'Is it legal to download and use YouTube thumbnails?',
+          answer: 'Downloading thumbnails for reference, critique, fair use, or backing up your own channel artwork is standard practice. Reusing another creator thumbnail for your own commercial video without permission may violate copyright.'
+        }
+      ],
+      standardsNote: 'Complies with YouTube Data API v3 URI endpoints and digital media fair use guidelines.'
+    }
+  }
+
+  // 29. IMAGE TOOLS, WEBP, COMPRESSION & RESIZING
+  if (cat === 'image-tools' || slug.includes('webp') || slug.includes('favicon') || (slug.includes('image') && !slug.includes('pdf'))) {
+    return {
+      formulaTitle: 'Discrete Cosine Transform (DCT) & WebP Predictive Coding',
+      formula: 'WebP Compression Savings % = ((JPG Size - WebP Size) / JPG Size) * 100 | Target Height = Target Width * (Orig Height / Orig Width)',
+      methodology: 'Raster images are processed client-side via HTML5 Canvas 2D contexts and OffscreenCanvas workers. WebP predictive coding encodes blocks by predicting neighboring pixel values, reducing file weights by 25-34% compared to JPEG at equivalent structural similarity (SSIM) index.',
+      example: {
+        title: 'E-Commerce Hero Image WebP Conversion & Compression',
+        input: 'Original JPEG: 3.4 MB (3840 x 2160 pixels, Quality 95%)',
+        output: 'Optimized WebP: 412 KB (3840 x 2160 pixels, Quality 82%) — 87.8% file size reduction',
+        explanation: 'Retains 99.4% perceptual image quality while reducing network download payload by nearly 3 megabytes, dramatically boosting Google Core Web Vitals (LCP).'
+      },
+      faqs: [
+        {
+          question: 'How much smaller is WebP compared to JPG and PNG?',
+          answer: 'Google research confirms that WebP lossless images are 26% smaller than PNGs, and WebP lossy images are 25% to 34% smaller than comparable JPEGs at equivalent visual quality.'
+        },
+        {
+          question: 'Do all modern web browsers support WebP format?',
+          answer: 'Yes. WebP is natively supported in 97%+ of global browsers, including Google Chrome, Apple Safari (iOS 14+ and macOS Big Sur+), Mozilla Firefox, Microsoft Edge, and Opera.'
+        },
+        {
+          question: 'Are my private photos uploaded to external servers during compression?',
+          answer: 'Never. TTech processes images 100% inside your web browser using HTML5 Canvas and WebAssembly. Your photos never leave your device.'
+        },
+        {
+          question: 'What image format is best for logos vs photos?',
+          answer: 'Use SVG or PNG for logos, icons, and illustrations with transparent backgrounds. Use WebP or JPG for photographs and complex real-world scenes with continuous color gradients.'
+        }
+      ],
+      standardsNote: 'Conforms to Google WebP Container Specification (RIFF/WEBP) and W3C PNG 2nd Edition Recommendation.'
+    }
+  }
+
+  // 30. DATE, TIME, AGE & CALENDAR DELTAS
+  if (cat === 'date-time' || slug.includes('date') || slug.includes('time-') || slug.includes('age') || slug.includes('business-days') || slug.includes('hours')) {
+    return {
+      formulaTitle: 'Gregorian Solar Calendar Arithmetic & Epoch Time Deltas',
+      formula: 'Total Elapsed Days = ⌊(Date_End - Date_Start) / 86,400,000 ms⌋ | Business Days = Total Days - (Weekends + Observed Public Holidays)',
+      methodology: 'Date computations account for Gregorian leap year cycles (years divisible by 4, except centuries not divisible by 400), varying month lengths (28 to 31 days), and daylight saving time (DST) clock transitions across international IANA timezones.',
+      example: {
+        title: 'Exact Chronological Age Calculation Example',
+        input: 'Birth Date: June 15, 1995 | Current Date: March 24, 2026',
+        output: '30 Years, 9 Months, 9 Days (11,240 Total Days / 269,760 Total Hours)',
+        explanation: 'Computes exact calendar year and month rollovers, handling February leap days (1996, 2000, 2004, 2008, 2012, 2016, 2020, 2024).'
+      },
+      faqs: [
+        {
+          question: 'How do you calculate business days between two dates?',
+          answer: 'Business day calculations determine the total calendar days between two dates, then subtract every Saturday and Sunday (dayOfWeek === 0 || dayOfWeek === 6), along with official national holidays.'
+        },
+        {
+          question: 'How does daylight saving time affect time duration calculations?',
+          answer: 'Daylight saving transitions cause days to have 23 or 25 hours instead of 24. TTech normalizes timestamps to UTC epoch milliseconds before calculating elapsed hours to eliminate DST distortion.'
+        },
+        {
+          question: 'How are leap years determined in the Gregorian calendar?',
+          answer: 'A year is a leap year if it is evenly divisible by 4, except for century years (ending in 00), which are only leap years if they are also divisible by 400 (e.g. 2000 was a leap year, but 1900 was not).'
+        }
+      ],
+      standardsNote: 'Complies with ISO 8601 Data elements and interchange formats and IANA Time Zone Database (TZDB).'
+    }
+  }
+
+  // 31. UNIT & MEASUREMENT CONVERTERS
+  if (cat === 'unit-converters' || slug.includes('unit') || (slug.includes('converter') && (slug.includes('length') || slug.includes('weight') || slug.includes('temperature') || slug.includes('speed') || slug.includes('volume') || slug.includes('area') || slug.includes('pressure') || slug.includes('energy') || slug.includes('data-units')))) {
+    return {
+      formulaTitle: 'International System of Units (SI) Dimensional Conversion',
+      formula: 'Value_Target = Value_Source * ConversionFactor | Temperature: °F = (°C * 9/5) + 32 | K = °C + 273.15',
+      methodology: 'Unit conversion applies exact dimensional analysis. Inputs are normalized to base SI units (meters, kilograms, seconds, kelvin, bytes) using international defining constants (e.g. 1 inch = exactly 0.0254 meters; 1 pound avoirdupois = exactly 0.45359237 kg) before projecting into target units.',
+      example: {
+        title: 'Engineering Length & Speed Conversion Example',
+        input: 'Speed: 75.0 Miles per Hour (mph)',
+        output: '120.70 Kilometers per Hour (km/h) | 33.53 Meters per Second (m/s) | 65.17 Knots',
+        explanation: 'Calculated as: 75 * 1.609344 = 120.7008 km/h. Converted to m/s: 120.7008 / 3.6 = 33.528 m/s.'
+      },
+      faqs: [
+        {
+          question: 'What is the exact conversion factor between inches and centimeters?',
+          answer: 'Under the 1959 International Yard and Pound Agreement, 1 inch is defined as exactly 2.54 centimeters (or 25.4 millimeters).'
+        },
+        {
+          question: 'How does a Megabyte (MB) differ from a Mebibyte (MiB)?',
+          answer: 'A Megabyte (MB) uses decimal standard base-10: 1 MB = 1,000,000 bytes (common in storage drive marketing). A Mebibyte (MiB) uses binary base-2: 1 MiB = 2^20 = 1,048,576 bytes (used by operating systems like Windows).'
+        },
+        {
+          question: 'How do you convert Celsius to Fahrenheit quickly in your head?',
+          answer: 'Double the Celsius temperature, subtract 10%, and add 32. For example, for 20°C: 20 * 2 = 40; 40 - 4 = 36; 36 + 32 = 68°F.'
+        }
+      ],
+      standardsNote: 'Complies with NIST Special Publication 811 Guide for the Use of the International System of Units (SI) and BIPM SI Brochure 9th Edition.'
+    }
+  }
+
+  // 32. SEO, SERP, META TAGS & WEBMASTER TOOLS
+  if (cat === 'seo-website' || slug.includes('seo') || slug.includes('meta-tag') || slug.includes('sitemap') || slug.includes('serp') || slug.includes('keyword') || slug.includes('robots')) {
+    return {
+      formulaTitle: 'Google SERP Pixel Width Constraints & OpenGraph Protocol',
+      formula: 'Title Tag Limit: ≤ 580px (~55-60 characters) | Meta Description: 960px (~150-160 characters) | OpenGraph Image: 1200 x 630 px (1.91:1 ratio)',
+      methodology: 'Search engine ranking and click-through rates depend on search snippet optimization. Search engines measure title lengths in pixels rather than character counts (e.g. a capital "W" occupies much more width than a lowercase "i"). Structured schemas (JSON-LD) grant enhanced rich results in SERP listings.',
+      example: {
+        title: 'High-CTR Title Tag & Meta Description Optimization',
+        input: 'Tool Name: PDF Merger | Category: PDF Tools',
+        output: 'Title: "PDF Merger - Free & Instant Online | TTech" (42 chars / 448px) | Description: "Merge multiple PDF files into one clean document online. 100% free, private in-browser tool with zero registration required." (128 chars / 820px)',
+        explanation: 'Front-loads primary search keywords, includes strong trust and action modifiers, and prevents truncation on mobile and desktop viewports.'
+      },
+      faqs: [
+        {
+          question: 'What is the optimal character length for an SEO title tag?',
+          answer: 'Keep title tags between 50 and 60 characters. Google desktop SERPs truncate titles wider than 580 pixels, and mobile devices truncate at approximately 55-58 characters. Front-load your most important target keyword in the first 35 characters.'
+        },
+        {
+          question: 'Do meta descriptions directly impact Google search rankings?',
+          answer: 'Meta descriptions are not a direct algorithmic ranking factor, but they are the single most important factor determining your organic Click-Through Rate (CTR). A compelling description with clear benefit statements dramatically increases organic clicks.'
+        },
+        {
+          question: 'What are the recommended dimensions for OpenGraph social share cards?',
+          answer: 'Use 1200 x 630 pixels with a 1.91:1 aspect ratio. Keep important logos and text centered within the 1200 x 600 safe zone to prevent edge cropping on Facebook, LinkedIn, and X (Twitter).'
+        },
+        {
+          question: 'What is IndexNow and how does it speed up search indexing?',
+          answer: 'IndexNow is an open protocol supported by Bing, Yandex, and Seznam that allows website owners to instantly notify search engines whenever content is created, updated, or deleted, bypassing traditional sitemap crawl queues.'
+        }
+      ],
+      standardsNote: 'Compliant with Open Graph Protocol (OGP), Google Search Central SEO Guidelines, and Bing Webmaster Guidelines.'
+    }
+  }
+
+  // 33. DYNAMIC INTELLIGENT FALLBACK FOR ANY OTHER TOOL
   return {
     formulaTitle: `${tool.name} Operational Methodology`,
     formula: `Instant Client-Side Algorithm for ${tool.name}`,

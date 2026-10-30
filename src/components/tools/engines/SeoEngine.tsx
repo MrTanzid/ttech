@@ -669,6 +669,7 @@ function DnsLookupTool({ onCopy, copied }: { onCopy: (t: string) => void; copied
 
   useEffect(() => {
     lookup()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [type])
 
   return (
@@ -835,6 +836,7 @@ function IpLookupTool({ onCopy, copied }: { onCopy: (t: string) => void; copied:
 
   useEffect(() => {
     lookup()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   return (
@@ -914,6 +916,7 @@ function DomainInfoTool({ subType, onCopy, copied }: { subType?: string; onCopy:
 
   useEffect(() => {
     lookup('ttech.bond')
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   const formatDate = (dateStr: string | null | undefined) => {

@@ -5,6 +5,12 @@ import { ALL_TOOLS, getToolBySlug } from '@/lib/tools/registry'
 import { getCategoryById } from '@/lib/tools/categories'
 import { ToolDispatcher } from '@/components/tools/ToolDispatcher'
 import { getToolSEOData } from '@/lib/tools/seo-content'
+import {
+  buildToolTitleTag,
+  buildToolMetaDescription,
+  buildToolKeywords,
+  getHowToSteps
+} from '@/lib/tools/seo-metadata'
 
 interface ToolPageProps {
   params: {
@@ -27,54 +33,16 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
   }
 
   const category = getCategoryById(tool.primaryCategory)
+  const categoryName = category?.name || 'Tools'
   
-  // Format ultra high-CTR title tag: Front-load keyword, eliminate redundant words, stay under 58 chars
-  const lowerName = tool.name.toLowerCase()
-  let titleTag = `${tool.name} - Free Online Tool | TTech`
-  if (lowerName.includes('calculator')) {
-    titleTag = `${tool.name} - Free & Instant Online | TTech`
-  } else if (lowerName.includes('converter')) {
-    titleTag = `${tool.name} - Free & Fast Online | TTech`
-  } else if (lowerName.includes('generator')) {
-    titleTag = `${tool.name} - Free Online Generator | TTech`
-  } else if (tool.primaryCategory === 'pdf-documents') {
-    titleTag = `${tool.name} Online (100% Free & Private) | TTech`
-  }
-
-  // Ensure title never exceeds 60 characters to prevent Google truncation
-  if (titleTag.length > 58) {
-    titleTag = `${tool.name} (Free & Fast Online) | TTech`
-  }
-  if (titleTag.length > 58) {
-    titleTag = `${tool.name} | Free Online Tool | TTech`
-  }
-
-  // Optimize description between 140-155 characters for maximum SERP visibility without truncation
-  const baseDesc = tool.description.endsWith('.') ? tool.description.slice(0, -1) : tool.description
-  let metaDescription = `Free online ${tool.name}. ${baseDesc}. 100% private with instant results. No sign-up required.`
-  if (metaDescription.length > 158) {
-    metaDescription = `${baseDesc}. 100% free, private & instant online tool. No sign-up or download needed.`
-  }
-  if (metaDescription.length > 158) {
-    const truncatedBase = baseDesc.slice(0, 95).trim()
-    metaDescription = `${truncatedBase}... 100% free, private & instant online tool. No sign-up required.`
-  }
+  const titleTag = buildToolTitleTag(tool)
+  const metaDescription = buildToolMetaDescription(tool)
+  const keywords = buildToolKeywords(tool, categoryName)
 
   return {
     title: titleTag,
     description: metaDescription,
-    keywords: [
-      ...tool.keywords,
-      tool.name,
-      `${tool.name} online`,
-      `free ${tool.name}`,
-      `${tool.name} calculator`,
-      `${tool.name} formula`,
-      `how to use ${tool.name}`,
-      category?.name || '',
-      'client-side tool',
-      'ttech tools'
-    ],
+    keywords,
     alternates: {
       canonical: `https://ttech.bond/tools/${tool.slug}`
     },
@@ -138,26 +106,7 @@ export default function ToolPage({ params }: ToolPageProps) {
         '@type': 'HowTo',
         'name': `How to Use the ${tool.name}`,
         'description': `Step-by-step instructions for using the free online ${tool.name} on TTech.`,
-        'step': [
-          {
-            '@type': 'HowToStep',
-            'position': 1,
-            'name': 'Input Values',
-            'text': 'Enter or paste your parameters into the input fields above.'
-          },
-          {
-            '@type': 'HowToStep',
-            'position': 2,
-            'name': 'Calculate Results',
-            'text': 'View instant, real-time calculations computed entirely in your local browser sandbox.'
-          },
-          {
-            '@type': 'HowToStep',
-            'position': 3,
-            'name': 'Copy or Export',
-            'text': 'Copy, download, or save your calculated output with one click.'
-          }
-        ]
+        'step': getHowToSteps(tool)
       },
       {
         '@type': 'BreadcrumbList',

@@ -1,4 +1,5 @@
 'use client'
+/* eslint-disable react-hooks/exhaustive-deps */
 
 import React, { useState, useEffect, useRef } from 'react'
 import QRCode from 'qrcode'

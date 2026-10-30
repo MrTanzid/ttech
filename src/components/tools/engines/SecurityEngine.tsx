@@ -55,6 +55,13 @@ export function SecurityEngine({ tool }: { tool: ToolItem }) {
 }
 
 /* ---------------- Diceware Passphrase Generator ---------------- */
+const PASSPHRASE_WORDLIST = [
+  'battery', 'staple', 'horse', 'correct', 'galaxy', 'quantum', 'cipher',
+  'shadow', 'falcon', 'summit', 'river', 'crystal', 'vector', 'matrix',
+  'beacon', 'orbit', 'zenith', 'pulse', 'timber', 'glacier', 'canyon',
+  'meteor', 'vulcan', 'shield', 'cobalt', 'silver', 'breeze', 'stride'
+]
+
 function PassphraseGeneratorTool({ onCopy, copied }: { onCopy: (t: string) => void; copied: boolean }) {
   const [wordCount, setWordCount] = useState(4)
   const [separator, setSeparator] = useState('-')
@@ -62,17 +69,10 @@ function PassphraseGeneratorTool({ onCopy, copied }: { onCopy: (t: string) => vo
   const [includeNumber, setIncludeNumber] = useState(true)
   const [passphrase, setPassphrase] = useState('')
 
-  const wordlist = [
-    'battery', 'staple', 'horse', 'correct', 'galaxy', 'quantum', 'cipher',
-    'shadow', 'falcon', 'summit', 'river', 'crystal', 'vector', 'matrix',
-    'beacon', 'orbit', 'zenith', 'pulse', 'timber', 'glacier', 'canyon',
-    'meteor', 'vulcan', 'shield', 'cobalt', 'silver', 'breeze', 'stride'
-  ]
-
   const generate = React.useCallback(() => {
     const words: string[] = []
     for (let i = 0; i < wordCount; i++) {
-      let w = wordlist[Math.floor(Math.random() * wordlist.length)]
+      let w = PASSPHRASE_WORDLIST[Math.floor(Math.random() * PASSPHRASE_WORDLIST.length)]
       if (capitalize) w = w.charAt(0).toUpperCase() + w.slice(1)
       words.push(w)
     }
