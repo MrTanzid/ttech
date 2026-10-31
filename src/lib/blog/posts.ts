@@ -2994,7 +2994,16 @@ export const BLOG_POSTS: BlogPost[] = [
 ]
 
 export function getAllPosts(): BlogPost[] {
-  return BLOG_POSTS
+  return [...BLOG_POSTS].sort((a, b) => {
+    const timeA = new Date(a.publishedAt).getTime()
+    const timeB = new Date(b.publishedAt).getTime()
+    if (timeB !== timeA) {
+      return timeB - timeA
+    }
+    const numA = parseInt(a.id.replace('post-', ''), 10) || 0
+    const numB = parseInt(b.id.replace('post-', ''), 10) || 0
+    return numB - numA
+  })
 }
 
 export function getPostBySlug(slug: string): BlogPost | undefined {
@@ -3002,6 +3011,6 @@ export function getPostBySlug(slug: string): BlogPost | undefined {
 }
 
 export function getPostsByCategory(category: string): BlogPost[] {
-  return BLOG_POSTS.filter(p => p.category.toLowerCase() === category.toLowerCase())
+  return getAllPosts().filter(p => p.category.toLowerCase() === category.toLowerCase())
 }
 

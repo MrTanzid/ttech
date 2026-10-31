@@ -87,19 +87,19 @@ export default function BlogIndexPage() {
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-2 border border-border text-foreground text-xs font-mono font-medium shadow-2xs">
             <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
             <BookOpen className="w-3.5 h-3.5 text-lime" />
-            <span>21 Step-by-Step Practical Guides</span>
+            <span>{posts.length} Step-by-Step Practical Guides</span>
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground tracking-tight">
             How-To Guides, Formulas &amp; References
           </h1>
           <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-            Step-by-step explanations designed to answer real questions. Verified mathematical formulas, worked financial examples, and technical guides for our 426 free online tools.
+            Step-by-step explanations designed to answer real questions. Verified mathematical formulas, worked financial examples, and technical guides for our 433 free online tools.
           </p>
         </div>
 
         {/* Featured Pillar Articles Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {posts.map((post) => (
+          {posts.map((post, index) => (
             <article
               key={post.id}
               className="flex flex-col bg-[#0a0a0a] border border-border/80 rounded-2xl overflow-hidden hover:bg-[#0f1f16]/30 hover:border-[#a7f432]/40 hover:-translate-y-1 hover:shadow-[0_8px_30px_rgba(167,244,50,0.06)] transition-all duration-300 ease-out active:scale-[0.985] group"
@@ -107,9 +107,16 @@ export default function BlogIndexPage() {
               <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2 text-xs">
-                    <span className="px-2 py-0.5 rounded-md bg-secondary border border-border/60 font-mono text-[11px] text-muted-foreground group-hover:border-[#a7f432]/30 group-hover:text-foreground transition-colors">
-                      {post.category}
-                    </span>
+                    <div className="flex items-center gap-1.5">
+                      <span className="px-2 py-0.5 rounded-md bg-secondary border border-border/60 font-mono text-[11px] text-muted-foreground group-hover:border-[#a7f432]/30 group-hover:text-foreground transition-colors">
+                        {post.category}
+                      </span>
+                      {index === 0 && (
+                        <span className="px-2 py-0.5 rounded-md bg-[#a7f432] text-black font-bold font-mono text-[10px] uppercase tracking-wider">
+                          Latest Guide
+                        </span>
+                      )}
+                    </div>
                     <span className="text-muted-foreground font-mono text-[11px] flex items-center gap-1">
                       <Clock className="w-3 h-3" /> {post.readingTime}
                     </span>
@@ -169,12 +176,12 @@ export default function BlogIndexPage() {
               Try the online tools for these guides
             </h3>
             <p className="text-xs sm:text-sm text-muted-foreground max-w-xl">
-              Access 426 free calculators, converters, image editors, and PDF utilities directly in your browser.
+              Access 433 free calculators, converters, image editors, and PDF utilities directly in your browser.
             </p>
           </div>
           <Button asChild size="lg" className="rounded-xl shrink-0 font-semibold glow-lime relative z-10">
             <Link href="/tools">
-              <span>Open 426 Free Tools</span>
+              <span>Open 433 Free Tools</span>
               <ArrowRight className="w-4 h-4 ml-1.5" />
             </Link>
           </Button>
