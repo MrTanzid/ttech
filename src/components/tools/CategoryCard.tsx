@@ -20,9 +20,12 @@ import {
 } from 'lucide-react'
 import { CategoryItem } from '@/lib/tools/types'
 import { getToolsByCategory } from '@/lib/tools/registry'
+import { Locale } from '@/lib/i18n/config'
+import { CATEGORY_LOCALIZED } from '@/lib/i18n/translations'
 
 interface CategoryCardProps {
   category: CategoryItem
+  locale?: Locale
 }
 
 const ICON_MAP: Record<string, React.ElementType> = {
@@ -43,13 +46,17 @@ const ICON_MAP: Record<string, React.ElementType> = {
   ShieldCheck
 }
 
-export function CategoryCard({ category }: CategoryCardProps) {
+export function CategoryCard({ category, locale = 'en' }: CategoryCardProps) {
   const Icon = ICON_MAP[category.iconName] || Calculator
   const toolCount = getToolsByCategory(category.id).length
+  const localized = locale !== 'en' ? CATEGORY_LOCALIZED[category.id]?.[locale] : null
+  const name = localized?.name || category.name
+  const description = localized?.description || category.description
+  const href = locale !== 'en' ? `/${locale}/category/${category.slug}` : `/category/${category.slug}`
 
   return (
     <Link
-      href={`/category/${category.slug}`}
+      href={href}
       className="group relative flex flex-col justify-between p-6 rounded-2xl border border-border/80 bg-[#0a0a0a] hover:bg-[#0f1f16]/30 hover:border-[#a7f432]/40 hover:-translate-y-1 hover:shadow-[0_8px_30px_rgba(167,244,50,0.06)] transition-all duration-300 ease-out active:scale-[0.985]"
     >
       <div>
@@ -63,11 +70,11 @@ export function CategoryCard({ category }: CategoryCardProps) {
         </div>
 
         <h3 className="text-base font-semibold text-foreground group-hover:text-white transition-colors duration-200">
-          {category.name}
+          {name}
         </h3>
 
         <p className="text-xs leading-relaxed text-muted-foreground mt-2 line-clamp-2">
-          {category.description}
+          {description}
         </p>
       </div>
 

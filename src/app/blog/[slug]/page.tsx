@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { getAllPosts, getPostBySlug } from '@/lib/blog/posts'
 import { getToolBySlug } from '@/lib/tools/registry'
 import { Breadcrumbs } from '@/components/navigation/Breadcrumbs'
+import { buildHreflangAlternates } from '@/lib/i18n/config'
 import {
   Clock, ArrowLeft, ArrowRight, CheckCircle2,
   AlertTriangle, Lightbulb, Calculator, HelpCircle, Wrench
@@ -44,7 +45,8 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
     description: cleanExcerpt,
     keywords: post.targetKeywords,
     alternates: {
-      canonical: canonicalUrl
+      canonical: canonicalUrl,
+      languages: buildHreflangAlternates(`/blog/${post.slug}`)
     },
     openGraph: {
       title: `${post.title} | TTech`,

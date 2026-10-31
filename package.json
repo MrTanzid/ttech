@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "tsx scripts/verify-inventory.ts && tsx scripts/test-document-converters.ts && tsx scripts/verify-seo.ts && tsx scripts/audit-engines.ts",
+    "test": "tsx scripts/verify-inventory.ts && tsx scripts/test-document-converters.ts && tsx scripts/verify-seo.ts && tsx scripts/audit-engines.ts && tsx scripts/verify-i18n.ts",
     "indexnow": "tsx scripts/submit-indexnow.ts"
   },
   "dependencies": {

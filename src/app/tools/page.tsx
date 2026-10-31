@@ -1,10 +1,11 @@
 import React from 'react'
 import { Metadata } from 'next'
 import { AllToolsView } from '@/components/tools/AllToolsView'
+import { buildHreflangAlternates } from '@/lib/i18n/config'
 
 export const metadata: Metadata = {
-  title: 'All 431 Free Online Tools (Calculators, Converters & PDF) | TTech',
-  description: 'Explore our complete suite of 431 free client-side online tools. Instant calculations, document converters, PDF management, and developer utilities with 100% privacy.',
+  title: 'All 433 Free Online Tools (Calculators, Converters & PDF) | TTech',
+  description: 'Explore our complete suite of 433 free client-side online tools. Instant calculations, document converters, PDF management, and developer utilities with 100% privacy.',
   keywords: [
     'all online tools',
     'free online tools',
@@ -15,19 +16,20 @@ export const metadata: Metadata = {
     'ttech tools list'
   ],
   alternates: {
-    canonical: 'https://ttech.bond/tools'
+    canonical: 'https://ttech.bond/tools',
+    languages: buildHreflangAlternates('/tools')
   },
   openGraph: {
-    title: 'All 431 Free Online Tools | TTech',
-    description: 'Explore our complete suite of 431 free client-side online tools for calculations, conversions, PDF editing, and development.',
+    title: 'All 433 Free Online Tools | TTech',
+    description: 'Explore our complete suite of 433 free client-side online tools for calculations, conversions, PDF editing, and development.',
     url: 'https://ttech.bond/tools',
     siteName: 'TTech',
     type: 'website'
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'All 431 Free Online Tools | TTech',
-    description: 'Explore 431 free client-side online tools for calculations, conversions, PDF editing, and development.'
+    title: 'All 433 Free Online Tools | TTech',
+    description: 'Explore 433 free client-side online tools for calculations, conversions, PDF editing, and development.'
   }
 }
 
@@ -35,8 +37,8 @@ export default function AllToolsPage() {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    'name': 'All 431 Free Online Tools - TTech',
-    'description': 'Directory of 431 free client-side online tools across 15 categories.',
+    'name': 'All 433 Free Online Tools - TTech',
+    'description': 'Directory of 433 free client-side online tools across 15 categories.',
     'url': 'https://ttech.bond/tools'
   }
 

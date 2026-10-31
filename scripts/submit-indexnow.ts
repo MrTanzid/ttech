@@ -4,6 +4,7 @@
 import { ALL_TOOLS } from '../src/lib/tools/registry'
 import { CATEGORIES } from '../src/lib/tools/categories'
 import { getAllPosts } from '../src/lib/blog/posts'
+import { NON_DEFAULT_LOCALES } from '../src/lib/i18n/config'
 
 const HOST = 'ttech.bond'
 const KEY = '6fe1d833522e6702'
@@ -38,7 +39,19 @@ async function main() {
   const blogUrls = getAllPosts().map(p => `${baseUrl}/blog/${p.slug}`)
   const toolUrls = ALL_TOOLS.map(t => `${baseUrl}/tools/${t.slug}`)
 
-  const allUrls = Array.from(new Set([...staticUrls, ...categoryUrls, ...blogUrls, ...toolUrls]))
+  const localizedUrls: string[] = []
+  for (const locale of NON_DEFAULT_LOCALES) {
+    localizedUrls.push(
+      `${baseUrl}/${locale}`,
+      `${baseUrl}/${locale}/tools`,
+      `${baseUrl}/${locale}/categories`
+    )
+    for (const c of CATEGORIES) {
+      localizedUrls.push(`${baseUrl}/${locale}/category/${c.slug}`)
+    }
+  }
+
+  const allUrls = Array.from(new Set([...staticUrls, ...localizedUrls, ...categoryUrls, ...blogUrls, ...toolUrls]))
 
   console.log(`Total URLs compiled for submission: ${allUrls.length}`)
 

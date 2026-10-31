@@ -17,6 +17,7 @@ import {
 } from 'lucide-react'
 import Logo from '@/components/brand/Logo'
 import GlobalSearchModal from '../search/GlobalSearchModal'
+import LanguageSwitcher from './LanguageSwitcher'
 
 export default function Header() {
   const pathname = usePathname()
@@ -119,8 +120,12 @@ export default function Header() {
             </a>
           </nav>
 
-          {/* Right Actions: Theme Toggle & Search on Mobile */}
+          {/* Right Actions: Language Switcher, Theme Toggle & Search on Mobile */}
           <div className="flex items-center gap-2">
+            <div className="hidden sm:block">
+              <LanguageSwitcher />
+            </div>
+
             <button
               onClick={() => setSearchOpen(true)}
               aria-label="Open search"
@@ -214,6 +219,9 @@ export default function Header() {
                     </span>
                     <span className="text-xs text-muted-foreground font-mono">tlink.bond ↗</span>
                   </a>
+
+                  {/* Mobile Language Switcher */}
+                  <LanguageSwitcher variant="mobile" />
                 </div>
               </motion.div>
             </>

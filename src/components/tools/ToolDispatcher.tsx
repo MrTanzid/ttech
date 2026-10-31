@@ -29,13 +29,19 @@ import { SecurityEngine } from './engines/SecurityEngine'
 
 import { HelpCircle, Sparkles, BookOpen, AlertCircle, ArrowRight, ShieldCheck, Calculator, CheckCircle2 } from 'lucide-react'
 import { getToolSEOData } from '@/lib/tools/seo-content'
+import { Locale } from '@/lib/i18n/config'
+import { getLocalizedTool, getLocalizedCategory, getLocalizedUi } from '@/lib/i18n/translations'
 
-export function ToolDispatcher({ tool }: { tool: ToolItem }) {
+export function ToolDispatcher({ tool, locale = 'en' }: { tool: ToolItem; locale?: Locale }) {
   useEffect(() => {
     recordRecentTool(tool.slug)
   }, [tool.slug])
 
   const category = getCategoryById(tool.primaryCategory)
+  const localizedTool = getLocalizedTool(tool, locale)
+  const localizedCategory = category ? getLocalizedCategory(category, locale) : undefined
+  const ui = getLocalizedUi(locale)
+
   const relatedTools = getRelatedTools(tool, 6)
   const matchingPosts = getAllPosts().filter(p => p.relatedToolSlugs.includes(tool.slug))
   const seoData = getToolSEOData(tool)
@@ -86,9 +92,9 @@ export function ToolDispatcher({ tool }: { tool: ToolItem }) {
       {/* Breadcrumb Navigation */}
       <Breadcrumbs
         items={[
-          { label: 'Tools', href: '/tools' },
-          { label: category?.name || 'Category', href: `/category/${category?.slug || 'calculators'}` },
-          { label: tool.name }
+          { label: ui.allTools, href: locale === 'en' ? '/tools' : `/${locale}/tools` },
+          { label: localizedCategory?.name || category?.name || 'Category', href: locale === 'en' ? `/category/${category?.slug || 'calculators'}` : `/${locale}/category/${category?.slug || 'calculators'}` },
+          { label: localizedTool.name }
         ]}
       />
 
@@ -97,10 +103,10 @@ export function ToolDispatcher({ tool }: { tool: ToolItem }) {
         <div className="flex flex-wrap items-center gap-2">
           {category && (
             <Link
-              href={`/category/${category.slug}`}
+              href={locale === 'en' ? `/category/${category.slug}` : `/${locale}/category/${category.slug}`}
               className="text-xs font-mono font-medium px-2 py-0.5 rounded-md bg-secondary text-muted-foreground hover:text-foreground border border-border/60 transition-colors"
             >
-              {category.name}
+              {localizedCategory?.name || category.name}
             </Link>
           )}
           {tool.isFeatured && (
@@ -109,16 +115,16 @@ export function ToolDispatcher({ tool }: { tool: ToolItem }) {
             </span>
           )}
           <span className="text-xs font-mono text-muted-foreground flex items-center gap-1.5 ml-1">
-            <ShieldCheck className="w-3.5 h-3.5 text-foreground/80" /> Client-Side &amp; Private
+            <ShieldCheck className="w-3.5 h-3.5 text-foreground/80" /> {ui.clientSideBadge}
           </span>
         </div>
 
         <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
-          {tool.name}
+          {localizedTool.name}
         </h1>
 
         <p className="text-sm sm:text-base text-muted-foreground max-w-3xl leading-relaxed">
-          {tool.description}
+          {localizedTool.description}
         </p>
       </div>
 
@@ -202,7 +208,7 @@ export function ToolDispatcher({ tool }: { tool: ToolItem }) {
           <section className="bg-[#0a0a0a] border border-border/80 rounded-2xl p-6 space-y-4 shadow-xs">
             <div className="flex items-center gap-2 text-foreground font-semibold text-base">
               <HelpCircle className="w-4 h-4 text-lime" />
-              <h2>Frequently Asked Questions</h2>
+              <h2>{ui.faqTitle}</h2>
             </div>
             <div className="space-y-4">
               {seoData.faqs.map((faq, idx) => (
@@ -298,12 +304,12 @@ export function ToolDispatcher({ tool }: { tool: ToolItem }) {
         <section className="pt-8 border-t border-border space-y-6">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-xl sm:text-2xl font-bold text-foreground">Related Tools</h2>
+              <h2 className="text-xl sm:text-2xl font-bold text-foreground">{ui.relatedToolsTitle}</h2>
               <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">Explore additional utilities in this category</p>
             </div>
             {category && (
               <Link
-                href={`/category/${category.slug}`}
+                href={locale === 'en' ? `/category/${category.slug}` : `/${locale}/category/${category.slug}`}
                 className="text-xs font-medium text-muted-foreground hover:text-foreground flex items-center gap-1 transition-colors"
               >
                 Browse category <ArrowRight className="w-3 h-3" />
@@ -313,7 +319,7 @@ export function ToolDispatcher({ tool }: { tool: ToolItem }) {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {relatedTools.map((rt) => (
-              <ToolCard key={rt.id} tool={rt} />
+              <ToolCard key={rt.id} tool={rt} locale={locale} />
             ))}
           </div>
         </section>

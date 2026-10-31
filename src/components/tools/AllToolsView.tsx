@@ -8,8 +8,15 @@ import { CATEGORIES } from '@/lib/tools/categories'
 import { ToolCard } from '@/components/tools/ToolCard'
 import { Breadcrumbs } from '@/components/navigation/Breadcrumbs'
 import { Button } from '@/components/ui/Button'
+import { Locale } from '@/lib/i18n/config'
+import { getLocalizedUi, CATEGORY_LOCALIZED } from '@/lib/i18n/translations'
 
-export function AllToolsView() {
+interface AllToolsViewProps {
+  locale?: Locale
+}
+
+export function AllToolsView({ locale = 'en' }: AllToolsViewProps) {
+  const ui = getLocalizedUi(locale)
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedCategory, setSelectedCategory] = useState<string>('all')
   const [sortBy, setSortBy] = useState<'popularity' | 'name-asc' | 'name-desc'>('popularity')
@@ -154,7 +161,7 @@ export function AllToolsView() {
       {filteredTools.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
           {filteredTools.map((tool) => (
-            <ToolCard key={tool.id} tool={tool} />
+            <ToolCard key={tool.id} tool={tool} locale={locale} />
           ))}
         </div>
       ) : (

@@ -11,6 +11,7 @@ import {
   buildToolKeywords,
   getHowToSteps
 } from '@/lib/tools/seo-metadata'
+import { buildHreflangAlternates } from '@/lib/i18n/config'
 
 interface ToolPageProps {
   params: {
@@ -44,7 +45,8 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
     description: metaDescription,
     keywords,
     alternates: {
-      canonical: `https://ttech.bond/tools/${tool.slug}`
+      canonical: `https://ttech.bond/tools/${tool.slug}`,
+      languages: buildHreflangAlternates(`/tools/${tool.slug}`)
     },
     openGraph: {
       title: titleTag,

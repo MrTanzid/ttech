@@ -1,5 +1,7 @@
 import { CategoryItem } from './types'
 
+export type { CategoryItem, CategoryItem as ToolCategory } from './types'
+
 export const CATEGORIES: CategoryItem[] = [
   {
     id: 'calculators',

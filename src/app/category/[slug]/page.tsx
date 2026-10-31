@@ -7,6 +7,7 @@ import { getToolsByCategory } from '@/lib/tools/registry'
 import { ToolCard } from '@/components/tools/ToolCard'
 import { Breadcrumbs } from '@/components/navigation/Breadcrumbs'
 import { ArrowRight, HelpCircle } from 'lucide-react'
+import { buildHreflangAlternates } from '@/lib/i18n/config'
 
 interface CategoryPageProps {
   params: {
@@ -44,7 +45,8 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
       'ttech tools'
     ],
     alternates: {
-      canonical: `https://ttech.bond/category/${category.slug}`
+      canonical: `https://ttech.bond/category/${category.slug}`,
+      languages: buildHreflangAlternates(`/category/${category.slug}`)
     },
     openGraph: {
       title: titleTag,
