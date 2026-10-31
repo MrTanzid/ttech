@@ -107,6 +107,10 @@ export default function DeveloperEngine({ tool }: EngineProps) {
       {subType === 'ai-token-counter' && <AiTokenCounterSub onCopy={handleCopy} copied={copied} />}
       {subType === 'json-to-zod' && <JsonToZodSub onCopy={handleCopy} copied={copied} />}
       {subType === 'glassmorphism-generator' && <GlassmorphismGeneratorSub onCopy={handleCopy} copied={copied} />}
+
+      {/* XML & SQL Validators */}
+      {subType === 'xml-validate' && <XmlValidatorSub onCopy={handleCopy} copied={copied} />}
+      {subType === 'sql-validate' && <SqlQueryValidatorSub onCopy={handleCopy} copied={copied} />}
     </div>
   )
 }
@@ -1646,6 +1650,312 @@ box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);`
           <pre className="p-3.5 rounded-xl bg-[#0d0d0d] border border-[#222222] text-xs font-mono text-[#a7f432] overflow-x-auto whitespace-pre-wrap">
             {tailwindClasses}
           </pre>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/* 23. XML Validator */
+function XmlValidatorSub({ onCopy, copied }: { onCopy: (s: string) => void; copied: boolean }) {
+  const [xml, setXml] = useState(`<?xml version="1.0" encoding="UTF-8"?>
+<catalog>
+  <book id="bk101">
+    <author>Gambardella, Matthew</author>
+    <title>XML Developer's Guide</title>
+    <genre>Computer</genre>
+    <price>44.95</price>
+    <publish_date>2000-10-01</publish_date>
+    <description>An in-depth look at creating applications with XML.</description>
+  </book>
+</catalog>`)
+  const [validationResult, setValidationResult] = useState<{
+    isValid: boolean
+    message: string
+    rootElement?: string
+    elementCount?: number
+  }>({ isValid: true, message: 'Valid XML document' })
+
+  const validateXml = useCallback((input: string) => {
+    if (!input.trim()) {
+      setValidationResult({ isValid: false, message: 'XML input is empty.' })
+      return
+    }
+
+    try {
+      const parser = new DOMParser()
+      const doc = parser.parseFromString(input, 'application/xml')
+      const parserError = doc.getElementsByTagName('parsererror')[0]
+
+      if (parserError) {
+        const errorText = parserError.textContent || 'Syntax error in XML markup.'
+        setValidationResult({
+          isValid: false,
+          message: errorText.replace(/Below is a rendering of the page up to the first error\./i, '').trim()
+        })
+      } else {
+        const rootName = doc.documentElement.nodeName
+        const allElements = doc.getElementsByTagName('*')
+        setValidationResult({
+          isValid: true,
+          message: 'Well-formed XML Document (No syntax errors detected)',
+          rootElement: rootName,
+          elementCount: allElements.length
+        })
+      }
+    } catch (e: any) {
+      setValidationResult({ isValid: false, message: e.message || 'Malformed XML structure' })
+    }
+  }, [])
+
+  useEffect(() => {
+    validateXml(xml)
+  }, [xml, validateXml])
+
+  return (
+    <div className="bg-[#0a0a0a] border border-[#222222] rounded-2xl p-6 space-y-5 font-mono text-xs shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2">
+          <FileCode className="w-4 h-4 text-[#a7f432]" />
+          <h3 className="font-semibold text-sm text-white">Strict XML Syntax Validator</h3>
+        </div>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => onCopy(xml)}
+            className="px-3 py-1.5 rounded-lg border border-[#222222] bg-[#111111] hover:border-[#a7f432]/40 text-zinc-300 text-xs flex items-center gap-1.5 transition-colors"
+          >
+            {copied ? <Check className="w-3.5 h-3.5 text-[#a7f432]" /> : <Copy className="w-3.5 h-3.5" />}
+            <span>{copied ? 'Copied' : 'Copy XML'}</span>
+          </button>
+        </div>
+      </div>
+
+      <div className="space-y-2">
+        <label className="block text-zinc-400 font-medium">Paste XML to validate in real time:</label>
+        <textarea
+          rows={12}
+          value={xml}
+          onChange={e => setXml(e.target.value)}
+          placeholder="Paste or type raw XML markup here..."
+          className="w-full p-3.5 rounded-xl bg-[#000000] border border-[#222222] text-zinc-200 focus:outline-none focus:border-[#a7f432] font-mono text-xs leading-relaxed"
+        />
+      </div>
+
+      <div className={`p-4 rounded-xl border transition-colors ${validationResult.isValid ? 'bg-[#0f1f16]/60 border-[#a7f432]/40' : 'bg-red-950/40 border-red-500/40'}`}>
+        <div className="flex items-start gap-2.5">
+          {validationResult.isValid ? (
+            <CheckCircle2 className="w-5 h-5 text-[#a7f432] shrink-0 mt-0.5" />
+          ) : (
+            <div className="w-5 h-5 rounded-full bg-red-500 text-black font-bold flex items-center justify-center shrink-0 text-xs mt-0.5">!</div>
+          )}
+          <div className="space-y-1">
+            <h4 className={`font-semibold text-sm ${validationResult.isValid ? 'text-[#a7f432]' : 'text-red-400'}`}>
+              {validationResult.isValid ? 'Valid XML: Well-Formed Markup' : 'XML Parsing Syntax Error'}
+            </h4>
+            <p className="text-zinc-300 text-xs leading-relaxed whitespace-pre-wrap">
+              {validationResult.message}
+            </p>
+            {validationResult.isValid && validationResult.rootElement && (
+              <div className="flex flex-wrap gap-4 pt-2 text-[11px] text-zinc-400">
+                <span>Root Tag: <strong className="text-white">&lt;{validationResult.rootElement}&gt;</strong></span>
+                <span>Total Elements: <strong className="text-white">{validationResult.elementCount}</strong></span>
+                <span>Charset: <strong className="text-white">UTF-8</strong></span>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/* 24. SQL Query Validator */
+function SqlQueryValidatorSub({ onCopy, copied }: { onCopy: (s: string) => void; copied: boolean }) {
+  const [sql, setSql] = useState(`SELECT u.id, u.username, u.email, COUNT(o.id) AS total_orders
+FROM users u
+LEFT JOIN orders o ON o.user_id = u.id
+WHERE u.status = 'active'
+GROUP BY u.id, u.username, u.email
+HAVING COUNT(o.id) > 5
+ORDER BY total_orders DESC
+LIMIT 50;`)
+
+  const analysis = useMemo(() => {
+    const trimmed = sql.trim()
+    if (!trimmed) {
+      return {
+        isValid: false,
+        statementType: 'None',
+        issues: ['SQL query is empty.'],
+        warnings: [],
+        clauses: []
+      }
+    }
+
+    const issues: string[] = []
+    const warnings: string[] = []
+
+    // 1. Detect statement type
+    const firstWordMatch = trimmed.match(/^([a-zA-Z]+)/)
+    const statementType = firstWordMatch ? firstWordMatch[1].toUpperCase() : 'UNKNOWN'
+
+    // 2. Parentheses matching
+    let parenDepth = 0
+    for (const char of trimmed) {
+      if (char === '(') parenDepth++
+      if (char === ')') parenDepth--
+      if (parenDepth < 0) {
+        issues.push('Mismatched closing parenthesis ")" found before matching opening "(".')
+        break
+      }
+    }
+    if (parenDepth > 0) {
+      issues.push(`Unclosed opening parenthesis: ${parenDepth} unclosed "(" detected.`)
+    }
+
+    // 3. String literal quotation matching
+    const singleQuotes = (trimmed.match(/'/g) || []).length
+    if (singleQuotes % 2 !== 0) {
+      issues.push('Unterminated single quote string literal detected.')
+    }
+    const doubleQuotes = (trimmed.match(/"/g) || []).length
+    if (doubleQuotes % 2 !== 0) {
+      issues.push('Unterminated double quote string literal or identifier detected.')
+    }
+
+    // 4. Clause verification
+    const clauses: string[] = []
+    const upper = trimmed.toUpperCase()
+
+    if (statementType === 'SELECT') {
+      clauses.push('SELECT')
+      if (!upper.includes(' FROM ') && !upper.includes('\nFROM ') && !upper.startsWith('SELECT 1') && !upper.startsWith('SELECT NOW()')) {
+        warnings.push('SELECT statement does not specify a target FROM table clause.')
+      } else {
+        clauses.push('FROM')
+      }
+      if (upper.includes(' WHERE ')) clauses.push('WHERE')
+      if (upper.includes(' GROUP BY ')) clauses.push('GROUP BY')
+      if (upper.includes(' HAVING ')) clauses.push('HAVING')
+      if (upper.includes(' ORDER BY ')) clauses.push('ORDER BY')
+      if (upper.includes(' LIMIT ')) clauses.push('LIMIT')
+    } else if (statementType === 'UPDATE') {
+      clauses.push('UPDATE')
+      if (!upper.includes(' SET ')) {
+        issues.push('UPDATE statement is missing mandatory "SET" column assignment clause.')
+      } else {
+        clauses.push('SET')
+      }
+      if (!upper.includes(' WHERE ')) {
+        warnings.push('CRITICAL SAFETY WARNING: UPDATE query has no WHERE clause! This will modify EVERY row in the table.')
+      } else {
+        clauses.push('WHERE')
+      }
+    } else if (statementType === 'DELETE') {
+      clauses.push('DELETE')
+      if (!upper.includes(' WHERE ')) {
+        warnings.push('CRITICAL SAFETY WARNING: DELETE query has no WHERE clause! This will permanently delete ALL rows in the table.')
+      } else {
+        clauses.push('WHERE')
+      }
+    } else if (statementType === 'INSERT') {
+      clauses.push('INSERT')
+      if (!upper.includes(' INTO ')) {
+        issues.push('INSERT statement is missing mandatory "INTO" table keyword.')
+      }
+      if (!upper.includes(' VALUES ') && !upper.includes(' SELECT ')) {
+        issues.push('INSERT statement is missing "VALUES" or subquery expression.')
+      }
+    }
+
+    // Semicolon check
+    if (!trimmed.endsWith(';')) {
+      warnings.push('Query does not terminate with standard SQL semicolon delimiter ";".')
+    }
+
+    const isValid = issues.length === 0
+
+    return {
+      isValid,
+      statementType,
+      issues,
+      warnings,
+      clauses
+    }
+  }, [sql])
+
+  return (
+    <div className="bg-[#0a0a0a] border border-[#222222] rounded-2xl p-6 space-y-5 font-mono text-xs shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2">
+          <Terminal className="w-4 h-4 text-[#a7f432]" />
+          <h3 className="font-semibold text-sm text-white">SQL Query Syntax &amp; Safety Validator</h3>
+        </div>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => onCopy(sql)}
+            className="px-3 py-1.5 rounded-lg border border-[#222222] bg-[#111111] hover:border-[#a7f432]/40 text-zinc-300 text-xs flex items-center gap-1.5 transition-colors"
+          >
+            {copied ? <Check className="w-3.5 h-3.5 text-[#a7f432]" /> : <Copy className="w-3.5 h-3.5" />}
+            <span>{copied ? 'Copied' : 'Copy SQL'}</span>
+          </button>
+        </div>
+      </div>
+
+      <div className="space-y-2">
+        <label className="block text-zinc-400 font-medium">SQL Statement:</label>
+        <textarea
+          rows={10}
+          value={sql}
+          onChange={e => setSql(e.target.value)}
+          placeholder="Paste or write SQL query (SELECT, INSERT, UPDATE, DELETE)..."
+          className="w-full p-3.5 rounded-xl bg-[#000000] border border-[#222222] text-zinc-200 focus:outline-none focus:border-[#a7f432] font-mono text-xs leading-relaxed"
+        />
+      </div>
+
+      {/* Validation Result Box */}
+      <div className={`p-4 rounded-xl border transition-colors ${analysis.isValid ? (analysis.warnings.length > 0 ? 'bg-amber-950/30 border-amber-500/40' : 'bg-[#0f1f16]/60 border-[#a7f432]/40') : 'bg-red-950/40 border-red-500/40'}`}>
+        <div className="flex items-start gap-2.5">
+          {analysis.isValid ? (
+            <CheckCircle2 className={`w-5 h-5 shrink-0 mt-0.5 ${analysis.warnings.length > 0 ? 'text-amber-400' : 'text-[#a7f432]'}`} />
+          ) : (
+            <div className="w-5 h-5 rounded-full bg-red-500 text-black font-bold flex items-center justify-center shrink-0 text-xs mt-0.5">!</div>
+          )}
+          <div className="space-y-2 w-full">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h4 className={`font-semibold text-sm ${analysis.isValid ? (analysis.warnings.length > 0 ? 'text-amber-300' : 'text-[#a7f432]') : 'text-red-400'}`}>
+                {analysis.isValid ? (analysis.warnings.length > 0 ? 'Syntax Valid with Precautions' : 'Valid SQL Query Syntax') : 'SQL Syntax Errors Detected'}
+              </h4>
+              <span className="px-2 py-0.5 rounded bg-[#111111] border border-[#222222] text-zinc-300 text-[10px] uppercase tracking-wider">
+                Type: {analysis.statementType}
+              </span>
+            </div>
+
+            {analysis.issues.map((err, i) => (
+              <p key={i} className="text-red-300 text-xs flex items-center gap-1.5">
+                <span>&bull;</span> {err}
+              </p>
+            ))}
+
+            {analysis.warnings.map((warn, i) => (
+              <p key={i} className="text-amber-300 text-xs flex items-center gap-1.5">
+                <span>⚠️</span> {warn}
+              </p>
+            ))}
+
+            {analysis.clauses.length > 0 && (
+              <div className="pt-2 flex flex-wrap items-center gap-1.5 border-t border-[#222222]/80">
+                <span className="text-zinc-500 text-[11px]">Clauses detected:</span>
+                {analysis.clauses.map(c => (
+                  <span key={c} className="px-2 py-0.5 rounded-md bg-[#161616] border border-[#333333] text-zinc-300 text-[10px]">
+                    {c}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </div>
