@@ -11,8 +11,6 @@ import {
   X,
   Layers,
   Sparkles,
-  Command,
-  FileText,
   BookOpen
 } from 'lucide-react'
 import Logo from '@/components/brand/Logo'
@@ -82,76 +80,53 @@ export default function Header() {
             <Logo size="md" />
           </Link>
 
-          {/* Search Trigger Button with smooth tactile micro-interactions */}
-          <button
-            onClick={() => setSearchOpen(true)}
-            aria-label="Search all tools"
-            className="group flex-1 max-w-md hidden md:flex items-center justify-between px-4 py-2 text-sm rounded-xl border border-border/80 bg-surface-2/60 hover:bg-surface-2 hover:border-[#a7f432]/40 hover:shadow-[0_0_20px_rgba(167,244,50,0.06)] text-muted-foreground hover:text-foreground transition-all duration-300 ease-out active:scale-[0.985] cursor-pointer"
-          >
-            <div className="flex items-center gap-2.5">
-              <Search className="w-4 h-4 text-muted-foreground group-hover:text-[#a7f432] group-hover:scale-110 transition-all duration-300 ease-out" />
-              <span className="text-xs sm:text-sm text-muted-foreground group-hover:text-foreground transition-colors duration-200">
-                {ui.searchPlaceholder}
-              </span>
-            </div>
-            <kbd className="hidden lg:inline-flex items-center gap-1 px-1.5 py-0.5 text-[10px] font-mono text-muted-foreground group-hover:text-foreground group-hover:border-[#a7f432]/30 bg-surface-1 rounded border border-border transition-all duration-300">
-              <Command className="w-3 h-3" /> K
-            </kbd>
-          </button>
+          {/* Desktop Navigation & Actions */}
+          <div className="hidden md:flex items-center gap-3">
+            <nav className="flex items-center gap-1.5">
+              {navLinks.map(link => {
+                const active = pathname === link.href || (link.href !== '/' && pathname.startsWith(link.href))
+                const Icon = link.icon
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 flex items-center gap-1.5 ${
+                      active
+                        ? 'text-[#a7f432] bg-[#a7f432]/10 border border-[#a7f432]/30 font-semibold shadow-[0_0_14px_rgba(167,244,50,0.12)]'
+                        : 'text-zinc-400 hover:text-white hover:bg-surface-2 border border-transparent'
+                    }`}
+                  >
+                    <Icon className={`w-4 h-4 transition-colors ${active ? 'text-[#a7f432]' : 'text-zinc-400'}`} />
+                    <span>{link.name}</span>
+                  </Link>
+                )
+              })}
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-1.5">
-            {navLinks.map(link => {
-              const active = pathname === link.href || (link.href !== '/' && pathname.startsWith(link.href))
-              const Icon = link.icon
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 flex items-center gap-1.5 ${
-                    active
-                      ? 'text-[#a7f432] bg-[#a7f432]/10 border border-[#a7f432]/30 font-semibold shadow-[0_0_14px_rgba(167,244,50,0.12)]'
-                      : 'text-zinc-400 hover:text-white hover:bg-surface-2 border border-transparent'
-                  }`}
-                >
-                  <Icon className={`w-4 h-4 transition-colors ${active ? 'text-[#a7f432]' : 'text-zinc-400'}`} />
-                  <span>{link.name}</span>
-                </Link>
-              )
-            })}
+              {/* TLink Ecosystem Pill */}
+              <a
+                href="https://tlink.bond"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ml-2 px-2.5 py-1 rounded-lg text-xs font-mono font-medium text-foreground bg-surface-2 hover:bg-surface-3 border border-border/80 hover:border-lime/60 flex items-center gap-1.5 transition-all group shadow-2xs"
+                title="TLink - Fast, Free URL Shortener & Link Management"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
+                <span>TLink Shortener</span>
+                <span className="text-[10px] text-muted-foreground group-hover:text-foreground transition-colors">↗</span>
+              </a>
+            </nav>
 
-            {/* TLink Ecosystem Pill */}
-            <a
-              href="https://tlink.bond"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="ml-2 px-2.5 py-1 rounded-lg text-xs font-mono font-medium text-foreground bg-surface-2 hover:bg-surface-3 border border-border/80 hover:border-lime/60 flex items-center gap-1.5 transition-all group shadow-2xs"
-              title="TLink - Fast, Free URL Shortener & Link Management"
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
-              <span>TLink Shortener</span>
-              <span className="text-[10px] text-muted-foreground group-hover:text-foreground transition-colors">↗</span>
-            </a>
-          </nav>
+            <LanguageSwitcher />
+          </div>
 
-          {/* Right Actions: Language Switcher, Theme Toggle & Search on Mobile */}
-          <div className="flex items-center gap-2">
-            <div className="hidden sm:block">
-              <LanguageSwitcher />
-            </div>
-
-            <button
-              onClick={() => setSearchOpen(true)}
-              aria-label="Open search"
-              className="md:hidden w-11 h-11 rounded-xl flex items-center justify-center text-zinc-400 hover:text-[#a7f432] bg-surface-2/60 border border-border/60 hover:border-[#a7f432]/40 hover:bg-surface-2 transition-all active:scale-95"
-            >
-              <Search className="w-4 h-4" />
-            </button>
+          {/* Mobile Actions: Language Switcher & Hamburger */}
+          <div className="flex md:hidden items-center gap-2">
+            <LanguageSwitcher />
 
             <button
               onClick={() => setMobileMenuOpen(prev => !prev)}
               aria-label="Toggle mobile menu"
-              className="md:hidden w-11 h-11 rounded-xl flex items-center justify-center text-zinc-400 hover:text-[#a7f432] bg-surface-2/60 border border-border/60 hover:border-[#a7f432]/40 hover:bg-surface-2 transition-all active:scale-95"
+              className="w-11 h-11 rounded-xl flex items-center justify-center text-zinc-400 hover:text-[#a7f432] bg-surface-2/60 border border-border/60 hover:border-[#a7f432]/40 hover:bg-surface-2 transition-all active:scale-95"
             >
               {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
