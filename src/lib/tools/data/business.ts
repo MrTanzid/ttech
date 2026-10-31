@@ -371,6 +371,36 @@ export const BUSINESS_TOOLS: ToolItem[] = [
     subType: 'work-schedule',
     relatedSlugs: ['work-hours-calculator', 'meeting-time-planner'],
     popularity: 89
+  },
+  {
+    id: 'money-counter',
+    name: 'Money Counter & Cash Calculator',
+    slug: 'money-counter',
+    primaryCategory: 'business-work',
+    categories: ['business-work', 'calculators', 'everyday-life'],
+    description: 'Count cash drawers, bills, and coins with instant totals, opening float deduction, and register deposit slip export.',
+    longDescription: 'Count currency notes and coins across USD, EUR, GBP, CAD, AUD, INR, and BDT. Calculate register totals, drawer float deductions, cashier variance discrepancies, and print clean cash deposit slips.',
+    keywords: [
+      'money counter',
+      'cash calculator',
+      'currency counter',
+      'cash drawer counter',
+      'bill and coin counter',
+      'cash register tally',
+      'register closing calculator'
+    ],
+    engine: 'business',
+    subType: 'money-counter',
+    relatedSlugs: ['receipt-generator', 'invoice-generator', 'sales-tax-calculator', 'tip-calculator'],
+    popularity: 96,
+    formula: 'Total Cash = Sum(Denomination_Value * Quantity) - Float_Amount',
+    howToUse: [
+      'Select your currency (USD, EUR, GBP, CAD, AUD, INR, BDT).',
+      'Input the count of each bill and coin denomination manually or with quick increment buttons.',
+      'Enter your opening drawer float to calculate the net deposit amount automatically.',
+      'Optionally enter expected POS register sales to audit cash discrepancies (Over/Short).',
+      'Click Copy Register Slip or Print Deposit Slip for your end-of-day accounting records.'
+    ]
   }
 ]
 

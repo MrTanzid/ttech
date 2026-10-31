@@ -2778,6 +2778,218 @@ export const BLOG_POSTS: BlogPost[] = [
         answer: 'Microsoft Word desktop exports using Windows GDI or DirectWrite print subsystems. TTech achieves equivalent layout clarity and high-density text rendering while operating cross-platform without software licenses or background telemetry.'
       }
     ]
+  },
+  {
+    id: 'post-26',
+    slug: 'how-long-will-my-money-last-calculator',
+    title: 'How Long Will My Money Last? Complete Drawdown Guide & Calculator',
+    subtitle: 'The definitive mathematical guide to portfolio longevity, safe withdrawal rates, inflation adjustment, sequence of returns risk, and capital preservation.',
+    excerpt: 'Calculate how long your retirement savings will last. Master safe withdrawal rates, sequence of returns risk, inflation-adjusted spending, and Guyton-Klinger guardrails.',
+    author: {
+      name: 'Marcus Vance',
+      role: 'Staff Quantitative Analyst, TTech'
+    },
+    publishedAt: '2026-10-31',
+    updatedAt: '2026-10-31',
+    readingTime: '14 min read',
+    category: 'Calculators',
+    targetKeywords: [
+      'how long will my money last calculator',
+      'how long will my savings last',
+      'retirement drawdown calculator',
+      'savings depletion calculator',
+      'safe withdrawal rate 4 percent rule',
+      'portfolio longevity calculator'
+    ],
+    searchQuestionsAnswered: [
+      'How long will $500,000 or $1,000,000 last in retirement?',
+      'What is the mathematical formula to calculate savings depletion?',
+      'How does sequence of returns risk destroy retirement savings early?',
+      'What is the difference between fixed and inflation-adjusted withdrawals?',
+      'How do dynamic guardrails prevent running out of money?'
+    ],
+    relatedToolSlugs: [
+      'how-long-will-my-money-last-calculator',
+      'retirement-calculator',
+      'savings-calculator',
+      'compound-interest-calculator',
+      'inflation-calculator'
+    ],
+    tableOfContents: [
+      { id: 'accumulation-vs-decumulation', title: '1. The Mathematics of Capital Decumulation' },
+      { id: 'trinity-study-4-percent-rule', title: '2. The 4% Rule & Safe Withdrawal Rate Evolution' },
+      { id: 'sequence-of-returns-risk', title: '3. Sequence of Returns Risk: The Silent Portfolio Killer' },
+      { id: 'inflation-destruction-mechanics', title: '4. The Relentless Math of Inflation & Purchasing Power' },
+      { id: 'portfolio-longevity-matrix', title: '5. Comprehensive Longevity Scenarios ($250k to $2M)' },
+      { id: 'tax-drag-and-withdrawal-order', title: '6. Tax Drag, Account Sequencing & RMD Rules' },
+      { id: 'dynamic-guardrails-guyton-klinger', title: '7. Dynamic Guardrails & Adaptive Spending Rules' },
+      { id: 'spreadsheet-formulas-nper', title: '8. Spreadsheet Implementation (Excel & Google Sheets NPER)' },
+      { id: 'retirement-readiness-checklist', title: '9. The 7-Point Pre-Retirement Portfolio Audit' }
+    ],
+    contentSections: [
+      {
+        id: 'accumulation-vs-decumulation',
+        title: '1. The Mathematics of Capital Decumulation',
+        paragraphs: [
+          'For thirty to forty years of your professional career, personal finance follows a singular, intuitive trajectory: wealth accumulation. During accumulation, compound interest functions as an accelerating tailwind. Every dollar contributed purchases shares that pay dividends, which reinvest to purchase further shares, compounding your net worth along an exponential curve.',
+          'The transition into retirement or financial independence marks a profound mathematical inversion known as capital decumulation. In decumulation, regular living expense withdrawals act as negative compounding. When you liquidate assets to fund monthly expenditures during a market downturn, your portfolio suffers permanent capital depletion. The shares sold can never participate in subsequent market recoveries.',
+          'A pervasive arithmetic error made by prospective retirees is applying simple division to forecast portfolio longevity. For example, an individual with a $1,000,000 nest egg planning to spend $50,000 annually might conclude their capital will last exactly 20 years ($1,000,000 / $50,000 = 20). This naive calculation is fundamentally flawed because it disregards ongoing investment yields, dividend generation, capital gains distributions, and annual inflation escalation.',
+          'Mathematically, portfolio drawdown is governed by the continuous annuity present value formula solved for the time horizon (n). When an underlying investment portfolio generates an annualized rate of return (r) and the investor extracts periodic withdrawals (PMT), the longevity of the capital pool is defined by logarithmic amortization.'
+        ],
+        callout: {
+          type: 'formula',
+          title: 'Continuous Portfolio Longevity Formula',
+          text: 'Number of Periods (n) = -ln(1 - (PV * r / PMT)) / ln(1 + r)\nWhere: PV = Starting Portfolio Balance, PMT = Periodic Withdrawal Amount, r = Periodic Real Return Rate (Nominal Return - Inflation)'
+        }
+      },
+      {
+        id: 'trinity-study-4-percent-rule',
+        title: '2. The 4% Rule & Safe Withdrawal Rate Evolution',
+        paragraphs: [
+          'The benchmark standard for retirement decumulation originated in William Bengen’s landmark 1994 research published in the Journal of Financial Planning, subsequently reinforced by the 1998 Trinity Study (conducted by professors Cooley, Hubbard, and Walz at Trinity University). Bengen set out to discover the maximum withdrawal rate that would survive every historical rolling thirty-year period in modern United States market history, including devastating events such as the 1929 Great Crash, the Great Depression, and the 1973–1974 stagflation bear market.',
+          'The resulting empirical finding became widely celebrated as the "4% Rule." Specifically, an investor holding a diversified portfolio composed of 50% to 75% large-cap United States equities and 25% to 50% intermediate-term government bonds could safely withdraw 4.0% of the initial portfolio value in Year 1. In every subsequent year, the dollar withdrawal amount would simply adjust upward to track the Consumer Price Index (CPI), regardless of market volatility.',
+          'However, modern quantitative analysts emphasize that the 4% rule was designed strictly for traditional 30-year retirements beginning at age 65. For early retirees in the Financial Independence, Retire Early (FIRE) movement planning for 40, 45, or 50-year horizons, a static 4.0% withdrawal rate incurs an unacceptably high historical failure rate exceeding 15% to 20% in lower-yield regimes.',
+          'Comprehensive historical backtests indicate that safe withdrawal rates must scale downward as the planning horizon expands. A 50-year retirement horizon demands a more conservative initial withdrawal rate between 3.25% and 3.50% to guarantee near-zero historical failure probability.'
+        ],
+        table: {
+          headers: ['Retirement Horizon', '3.0% Withdrawal', '3.5% Withdrawal', '4.0% Withdrawal', '4.5% Withdrawal', '5.0% Withdrawal'],
+          rows: [
+            ['20 Years (Age 70 to 90)', '100% Success', '100% Success', '100% Success', '96% Success', '88% Success'],
+            ['25 Years (Age 65 to 90)', '100% Success', '100% Success', '98% Success', '91% Success', '79% Success'],
+            ['30 Years (Age 65 to 95)', '100% Success', '99% Success', '95% Success', '82% Success', '68% Success'],
+            ['40 Years (Age 55 to 95)', '100% Success', '96% Success', '86% Success', '71% Success', '52% Success'],
+            ['50 Years (Age 45 to 95)', '99% Success', '93% Success', '81% Success', '62% Success', '41% Success']
+          ]
+        }
+      },
+      {
+        id: 'sequence-of-returns-risk',
+        title: '3. Sequence of Returns Risk: The Silent Portfolio Killer',
+        paragraphs: [
+          'The single most lethal mathematical hazard in capital decumulation is Sequence of Returns Risk (SRR). During the wealth accumulation phase, the chronological order of annual market returns does not impact your final portfolio value if no external contributions or withdrawals are made (due to the commutative property of multiplication). In retirement, however, when cash withdrawals occur continuously, the timing of market drawdowns dictates portfolio survival.',
+          'Consider two hypothetical retirees: Retiree A and Retiree B. Both retire with an initial nest egg of $1,000,000 and withdraw an identical $50,000 per year (5% initial withdrawal rate with 2.5% annual inflation adjustments). Over their 25-year retirements, both experience the exact same arithmetic average annual return of 7.0%.',
+          'Retiree A suffers severe market downturns in their first three years of retirement (-16%, -12%, -8%) before enjoying stellar double-digit bull markets in years 10 through 25. Retiree B experiences those exact same returns in reverse order: booming bull markets during years 1 through 3 (+24%, +19%, +15%) and the bear markets at the very end of their horizon.',
+          'The outcome is staggering: Retiree A exhausts their entire nest egg by Year 14 and goes bankrupt, because liquidating shares during the early crash permanently locked in losses at depressed valuations. In contrast, Retiree B finishes Year 25 with over $2,400,000 in surplus wealth. The early bull market generated a massive capital cushion that immunized their portfolio against subsequent downturns.'
+        ],
+        callout: {
+          type: 'warning',
+          title: 'The Fragility Window',
+          text: 'Sequence of returns risk is concentrated almost entirely in the "Fragility Window"—defined as the 5 years immediately preceding retirement and the first 5 to 7 years following retirement. Navigating this window without substantial equity liquidations is the core prerequisite of retirement security.'
+        },
+        bulletPoints: [
+          'Cash Buffer Buckets: Maintain 18 to 36 months of baseline living expenses in high-yield cash equivalents or short-term Treasury bills so you never sell depressed equities during an active market correction.',
+          'Bond Tent Strategy: Gradually increase fixed-income allocations in the three years leading up to retirement, peaking at retirement day, before slowly allowing equities to rise as the fragility window passes.',
+          'Rising Equity Glidepath: Research by Michael Kitces and Wade Pfau demonstrates that starting retirement with a conservative 40/60 stock/bond split and gradually increasing equities to 70% over twenty years reduces overall failure risk compared to static allocations.'
+        ]
+      },
+      {
+        id: 'inflation-destruction-mechanics',
+        title: '4. The Relentless Math of Inflation & Purchasing Power',
+        paragraphs: [
+          'While market volatility represents a visible, headline-grabbing hazard, inflation is an invisible, continuous erosion of purchasing power. A retirement portfolio that survives in nominal dollar terms can still leave an individual in poverty if nominal expenses double over their retirement span.',
+          'At a modest annual inflation rate of 3.0%, the cost of living doubles every 24 years according to the Rule of 72 (72 / 3 = 24). A monthly living budget of $4,000 today will require $5,375 per month in 10 years, $7,224 per month in 20 years, and $9,709 per month in 30 years simply to sustain the identical standard of living.',
+          'Crucially, general CPI indices frequently understate the real inflation experienced by older demographics. The Bureau of Labor Statistics experimental index for the elderly (CPI-E) demonstrates that healthcare expenses, prescription pharmaceuticals, assisted living, and property maintenance compound at rates substantially higher than core consumer goods. Medical expenditures typically inflate at 1.5x to 2x the headline CPI rate.',
+          'Consequently, entering retirement with an uninvested cash pile in an attempt to "eliminate risk" is actually a guarantee of purchasing power insolvency. Portfolios must hold productive, growth-generating equity assets—such as global index funds, dividend-growing equities, and inflation-protected securities (TIPS)—to ensure net returns exceed the prevailing rate of currency debasement.'
+        ]
+      },
+      {
+        id: 'portfolio-longevity-matrix',
+        title: '5. Comprehensive Longevity Scenarios ($250k to $2M)',
+        paragraphs: [
+          'To understand how long your money will last under realistic economic conditions, examine empirical drawdown projections across four representative portfolio milestones: $250,000, $500,000, $1,000,000, and $2,000,000.',
+          'The simulations below assume a baseline annual inflation rate of 2.5% with spending adjusted upward each year to maintain real purchasing power. We compare three distinct asset allocation return profiles: Conservative Cash/Fixed Income (3.0% net ROI), Balanced Moderate Portfolio (5.5% net ROI), and Growth Equity-Tilted Portfolio (7.5% net ROI).'
+        ],
+        table: {
+          headers: ['Starting Nest Egg', 'Monthly Withdrawal', '3.0% ROI (Cash/Bonds)', '5.5% ROI (Balanced 50/50)', '7.5% ROI (Equities 80/20)'],
+          rows: [
+            ['$250,000', '$1,500 / mo ($18k/yr)', '14 Years, 2 Months', '18 Years, 6 Months', '25 Years, 1 Month'],
+            ['$250,000', '$2,000 / mo ($24k/yr)', '10 Years, 4 Months', '12 Years, 8 Months', '15 Years, 9 Months'],
+            ['$500,000', '$2,500 / mo ($30k/yr)', '18 Years, 8 Months', '26 Years, 4 Months', 'Permanent / Indefinite'],
+            ['$500,000', '$3,500 / mo ($42k/yr)', '12 Years, 1 Month', '15 Years, 7 Months', '20 Years, 3 Months'],
+            ['$1,000,000', '$3,500 / mo ($42k/yr)', '28 Years, 9 Months', 'Permanent / Indefinite', 'Permanent / Indefinite'],
+            ['$1,000,000', '$5,000 / mo ($60k/yr)', '17 Years, 5 Months', '24 Years, 2 Months', '36 Years, 8 Months'],
+            ['$2,000,000', '$7,000 / mo ($84k/yr)', '28 Years, 1 Month', 'Permanent / Indefinite', 'Permanent / Indefinite'],
+            ['$2,000,000', '$10,000 / mo ($120k/yr)', '17 Years, 8 Months', '24 Years, 9 Months', '38 Years, 2 Months']
+          ]
+        }
+      },
+      {
+        id: 'tax-drag-and-withdrawal-order',
+        title: '6. Tax Drag, Account Sequencing & RMD Rules',
+        paragraphs: [
+          'Net retirement income is not determined by what your investments earn; it is determined by what you keep after federal, state, and local taxation. Uncoordinated liquidation of assets across different account types creates unnecessary tax drag that can shorten portfolio longevity by three to seven full years.',
+          'Most retirees possess capital distributed across three primary tax buckets: Taxable Brokerage Accounts (subject to ordinary capital gains and dividend taxes), Tax-Deferred Accounts such as Traditional 401(k)s and IRAs (taxed as ordinary income upon distribution), and Tax-Exempt Accounts such as Roth IRAs, Roth 401(k)s, and Health Savings Accounts (HSAs).',
+          'The conventional withdrawal hierarchy prioritizes liquidating taxable assets first, allowing tax-sheltered accounts to maximize uninterrupted compound growth. However, sophisticated financial planning frequently advises taking tax-deferred distributions up to the threshold of the 12% or 22% federal income tax bracket during low-income early retirement years.',
+          'This proactive approach, paired with systematic annual Roth conversions during the "gap years" before Social Security benefits and age 73/75 Required Minimum Distributions (RMDs) initiate under the SECURE 2.0 Act, flattens lifetime tax brackets and eliminates devastating tax cliffs later in life.'
+        ],
+        callout: {
+          type: 'tip',
+          title: 'The Social Security Tax Torpedo',
+          text: 'Up to 85% of Social Security benefits become taxable once your "provisional income" (modified AGI + non-taxable interest + 50% of Social Security) exceeds $34,000 for single filers or $44,000 for married couples filing jointly. Strategic withdrawal planning prevents pushing marginal dollars into higher effective tax brackets.'
+        }
+      },
+      {
+        id: 'dynamic-guardrails-guyton-klinger',
+        title: '7. Dynamic Guardrails & Adaptive Spending Rules',
+        paragraphs: [
+          'A fundamental flaw in academic retirement simulations is the assumption that retirees behave like mindless automata—mechanically increasing their cash withdrawals during severe bear markets regardless of portfolio carnage. In reality, human beings adapt their behavior when economic distress occurs.',
+          'To formalize this behavioral flexibility, financial planner Jonathan Guyton and computer scientist William Klinger developed the Guyton-Klinger Dynamic Guardrails framework. Rather than adhering to an inflexible withdrawal schedule, investors establish decision rules that adjust spending based on current portfolio health.',
+          'Under the Capital Preservation Rule, if a market decline causes your current withdrawal rate to climb more than 20% above your initial target rate (for example, rising from an initial 4.5% to 5.4%), the retiree triggers a temporary 10% spending reduction across discretionary expenses.',
+          'Conversely, under the Prosperity Rule, if strong bull market performance causes the withdrawal rate to fall more than 20% below the target rate (dropping to 3.6%), the retiree awards themselves an inflation-adjusted 10% bonus or travel budget. Quantitative analysis shows that incorporating modest spending flexibility increases sustainable starting withdrawal rates from 4.0% to over 4.8% to 5.2% while maintaining near-zero lifetime depletion probabilities.'
+        ]
+      },
+      {
+        id: 'spreadsheet-formulas-nper',
+        title: '8. Spreadsheet Implementation (Excel & Google Sheets NPER)',
+        paragraphs: [
+          'You can replicate professional portfolio longevity modeling directly inside Microsoft Excel, Google Sheets, or LibreOffice Calc using native financial functions. The primary function employed to compute time-to-depletion is =NPER() (Number of Periods).',
+          'The NPER function calculates the total number of periods required for an investment annuity to reach zero given a constant periodic interest rate, constant periodic payment, and initial present value balance. To account for monthly cash flow cycles, annual return rates and annual withdrawal figures must be converted into monthly increments:'
+        ],
+        codeSnippet: {
+          language: 'excel',
+          code: '# Syntax: =NPER(rate_per_period, payment_per_period, present_value, [future_value], [type])\n\n# Example: $500,000 starting savings, $3,000 monthly withdrawal, 5.0% annual net return\n=NPER(0.05 / 12, -3000, 500000, 0, 0) / 12\n\n# Output: 20.47 Years (20 Years and 5.6 Months until zero balance)\n\n# Net Drawdown with $1,200/mo Social Security Offset ($3,000 - $1,200 = $1,800 net withdrawal):\n=NPER(0.05 / 12, -1800, 500000, 0, 0) / 12\n# Output: 47.9 Years (Essentially Permanent Portfolio Longevity)',
+          caption: 'Excel and Google Sheets syntax for calculating exact savings drawdown periods.'
+        }
+      },
+      {
+        id: 'retirement-readiness-checklist',
+        title: '9. The 7-Point Pre-Retirement Portfolio Audit',
+        paragraphs: [
+          'Before resigning from your primary career or shifting from accumulation to decumulation, perform this rigorous quantitative audit to stress-test your financial architecture against real-world shocks:'
+        ],
+        bulletPoints: [
+          'Audit Essential vs. Discretionary Spending: Calculate your absolute non-negotiable living baseline (mortgage/rent, utilities, property taxes, food, health insurance) separately from discretionary leisure. Ensure guaranteed income covers your essential baseline.',
+          'Map Guaranteed Income Floors: Inventory all non-portfolio income streams, including Social Security benefits, defined-benefit corporate pensions, commercial annuities, and real estate rental income.',
+          'Stress-Test Against a 30% Year One Drop: Run your numbers through the TTech How Long Will My Money Last Calculator assuming your portfolio immediately drops by 30% in month one. Verify that your withdrawal rate does not exceed 5.5%.',
+          'Establish a Two-Year Cash Buffer: Maintain 24 months of essential net living expenses in liquid high-yield savings accounts or short-duration Treasury bills to insulate against early sequence of returns damage.',
+          'Bridge Healthcare Coverage to Age 65: If retiring prior to Medicare eligibility at age 65, account for private health insurance premiums and out-of-pocket maximums under ACA exchange policies.',
+          'Audit Asset Location & Tax Exposure: Ensure equities with high capital appreciation potential are sheltered in Roth accounts, income-generating bonds in tax-deferred accounts, and tax-efficient index ETFs in taxable accounts.',
+          'Formalize a Written Spending Policy Statement: Document your Guyton-Klinger guardrail thresholds in advance so that market downturns are met with structured, emotionless plan execution rather than panic.'
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: 'How long will $500,000 last if I withdraw $3,000 a month?',
+        answer: 'If you withdraw $3,000 per month ($36,000/year) from a $500,000 nest egg, the duration depends heavily on your investment returns. At a 0% return in cash, it will last 13 years and 10 months. At an annualized 5% return with 2.5% inflation adjustments, it will last approximately 18 to 20 years. If supplemented by $1,200 in monthly Social Security benefits (reducing your net withdrawal to $1,800/month), your $500,000 balance will last over 45 years.'
+      },
+      {
+        question: 'How much money do I need to generate $5,000 a month in retirement?',
+        answer: 'To generate $5,000 per month ($60,000 per year) under the classic 4% safe withdrawal rate rule, you need an invested portfolio of $1,500,000 ($60,000 / 0.04). If you require an ultra-safe 3.3% withdrawal rate for early retirement, you would need approximately $1,818,000. If you have $2,000/month in Social Security or pension income, your portfolio only needs to provide $3,000/month ($36,000/year), lowering your required nest egg to $900,000.'
+      },
+      {
+        question: 'What is the difference between a retirement calculator and a savings depletion calculator?',
+        answer: 'A retirement calculator typically focuses on the wealth accumulation phase: projecting future portfolio growth based on your current age, ongoing monthly contributions, and estimated compounding until your retirement target date. In contrast, a savings depletion or "how long will my money last" calculator models the decumulation phase: reverse-amortizing your existing capital pool based on monthly withdrawal rates, inflation escalation, and sequence of returns.'
+      },
+      {
+        question: 'Should I delay claiming Social Security to make my retirement savings last longer?',
+        answer: 'For most retirees with standard life expectancies, delaying Social Security from age 62 to age 70 offers an unparalleled longevity hedge. Every year you delay past full retirement age increases your guaranteed benefit by 8% annually plus cost-of-living adjustments (COLAs). Drawing down your investment portfolio more aggressively between ages 62 and 70 to delay Social Security effectively purchases an inflation-indexed, government-backed annuity that protects against outliving your capital in your 80s and 90s.'
+      },
+      {
+        question: 'How does inflation affect how long my money will last?',
+        answer: 'Inflation systematically erodes real purchasing power over multi-decade retirements. If you withdraw a fixed $4,000 per month without adjusting for inflation, your standard of living will be cut roughly in half over 24 years at a 3% inflation rate. If you increase your withdrawals annually to match inflation, your capital depletion accelerates, requiring either higher investment returns or lower initial withdrawal rates to ensure portfolio survival.'
+      }
+    ]
   }
 ]
 

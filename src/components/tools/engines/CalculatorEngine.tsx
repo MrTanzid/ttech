@@ -61,6 +61,9 @@ export default function CalculatorEngine({ tool }: EngineProps) {
       {subType === 'hourly-salary' && <HourlySalaryCalculator onCopy={handleCopy} copied={copied} />}
       {subType === 'inflation' && <InflationCalculator onCopy={handleCopy} copied={copied} />}
       {subType === 'retirement' && <RetirementCalculator onCopy={handleCopy} copied={copied} />}
+      {(subType === 'money-longevity' || subType === 'how-long-will-my-money-last-calculator') && (
+        <MoneyLongevityCalculator onCopy={handleCopy} copied={copied} />
+      )}
 
       {/* Health & Fitness Calculators */}
       {subType === 'bmi' && <BmiCalculator onCopy={handleCopy} copied={copied} />}
@@ -1843,6 +1846,306 @@ function WaterIntakeCalculator({ onCopy, copied }: { onCopy: (s: string) => void
           </div>
         </div>
       </div>
+    </div>
+  )
+}
+
+/* =========================================================================
+   MONEY LONGEVITY / SAVINGS DRAWDOWN CALCULATOR
+========================================================================= */
+function MoneyLongevityCalculator({ onCopy, copied }: { onCopy: (s: string) => void; copied: boolean }) {
+  const [savings, setSavings] = useState('500000')
+  const [withdrawal, setWithdrawal] = useState('3000')
+  const [roi, setRoi] = useState('5.0')
+  const [inflation, setInflation] = useState('2.5')
+  const [adjustInflation, setAdjustInflation] = useState(true)
+  const [otherIncome, setOtherIncome] = useState('0')
+
+  const simulation = useMemo(() => {
+    let bal = parseFloat(savings) || 0
+    const initialSavings = bal
+    const monthlyBaseWithdrawal = parseFloat(withdrawal) || 0
+    const monthlyIncome = parseFloat(otherIncome) || 0
+    const annualReturn = (parseFloat(roi) || 0) / 100
+    const annualInflation = (parseFloat(inflation) || 0) / 100
+
+    const monthlyReturnRate = Math.pow(1 + annualReturn, 1 / 12) - 1
+
+    let currentMonthlyWithdrawal = monthlyBaseWithdrawal
+    let totalWithdrawn = 0
+    let totalGrowth = 0
+    let monthsLasted = 0
+    const maxMonths = 1200 // 100 years max
+
+    const schedule: Array<{
+      year: number
+      startBal: number
+      withdrawn: number
+      growth: number
+      endBal: number
+    }> = []
+
+    let yearStartBal = bal
+    let yearWithdrawn = 0
+    let yearGrowth = 0
+    let isIndefinite = false
+
+    for (let m = 1; m <= maxMonths; m++) {
+      if (bal <= 0) break
+
+      if (adjustInflation && m > 1 && (m - 1) % 12 === 0) {
+        currentMonthlyWithdrawal = currentMonthlyWithdrawal * (1 + annualInflation)
+      }
+
+      const netWithdrawal = Math.max(0, currentMonthlyWithdrawal - monthlyIncome)
+      const actualWithdrawal = Math.min(bal, netWithdrawal)
+      bal -= actualWithdrawal
+      totalWithdrawn += actualWithdrawal
+      yearWithdrawn += actualWithdrawal
+
+      const interest = bal * monthlyReturnRate
+      bal += interest
+      totalGrowth += interest
+      yearGrowth += interest
+
+      monthsLasted = m
+
+      if (m % 12 === 0 || bal <= 0 || m === maxMonths) {
+        schedule.push({
+          year: Math.ceil(m / 12),
+          startBal: yearStartBal,
+          withdrawn: yearWithdrawn,
+          growth: yearGrowth,
+          endBal: Math.max(0, bal)
+        })
+        yearStartBal = bal
+        yearWithdrawn = 0
+        yearGrowth = 0
+      }
+
+      if (m >= 480 && bal > initialSavings * 1.5) {
+        isIndefinite = true
+        break
+      }
+    }
+
+    const years = Math.floor(monthsLasted / 12)
+    const remainingMonths = monthsLasted % 12
+    const currentYear = new Date().getFullYear()
+    const depletionYear = currentYear + years
+
+    const annualInitWithdrawal = monthlyBaseWithdrawal * 12
+    const withdrawalRatePercent = initialSavings > 0 ? (annualInitWithdrawal / initialSavings) * 100 : 0
+
+    return {
+      years,
+      remainingMonths,
+      depletionYear,
+      isIndefinite,
+      totalWithdrawn,
+      totalGrowth,
+      withdrawalRatePercent,
+      schedule: schedule.slice(0, 35)
+    }
+  }, [savings, withdrawal, roi, inflation, adjustInflation, otherIncome])
+
+  const copySummaryText = `How Long Will My Money Last Calculation:
+- Starting Savings: ${formatUSD(parseFloat(savings) || 0)}
+- Monthly Withdrawal: ${formatUSD(parseFloat(withdrawal) || 0)}
+- Annual Return: ${roi}%
+- Inflation Rate: ${inflation}% (${adjustInflation ? 'Inflation Adjusted' : 'Fixed'})
+- Duration: ${simulation.isIndefinite ? 'Permanent / Indefinite' : `${simulation.years} Years, ${simulation.remainingMonths} Months (Depleted in ${simulation.depletionYear})`}
+- Initial Withdrawal Rate: ${simulation.withdrawalRatePercent.toFixed(2)}%
+- Total Capital Withdrawn: ${formatUSD(simulation.totalWithdrawn)}
+- Total Investment Growth: ${formatUSD(simulation.totalGrowth)}
+Calculated on TTech (https://ttech.bond/tools/how-long-will-my-money-last-calculator)`
+
+  return (
+    <div className="space-y-6">
+      {/* Input Parameters Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div>
+          <label className="block text-xs font-semibold text-zinc-400 mb-1">Starting Savings / Nest Egg ($)</label>
+          <div className="relative">
+            <DollarSign className="w-4 h-4 text-zinc-500 absolute left-3 top-3" />
+            <input
+              type="number"
+              min="0"
+              step="5000"
+              value={savings}
+              onChange={e => setSavings(e.target.value)}
+              className="w-full pl-9 p-2.5 rounded-xl bg-[#000000] border border-[#222222] text-white focus:outline-none focus:border-[#a7f432]"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label className="block text-xs font-semibold text-zinc-400 mb-1">Monthly Withdrawal Needed ($)</label>
+          <div className="relative">
+            <DollarSign className="w-4 h-4 text-zinc-500 absolute left-3 top-3" />
+            <input
+              type="number"
+              min="0"
+              step="100"
+              value={withdrawal}
+              onChange={e => setWithdrawal(e.target.value)}
+              className="w-full pl-9 p-2.5 rounded-xl bg-[#000000] border border-[#222222] text-white focus:outline-none focus:border-[#a7f432]"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label className="block text-xs font-semibold text-zinc-400 mb-1">Annual Investment Return / ROI (%)</label>
+          <div className="relative">
+            <Percent className="w-4 h-4 text-zinc-500 absolute left-3 top-3" />
+            <input
+              type="number"
+              step="0.1"
+              value={roi}
+              onChange={e => setRoi(e.target.value)}
+              className="w-full pl-9 p-2.5 rounded-xl bg-[#000000] border border-[#222222] text-white focus:outline-none focus:border-[#a7f432]"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label className="block text-xs font-semibold text-zinc-400 mb-1">Annual Inflation Rate (%)</label>
+          <div className="relative">
+            <TrendingUp className="w-4 h-4 text-zinc-500 absolute left-3 top-3" />
+            <input
+              type="number"
+              step="0.1"
+              value={inflation}
+              onChange={e => setInflation(e.target.value)}
+              className="w-full pl-9 p-2.5 rounded-xl bg-[#000000] border border-[#222222] text-white focus:outline-none focus:border-[#a7f432]"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label className="block text-xs font-semibold text-zinc-400 mb-1">Other Monthly Income (Pensions/SS) ($)</label>
+          <div className="relative">
+            <DollarSign className="w-4 h-4 text-zinc-500 absolute left-3 top-3" />
+            <input
+              type="number"
+              min="0"
+              step="100"
+              value={otherIncome}
+              onChange={e => setOtherIncome(e.target.value)}
+              className="w-full pl-9 p-2.5 rounded-xl bg-[#000000] border border-[#222222] text-white focus:outline-none focus:border-[#a7f432]"
+            />
+          </div>
+        </div>
+
+        <div className="flex flex-col justify-center">
+          <label className="block text-xs font-semibold text-zinc-400 mb-2">Inflation Adjustment</label>
+          <label className="flex items-center gap-2 cursor-pointer text-xs text-zinc-200">
+            <input
+              type="checkbox"
+              checked={adjustInflation}
+              onChange={e => setAdjustInflation(e.target.checked)}
+              className="w-4 h-4 accent-[#a7f432] rounded cursor-pointer"
+            />
+            <span>Increase withdrawals each year for inflation</span>
+          </label>
+        </div>
+      </div>
+
+      {/* Main Results Card */}
+      <div className="p-6 rounded-2xl bg-[#0f1f16]/60 border border-[#a7f432]/40 space-y-4">
+        <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4">
+          <div>
+            <span className="text-xs uppercase font-bold text-zinc-400 block tracking-wider">Estimated Portfolio Longevity</span>
+            <div className="text-3xl sm:text-4xl font-extrabold text-[#a7f432] tracking-tight">
+              {simulation.isIndefinite ? (
+                'Money Lasts Indefinitely'
+              ) : (
+                `${simulation.years} Years, ${simulation.remainingMonths} Months`
+              )}
+            </div>
+            <p className="text-xs text-zinc-400 mt-1">
+              {simulation.isIndefinite ? (
+                'Your investment returns exceed withdrawals. Your principal continues to grow indefinitely.'
+              ) : (
+                `At this drawdown pace, your savings will deplete around Year ${simulation.depletionYear}.`
+              )}
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => onCopy(copySummaryText)}
+            className="px-4 py-2.5 bg-[#a7f432] text-black font-semibold rounded-xl text-xs hover:opacity-90 flex items-center gap-2 shrink-0 self-start sm:self-center"
+          >
+            {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+            {copied ? 'Copied Summary' : 'Copy Longevity Summary'}
+          </button>
+        </div>
+
+        {/* Secondary Metrics Bar */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t border-[#a7f432]/20 text-xs">
+          <div className="p-3 rounded-xl bg-[#000000]/60 border border-[#222222]">
+            <span className="text-zinc-500 block text-[10px] uppercase font-bold">Initial Withdrawal Rate</span>
+            <span className="text-sm font-bold text-white">{simulation.withdrawalRatePercent.toFixed(2)}% / yr</span>
+            <span className={`block text-[10px] mt-0.5 ${simulation.withdrawalRatePercent <= 4.0 ? 'text-[#a7f432]' : simulation.withdrawalRatePercent <= 5.5 ? 'text-amber-400' : 'text-red-400'}`}>
+              {simulation.withdrawalRatePercent <= 4.0 ? '✓ Safe (4% Rule)' : simulation.withdrawalRatePercent <= 5.5 ? '⚠️ Elevated Drawdown' : '🚨 High Depletion Risk'}
+            </span>
+          </div>
+
+          <div className="p-3 rounded-xl bg-[#000000]/60 border border-[#222222]">
+            <span className="text-zinc-500 block text-[10px] uppercase font-bold">Total Capital Withdrawn</span>
+            <span className="text-sm font-bold text-[#a7f432]">{formatUSD(simulation.totalWithdrawn)}</span>
+            <span className="text-zinc-500 block text-[10px] mt-0.5">Principal + Returns Spent</span>
+          </div>
+
+          <div className="p-3 rounded-xl bg-[#000000]/60 border border-[#222222]">
+            <span className="text-zinc-500 block text-[10px] uppercase font-bold">Total Growth Earned</span>
+            <span className="text-sm font-bold text-white">{formatUSD(simulation.totalGrowth)}</span>
+            <span className="text-zinc-500 block text-[10px] mt-0.5">Compound Returns</span>
+          </div>
+
+          <div className="p-3 rounded-xl bg-[#000000]/60 border border-[#222222]">
+            <span className="text-zinc-500 block text-[10px] uppercase font-bold">First Year Drawdown</span>
+            <span className="text-sm font-bold text-white">{formatUSD(parseFloat(withdrawal) * 12)} / yr</span>
+            <span className="text-zinc-500 block text-[10px] mt-0.5">{formatUSD(parseFloat(withdrawal))} / mo</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Year by Year Breakdown Table */}
+      {simulation.schedule.length > 0 && (
+        <div className="space-y-3">
+          <div className="flex justify-between items-center">
+            <h4 className="text-sm font-semibold text-white">Year-by-Year Drawdown Schedule</h4>
+            <span className="text-xs text-zinc-500 font-mono">Showing Years 1–{simulation.schedule.length}</span>
+          </div>
+
+          <div className="overflow-x-auto rounded-xl border border-[#222222] bg-[#000000]">
+            <table className="w-full text-left font-mono text-xs text-zinc-300">
+              <thead className="bg-[#111111] text-zinc-400 uppercase text-[10px] border-b border-[#222222]">
+                <tr>
+                  <th className="py-2.5 px-3">Year</th>
+                  <th className="py-2.5 px-3">Start Balance</th>
+                  <th className="py-2.5 px-3">Annual Withdrawals</th>
+                  <th className="py-2.5 px-3">Return Earned</th>
+                  <th className="py-2.5 px-3 text-right">End Balance</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#1a1a1a]">
+                {simulation.schedule.map(row => (
+                  <tr key={row.year} className="hover:bg-[#111111]/70 transition-colors">
+                    <td className="py-2 px-3 font-bold text-white">Year {row.year}</td>
+                    <td className="py-2 px-3">{formatUSD(row.startBal)}</td>
+                    <td className="py-2 px-3 text-red-400">-{formatUSD(row.withdrawn)}</td>
+                    <td className="py-2 px-3 text-[#a7f432]">+{formatUSD(row.growth)}</td>
+                    <td className="py-2 px-3 text-right font-bold text-white">{formatUSD(row.endBal)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

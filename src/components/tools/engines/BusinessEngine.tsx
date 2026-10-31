@@ -67,6 +67,11 @@ export function BusinessEngine({ tool }: { tool: ToolItem }) {
       {(subType === 'meeting-agenda' || subType === 'business-letter' || subType === 'work-schedule' || subType === 'business-card-qr') && (
         <BusinessDocsTool mode={subType} onCopy={copyToClipboard} copied={copied} />
       )}
+
+      {/* Money Counter & Cash Register Calculator */}
+      {(subType === 'money-counter' || subType === 'cash-counter') && (
+        <MoneyCounterTool onCopy={copyToClipboard} copied={copied} />
+      )}
     </div>
   )
 }
@@ -818,6 +823,427 @@ TTech Solutions`
         onChange={(e) => setContent(e.target.value)}
         className="w-full bg-surface-2 border border-border rounded-lg p-4 font-mono text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary leading-relaxed"
       />
+    </div>
+  )
+}
+
+/* ---------------- Money Counter & Cash Register Calculator ---------------- */
+interface DenominationItem {
+  label: string
+  value: number
+  type: 'bill' | 'coin'
+}
+
+const CURRENCIES: Record<string, { symbol: string; name: string; denominations: DenominationItem[] }> = {
+  USD: {
+    symbol: '$',
+    name: 'US Dollar',
+    denominations: [
+      { label: '$100 Bill', value: 100, type: 'bill' },
+      { label: '$50 Bill', value: 50, type: 'bill' },
+      { label: '$20 Bill', value: 20, type: 'bill' },
+      { label: '$10 Bill', value: 10, type: 'bill' },
+      { label: '$5 Bill', value: 5, type: 'bill' },
+      { label: '$2 Bill', value: 2, type: 'bill' },
+      { label: '$1 Bill', value: 1, type: 'bill' },
+      { label: '$1.00 Coin', value: 1.0, type: 'coin' },
+      { label: '$0.50 Half Dollar', value: 0.5, type: 'coin' },
+      { label: '$0.25 Quarter', value: 0.25, type: 'coin' },
+      { label: '$0.10 Dime', value: 0.1, type: 'coin' },
+      { label: '$0.05 Nickel', value: 0.05, type: 'coin' },
+      { label: '$0.01 Penny', value: 0.01, type: 'coin' }
+    ]
+  },
+  EUR: {
+    symbol: '€',
+    name: 'Euro',
+    denominations: [
+      { label: '€200 Note', value: 200, type: 'bill' },
+      { label: '€100 Note', value: 100, type: 'bill' },
+      { label: '€50 Note', value: 50, type: 'bill' },
+      { label: '€20 Note', value: 20, type: 'bill' },
+      { label: '€10 Note', value: 10, type: 'bill' },
+      { label: '€5 Note', value: 5, type: 'bill' },
+      { label: '€2 Coin', value: 2, type: 'coin' },
+      { label: '€1 Coin', value: 1, type: 'coin' },
+      { label: '€0.50 Coin', value: 0.5, type: 'coin' },
+      { label: '€0.20 Coin', value: 0.2, type: 'coin' },
+      { label: '€0.10 Coin', value: 0.1, type: 'coin' },
+      { label: '€0.05 Coin', value: 0.05, type: 'coin' },
+      { label: '€0.02 Coin', value: 0.02, type: 'coin' },
+      { label: '€0.01 Coin', value: 0.01, type: 'coin' }
+    ]
+  },
+  GBP: {
+    symbol: '£',
+    name: 'British Pound',
+    denominations: [
+      { label: '£50 Note', value: 50, type: 'bill' },
+      { label: '£20 Note', value: 20, type: 'bill' },
+      { label: '£10 Note', value: 10, type: 'bill' },
+      { label: '£5 Note', value: 5, type: 'bill' },
+      { label: '£2 Coin', value: 2, type: 'coin' },
+      { label: '£1 Coin', value: 1, type: 'coin' },
+      { label: '50p Coin', value: 0.5, type: 'coin' },
+      { label: '20p Coin', value: 0.2, type: 'coin' },
+      { label: '10p Coin', value: 0.1, type: 'coin' },
+      { label: '5p Coin', value: 0.05, type: 'coin' },
+      { label: '2p Coin', value: 0.02, type: 'coin' },
+      { label: '1p Coin', value: 0.01, type: 'coin' }
+    ]
+  },
+  CAD: {
+    symbol: '$',
+    name: 'Canadian Dollar',
+    denominations: [
+      { label: '$100 Note', value: 100, type: 'bill' },
+      { label: '$50 Note', value: 50, type: 'bill' },
+      { label: '$20 Note', value: 20, type: 'bill' },
+      { label: '$10 Note', value: 10, type: 'bill' },
+      { label: '$5 Note', value: 5, type: 'bill' },
+      { label: '$2 Toonie', value: 2, type: 'coin' },
+      { label: '$1 Loonie', value: 1, type: 'coin' },
+      { label: '25¢ Quarter', value: 0.25, type: 'coin' },
+      { label: '10¢ Dime', value: 0.1, type: 'coin' },
+      { label: '5¢ Nickel', value: 0.05, type: 'coin' }
+    ]
+  },
+  AUD: {
+    symbol: '$',
+    name: 'Australian Dollar',
+    denominations: [
+      { label: '$100 Note', value: 100, type: 'bill' },
+      { label: '$50 Note', value: 50, type: 'bill' },
+      { label: '$20 Note', value: 20, type: 'bill' },
+      { label: '$10 Note', value: 10, type: 'bill' },
+      { label: '$5 Note', value: 5, type: 'bill' },
+      { label: '$2 Coin', value: 2, type: 'coin' },
+      { label: '$1 Coin', value: 1, type: 'coin' },
+      { label: '50¢ Coin', value: 0.5, type: 'coin' },
+      { label: '20¢ Coin', value: 0.2, type: 'coin' },
+      { label: '10¢ Coin', value: 0.1, type: 'coin' },
+      { label: '5¢ Coin', value: 0.05, type: 'coin' }
+    ]
+  },
+  INR: {
+    symbol: '₹',
+    name: 'Indian Rupee',
+    denominations: [
+      { label: '₹500 Note', value: 500, type: 'bill' },
+      { label: '₹200 Note', value: 200, type: 'bill' },
+      { label: '₹100 Note', value: 100, type: 'bill' },
+      { label: '₹50 Note', value: 50, type: 'bill' },
+      { label: '₹20 Note', value: 20, type: 'bill' },
+      { label: '₹10 Note', value: 10, type: 'bill' },
+      { label: '₹20 Coin', value: 20, type: 'coin' },
+      { label: '₹10 Coin', value: 10, type: 'coin' },
+      { label: '₹5 Coin', value: 5, type: 'coin' },
+      { label: '₹2 Coin', value: 2, type: 'coin' },
+      { label: '₹1 Coin', value: 1, type: 'coin' }
+    ]
+  },
+  BDT: {
+    symbol: '৳',
+    name: 'Bangladeshi Taka',
+    denominations: [
+      { label: '৳1000 Note', value: 1000, type: 'bill' },
+      { label: '৳500 Note', value: 500, type: 'bill' },
+      { label: '৳200 Note', value: 200, type: 'bill' },
+      { label: '৳100 Note', value: 100, type: 'bill' },
+      { label: '৳50 Note', value: 50, type: 'bill' },
+      { label: '৳20 Note', value: 20, type: 'bill' },
+      { label: '৳10 Note', value: 10, type: 'bill' },
+      { label: '৳5 Note', value: 5, type: 'bill' },
+      { label: '৳5 Coin', value: 5, type: 'coin' },
+      { label: '৳2 Coin', value: 2, type: 'coin' },
+      { label: '৳1 Coin', value: 1, type: 'coin' }
+    ]
+  }
+}
+
+function MoneyCounterTool({ onCopy, copied }: { onCopy: (s: string) => void; copied: boolean }) {
+  const [currency, setCurrency] = useState('USD')
+  const [counts, setCounts] = useState<Record<string, number>>({})
+  const [floatAmount, setFloatAmount] = useState('150')
+  const [expectedSales, setExpectedSales] = useState('1250')
+
+  const currentConfig = CURRENCIES[currency] || CURRENCIES.USD
+
+  const handleCountChange = (valStr: string, label: string) => {
+    const qty = parseInt(valStr, 10)
+    setCounts(prev => ({
+      ...prev,
+      [label]: isNaN(qty) ? 0 : Math.max(0, qty)
+    }))
+  }
+
+  const incrementCount = (label: string, delta: number) => {
+    setCounts(prev => ({
+      ...prev,
+      [label]: Math.max(0, (prev[label] || 0) + delta)
+    }))
+  }
+
+  const handleReset = () => {
+    setCounts({})
+  }
+
+  const totalBillsCount = currentConfig.denominations
+    .filter(d => d.type === 'bill')
+    .reduce((sum, d) => sum + (counts[d.label] || 0), 0)
+
+  const totalCoinsCount = currentConfig.denominations
+    .filter(d => d.type === 'coin')
+    .reduce((sum, d) => sum + (counts[d.label] || 0), 0)
+
+  const totalCash = currentConfig.denominations.reduce((sum, d) => {
+    return sum + (counts[d.label] || 0) * d.value
+  }, 0)
+
+  const floatVal = parseFloat(floatAmount) || 0
+  const expectedSalesVal = parseFloat(expectedSales) || 0
+  const netDeposit = Math.max(0, totalCash - floatVal)
+  const variance = totalCash - (floatVal + expectedSalesVal)
+
+  const sym = currentConfig.symbol
+
+  const copyReceipt = () => {
+    const lines = [
+      `===============================`,
+      `  CASH REGISTER TALLY SLIP     `,
+      `  Currency: ${currentConfig.name} (${currency}) `,
+      `  Date: ${new Date().toLocaleDateString()} ${new Date().toLocaleTimeString()} `,
+      `===============================`,
+      `DENOMINATIONS:`
+    ]
+
+    currentConfig.denominations.forEach(d => {
+      const qty = counts[d.label] || 0
+      if (qty > 0) {
+        lines.push(`  ${d.label.padEnd(18)} x ${String(qty).padStart(4)} = ${sym}${(qty * d.value).toFixed(2)}`)
+      }
+    })
+
+    lines.push(`-------------------------------`)
+    lines.push(`Total Bills Counted:   ${totalBillsCount}`)
+    lines.push(`Total Coins Counted:   ${totalCoinsCount}`)
+    lines.push(`TOTAL CASH IN DRAWER:  ${sym}${totalCash.toFixed(2)}`)
+    lines.push(`Opening Drawer Float: -${sym}${floatVal.toFixed(2)}`)
+    lines.push(`NET BANK DEPOSIT:      ${sym}${netDeposit.toFixed(2)}`)
+    if (expectedSalesVal > 0) {
+      lines.push(`Target / Expected Sales:${sym}${expectedSalesVal.toFixed(2)}`)
+      lines.push(`Variance (Over/Short): ${variance >= 0 ? '+' : '-'}${sym}${Math.abs(variance).toFixed(2)} (${variance >= 0 ? 'BALANCED/OVER' : 'SHORT'})`)
+    }
+    lines.push(`===============================`)
+    lines.push(`Counted on TTech (https://ttech.bond/tools/money-counter)`)
+
+    onCopy(lines.join('\n'))
+  }
+
+  const printSlip = () => {
+    window.print()
+  }
+
+  return (
+    <div className="space-y-6">
+      {/* Header Bar */}
+      <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-3">
+        <div className="flex items-center gap-2">
+          <label className="text-xs font-semibold text-zinc-400">Select Currency:</label>
+          <select
+            value={currency}
+            onChange={e => {
+              setCurrency(e.target.value)
+              setCounts({})
+            }}
+            className="p-2 rounded-xl bg-[#000000] border border-[#222222] text-white text-xs focus:outline-none focus:border-[#a7f432]"
+          >
+            {Object.entries(CURRENCIES).map(([k, c]) => (
+              <option key={k} value={k}>
+                {c.symbol} - {c.name} ({k})
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div className="flex gap-2">
+          <button
+            type="button"
+            onClick={handleReset}
+            className="px-3 py-1.5 rounded-lg border border-[#222222] bg-[#111111] text-zinc-300 text-xs hover:text-white flex items-center gap-1.5"
+          >
+            <Trash2 className="w-3.5 h-3.5" /> Clear All
+          </button>
+          <button
+            type="button"
+            onClick={copyReceipt}
+            className="px-3 py-1.5 rounded-lg bg-[#a7f432] text-black font-semibold text-xs hover:opacity-90 flex items-center gap-1.5"
+          >
+            {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+            {copied ? 'Copied Slip' : 'Copy Slip'}
+          </button>
+          <button
+            type="button"
+            onClick={printSlip}
+            className="px-3 py-1.5 rounded-lg border border-[#222222] bg-[#111111] text-zinc-300 text-xs hover:text-white flex items-center gap-1.5"
+          >
+            <Printer className="w-3.5 h-3.5" /> Print
+          </button>
+        </div>
+      </div>
+
+      {/* Main Totals KPI Cards */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+        <div className="p-4 rounded-xl bg-[#0f1f16]/60 border border-[#a7f432]/40">
+          <span className="text-zinc-500 block text-[10px] uppercase font-bold">Total Cash in Drawer</span>
+          <div className="text-2xl font-extrabold text-[#a7f432]">
+            {sym}{totalCash.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+          </div>
+          <span className="text-zinc-500 text-[10px] block mt-0.5">{totalBillsCount} bills • {totalCoinsCount} coins</span>
+        </div>
+
+        <div className="p-4 rounded-xl bg-[#000000] border border-[#222222]">
+          <span className="text-zinc-500 block text-[10px] uppercase font-bold">Opening Drawer Float</span>
+          <div className="relative mt-1">
+            <span className="absolute left-2.5 top-1.5 text-zinc-500 font-mono text-xs">{sym}</span>
+            <input
+              type="number"
+              min="0"
+              value={floatAmount}
+              onChange={e => setFloatAmount(e.target.value)}
+              className="w-full pl-6 pr-2 py-1 bg-[#111111] border border-[#282828] rounded-lg text-white font-mono text-sm focus:outline-none focus:border-[#a7f432]"
+            />
+          </div>
+          <span className="text-zinc-500 text-[10px] block mt-1">Deducted from deposit</span>
+        </div>
+
+        <div className="p-4 rounded-xl bg-[#000000] border border-[#222222]">
+          <span className="text-zinc-500 block text-[10px] uppercase font-bold">Net Cash Bank Deposit</span>
+          <div className="text-2xl font-extrabold text-white mt-1">
+            {sym}{netDeposit.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+          </div>
+          <span className="text-zinc-500 text-[10px] block mt-0.5">Total cash minus float</span>
+        </div>
+
+        <div className={`p-4 rounded-xl border ${variance === 0 && totalCash > 0 ? 'bg-emerald-950/30 border-emerald-500/40' : variance < 0 ? 'bg-red-950/30 border-red-500/40' : 'bg-[#000000] border-[#222222]'}`}>
+          <span className="text-zinc-500 block text-[10px] uppercase font-bold">Register Variance</span>
+          <div className={`text-2xl font-extrabold mt-1 ${variance > 0 ? 'text-[#a7f432]' : variance < 0 ? 'text-red-400' : 'text-zinc-300'}`}>
+            {variance >= 0 ? '+' : '-'}{sym}{Math.abs(variance).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+          </div>
+          <span className={`text-[10px] block mt-0.5 ${variance === 0 ? 'text-[#a7f432]' : variance < 0 ? 'text-red-400' : 'text-[#a7f432]'}`}>
+            {variance === 0 && totalCash > 0 ? '✓ Balanced Register' : variance < 0 ? '⚠️ Cash Shortage' : variance > 0 ? '✓ Cash Over' : 'Awaiting expected sales'}
+          </span>
+        </div>
+      </div>
+
+      {/* Denominations Grids */}
+      <div className="space-y-4">
+        {/* Bills Section */}
+        <div className="space-y-2">
+          <h4 className="text-xs font-semibold uppercase tracking-wider text-zinc-400">Paper Currency &amp; Banknotes</h4>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+            {currentConfig.denominations.filter(d => d.type === 'bill').map(d => {
+              const qty = counts[d.label] || 0
+              const subtotal = qty * d.value
+              return (
+                <div key={d.label} className="p-2.5 rounded-xl bg-[#000000] border border-[#222222] flex items-center justify-between gap-2 hover:border-[#333333] transition-colors">
+                  <div className="min-w-0">
+                    <span className="text-xs font-bold text-white block">{d.label}</span>
+                    <span className="text-[10px] text-zinc-500 font-mono">
+                      Subtotal: <strong className={subtotal > 0 ? 'text-[#a7f432]' : 'text-zinc-400'}>{sym}{subtotal.toFixed(2)}</strong>
+                    </span>
+                  </div>
+
+                  <div className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={() => incrementCount(d.label, -1)}
+                      className="w-6 h-6 rounded bg-[#111111] border border-[#282828] text-zinc-300 hover:text-white flex items-center justify-center text-xs"
+                    >
+                      -
+                    </button>
+                    <input
+                      type="number"
+                      min="0"
+                      value={counts[d.label] ?? ''}
+                      placeholder="0"
+                      onChange={e => handleCountChange(e.target.value, d.label)}
+                      className="w-14 p-1 rounded bg-[#111111] border border-[#282828] text-center font-mono text-xs text-white focus:outline-none focus:border-[#a7f432]"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => incrementCount(d.label, 1)}
+                      className="w-6 h-6 rounded bg-[#111111] border border-[#282828] text-zinc-300 hover:text-white flex items-center justify-center text-xs"
+                    >
+                      +
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => incrementCount(d.label, 10)}
+                      className="px-1.5 h-6 rounded bg-[#161616] border border-[#282828] text-zinc-400 hover:text-[#a7f432] text-[10px] font-mono"
+                    >
+                      +10
+                    </button>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+
+        {/* Coins Section */}
+        <div className="space-y-2 pt-2">
+          <h4 className="text-xs font-semibold uppercase tracking-wider text-zinc-400">Coins &amp; Loose Change</h4>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+            {currentConfig.denominations.filter(d => d.type === 'coin').map(d => {
+              const qty = counts[d.label] || 0
+              const subtotal = qty * d.value
+              return (
+                <div key={d.label} className="p-2.5 rounded-xl bg-[#000000] border border-[#222222] flex items-center justify-between gap-2 hover:border-[#333333] transition-colors">
+                  <div className="min-w-0">
+                    <span className="text-xs font-bold text-white block">{d.label}</span>
+                    <span className="text-[10px] text-zinc-500 font-mono">
+                      Subtotal: <strong className={subtotal > 0 ? 'text-[#a7f432]' : 'text-zinc-400'}>{sym}{subtotal.toFixed(2)}</strong>
+                    </span>
+                  </div>
+
+                  <div className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={() => incrementCount(d.label, -1)}
+                      className="w-6 h-6 rounded bg-[#111111] border border-[#282828] text-zinc-300 hover:text-white flex items-center justify-center text-xs"
+                    >
+                      -
+                    </button>
+                    <input
+                      type="number"
+                      min="0"
+                      value={counts[d.label] ?? ''}
+                      placeholder="0"
+                      onChange={e => handleCountChange(e.target.value, d.label)}
+                      className="w-14 p-1 rounded bg-[#111111] border border-[#282828] text-center font-mono text-xs text-white focus:outline-none focus:border-[#a7f432]"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => incrementCount(d.label, 1)}
+                      className="w-6 h-6 rounded bg-[#111111] border border-[#282828] text-zinc-300 hover:text-white flex items-center justify-center text-xs"
+                    >
+                      +
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => incrementCount(d.label, 25)}
+                      className="px-1.5 h-6 rounded bg-[#161616] border border-[#282828] text-zinc-400 hover:text-[#a7f432] text-[10px] font-mono"
+                    >
+                      +25
+                    </button>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+      </div>
     </div>
   )
 }

@@ -387,6 +387,36 @@ export const CALCULATOR_TOOLS: ToolItem[] = [
     relatedSlugs: ['compound-interest-calculator', 'savings-calculator', 'budget-calculator'],
     popularity: 89
   },
+  {
+    id: 'how-long-will-my-money-last-calculator',
+    name: 'How Long Will My Money Last Calculator',
+    slug: 'how-long-will-my-money-last-calculator',
+    primaryCategory: 'calculators',
+    categories: ['calculators', 'business-work', 'everyday-life'],
+    description: 'Calculate how many years and months your savings or retirement nest egg will last based on monthly withdrawals, ROI, and inflation.',
+    longDescription: 'Determine your portfolio longevity and retirement drawdown timeline. Enter your starting balance, monthly withdrawal rate, expected investment return, and inflation to view exact depletion schedules and safe withdrawal comparisons.',
+    keywords: [
+      'how long will my money last calculator',
+      'savings depletion calculator',
+      'retirement drawdown calculator',
+      'how long will savings last',
+      'nest egg calculator',
+      'portfolio longevity calculator',
+      'safe withdrawal rate calculator'
+    ],
+    engine: 'calculator',
+    subType: 'money-longevity',
+    relatedSlugs: ['retirement-calculator', 'savings-calculator', 'compound-interest-calculator', 'inflation-calculator'],
+    popularity: 95,
+    formula: 'NPER(r/12, -Withdrawal, PresentValue, 0) adjusted for monthly real return (r - i)',
+    howToUse: [
+      'Enter your total current savings balance or retirement nest egg.',
+      'Input your planned monthly withdrawal amount.',
+      'Specify your expected annual investment return rate (ROI) and expected inflation rate.',
+      'Toggle inflation-adjusted spending if you plan to increase withdrawals each year to match inflation.',
+      'Examine the exact duration in years and months your funds will last alongside the year-by-year amortization schedule.'
+    ]
+  },
 
   // Health and Fitness Calculators
   {
