@@ -163,7 +163,7 @@ export default function LocalizedCategoryPage({ params }: LocalizedCategoryPageP
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs font-mono font-medium px-2.5 py-1 rounded-md bg-secondary text-foreground border border-border flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
-              <span>{tools.length} Tools Available</span>
+              <span>{tools.length} {ui.toolsAvailable}</span>
             </span>
             <span className="text-xs font-mono font-medium px-2 py-0.5 rounded-md bg-secondary text-muted-foreground border border-border/60">
               {ui.clientSideBadge}
@@ -186,7 +186,7 @@ export default function LocalizedCategoryPage({ params }: LocalizedCategoryPageP
           <h2 className="text-lg font-bold text-foreground">
             {localizedCat.name} ({tools.length})
           </h2>
-          <span className="text-xs font-mono text-muted-foreground">Alphabetical &amp; Popular</span>
+          <span className="text-xs font-mono text-muted-foreground">{ui.alphabeticalAndPopular}</span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
@@ -208,18 +208,18 @@ export default function LocalizedCategoryPage({ params }: LocalizedCategoryPageP
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
           <div className="space-y-1.5">
             <h3 className="font-semibold text-xs sm:text-sm text-foreground">
-              Are these tools private and secure?
+              {ui.faqPrivateQuestion}
             </h3>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              {ui.privateGuarantee}
+              {ui.faqPrivateAnswer}
             </p>
           </div>
           <div className="space-y-1.5">
             <h3 className="font-semibold text-xs sm:text-sm text-foreground">
-              Can I use these tools on mobile devices?
+              {ui.faqMobileQuestion}
             </h3>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              Every tool is responsive and optimized for mobile screens, tablets, laptops, and desktop computers.
+              {ui.faqMobileAnswer}
             </p>
           </div>
         </div>
@@ -227,12 +227,12 @@ export default function LocalizedCategoryPage({ params }: LocalizedCategoryPageP
 
       {/* Other Categories Link */}
       <div className="flex justify-between items-center pt-4 border-t border-border">
-        <span className="text-xs text-muted-foreground">Looking for something else?</span>
+        <span className="text-xs text-muted-foreground">{ui.lookingForElse}</span>
         <Link
           href={`/${locale}/categories`}
           className="text-xs font-medium text-muted-foreground hover:text-[#a7f432] flex items-center gap-1 transition-colors"
         >
-          <span>{ui.allCategoriesTitle}</span>
+          <span>{ui.browseAllCategories}</span>
           <ArrowRight className="w-3.5 h-3.5" />
         </Link>
       </div>

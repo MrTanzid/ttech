@@ -28,6 +28,59 @@ export interface UiStrings {
   privacyPolicy: string
   termsOfService: string
   contactUs: string
+
+  // Hero pillars
+  pillarPrivacyTitle: string
+  pillarPrivacyDesc: string
+  pillarSpeedTitle: string
+  pillarSpeedDesc: string
+  pillarFreeTitle: string
+  pillarFreeDesc: string
+
+  // Tool detail page sections
+  howToUseStep1Title: string
+  howToUseStep1Desc: string
+  howToUseStep2Title: string
+  howToUseStep2Desc: string
+  howToUseStep3Title: string
+  howToUseStep3Desc: string
+  aboutThisTool: string
+  workedExampleLabel: string
+  exampleInputLabel: string
+  exampleOutputLabel: string
+  standardsTitle: string
+  standardsDisclaimer: string
+  exploreMoreCategory: string
+  browseAllCategoryTools: string
+  relatedToolsSubtitle: string
+  browseCategory: string
+  sisterPlatformBadge: string
+  sisterPlatformTitle: string
+  sisterPlatformDesc: string
+  sisterPlatformCta: string
+
+  // Directory & Search
+  directoryTitle: string
+  directorySubtitle: string
+  sortPopular: string
+  sortNameAsc: string
+  sortNameDesc: string
+  filterAll: string
+  showingResults: string
+  resetCategoryFilter: string
+  noToolsFound: string
+  noToolsFoundDesc: string
+  resetAllFilters: string
+
+  // Category page
+  toolsAvailable: string
+  alphabeticalAndPopular: string
+  faqPrivateQuestion: string
+  faqPrivateAnswer: string
+  faqMobileQuestion: string
+  faqMobileAnswer: string
+  lookingForElse: string
+  browseAllCategories: string
 }
 
 export const UI_TRANSLATIONS: Record<Locale, UiStrings> = {
@@ -57,7 +110,56 @@ export const UI_TRANSLATIONS: Record<Locale, UiStrings> = {
     footerTagline: 'Fast, secure, private online tools for everyone.',
     privacyPolicy: 'Privacy Policy',
     termsOfService: 'Terms of Service',
-    contactUs: 'Contact Us'
+    contactUs: 'Contact Us',
+
+    pillarPrivacyTitle: '100% Client-Side Privacy',
+    pillarPrivacyDesc: 'Files and data never leave your device.',
+    pillarSpeedTitle: 'Instant In-Browser Speed',
+    pillarSpeedDesc: 'Zero network latency or server queues.',
+    pillarFreeTitle: 'No Account Required',
+    pillarFreeDesc: '100% free with unlimited daily usage.',
+
+    howToUseStep1Title: 'Enter your parameters',
+    howToUseStep1Desc: 'Type, paste, or select your input values above.',
+    howToUseStep2Title: 'View instant results',
+    howToUseStep2Desc: 'Calculations update in real time as you change values.',
+    howToUseStep3Title: 'Copy or export',
+    howToUseStep3Desc: 'Click copy, download, or print to use your results immediately.',
+    aboutThisTool: 'About this Tool',
+    workedExampleLabel: 'Worked Example',
+    exampleInputLabel: 'Input:',
+    exampleOutputLabel: 'Output:',
+    standardsTitle: 'Calculation Standards',
+    standardsDisclaimer: 'For tax, legal, or medical advice, consult certified professionals.',
+    exploreMoreCategory: 'Explore More in',
+    browseAllCategoryTools: 'Browse all tools in',
+    relatedToolsSubtitle: 'Explore additional utilities in this category',
+    browseCategory: 'Browse category',
+    sisterPlatformBadge: 'Sister Platform',
+    sisterPlatformTitle: 'Need to Shorten or Brand URLs?',
+    sisterPlatformDesc: 'Use TLink (tlink.bond) to generate branded short links, track live click metrics, and export high-res QR codes.',
+    sisterPlatformCta: 'Shorten Links on TLink ↗',
+
+    directoryTitle: 'Tools Directory',
+    directorySubtitle: 'Browse our complete catalog of 433 free utilities. Search by keyword or filter by category to find the right tool for your task.',
+    sortPopular: 'Sort: Most Popular',
+    sortNameAsc: 'Sort: Name (A to Z)',
+    sortNameDesc: 'Sort: Name (Z to A)',
+    filterAll: 'All',
+    showingResults: 'Showing',
+    resetCategoryFilter: 'Reset category filter',
+    noToolsFound: 'No tools found matching your criteria',
+    noToolsFoundDesc: 'Try adjusting your search query or removing the category filter.',
+    resetAllFilters: 'Reset All Filters',
+
+    toolsAvailable: 'Tools Available',
+    alphabeticalAndPopular: 'Alphabetical & Popular',
+    faqPrivateQuestion: 'Are these tools private and secure?',
+    faqPrivateAnswer: 'Yes. All calculations and operations execute entirely inside your local web browser. Your data is never uploaded to any server.',
+    faqMobileQuestion: 'Can I use these tools on mobile devices?',
+    faqMobileAnswer: 'Every tool is fully responsive and optimized for smartphones, tablets, laptops, and desktop computers.',
+    lookingForElse: 'Looking for something else?',
+    browseAllCategories: 'Browse all 15 categories'
   },
   es: {
     allTools: 'Todas las herramientas',
@@ -85,7 +187,56 @@ export const UI_TRANSLATIONS: Record<Locale, UiStrings> = {
     footerTagline: 'Herramientas en línea rápidas, seguras y privadas para todos.',
     privacyPolicy: 'Política de privacidad',
     termsOfService: 'Términos de servicio',
-    contactUs: 'Contacto'
+    contactUs: 'Contacto',
+
+    pillarPrivacyTitle: '100% Privacidad en tu navegador',
+    pillarPrivacyDesc: 'Tus archivos y datos nunca salen de tu dispositivo.',
+    pillarSpeedTitle: 'Velocidad instantánea',
+    pillarSpeedDesc: 'Sin latencia de red ni colas de espera en el servidor.',
+    pillarFreeTitle: 'Sin necesidad de cuenta',
+    pillarFreeDesc: '100% gratuito con uso ilimitado todos los días.',
+
+    howToUseStep1Title: 'Ingresa tus parámetros',
+    howToUseStep1Desc: 'Escribe, pega o selecciona tus valores en el formulario superior.',
+    howToUseStep2Title: 'Visualiza resultados al instante',
+    howToUseStep2Desc: 'Los cálculos se actualizan en tiempo real conforme ajustas los valores.',
+    howToUseStep3Title: 'Copia o descarga',
+    howToUseStep3Desc: 'Haz clic en copiar o descargar para utilizar tus resultados de inmediato.',
+    aboutThisTool: 'Acerca de esta herramienta',
+    workedExampleLabel: 'Ejemplo práctico',
+    exampleInputLabel: 'Entrada:',
+    exampleOutputLabel: 'Resultado:',
+    standardsTitle: 'Estándares de cálculo',
+    standardsDisclaimer: 'Para asesoramiento fiscal, legal o médico, consulte a profesionales certificados.',
+    exploreMoreCategory: 'Explora más en',
+    browseAllCategoryTools: 'Ver todas las herramientas de',
+    relatedToolsSubtitle: 'Descubre más utilidades relacionadas en esta categoría',
+    browseCategory: 'Ver categoría',
+    sisterPlatformBadge: 'Plataforma hermana',
+    sisterPlatformTitle: '¿Necesitas acortar o personalizar enlaces?',
+    sisterPlatformDesc: 'Utiliza TLink (tlink.bond) para acortar enlaces, medir clics en tiempo real y generar códigos QR de alta resolución.',
+    sisterPlatformCta: 'Acortar enlaces en TLink ↗',
+
+    directoryTitle: 'Directorio de herramientas',
+    directorySubtitle: 'Explora nuestro catálogo completo de 433 herramientas gratuitas. Busca por palabra clave o filtra por categoría.',
+    sortPopular: 'Ordenar: Más populares',
+    sortNameAsc: 'Ordenar: Nombre (A a Z)',
+    sortNameDesc: 'Ordenar: Nombre (Z a A)',
+    filterAll: 'Todas',
+    showingResults: 'Mostrando',
+    resetCategoryFilter: 'Restablecer filtro de categoría',
+    noToolsFound: 'No se encontraron herramientas con esos criterios',
+    noToolsFoundDesc: 'Prueba ajustando tu búsqueda o eliminando el filtro de categoría.',
+    resetAllFilters: 'Restablecer todos los filtros',
+
+    toolsAvailable: 'herramientas disponibles',
+    alphabeticalAndPopular: 'Alfabético y popular',
+    faqPrivateQuestion: '¿Son estas herramientas privadas y seguras?',
+    faqPrivateAnswer: 'Sí. Todos los cálculos y procesos se ejecutan 100% dentro de tu navegador web. Tus datos nunca se envían ni se guardan en ningún servidor.',
+    faqMobileQuestion: '¿Puedo usar estas herramientas en el móvil?',
+    faqMobileAnswer: 'Cada herramienta es completamente responsiva y está optimizada para smartphones, tablets y ordenadores.',
+    lookingForElse: '¿Buscas otra categoría?',
+    browseAllCategories: 'Ver las 15 categorías'
   },
   ja: {
     allTools: 'すべてのツール',
@@ -113,7 +264,57 @@ export const UI_TRANSLATIONS: Record<Locale, UiStrings> = {
     footerTagline: '誰でも素早く、安全に、プライベートに使えるオンライン便利ツール。',
     privacyPolicy: 'プライバシーポリシー',
     termsOfService: '利用規約',
-    contactUs: 'お問い合わせ'
+    contactUs: 'お問い合わせ',
+
+    pillarPrivacyTitle: '完全ブラウザ内完結のプライバシー',
+    pillarPrivacyDesc: 'ファイルやデータが外部サーバーへ送信されることはありません。',
+    pillarSpeedTitle: '待ち時間ゼロの即時実行',
+    pillarSpeedDesc: 'ネットワーク待機やサーバーの順番待ちなしで即座に結果が出ます。',
+    pillarFreeTitle: '会員登録・ログイン不要',
+    pillarFreeDesc: '完全無料で毎日制限なく自由にご利用いただけます。',
+
+    howToUseStep1Title: '数値を入力',
+    howToUseStep1Desc: '上記のフォームに計算したい値やテキストを入力または選択してください。',
+    howToUseStep2Title: '即座に結果を確認',
+    howToUseStep2Desc: '数値を変更するたびにブラウザ内でリアルタイムに自動計算されます。',
+    howToUseStep3Title: 'コピーまたは保存',
+    howToUseStep3Desc: 'ワンクリックで結果をコピーしたり、ダウンロードしてすぐに活用できます。',
+    aboutThisTool: 'このツールについて',
+    workedExampleLabel: '計算例・実践ガイド',
+    exampleInputLabel: '入力値:',
+    exampleOutputLabel: '出力結果:',
+    standardsTitle: '計算基準と注意事項',
+    standardsDisclaimer: '税務・法務・医療などに関する専門的な判断は、有資格の専門家にご相談ください。',
+    exploreMoreCategory: '他のツールを見る:',
+    browseAllCategoryTools: '全ツール一覧:',
+    relatedToolsSubtitle: 'このカテゴリーの便利な関連ツール',
+    browseCategory: 'カテゴリーを見る',
+    sisterPlatformBadge: '姉妹プラットフォーム',
+    sisterPlatformTitle: 'URL短縮や独自ブランドリンクが必要ですか？',
+    sisterPlatformDesc: 'TLink（tlink.bond）を使えば、短縮URLの作成、リアルタイムのクリック計測、高画質QRコードの発行が簡単に行えます。',
+    sisterPlatformCta: 'TLinkでリンクを短縮 ↗',
+
+    directoryTitle: 'ツール一覧ディレクトリ',
+    directorySubtitle: '433種類の無料オンライン便利ツールを一覧から探せます。キーワード検索やカテゴリー絞り込みが可能です。',
+    sortPopular: '並び替え: 人気順',
+    sortNameAsc: '並び替え: 名前順 (昇順)',
+    sortNameDesc: '並び替え: 名前順 (降順)',
+    filterAll: 'すべて',
+    showingResults: '表示中:',
+    resetCategoryFilter: 'カテゴリー選択を解除',
+    noToolsFound: '該当するツールが見つかりませんでした',
+    noToolsFoundDesc: '検索キーワードを変更するか、カテゴリーの絞り込みを解除してみてください。',
+    resetAllFilters: 'すべてのフィルターをリセット',
+
+    toolsAvailable: '個のツールが利用可能',
+    alphabeticalAndPopular: '50音順・人気順',
+    faqPrivateQuestion: 'ツールの安全性やプライバシーは保護されていますか？',
+    faqPrivateAnswer: 'はい。すべての計算やファイル処理はお客様の端末（ブラウザ）内でのみ完結します。データがサーバーにアップロードされることは一切ありません。',
+    faqMobileQuestion: 'スマホやタブレットでも使えますか？'
+,
+    faqMobileAnswer: 'はい。スマートフォン、タブレット、パソコンなど、あらゆる端末の画面サイズに最適化されています。',
+    lookingForElse: '他のカテゴリーをお探しですか？',
+    browseAllCategories: '全15カテゴリーを見る'
   },
   fr: {
     allTools: 'Tous les outils',
@@ -141,7 +342,56 @@ export const UI_TRANSLATIONS: Record<Locale, UiStrings> = {
     footerTagline: 'Outils en ligne rapides, fiables et confidentiels pour tous.',
     privacyPolicy: 'Politique de confidentialité',
     termsOfService: 'Conditions d\'utilisation',
-    contactUs: 'Contactez-nous'
+    contactUs: 'Contactez-nous',
+
+    pillarPrivacyTitle: 'Confidentialité 100% locale',
+    pillarPrivacyDesc: 'Vos fichiers et données ne quittent jamais votre appareil.',
+    pillarSpeedTitle: 'Vitesse instantanée dans le navigateur',
+    pillarSpeedDesc: 'Aucune latence réseau ni file d\'attente de serveur.',
+    pillarFreeTitle: 'Aucun compte requis',
+    pillarFreeDesc: '100% gratuit et utilisation illimitée sans inscription.',
+
+    howToUseStep1Title: 'Saisissez vos paramètres',
+    howToUseStep1Desc: 'Tapez, collez ou sélectionnez vos valeurs dans le formulaire ci-dessus.',
+    howToUseStep2Title: 'Visualisez les résultats instantanés',
+    howToUseStep2Desc: 'Les calculs se mettent à jour en temps réel à chaque modification.',
+    howToUseStep3Title: 'Copiez ou exportez',
+    howToUseStep3Desc: 'Cliquez sur copier ou télécharger pour utiliser vos résultats immédiatement.',
+    aboutThisTool: 'À propos de cet outil',
+    workedExampleLabel: 'Exemple pratique',
+    exampleInputLabel: 'Données d\'entrée :',
+    exampleOutputLabel: 'Résultat :',
+    standardsTitle: 'Normes de calcul',
+    standardsDisclaimer: 'Pour tout conseil fiscal, juridique ou médical, consultez des professionnels certifiés.',
+    exploreMoreCategory: 'Explorer d\'autres outils dans',
+    browseAllCategoryTools: 'Parcourir tous les outils de',
+    relatedToolsSubtitle: 'Découvrez d\'autres utilitaires associés dans cette catégorie',
+    browseCategory: 'Voir la catégorie',
+    sisterPlatformBadge: 'Plateforme sœur',
+    sisterPlatformTitle: 'Besoin de raccourcir ou personnaliser des liens ?',
+    sisterPlatformDesc: 'Utilisez TLink (tlink.bond) pour créer des liens courts de marque, suivre les clics en temps réel et générer des QR codes.',
+    sisterPlatformCta: 'Raccourcir des liens sur TLink ↗',
+
+    directoryTitle: 'Répertoire des outils',
+    directorySubtitle: 'Explorez notre catalogue complet de 433 utilitaires gratuits. Recherchez par mot-clé ou filtrez par catégorie.',
+    sortPopular: 'Trier : Plus populaires',
+    sortNameAsc: 'Trier : Nom (A à Z)',
+    sortNameDesc: 'Trier : Nom (Z à A)',
+    filterAll: 'Tous',
+    showingResults: 'Affichage de',
+    resetCategoryFilter: 'Réinitialiser le filtre de catégorie',
+    noToolsFound: 'Aucun outil ne correspond à vos critères',
+    noToolsFoundDesc: 'Essayez de modifier votre recherche ou de supprimer le filtre de catégorie.',
+    resetAllFilters: 'Réinitialiser tous les filtres',
+
+    toolsAvailable: 'outils disponibles',
+    alphabeticalAndPopular: 'Alphabétique et populaire',
+    faqPrivateQuestion: 'Ces outils sont-ils confidentiels et sécurisés ?',
+    faqPrivateAnswer: 'Oui. Tous les calculs et traitements s\'exécutent localement dans votre navigateur web. Aucune donnée n\'est envoyée sur un serveur.',
+    faqMobileQuestion: 'Puis-je utiliser ces outils sur mobile ?',
+    faqMobileAnswer: 'Chaque outil est entièrement adaptatif et optimisé pour smartphones, tablettes et ordinateurs.',
+    lookingForElse: 'Vous cherchez autre chose ?',
+    browseAllCategories: 'Parcourir les 15 catégories'
   },
   de: {
     allTools: 'Alle Werkzeuge',
@@ -169,7 +419,56 @@ export const UI_TRANSLATIONS: Record<Locale, UiStrings> = {
     footerTagline: 'Schnelle, sichere und private Online-Werkzeuge für jedermann.',
     privacyPolicy: 'Datenschutzrichtlinie',
     termsOfService: 'Nutzungsbedingungen',
-    contactUs: 'Kontakt'
+    contactUs: 'Kontakt',
+
+    pillarPrivacyTitle: '100% lokale Privatsphäre',
+    pillarPrivacyDesc: 'Ihre Dateien und Daten verlassen niemals Ihr Endgerät.',
+    pillarSpeedTitle: 'Sofortige Geschwindigkeit im Browser',
+    pillarSpeedDesc: 'Keine Netzwerklatenz oder Warteschlangen auf Servern.',
+    pillarFreeTitle: 'Keine Registrierung erforderlich',
+    pillarFreeDesc: '100% kostenlos bei unbegrenzter täglicher Nutzung.',
+
+    howToUseStep1Title: 'Parameter eingeben',
+    howToUseStep1Desc: 'Geben Sie Ihre Werte in das obige Formular ein, fügen Sie sie ein oder wählen Sie Optionen.',
+    howToUseStep2Title: 'Ergebnisse in Echtzeit sehen',
+    howToUseStep2Desc: 'Berechnungen aktualisieren sich sofort, wenn Sie Werte anpassen.',
+    howToUseStep3Title: 'Kopieren oder herunterladen',
+    howToUseStep3Desc: 'Klicken Sie auf Kopieren oder Herunterladen, um Ihre Ergebnisse direkt zu verwenden.',
+    aboutThisTool: 'Über dieses Werkzeug',
+    workedExampleLabel: 'Praxisbeispiel',
+    exampleInputLabel: 'Eingabe:',
+    exampleOutputLabel: 'Ergebnis:',
+    standardsTitle: 'Berechnungsstandards',
+    standardsDisclaimer: 'Wenden Sie sich für steuerliche, rechtliche oder medizinische Beratung an zertifizierte Fachleute.',
+    exploreMoreCategory: 'Mehr entdecken in',
+    browseAllCategoryTools: 'Alle Werkzeuge anzeigen in',
+    relatedToolsSubtitle: 'Entdecken Sie weitere nützliche Werkzeuge dieser Kategorie',
+    browseCategory: 'Kategorie anzeigen',
+    sisterPlatformBadge: 'Partner-Plattform',
+    sisterPlatformTitle: 'Möchten Sie URLs kürzen oder personalisieren?',
+    sisterPlatformDesc: 'Nutzen Sie TLink (tlink.bond), um kurze Marken-Links zu erstellen, Klicks live zu analysieren und QR-Codes zu generieren.',
+    sisterPlatformCta: 'Links auf TLink kürzen ↗',
+
+    directoryTitle: 'Werkzeug-Verzeichnis',
+    directorySubtitle: 'Durchsuchen Sie unseren Katalog von 433 kostenlosen Online-Tools nach Stichwort oder filtern Sie nach Kategorie.',
+    sortPopular: 'Sortieren: Beliebteste',
+    sortNameAsc: 'Sortieren: Name (A bis Z)',
+    sortNameDesc: 'Sortieren: Name (Z bis A)',
+    filterAll: 'Alle',
+    showingResults: 'Zeige',
+    resetCategoryFilter: 'Kategoriefilter zurücksetzen',
+    noToolsFound: 'Keine Werkzeuge gefunden',
+    noToolsFoundDesc: 'Passen Sie Ihre Suchanfrage an oder entfernen Sie den ausgewählten Kategoriefilter.',
+    resetAllFilters: 'Alle Filter zurücksetzen',
+
+    toolsAvailable: 'Werkzeuge verfügbar',
+    alphabeticalAndPopular: 'Alphabetisch & Beliebt',
+    faqPrivateQuestion: 'Sind diese Werkzeuge sicher und privat?',
+    faqPrivateAnswer: 'Ja. Alle Berechnungen und Konvertierungen finden ausschließlich in Ihrem Webbrowser statt. Es werden keine Daten an Server übertragen.',
+    faqMobileQuestion: 'Funktionieren die Werkzeuge auf mobilen Geräten?',
+    faqMobileAnswer: 'Jedes Werkzeug ist vollständig responsiv und ideal auf Smartphones, Tablets und PCs abgestimmt.',
+    lookingForElse: 'Suchen Sie eine andere Kategorie?',
+    browseAllCategories: 'Alle 15 Kategorien durchsuchen'
   },
   pt: {
     allTools: 'Todas as ferramentas',
@@ -197,7 +496,56 @@ export const UI_TRANSLATIONS: Record<Locale, UiStrings> = {
     footerTagline: 'Ferramentas online rápidas, seguras e privadas para todos.',
     privacyPolicy: 'Política de privacidade',
     termsOfService: 'Termos de serviço',
-    contactUs: 'Fale conosco'
+    contactUs: 'Fale conosco',
+
+    pillarPrivacyTitle: '100% de privacidade local',
+    pillarPrivacyDesc: 'Seus arquivos e dados nunca saem do seu dispositivo.',
+    pillarSpeedTitle: 'Velocidade instantânea no navegador',
+    pillarSpeedDesc: 'Zero latência de rede e sem filas de espera em servidores.',
+    pillarFreeTitle: 'Sem necessidade de conta',
+    pillarFreeDesc: '100% gratuito com uso diário ilimitado.',
+
+    howToUseStep1Title: 'Insira seus parâmetros',
+    howToUseStep1Desc: 'Digite, cole ou selecione seus valores no formulário acima.',
+    howToUseStep2Title: 'Veja os resultados instantâneos',
+    howToUseStep2Desc: 'Os cálculos são atualizados em tempo real conforme você altera os valores.',
+    howToUseStep3Title: 'Copie ou exporte',
+    howToUseStep3Desc: 'Clique em copiar ou baixar para usar os resultados imediatamente.',
+    aboutThisTool: 'Sobre esta ferramenta',
+    workedExampleLabel: 'Exemplo prático',
+    exampleInputLabel: 'Entrada:',
+    exampleOutputLabel: 'Resultado:',
+    standardsTitle: 'Padrões de cálculo',
+    standardsDisclaimer: 'Para orientações fiscais, jurídicas ou médicas, consulte profissionais certificados.',
+    exploreMoreCategory: 'Explore mais em',
+    browseAllCategoryTools: 'Ver todas as ferramentas de',
+    relatedToolsSubtitle: 'Descubra mais utilitários relacionados nesta categoria',
+    browseCategory: 'Ver categoria',
+    sisterPlatformBadge: 'Plataforma parceira',
+    sisterPlatformTitle: 'Precisa encurtar ou personalizar links?',
+    sisterPlatformDesc: 'Use o TLink (tlink.bond) para criar links curtos personalizados, rastrear métricas de cliques e gerar códigos QR.',
+    sisterPlatformCta: 'Encurtar links no TLink ↗',
+
+    directoryTitle: 'Diretório de ferramentas',
+    directorySubtitle: 'Navegue por nosso catálogo de 433 utilitários gratuitos. Pesquise por palavra-chave ou filtre por categoria.',
+    sortPopular: 'Ordenar: Mais populares',
+    sortNameAsc: 'Ordenar: Nome (A a Z)',
+    sortNameDesc: 'Ordenar: Nome (Z a A)',
+    filterAll: 'Todas',
+    showingResults: 'Mostrando',
+    resetCategoryFilter: 'Redefinir filtro de categoria',
+    noToolsFound: 'Nenhuma ferramenta encontrada',
+    noToolsFoundDesc: 'Tente ajustar sua pesquisa ou remover o filtro de categoria selecionado.',
+    resetAllFilters: 'Redefinir todos os filtros',
+
+    toolsAvailable: 'ferramentas disponíveis',
+    alphabeticalAndPopular: 'Alfabético e popular',
+    faqPrivateQuestion: 'Estas ferramentas são privadas e seguras?',
+    faqPrivateAnswer: 'Sim. Todos os cálculos e operações são executados localmente no seu navegador. Seus dados nunca são enviados a servidores.',
+    faqMobileQuestion: 'Posso usar estas ferramentas no celular?',
+    faqMobileAnswer: 'Todas as ferramentas são responsivas e adaptadas para celulares, tablets e computadores.',
+    lookingForElse: 'Procurando outra categoria?',
+    browseAllCategories: 'Ver todas as 15 categorias'
   },
   ko: {
     allTools: '전체 도구',
@@ -225,7 +573,56 @@ export const UI_TRANSLATIONS: Record<Locale, UiStrings> = {
     footerTagline: '누구나 빠르고 안전하게 사용하는 비공개 온라인 무료 도구 모음.',
     privacyPolicy: '개인정보 처리방침',
     termsOfService: '이용약관',
-    contactUs: '문의하기'
+    contactUs: '문의하기',
+
+    pillarPrivacyTitle: '100% 브라우저 로컬 개인정보 보호',
+    pillarPrivacyDesc: '사용자의 파일과 데이터는 외부 서버로 전송되지 않습니다.',
+    pillarSpeedTitle: '대기 시간 없는 초고속 실행',
+    pillarSpeedDesc: '네트워크 대기나 서버 큐 없이 브라우저에서 즉시 실행됩니다.',
+    pillarFreeTitle: '로그인 및 회원가입 불필요',
+    pillarFreeDesc: '모든 도구를 매일 제한 없이 100% 무료로 이용하실 수 있습니다.',
+
+    howToUseStep1Title: '데이터 입력하기',
+    howToUseStep1Desc: '위 입력 양식에 계산하고자 하는 값이나 텍스트를 입력하거나 붙여넣으세요.',
+    howToUseStep2Title: '실시간 결과 확인',
+    howToUseStep2Desc: '값을 변경하는 즉시 브라우저에서 실시간으로 계산 결과가 도출됩니다.',
+    howToUseStep3Title: '복사 및 내보내기',
+    howToUseStep3Desc: '결과를 한 번의 클릭으로 복사하거나 다운로드하여 바로 활용하세요.',
+    aboutThisTool: '도구 안내',
+    workedExampleLabel: '실제 예시',
+    exampleInputLabel: '입력값:',
+    exampleOutputLabel: '결과값:',
+    standardsTitle: '계산 기준 및 유의사항',
+    standardsDisclaimer: '세무, 법률 또는 의료적 판단이 필요한 사안은 공인 전문가와 상담하시기 바랍니다.',
+    exploreMoreCategory: '카테고리 도구 더보기:',
+    browseAllCategoryTools: '전체 도구 둘러보기:',
+    relatedToolsSubtitle: '이 카테고리의 유용한 관련 도구',
+    browseCategory: '카테고리 보기',
+    sisterPlatformBadge: '패밀리 서비스',
+    sisterPlatformTitle: 'URL 단축 및 맞춤형 브랜딩 링크가 필요하신가요?',
+    sisterPlatformDesc: 'TLink(tlink.bond)를 이용해 링크를 단축하고, 실시간 클릭 통계를 확인하며 고해상도 QR 코드를 생성해보세요.',
+    sisterPlatformCta: 'TLink에서 링크 단축하기 ↗',
+
+    directoryTitle: '도구 모음 디렉토리',
+    directorySubtitle: '433개 무료 온라인 도구를 한눈에 둘러보세요. 키워드 검색과 카테고리 필터를 지원합니다.',
+    sortPopular: '정렬: 인기순',
+    sortNameAsc: '정렬: 이름순 (가나다)',
+    sortNameDesc: '정렬: 이름 역순 (하파타)',
+    filterAll: '전체',
+    showingResults: '표시 중:',
+    resetCategoryFilter: '카테고리 필터 초기화',
+    noToolsFound: '조건에 일치하는 도구를 찾지 못했습니다',
+    noToolsFoundDesc: '검색어를 변경하거나 카테고리 선택을 해제해보세요.',
+    resetAllFilters: '모든 필터 초기화',
+
+    toolsAvailable: '개 도구 이용 가능',
+    alphabeticalAndPopular: '가나다순 및 인기순',
+    faqPrivateQuestion: '도구의 보안과 개인정보는 안전한가요?',
+    faqPrivateAnswer: '네. 모든 계산과 파일 변환은 사용자의 웹 브라우저 내에서만 100% 실행되며, 파일이나 개인 데이터가 서버로 전송되지 않습니다.',
+    faqMobileQuestion: '스마트폰이나 태블릿에서도 사용할 수 있나요?',
+    faqMobileAnswer: '네. 모든 도구는 반응형으로 제작되어 모바일 기기, 태블릿, 데스크톱 PC 등 모든 기기에 완벽히 최적화되어 있습니다.',
+    lookingForElse: '다른 카테고리를 찾고 계신가요?',
+    browseAllCategories: '15개 카테고리 전체 보기'
   },
   it: {
     allTools: 'Tutti gli strumenti',
@@ -253,7 +650,56 @@ export const UI_TRANSLATIONS: Record<Locale, UiStrings> = {
     footerTagline: 'Strumenti online veloci, sicuri e privati per tutti.',
     privacyPolicy: 'Informativa sulla privacy',
     termsOfService: 'Termini di servizio',
-    contactUs: 'Contattaci'
+    contactUs: 'Contattaci',
+
+    pillarPrivacyTitle: 'Privacy 100% nel browser',
+    pillarPrivacyDesc: 'I tuoi file e dati non lasciano mai il tuo dispositivo.',
+    pillarSpeedTitle: 'Velocità immediata nel browser',
+    pillarSpeedDesc: 'Zero latenza di rete e nessuna coda di elaborazione.',
+    pillarFreeTitle: 'Nessun account richiesto',
+    pillarFreeDesc: '100% gratuito con utilizzo illimitato ogni giorno.',
+
+    howToUseStep1Title: 'Inserisci i tuoi parametri',
+    howToUseStep1Desc: 'Digita, incolla o seleziona i valori desiderati nel modulo sopra.',
+    howToUseStep2Title: 'Visualizza i risultati all\'istante',
+    howToUseStep2Desc: 'I calcoli si aggiornano in tempo reale man mano que modifichi i valori.',
+    howToUseStep3Title: 'Copia o scarica',
+    howToUseStep3Desc: 'Fai clic su copia o scarica per utilizzare subito i tuoi risultati.',
+    aboutThisTool: 'Informazioni su questo strumento',
+    workedExampleLabel: 'Esempio pratico',
+    exampleInputLabel: 'Dati di input:',
+    exampleOutputLabel: 'Risultato:',
+    standardsTitle: 'Standard di calcolo',
+    standardsDisclaimer: 'Per consulenze fiscali, legali o mediche, rivolgiti a professionisti qualificati.',
+    exploreMoreCategory: 'Scopri di più in',
+    browseAllCategoryTools: 'Vedi tutti gli strumenti in',
+    relatedToolsSubtitle: 'Scopri altri strumenti correlati in questa categoria',
+    browseCategory: 'Vedi categoria',
+    sisterPlatformBadge: 'Piattaforma partner',
+    sisterPlatformTitle: 'Vuoi accorciare o personalizzare i tuoi link?',
+    sisterPlatformDesc: 'Usa TLink (tlink.bond) per creare short link personalizzati, monitorare i clic in tempo reale e scaricare codici QR ad alta risoluzione.',
+    sisterPlatformCta: 'Accorcia link su TLink ↗',
+
+    directoryTitle: 'Elenco degli strumenti',
+    directorySubtitle: 'Esplora il nostro catalogo completo di 433 utilità gratuite. Cerca per parola chiave o filtra per categoria.',
+    sortPopular: 'Ordina: Più popolari',
+    sortNameAsc: 'Ordina: Nome (A - Z)',
+    sortNameDesc: 'Ordina: Nome (Z - A)',
+    filterAll: 'Tutti',
+    showingResults: 'Visualizzazione di',
+    resetCategoryFilter: 'Reimposta filtro categoria',
+    noToolsFound: 'Nessuno strumento trovato con questi criteri',
+    noToolsFoundDesc: 'Prova a modificare la ricerca o a rimuovere il filtro di categoria.',
+    resetAllFilters: 'Reimposta tutti i filtri',
+
+    toolsAvailable: 'strumenti disponibili',
+    alphabeticalAndPopular: 'Alfabetico e popolare',
+    faqPrivateQuestion: 'Questi strumenti sono privati e sicuri?',
+    faqPrivateAnswer: 'Sì. Tutti i calcoli e i processi avvengono esclusivamente nel tuo browser web. Nessun dato viene mai inviato o memorizzato su server esterni.',
+    faqMobileQuestion: 'Posso usare questi strumenti da smartphone?',
+    faqMobileAnswer: 'Ogni strumento è completamente reattivo e ottimizzato per smartphone, tablet e computer desktop.',
+    lookingForElse: 'Cerchi un\'altra categoria?',
+    browseAllCategories: 'Sfoglia tutte le 15 categorie'
   }
 }
 
@@ -411,20 +857,108 @@ export const CATEGORY_LOCALIZED: Record<string, Record<Locale, { name: string; d
 }
 
 /**
- * Curated translations for high-volume tools
+ * Idiomatic dictionary of topic / root concepts in tools
+ */
+export const TOPIC_TERMS: Record<string, Record<Locale, string>> = {
+  // Financial & Math
+  'percentage': { en: 'Percentage', es: 'porcentaje', ja: 'パーセント・割合', fr: 'pourcentage', de: 'Prozent', pt: 'porcentagem', ko: '백분율 (퍼센트)', it: 'percentuale' },
+  'mortgage': { en: 'Mortgage', es: 'hipoteca', ja: '住宅ローン', fr: 'prêt immobilier', de: 'Baufinanzierung', pt: 'hipoteca', ko: '주택담보대출', it: 'mutuo' },
+  'compound interest': { en: 'Compound Interest', es: 'interés compuesto', ja: '複利', fr: 'intérêts composés', de: 'Zinseszins', pt: 'juros compostos', ko: '복리', it: 'interesse composto' },
+  'simple interest': { en: 'Simple Interest', es: 'interés simple', ja: '単利', fr: 'intérêt simple', de: 'Einfacher Zins', pt: 'juros simples', ko: '단리', it: 'interesse semplice' },
+  'loan': { en: 'Loan', es: 'préstamos', ja: 'ローン返済', fr: 'prêt', de: 'Kredit', pt: 'empréstimo', ko: '대출', it: 'prestito' },
+  'auto loan': { en: 'Auto Loan', es: 'préstamo de auto', ja: '自動車ローン', fr: 'prêt auto', de: 'Autokredit', pt: 'financiamento de veículos', ko: '자동차 대출', it: 'prestito auto' },
+  'sales tax': { en: 'Sales Tax', es: 'impuesto sobre ventas', ja: '消費税', fr: 'taxe sur la valeur ajoutée', de: 'Mehrwertsteuer', pt: 'imposto sobre vendas', ko: '부가가치세', it: 'imposta sulle vendite' },
+  'discount': { en: 'Discount', es: 'descuentos', ja: '割引・値引き', fr: 'remise', de: 'Rabatt', pt: 'desconto', ko: '할인율', it: 'sconto' },
+  'tip': { en: 'Tip', es: 'propinas', ja: 'チップ', fr: 'pourboire', de: 'Trinkgeld', pt: 'gorjeta', ko: '팁', it: 'mancia' },
+  'salary': { en: 'Salary', es: 'salario neto', ja: '給与・年収', fr: 'salaire', de: 'Gehalt', pt: 'salário', ko: '급여 및 연봉', it: 'stipendio' },
+  'hourly to salary': { en: 'Hourly to Salary', es: 'salario por hora a anual', ja: '時給から月給・年収換算', fr: 'salaire horaire en annuel', de: 'Stundenlohn in Gehalt', pt: 'salário por hora para anual', ko: '시급 연봉 변환', it: 'paga oraria in stipendio' },
+  'average': { en: 'Average', es: 'promedio', ja: '平均値', fr: 'moyenne', de: 'Durchschnitt', pt: 'média', ko: '평균값', it: 'media' },
+  'fraction': { en: 'Fraction', es: 'fracciones', ja: '分数', fr: 'fractions', de: 'Brüche', pt: 'frações', ko: '분수', it: 'frazioni' },
+  'scientific': { en: 'Scientific', es: 'científica', ja: '関数電卓', fr: 'scientifique', de: 'Wissenschaftlicher', pt: 'científica', ko: '공학용', it: 'scientifica' },
+  'retirement': { en: 'Retirement', es: 'jubilación', ja: '退職金・老後資金', fr: 'retraite', de: 'Ruhestand', pt: 'aposentadoria', ko: '은퇴 자금', it: 'pensione' },
+  'investment': { en: 'Investment', es: 'inversiones', ja: '資産運用・投資', fr: 'investissement', de: 'Geldanlage', pt: 'investimento', ko: '투자 수익', it: 'investimento' },
+  'how long will my money last': { en: 'How Long Will My Money Last', es: 'duración de ahorros y dinero', ja: '老後資金・貯金寿命', fr: 'longévité de l\'épargne', de: 'Vermögensreichweite', pt: 'duração do dinheiro e reserva', ko: '은퇴 자금 수명', it: 'durata dei risparmi' },
+  'money counter': { en: 'Money Counter', es: 'contador de dinero y caja', ja: '金種計算機（レジ現金）', fr: 'compteur d\'argent et de caisse', de: 'Geldzähler & Kassenrechner', pt: 'contador de dinheiro e caixa', ko: '금종 계산기 (현금 정산)', it: 'conta denaro e cassa' },
+  'cash counter': { en: 'Cash Counter', es: 'contador de efectivo', ja: '現金カウンター', fr: 'compteur d\'espèces', de: 'Bargeldzähler', pt: 'contador de dinheiro', ko: '현금 계수기', it: 'conta contanti' },
+  'amortization': { en: 'Amortization', es: 'amortización de préstamos', ja: 'ローン償還表', fr: 'tableau d\'amortissement', de: 'Tilgungsplan', pt: 'amortização', ko: '대출 상환표', it: 'ammortamento' },
+  'roi': { en: 'ROI', es: 'retorno de inversión (ROI)', ja: 'ROI（投資収益率）', fr: 'retour sur investissement (ROI)', de: 'Kapitalrendite (ROI)', pt: 'retorno sobre investimento (ROI)', ko: '투자수익률 (ROI)', it: 'ritorno sull\'investimento (ROI)' },
+  'profit margin': { en: 'Profit Margin', es: 'margen de beneficio', ja: '利益率・粗利', fr: 'marge bénéficiaire', de: 'Gewinnmarge', pt: 'margem de lucro', ko: '마진율 (수익률)', it: 'margine di profitto' },
+  'gpa': { en: 'GPA', es: 'promedio de calificaciones (GPA)', ja: 'GPA成績', fr: 'moyenne pondérée (GPA)', de: 'Notendurchschnitt (GPA)', pt: 'média de notas (GPA)', ko: '학점 (GPA)', it: 'media voti (GPA)' },
+
+  // Health & Body
+  'bmi': { en: 'BMI', es: 'Índice de Masa Corporal (IMC)', ja: 'BMI（肥満度）', fr: 'Indice de Masse Corporelle (IMC)', de: 'Body-Mass-Index (BMI)', pt: 'Índice de Massa Corporal (IMC)', ko: '체질량지수 (BMI)', it: 'Indice di Massa Corporea (BMI)' },
+  'bmr': { en: 'BMR', es: 'Tasa Metabólica Basal (TMB)', ja: '基礎代謝量（BMR）', fr: 'Métabolisme de Base (BMR)', de: 'Grundumsatz (BMR)', pt: 'Taxa Metabólica Basal (TMB)', ko: '기초대사량 (BMR)', it: 'Metabolismo Basale (BMR)' },
+  'calorie': { en: 'Calorie', es: 'calorías diarias', ja: 'カロリー消費・摂取', fr: 'calories', de: 'Kalorienbedarf', pt: 'calorias', ko: '칼로리', it: 'calorie' },
+  'body fat': { en: 'Body Fat', es: 'grasa corporal', ja: '体脂肪率', fr: 'masse grasse', de: 'Körperfettanteil', pt: 'gordura corporal', ko: '체지방률', it: 'grasso corporeo' },
+  'ideal weight': { en: 'Ideal Weight', es: 'peso ideal', ja: '適正体重・標準体重', fr: 'poids idéal', de: 'Idealgewicht', pt: 'peso ideal', ko: '적정 표준 체중', it: 'peso ideale' },
+  'pace': { en: 'Pace', es: 'ritmo de carrera', ja: 'ランニングペース', fr: 'allure de course', de: 'Lauf-Pace', pt: 'ritmo de corrida', ko: '러닝 페이스', it: 'passo di corsa' },
+
+  // Date & Time
+  'age': { en: 'Age', es: 'edad exacta', ja: '年齢・生年月日', fr: 'âge précis', de: 'Genaues Alter', pt: 'idade exata', ko: '만 나이 (연령)', it: 'età esatta' },
+  'date difference': { en: 'Date Difference', es: 'diferencia de fechas', ja: '日付日数差分', fr: 'différence entre deux dates', de: 'Datumsdifferenz', pt: 'diferença entre datas', ko: '날짜 간격 (D-Day)', it: 'differenza tra date' },
+  'business days': { en: 'Business Days', es: 'días hábiles y laborales', ja: '営業日・稼働日', fr: 'jours ouvrés', de: 'Arbeitstage', pt: 'dias úteis', ko: '영업일 (근무일)', it: 'giorni lavorativi' },
+  'time duration': { en: 'Time Duration', es: 'duración de tiempo', ja: '経過時間・期間', fr: 'durée de temps', de: 'Zeitdauer', pt: 'duração de tempo', ko: '소요 시간', it: 'durata' },
+  'time zone': { en: 'Time Zone', es: 'zonas horarias', ja: 'タイムゾーン・世界時計', fr: 'fuseaux horaires', de: 'Zeitzonen', pt: 'fusos horários', ko: '세계 표준시', it: 'fusi orari' },
+  'day of week': { en: 'Day of Week', es: 'día de la semana', ja: '曜日判定', fr: 'jour de la semaine', de: 'Wochentag', pt: 'dia da semana', ko: '요일 확인', it: 'giorno della settimana' },
+
+  // Text & Writing
+  'word counter': { en: 'Word Counter', es: 'contador de palabras', ja: '文字数・単語数カウント', fr: 'compteur de mots', de: 'Wortzähler', pt: 'contador de palavras', ko: '글자 수 세기', it: 'conteggio parole' },
+  'character counter': { en: 'Character Counter', es: 'contador de caracteres', ja: '文字数カウント', fr: 'compteur de caractères', de: 'Zeichenzähler', pt: 'contador de caracteres', ko: '글자 수 계산기', it: 'conteggio caratteri' },
+  'text diff': { en: 'Text Diff', es: 'comparador de texto (Diff)', ja: 'テキスト差分比較', fr: 'comparateur de texte (Diff)', de: 'Text-Vergleich (Diff)', pt: 'comparador de texto', ko: '텍스트 차이 비교 (Diff)', it: 'confronto testi (Diff)' },
+  'case converter': { en: 'Case Converter', es: 'conversor de mayúsculas y minúsculas', ja: '大文字・小文字変換', fr: 'convertisseur de casse', de: 'Groß-/Kleinschreibung', pt: 'conversor de maiúsculas e minúsculas', ko: '대소문자 변환기', it: 'convertitore maiuscole e minuscole' },
+  'lorem ipsum': { en: 'Lorem Ipsum', es: 'texto de relleno Lorem Ipsum', ja: 'ダミーテキスト（Lorem Ipsum）', fr: 'texte de faux Lorem Ipsum', de: 'Lorem Ipsum Blindtext', pt: 'texto de preenchimento Lorem Ipsum', ko: '로렘 입숨 (더미 텍스트)', it: 'testo riempitivo Lorem Ipsum' },
+  'markdown to html': { en: 'Markdown to HTML', es: 'Markdown a HTML', ja: 'MarkdownからHTMLへ', fr: 'Markdown en HTML', de: 'Markdown zu HTML', pt: 'Markdown para HTML', ko: '마크다운을 HTML로', it: 'Markdown in HTML' },
+  'html to markdown': { en: 'HTML to Markdown', es: 'HTML a Markdown', ja: 'HTMLからMarkdownへ', fr: 'HTML en Markdown', de: 'HTML zu Markdown', pt: 'HTML para Markdown', ko: 'HTML을 마크다운으로', it: 'HTML in Markdown' },
+
+  // PDF & Documents
+  'pdf merger': { en: 'PDF Merger', es: 'unir archivos PDF', ja: 'PDF結合', fr: 'fusionner des PDF', de: 'PDF zusammenfügen', pt: 'juntar PDF', ko: 'PDF 파일 합치기', it: 'unire PDF' },
+  'pdf splitter': { en: 'PDF Splitter', es: 'dividir archivos PDF', ja: 'PDF分割', fr: 'diviser des PDF', de: 'PDF teilen', pt: 'dividir PDF', ko: 'PDF 파일 나누기', it: 'dividere PDF' },
+  'pdf compressor': { en: 'PDF Compressor', es: 'comprimir archivos PDF', ja: 'PDF圧縮・軽量化', fr: 'compresser des PDF', de: 'PDF komprimieren', pt: 'comprimir PDF', ko: 'PDF 용량 줄이기', it: 'comprimere PDF' },
+  'pdf to word': { en: 'PDF to Word', es: 'convertir PDF a Word', ja: 'PDFからWordへ変換', fr: 'convertir PDF en Word', de: 'PDF in Word umwandeln', pt: 'converter PDF para Word', ko: 'PDF를 Word로 변환', it: 'convertire PDF in Word' },
+  'word to pdf': { en: 'Word to PDF', es: 'convertir Word a PDF', ja: 'WordからPDFへ変換', fr: 'convertir Word en PDF', de: 'Word in PDF umwandeln', pt: 'converter Word para PDF', ko: 'Word를 PDF로 변환', it: 'convertire Word in PDF' },
+  'pptx to pdf': { en: 'PowerPoint to PDF', es: 'convertir PowerPoint a PDF', ja: 'PowerPointからPDFへ変換', fr: 'convertir PowerPoint en PDF', de: 'PowerPoint in PDF umwandeln', pt: 'converter PowerPoint para PDF', ko: 'PPT를 PDF로 변환', it: 'convertire PowerPoint in PDF' },
+  'pdf to pptx': { en: 'PDF to PowerPoint', es: 'convertir PDF a PowerPoint', ja: 'PDFからPowerPointへ変換', fr: 'convertir PDF en PowerPoint', de: 'PDF in PowerPoint umwandeln', pt: 'converter PDF para PowerPoint', ko: 'PDF를 PPT로 변환', it: 'convertire PDF in PowerPoint' },
+
+  // Images
+  'image resizer': { en: 'Image Resizer', es: 'redimensionar imágenes', ja: '画像リサイズ・縮小拡大', fr: 'redimensionner des images', de: 'Bilder verkleinern', pt: 'redimensionar imagens', ko: '이미지 크기 조절', it: 'ridimensionare immagini' },
+  'image compressor': { en: 'Image Compressor', es: 'comprimir imágenes', ja: '画像圧縮・軽量化', fr: 'compresser des images', de: 'Bildkomprimierung', pt: 'comprimir imagens', ko: '이미지 압축', it: 'comprimere immagini' },
+  'image cropper': { en: 'Image Cropper', es: 'recortar imágenes', ja: '画像トリミング・切り抜き', fr: 'rogner des images', de: 'Bilder zuschneiden', pt: 'cortar imagens', ko: '이미지 자르기', it: 'ritagliare immagini' },
+  'favicon': { en: 'Favicon Generator', es: 'generador de favicons', ja: 'ファビコン作成・変換', fr: 'générateur de favicons', de: 'Favicon-Generator', pt: 'gerador de favicons', ko: '파비콘 생성기', it: 'generatore di favicon' },
+
+  // Developer Tools
+  'json formatter': { en: 'JSON Formatter', es: 'formateador y validador JSON', ja: 'JSON整形・検証', fr: 'formateur et validateur JSON', de: 'JSON-Formatierer', pt: 'formatador e validador JSON', ko: 'JSON 포맷터 및 정렬', it: 'formattatore e validatore JSON' },
+  'base64': { en: 'Base64', es: 'codificador y decodificador Base64', ja: 'Base64エンコード・デコード', fr: 'encodeur et décodeur Base64', de: 'Base64-Encoder & Decoder', pt: 'codificador e decodificador Base64', ko: 'Base64 인코더 및 디코더', it: 'codificatore e decodificatore Base64' },
+  'url encoder': { en: 'URL Encoder', es: 'codificador y decodificador URL', ja: 'URLエンコード・デコード', fr: 'encodeur d\'URL', de: 'URL-Encoder & Decoder', pt: 'codificador de URL', ko: 'URL 인코더 및 디코더', it: 'codificatore URL' },
+  'regex tester': { en: 'Regex Tester', es: 'probador de expresiones regulares (Regex)', ja: '正規表現テスター', fr: 'testeur d\'expressions régulières (Regex)', de: 'Regex-Tester', pt: 'testador de regex', ko: '정규식 (Regex) 테스터', it: 'tester di espressioni regolari (Regex)' },
+  'html formatter': { en: 'HTML Formatter', es: 'formateador HTML', ja: 'HTML整形ツール', fr: 'formateur HTML', de: 'HTML-Formatierer', pt: 'formatador HTML', ko: 'HTML 코드 정렬기', it: 'formattatore HTML' },
+  'css minifier': { en: 'CSS Minifier', es: 'minificador CSS', ja: 'CSS圧縮・軽量化', fr: 'minificateur CSS', de: 'CSS-Minifier', pt: 'minificador CSS', ko: 'CSS 압축기', it: 'minificatore CSS' },
+  'js minifier': { en: 'JS Minifier', es: 'minificador JavaScript', ja: 'JavaScript圧縮・軽量化', fr: 'minificateur JavaScript', de: 'JavaScript-Minifier', pt: 'minificador JavaScript', ko: '자바스크립트 압축기', it: 'minificatore JavaScript' },
+
+  // Everyday
+  'fuel cost': { en: 'Fuel Cost', es: 'costo de gasolina y combustible', ja: 'ガソリン代・燃料費', fr: 'coût du carburant', de: 'Spritkosten', pt: 'custo de combustível', ko: '주유비 및 유류비', it: 'costo del carburante' },
+  'gas mileage': { en: 'Gas Mileage', es: 'consumo de combustible y kilometraje', ja: '燃費計算', fr: 'consommation de carburant', de: 'Kraftstoffverbrauch', pt: 'consumo de combustível', ko: '자동차 연비', it: 'consumo carburante' },
+  'qr code': { en: 'QR Code', es: 'códigos QR', ja: 'QRコード作成', fr: 'codes QR', de: 'QR-Codes', pt: 'códigos QR', ko: 'QR 코드 생성', it: 'codici QR' },
+  'barcode': { en: 'Barcode', es: 'códigos de barras', ja: 'バーコード作成', fr: 'codes-barres', de: 'Barcodes', pt: 'códigos de barras', ko: '바코드 생성', it: 'codici a barre' },
+  'uuid': { en: 'UUID Generator', es: 'generador de UUID y GUID', ja: 'UUID/GUID生成', fr: 'générateur d\'UUID/GUID', de: 'UUID/GUID-Generator', pt: 'gerador de UUID e GUID', ko: 'UUID/GUID 생성기', it: 'generatore UUID e GUID' },
+  'random number': { en: 'Random Number', es: 'números aleatorios', ja: '乱数・ランダム数字作成', fr: 'nombres aléatoires', de: 'Zufallszahlen', pt: 'números aleatórios', ko: '난수 (랜덤 숫자)', it: 'numeri casuali' },
+  'color picker': { en: 'Color Picker', es: 'selector de color HEX y RGB', ja: 'カラーピッカー（色選択）', fr: 'sélecteur de couleurs HEX/RGB', de: 'Farbauswahl (Color Picker)', pt: 'seletor de cores HEX e RGB', ko: '색상 선택기 (컬러 피커)', it: 'selettore colori HEX e RGB' }
+}
+
+/**
+ * High-volume tool curated overrides for perfect SEO Titles and Descriptions
  */
 const CURATED_TOOL_TRANSLATIONS: Record<string, Partial<Record<Locale, { name: string; desc?: string }>>> = {
   'percentage-calculator': {
-    es: { name: 'Calculadora de porcentaje', desc: 'Calcula porcentajes, aumento, disminución y diferencias porcentuales rápidamente en línea.' },
-    ja: { name: 'パーセント計算機', desc: '割合、パーセント増減、比率の計算をブラウザ上で素早く安全に行えます。' },
+    es: { name: 'Calculadora de porcentaje', desc: 'Calcula porcentajes, aumentos, disminuciones y diferencias porcentuales rápidamente en línea sin registro.' },
+    ja: { name: 'パーセント計算機', desc: '割合、パーセント増減、比率の計算をブラウザ上で素早く安全に無料で行えます。' },
     fr: { name: 'Calculateur de pourcentage', desc: 'Calculez facilement des pourcentages, augmentations, diminutions et pourcentages de différence en ligne.' },
     de: { name: 'Prozentrechner', desc: 'Berechnen Sie Prozentsätze, prozentuale Zunahmen, Abnahmen und Differenzen schnell und kostenlos online.' },
-    pt: { name: 'Calculadora de porcentagem', desc: 'Calcule porcentagens, aumento, diminuição e diferenças de porcentagem online com rapidez.' },
-    ko: { name: '백분율 계산기', desc: '퍼센트, 증가율, 감소율 및 비율을 브라우저에서 즉시 계산하는 무료 도구입니다.' },
+    pt: { name: 'Calculadora de porcentagem', desc: 'Calcule porcentagens, aumento, diminuição e diferenças de porcentagem online com rapidez e precisão.' },
+    ko: { name: '백분율 계산기', desc: '퍼센트, 증가율, 감소율 및 비율을 브라우저에서 즉시 계산하는 무료 온라인 도구입니다.' },
     it: { name: 'Calcolatore percentuale', desc: 'Calcola percentuali, aumenti, riduzioni e differenze percentuali in modo rapido e gratuito online.' }
   },
   'how-long-will-my-money-last-calculator': {
-    es: { name: 'Calculadora de duración de dinero y ahorros', desc: 'Calcula cuántos años y meses durarán tus ahorros o jubilación según retiros, inflación y rendimiento.' },
+    es: { name: 'Calculadora de duración de dinero y ahorros', desc: 'Calcula cuántos años y meses durarán tus ahorros o jubilación según retiros mensuales, inflación y rendimiento.' },
     ja: { name: '老後資金・貯金寿命計算機', desc: '毎月の生活費や引き出し額、インフレ率、利回りから、貯金や退職資金が何年持つかを正確にシミュレーションします。' },
     fr: { name: 'Calculateur de longévité de l\'épargne et retraite', desc: 'Calculez combien d\'années dureront vos économies ou votre retraite selon vos retraits, l\'inflation et le rendement.' },
     de: { name: 'Ersparnis- & Vermögensrechner (Wie lange reicht mein Geld?)', desc: 'Berechnen Sie, wie viele Jahre und Monate Ihr Erspartes im Ruhestand bei monatlicher Entnahme und Inflation reicht.' },
@@ -480,150 +1014,206 @@ const CURATED_TOOL_TRANSLATIONS: Record<string, Partial<Record<Locale, { name: s
 }
 
 /**
- * Intelligent suffix / noun map to translate generic tool names cleanly
- */
-const NOUN_REPLACEMENTS: Record<Locale, Record<string, string>> = {
-  en: {},
-  es: {
-    Calculator: 'Calculadora de',
-    Converter: 'Conversor de',
-    Generator: 'Generador de',
-    Compressor: 'Compresor de',
-    Merger: 'Unidor de',
-    Splitter: 'Divisor de',
-    Counter: 'Contador de',
-    Checker: 'Comprobador de',
-    Validator: 'Validador de',
-    Formatter: 'Formateador de',
-    Editor: 'Editor de',
-    Viewer: 'Visor de'
-  },
-  ja: {
-    Calculator: '計算機',
-    Converter: '変換ツール',
-    Generator: '作成ツール',
-    Compressor: '圧縮ツール',
-    Merger: '結合ツール',
-    Splitter: '分割ツール',
-    Counter: 'カウントツール',
-    Checker: '確認ツール',
-    Validator: '検証ツール',
-    Formatter: '整形ツール',
-    Editor: '編集ツール',
-    Viewer: '閲覧ツール'
-  },
-  fr: {
-    Calculator: 'Calculateur de',
-    Converter: 'Convertisseur de',
-    Generator: 'Générateur de',
-    Compressor: 'Compresseur de',
-    Merger: 'Fusionneur de',
-    Splitter: 'Diviseur de',
-    Counter: 'Compteur de',
-    Checker: 'Vérificateur de',
-    Validator: 'Validateur de',
-    Formatter: 'Formateur de',
-    Editor: 'Éditeur de',
-    Viewer: 'Visualiseur de'
-  },
-  de: {
-    Calculator: 'Rechner',
-    Converter: 'Konverter',
-    Generator: 'Generator',
-    Compressor: 'Komprimierer',
-    Merger: 'Zusammenfüger',
-    Splitter: 'Teiler',
-    Counter: 'Zähler',
-    Checker: 'Prüfer',
-    Validator: 'Validator',
-    Formatter: 'Formatierer',
-    Editor: 'Editor',
-    Viewer: 'Viewer'
-  },
-  pt: {
-    Calculator: 'Calculadora de',
-    Converter: 'Conversor de',
-    Generator: 'Gerador de',
-    Compressor: 'Compressor de',
-    Merger: 'Juntador de',
-    Splitter: 'Divisor de',
-    Counter: 'Contador de',
-    Checker: 'Verificador de',
-    Validator: 'Validador de',
-    Formatter: 'Formatador de',
-    Editor: 'Editor de',
-    Viewer: 'Visualizador de'
-  },
-  ko: {
-    Calculator: '계산기',
-    Converter: '변환기',
-    Generator: '생성기',
-    Compressor: '압축기',
-    Merger: '병합기',
-    Splitter: '분할기',
-    Counter: '카운터',
-    Checker: '검사기',
-    Validator: '유효성 검사기',
-    Formatter: '포맷터',
-    Editor: '편집기',
-    Viewer: '뷰어'
-  },
-  it: {
-    Calculator: 'Calcolatore di',
-    Converter: 'Convertitore di',
-    Generator: 'Generatore di',
-    Compressor: 'Compressore di',
-    Merger: 'Unione di',
-    Splitter: 'Divisore di',
-    Counter: 'Contatore di',
-    Checker: 'Verificatore di',
-    Validator: 'Validatore di',
-    Formatter: 'Formattatore di',
-    Editor: 'Editor di',
-    Viewer: 'Visualizzatore di'
-  }
-}
-
-/**
  * Returns localized tool metadata (Title, Description, Keywords, HowTo)
  */
 export function getLocalizedTool(tool: ToolItem, locale: Locale) {
   if (locale === DEFAULT_LOCALE) {
+    let titleTag = `${tool.name} | TTech`
+    if (titleTag.length + ' (Online)'.length <= 60) {
+      titleTag = `${tool.name} (Online) | TTech`
+    } else if (titleTag.length > 60) {
+      titleTag = `${tool.name.slice(0, 52)} | TTech`
+    }
     return {
       name: tool.name,
       description: tool.description,
       longDescription: tool.longDescription || tool.description,
-      titleTag: `${tool.name} (Free & Online) | TTech`,
+      titleTag,
       metaDescription: tool.description,
       keywords: tool.keywords || []
     }
   }
 
-  // Check curated list first
+  // 1. Check curated list first
   const curated = CURATED_TOOL_TRANSLATIONS[tool.slug]?.[locale]
   let localizedName = curated?.name || ''
   let localizedDesc = curated?.desc || ''
 
+  // 2. Intelligent semantic parser for all tools
   if (!localizedName) {
-    // Generate natural localized name based on terms
-    const replacements = NOUN_REPLACEMENTS[locale] || {}
-    let nameDraft = tool.name
-    for (const [enTerm, locTerm] of Object.entries(replacements)) {
-      if (nameDraft.includes(enTerm)) {
-        if (locale === 'ja' || locale === 'ko' || locale === 'de') {
-          nameDraft = nameDraft.replace(enTerm, '').trim() + ' ' + locTerm
-        } else {
-          nameDraft = locTerm + ' ' + nameDraft.replace(enTerm, '').trim()
-        }
-        break
+    const rawName = tool.name
+    const lowerName = rawName.toLowerCase()
+
+    // Pattern A: "X to Y Converter"
+    const toMatch = rawName.match(/^(.+?)\s+to\s+(.+?)\s+Converter$/i)
+    if (toMatch) {
+      const fromPart = toMatch[1].trim()
+      const toPart = toMatch[2].trim()
+      switch (locale) {
+        case 'es': localizedName = `Conversor de ${fromPart} a ${toPart}`; break
+        case 'ja': localizedName = `${fromPart}から${toPart}への変換ツール`; break
+        case 'fr': localizedName = `Convertisseur de ${fromPart} en ${toPart}`; break
+        case 'de': localizedName = `${fromPart} zu ${toPart} Konverter`; break
+        case 'pt': localizedName = `Conversor de ${fromPart} para ${toPart}`; break
+        case 'ko': localizedName = `${fromPart} → ${toPart} 변환기`; break
+        case 'it': localizedName = `Convertitore da ${fromPart} a ${toPart}`; break
       }
     }
-    localizedName = nameDraft
+
+    // Pattern B: Look up semantic topic terms
+    if (!localizedName) {
+      let matchedTerm: string | null = null
+      let matchedLocTerm: string | null = null
+
+      for (const [key, map] of Object.entries(TOPIC_TERMS)) {
+        if (lowerName.includes(key)) {
+          matchedTerm = key
+          matchedLocTerm = map[locale]
+          break
+        }
+      }
+
+      if (matchedLocTerm) {
+        // Construct grammatical name based on suffix
+        if (lowerName.includes('calculator')) {
+          switch (locale) {
+            case 'es': localizedName = `Calculadora de ${matchedLocTerm}`; break
+            case 'ja': localizedName = `${matchedLocTerm} 計算機`; break
+            case 'fr': localizedName = `Calculateur de ${matchedLocTerm}`; break
+            case 'de': localizedName = `${matchedLocTerm}-Rechner`; break
+            case 'pt': localizedName = `Calculadora de ${matchedLocTerm}`; break
+            case 'ko': localizedName = `${matchedLocTerm} 계산기`; break
+            case 'it': localizedName = `Calcolatore di ${matchedLocTerm}`; break
+          }
+        } else if (lowerName.includes('generator')) {
+          switch (locale) {
+            case 'es': localizedName = `Generador de ${matchedLocTerm}`; break
+            case 'ja': localizedName = `${matchedLocTerm} 作成ツール`; break
+            case 'fr': localizedName = `Générateur de ${matchedLocTerm}`; break
+            case 'de': localizedName = `${matchedLocTerm}-Generator`; break
+            case 'pt': localizedName = `Gerador de ${matchedLocTerm}`; break
+            case 'ko': localizedName = `${matchedLocTerm} 생성기`; break
+            case 'it': localizedName = `Generatore di ${matchedLocTerm}`; break
+          }
+        } else if (lowerName.includes('converter')) {
+          switch (locale) {
+            case 'es': localizedName = `Conversor de ${matchedLocTerm}`; break
+            case 'ja': localizedName = `${matchedLocTerm} 変換ツール`; break
+            case 'fr': localizedName = `Convertisseur de ${matchedLocTerm}`; break
+            case 'de': localizedName = `${matchedLocTerm}-Konverter`; break
+            case 'pt': localizedName = `Conversor de ${matchedLocTerm}`; break
+            case 'ko': localizedName = `${matchedLocTerm} 변환기`; break
+            case 'it': localizedName = `Convertitore di ${matchedLocTerm}`; break
+          }
+        } else if (lowerName.includes('counter')) {
+          switch (locale) {
+            case 'es': localizedName = `Contador de ${matchedLocTerm}`; break
+            case 'ja': localizedName = `${matchedLocTerm} カウンター`; break
+            case 'fr': localizedName = `Compteur de ${matchedLocTerm}`; break
+            case 'de': localizedName = `${matchedLocTerm}-Zähler`; break
+            case 'pt': localizedName = `Contador de ${matchedLocTerm}`; break
+            case 'ko': localizedName = `${matchedLocTerm} 카운터`; break
+            case 'it': localizedName = `Contatore di ${matchedLocTerm}`; break
+          }
+        } else if (lowerName.includes('checker') || lowerName.includes('tester') || lowerName.includes('validator')) {
+          switch (locale) {
+            case 'es': localizedName = `Comprobador de ${matchedLocTerm}`; break
+            case 'ja': localizedName = `${matchedLocTerm} 検証ツール`; break
+            case 'fr': localizedName = `Vérificateur de ${matchedLocTerm}`; break
+            case 'de': localizedName = `${matchedLocTerm}-Prüfer`; break
+            case 'pt': localizedName = `Verificador de ${matchedLocTerm}`; break
+            case 'ko': localizedName = `${matchedLocTerm} 검사기`; break
+            case 'it': localizedName = `Verificatore di ${matchedLocTerm}`; break
+          }
+        } else if (lowerName.includes('compressor')) {
+          switch (locale) {
+            case 'es': localizedName = `Compresor de ${matchedLocTerm}`; break
+            case 'ja': localizedName = `${matchedLocTerm} 圧縮ツール`; break
+            case 'fr': localizedName = `Compresseur de ${matchedLocTerm}`; break
+            case 'de': localizedName = `${matchedLocTerm}-Komprimierer`; break
+            case 'pt': localizedName = `Compressor de ${matchedLocTerm}`; break
+            case 'ko': localizedName = `${matchedLocTerm} 압축기`; break
+            case 'it': localizedName = `Compressore di ${matchedLocTerm}`; break
+          }
+        } else {
+          localizedName = matchedLocTerm
+        }
+      }
+    }
+
+    // Fallback: If still unmatched, use localized generic type
+    if (!localizedName) {
+      if (lowerName.includes('calculator')) {
+        const noun = rawName.replace(/calculator/i, '').trim()
+        switch (locale) {
+          case 'es': localizedName = `Calculadora de ${noun}`; break
+          case 'ja': localizedName = `${noun} 計算機`; break
+          case 'fr': localizedName = `Calculateur de ${noun}`; break
+          case 'de': localizedName = `${noun}-Rechner`; break
+          case 'pt': localizedName = `Calculadora de ${noun}`; break
+          case 'ko': localizedName = `${noun} 계산기`; break
+          case 'it': localizedName = `Calcolatore di ${noun}`; break
+        }
+      } else if (lowerName.includes('converter')) {
+        const noun = rawName.replace(/converter/i, '').trim()
+        switch (locale) {
+          case 'es': localizedName = `Conversor de ${noun}`; break
+          case 'ja': localizedName = `${noun} 変換ツール`; break
+          case 'fr': localizedName = `Convertisseur de ${noun}`; break
+          case 'de': localizedName = `${noun}-Konverter`; break
+          case 'pt': localizedName = `Conversor de ${noun}`; break
+          case 'ko': localizedName = `${noun} 변환기`; break
+          case 'it': localizedName = `Convertitore di ${noun}`; break
+        }
+      } else if (lowerName.includes('generator')) {
+        const noun = rawName.replace(/generator/i, '').trim()
+        switch (locale) {
+          case 'es': localizedName = `Generador de ${noun}`; break
+          case 'ja': localizedName = `${noun} 作成ツール`; break
+          case 'fr': localizedName = `Générateur de ${noun}`; break
+          case 'de': localizedName = `${noun}-Generator`; break
+          case 'pt': localizedName = `Gerador de ${noun}`; break
+          case 'ko': localizedName = `${noun} 생성기`; break
+          case 'it': localizedName = `Generatore di ${noun}`; break
+        }
+      } else {
+        localizedName = rawName
+      }
+    }
   }
 
-  const ui = UI_TRANSLATIONS[locale]
+  // Capitalize first character of localized name cleanly
+  if (localizedName && localizedName.length > 0) {
+    localizedName = localizedName.charAt(0).toUpperCase() + localizedName.slice(1)
+  }
+
+  // Build high-quality native description
   if (!localizedDesc) {
-    localizedDesc = `${localizedName} - ${ui.freeAndInstant}. ${ui.privateGuarantee}`
+    switch (locale) {
+      case 'es':
+        localizedDesc = `Utiliza ${localizedName} gratis en línea. Cálculos rápidos, precisos y 100% privados en tu navegador sin registro.`
+        break
+      case 'ja':
+        localizedDesc = `無料の${localizedName}。登録不要でブラウザ上で即座に高精度な計算や変換を安全に実行できます。`
+        break
+      case 'fr':
+        localizedDesc = `Utilisez notre ${localizedName} gratuit en ligne. Résultats rapides, précis et confidentiels directement dans votre navigateur.`
+        break
+      case 'de':
+        localizedDesc = `Nutzen Sie den kostenlosen Online-${localizedName}. Schnelle, präzise und 100% private Berechnungen direkt im Browser.`
+        break
+      case 'pt':
+        localizedDesc = `Use a ${localizedName} grátis online. Cálculos rápidos, precisos e 100% privados no seu navegador sem cadastro.`
+        break
+      case 'ko':
+        localizedDesc = `100% 무료 온라인 ${localizedName}. 회원가입 없이 브라우저에서 빠르고 정확하며 안전하게 실행하세요.`
+        break
+      case 'it':
+        localizedDesc = `Usa il nostro ${localizedName} gratuito online. Risultati rapidi, precisi e 100% privati direttamente nel tuo browser.`
+        break
+      default:
+        localizedDesc = `${localizedName} - Free & instant online tool. Zero server uploads.`
+    }
   }
 
   // Format SEO Title Tag under 60 chars
@@ -641,7 +1231,6 @@ export function getLocalizedTool(tool: ToolItem, locale: Locale) {
     keywords: [
       localizedName.toLowerCase(),
       `${localizedName.toLowerCase()} online`,
-      `${localizedName.toLowerCase()} gratis`,
       tool.slug
     ]
   }
@@ -656,7 +1245,7 @@ export function getLocalizedCategory(category: CategoryItem, locale: Locale) {
     return {
       name: catData.name,
       description: catData.description,
-      titleTag: `${catData.name} - Herramientas y Calculadoras | TTech`.replace('Herramientas y Calculadoras', catData.name)
+      titleTag: `${catData.name} | TTech`
     }
   }
   return {
@@ -672,4 +1261,3 @@ export function getLocalizedCategory(category: CategoryItem, locale: Locale) {
 export function getLocalizedUi(locale: Locale): UiStrings {
   return UI_TRANSLATIONS[locale] || UI_TRANSLATIONS.en
 }
-

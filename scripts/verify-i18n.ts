@@ -43,7 +43,27 @@ console.log('✓ Bidirectional hreflang alternates verified across sample paths 
 // 3. Verify UI Translations
 for (const loc of SUPPORTED_LOCALES) {
   const ui = UI_TRANSLATIONS[loc]
-  if (!ui || !ui.allTools || !ui.categories || !ui.howToUseTitle || !ui.faqTitle || !ui.relatedToolsTitle) {
+  if (
+    !ui ||
+    !ui.allTools ||
+    !ui.categories ||
+    !ui.howToUseTitle ||
+    !ui.faqTitle ||
+    !ui.relatedToolsTitle ||
+    !ui.pillarPrivacyTitle ||
+    !ui.pillarSpeedTitle ||
+    !ui.pillarFreeTitle ||
+    !ui.howToUseStep1Title ||
+    !ui.howToUseStep2Title ||
+    !ui.howToUseStep3Title ||
+    !ui.aboutThisTool ||
+    !ui.workedExampleLabel ||
+    !ui.standardsTitle ||
+    !ui.sisterPlatformBadge ||
+    !ui.directoryTitle ||
+    !ui.faqPrivateQuestion ||
+    !ui.faqMobileQuestion
+  ) {
     throw new Error(`Missing UI translation keys for locale ${loc}`)
   }
 }
@@ -60,17 +80,16 @@ for (const cat of CATEGORIES) {
 }
 console.log(`✓ All 15 categories localized across all 7 non-default languages (105 category pairs)`)
 
-// 5. Test getLocalizedTool for top tools
-const sampleTools = ALL_TOOLS.slice(0, 10)
-for (const tool of sampleTools) {
+// 5. Test getLocalizedTool for all 433 tools across all 8 languages (433 * 8 = 3,464 assertions)
+for (const tool of ALL_TOOLS) {
   for (const loc of SUPPORTED_LOCALES) {
     const locTool = getLocalizedTool(tool, loc)
     if (!locTool.name || !locTool.description || !locTool.titleTag || locTool.titleTag.length > 60) {
-      throw new Error(`Invalid localized tool metadata for ${tool.slug} [${loc}]: ${locTool.titleTag}`)
+      throw new Error(`Invalid localized tool metadata for ${tool.slug} [${loc}]: "${locTool.titleTag}"`)
     }
   }
 }
-console.log('✓ Localized tool metadata and SEO title tag lengths (<60 chars) verified')
+console.log(`✓ All ${ALL_TOOLS.length} tools verified with natural names & SEO title tags (<60 chars) across all 8 languages (3,464 checks)`)
 
 console.log('========================================================')
 console.log('SUCCESS: All 8 languages and hreflang specifications verified!')

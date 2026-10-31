@@ -125,22 +125,22 @@ export default function LocalizedHomePage({ params }: LocalizedHomeProps) {
             <div className="p-4 rounded-xl bg-surface-1/60 border border-border/80 flex items-start gap-3">
               <Lock className="w-4 h-4 text-lime shrink-0 mt-0.5" />
               <div>
-                <strong className="text-foreground block">{ui.clientSideBadge}</strong>
-                <span className="text-muted-foreground">Files never leave your device.</span>
+                <strong className="text-foreground block">{ui.pillarPrivacyTitle}</strong>
+                <span className="text-muted-foreground">{ui.pillarPrivacyDesc}</span>
               </div>
             </div>
             <div className="p-4 rounded-xl bg-surface-1/60 border border-border/80 flex items-start gap-3">
               <Zap className="w-4 h-4 text-lime shrink-0 mt-0.5" />
               <div>
-                <strong className="text-foreground block">Instant In-Browser Speed</strong>
-                <span className="text-muted-foreground">Zero network latency or server queue.</span>
+                <strong className="text-foreground block">{ui.pillarSpeedTitle}</strong>
+                <span className="text-muted-foreground">{ui.pillarSpeedDesc}</span>
               </div>
             </div>
             <div className="p-4 rounded-xl bg-surface-1/60 border border-border/80 flex items-start gap-3">
               <Shield className="w-4 h-4 text-lime shrink-0 mt-0.5" />
               <div>
-                <strong className="text-foreground block">No Account Required</strong>
-                <span className="text-muted-foreground">100% free with unlimited usage.</span>
+                <strong className="text-foreground block">{ui.pillarFreeTitle}</strong>
+                <span className="text-muted-foreground">{ui.pillarFreeDesc}</span>
               </div>
             </div>
           </div>

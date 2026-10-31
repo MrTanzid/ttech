@@ -18,11 +18,25 @@ import {
 import Logo from '@/components/brand/Logo'
 import GlobalSearchModal from '../search/GlobalSearchModal'
 import LanguageSwitcher from './LanguageSwitcher'
+import { Locale, NON_DEFAULT_LOCALES } from '@/lib/i18n/config'
+import { getLocalizedUi } from '@/lib/i18n/translations'
 
 export default function Header() {
   const pathname = usePathname()
   const [searchOpen, setSearchOpen] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+
+  // Extract active locale from URL pathname
+  const segments = (pathname || '/').split('/')
+  const firstSegment = segments[1] || ''
+  const currentLocale: Locale = (NON_DEFAULT_LOCALES as string[]).includes(firstSegment)
+    ? (firstSegment as Locale)
+    : 'en'
+  const ui = getLocalizedUi(currentLocale)
+
+  const homeHref = currentLocale === 'en' ? '/' : `/${currentLocale}`
+  const toolsHref = currentLocale === 'en' ? '/tools' : `/${currentLocale}/tools`
+  const categoriesHref = currentLocale === 'en' ? '/categories' : `/${currentLocale}/categories`
 
   // Listen for Cmd+K / Ctrl+K keyboard shortcut
   useEffect(() => {
@@ -53,10 +67,10 @@ export default function Header() {
   }, [mobileMenuOpen])
 
   const navLinks = [
-    { name: 'All Tools', href: '/tools', icon: Wrench },
-    { name: 'Categories', href: '/categories', icon: Layers },
-    { name: 'Guides & Blog', href: '/blog', icon: BookOpen },
-    { name: 'About', href: '/about', icon: Sparkles }
+    { name: ui.allTools, href: toolsHref, icon: Wrench },
+    { name: ui.categories, href: categoriesHref, icon: Layers },
+    { name: ui.guidesBlog, href: '/blog', icon: BookOpen },
+    { name: ui.about, href: '/about', icon: Sparkles }
   ]
 
   return (
@@ -64,7 +78,7 @@ export default function Header() {
       <header className="sticky top-0 z-40 w-full border-b border-border bg-background/80 backdrop-blur-md transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           {/* Brand Logo */}
-          <Link href="/" aria-label="TTech Home" className="flex items-center group">
+          <Link href={homeHref} aria-label="TTech Home" className="flex items-center group">
             <Logo size="md" />
           </Link>
 
@@ -77,7 +91,7 @@ export default function Header() {
             <div className="flex items-center gap-2.5">
               <Search className="w-4 h-4 text-muted-foreground group-hover:text-[#a7f432] group-hover:scale-110 transition-all duration-300 ease-out" />
               <span className="text-xs sm:text-sm text-muted-foreground group-hover:text-foreground transition-colors duration-200">
-                Search 431 online tools...
+                {ui.searchPlaceholder}
               </span>
             </div>
             <kbd className="hidden lg:inline-flex items-center gap-1 px-1.5 py-0.5 text-[10px] font-mono text-muted-foreground group-hover:text-foreground group-hover:border-[#a7f432]/30 bg-surface-1 rounded border border-border transition-all duration-300">
@@ -178,7 +192,7 @@ export default function Header() {
                 >
                   <span className="flex items-center gap-2 text-foreground">
                     <Search className="w-3.5 h-3.5 text-[#a7f432]" />
-                    <span>Search 431 tools...</span>
+                    <span className="truncate max-w-[200px]">{ui.searchPlaceholder}</span>
                   </span>
                   <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-surface-1 border border-border text-muted-foreground">
                     Find

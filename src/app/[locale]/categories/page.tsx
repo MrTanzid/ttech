@@ -106,7 +106,7 @@ export default function LocalizedCategoriesPage({ params }: LocalizedCategoriesP
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-2 border border-border text-foreground text-xs font-mono font-medium shadow-2xs">
           <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
           <Layers className="w-3.5 h-3.5 text-lime" />
-          <span>15 Categories</span>
+          <span>15 {ui.categories}</span>
         </div>
         <h1 className="text-3xl sm:text-4xl font-bold text-foreground tracking-tight">
           {ui.allCategoriesTitle}
