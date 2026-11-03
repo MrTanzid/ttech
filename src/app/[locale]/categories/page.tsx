@@ -56,13 +56,13 @@ export async function generateMetadata({ params }: LocalizedCategoriesProps): Pr
     title: titleTag,
     description: metaDesc,
     alternates: {
-      canonical: `https://ttech.bond/${locale}/categories`,
+      canonical: `https://www.ttech.bond/${locale}/categories`,
       languages: buildHreflangAlternates('/categories')
     },
     openGraph: {
       title: titleTag,
       description: metaDesc,
-      url: `https://ttech.bond/${locale}/categories`,
+      url: `https://www.ttech.bond/${locale}/categories`,
       siteName: 'TTech',
       locale: meta.ogLocale,
       type: 'website'
@@ -88,7 +88,7 @@ export default function LocalizedCategoriesPage({ params }: LocalizedCategoriesP
     '@type': 'CollectionPage',
     'name': `${ui.allCategoriesTitle} - TTech`,
     'description': ui.categoryHubTitle,
-    'url': `https://ttech.bond/${locale}/categories`,
+    'url': `https://www.ttech.bond/${locale}/categories`,
     'inLanguage': locale
   }
 

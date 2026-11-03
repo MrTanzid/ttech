@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
     return { title: 'Post Not Found - TTech Blog' }
   }
 
-  const canonicalUrl = `https://ttech.bond/blog/${post.slug}`
+  const canonicalUrl = `https://www.ttech.bond/blog/${post.slug}`
 
   // Ensure title tag stays under 60 chars to prevent truncation in Google SERPs
   let titleTag = post.title
@@ -96,15 +96,15 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
         'publisher': {
           '@type': 'Organization',
           'name': 'TTech',
-          'url': 'https://ttech.bond',
+          'url': 'https://www.ttech.bond',
           'logo': {
             '@type': 'ImageObject',
-            'url': 'https://ttech.bond/icon.png'
+            'url': 'https://www.ttech.bond/icon.png'
           }
         },
         'mainEntityOfPage': {
           '@type': 'WebPage',
-          '@id': `https://ttech.bond/blog/${post.slug}`
+          '@id': `https://www.ttech.bond/blog/${post.slug}`
         }
       },
       {
@@ -125,19 +125,19 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
             '@type': 'ListItem',
             'position': 1,
             'name': 'Home',
-            'item': 'https://ttech.bond'
+            'item': 'https://www.ttech.bond'
           },
           {
             '@type': 'ListItem',
             'position': 2,
             'name': 'Guides & Blog',
-            'item': 'https://ttech.bond/blog'
+            'item': 'https://www.ttech.bond/blog'
           },
           {
             '@type': 'ListItem',
             'position': 3,
             'name': post.title,
-            'item': `https://ttech.bond/blog/${post.slug}`
+            'item': `https://www.ttech.bond/blog/${post.slug}`
           }
         ]
       }

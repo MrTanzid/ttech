@@ -1347,7 +1347,7 @@ function JsonToZodSub({ onCopy, copied }: { onCopy: (s: string) => void; copied:
   "isActive": true,
   "roles": ["admin", "developer"],
   "profile": {
-    "website": "https://ttech.bond",
+    "website": "https://www.ttech.bond",
     "bio": "Building client-side privacy tools",
     "reputation": 99.4
   },

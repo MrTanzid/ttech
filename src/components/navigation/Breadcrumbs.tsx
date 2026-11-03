@@ -21,13 +21,13 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: 'https://ttech.bond'
+        item: 'https://www.ttech.bond'
       },
       ...items.map((item, index) => ({
         '@type': 'ListItem',
         position: index + 2,
         name: item.label || item.name || '',
-        item: item.href ? `https://ttech.bond${item.href}` : undefined
+        item: item.href ? `https://www.ttech.bond${item.href}` : undefined
       }))
     ]
   }

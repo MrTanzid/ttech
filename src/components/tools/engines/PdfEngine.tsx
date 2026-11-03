@@ -1441,7 +1441,7 @@ export default function PdfEngine({ tool }: EngineProps) {
       // Case D: PDF to Markdown (.md)
       else if (subType === 'pdf-to-markdown') {
         const mdContent = `# ${cleanDocName}\n\n` +
-          `> Converted from PDF via [TTech Tools](https://ttech.bond/tools/pdf-to-markdown-converter)\n\n` +
+          `> Converted from PDF via [TTech Tools](https://www.ttech.bond/tools/pdf-to-markdown-converter)\n\n` +
           extractedLines.map((line, idx) => idx % 4 === 0 ? `## ${line}\n` : `- ${line}`).join('\n')
         blob = new Blob([mdContent], { type: 'text/markdown;charset=utf-8' })
         ext = 'md'

@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: 'Security & Privacy Architecture - TTech',
   description: 'Learn about TTech security architecture: client-side memory execution, Web Crypto API standards, zero document persistence, and responsible disclosure.',
   alternates: {
-    canonical: 'https://ttech.bond/security'
+    canonical: 'https://www.ttech.bond/security'
   },
   robots: {
     index: true,
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Security & Privacy Architecture | TTech',
     description: 'Explore the technical security controls, client-side cryptographic guarantees, and data isolation models behind TTech.',
-    url: 'https://ttech.bond/security',
+    url: 'https://www.ttech.bond/security',
     siteName: 'TTech',
     type: 'website'
   },
@@ -34,7 +34,7 @@ export default function SecurityPage() {
       {
         '@type': 'WebPage',
         'name': 'Security & Privacy Architecture - TTech',
-        'url': 'https://ttech.bond/security',
+        'url': 'https://www.ttech.bond/security',
         'description': 'Learn about TTech security architecture: client-side memory execution, Web Crypto API standards, zero document persistence, and responsible disclosure.'
       },
       {
@@ -44,13 +44,13 @@ export default function SecurityPage() {
             '@type': 'ListItem',
             'position': 1,
             'name': 'Home',
-            'item': 'https://ttech.bond'
+            'item': 'https://www.ttech.bond'
           },
           {
             '@type': 'ListItem',
             'position': 2,
             'name': 'Security Architecture',
-            'item': 'https://ttech.bond/security'
+            'item': 'https://www.ttech.bond/security'
           }
         ]
       }

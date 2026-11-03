@@ -31,7 +31,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ['/api/'],
       }
     ],
-    sitemap: 'https://ttech.bond/sitemap.xml',
-    host: 'https://ttech.bond',
+    sitemap: 'https://www.ttech.bond/sitemap.xml',
+    host: 'https://www.ttech.bond',
   }
 }

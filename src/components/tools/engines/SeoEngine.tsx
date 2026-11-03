@@ -89,7 +89,7 @@ export function SeoEngine({ tool }: { tool: ToolItem }) {
 function SerpPreviewTool({ defaultMode, onCopy, copied }: { defaultMode: string; onCopy: (t: string) => void; copied: boolean }) {
   const [title, setTitle] = useState('Free Online Tools for Everyday Tasks - TTech')
   const [description, setDescription] = useState('Explore 400+ fast, private online tools for calculations, conversions, image editing, PDF management, and development. 100% free.')
-  const [url, setUrl] = useState('https://ttech.bond')
+  const [url, setUrl] = useState('https://www.ttech.bond')
   const [device, setDevice] = useState<'desktop' | 'mobile'>('desktop')
 
   const titleChars = title.length
@@ -1323,7 +1323,7 @@ function GeneralSeoHelpers({ subType, onCopy, copied }: { subType: string; onCop
 
 /* ---------------- Dedicated URL Shortener & TLink Ecosystem ---------------- */
 function UrlShortenerTool({ onCopy, copied }: { onCopy: (t: string) => void; copied: boolean }) {
-  const [destinationUrl, setDestinationUrl] = useState('https://ttech.bond/tools/percentage-calculator')
+  const [destinationUrl, setDestinationUrl] = useState('https://www.ttech.bond/tools/percentage-calculator')
   const [customAlias, setCustomAlias] = useState('')
   const [generatedSlug, setGeneratedSlug] = useState('ttech-calc')
 

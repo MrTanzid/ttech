@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: 'Editorial Standards & Calculation Methodology - TTech',
   description: 'Learn how TTech verifies mathematical formulas, adheres to NIST standards, verifies unit conversion ratios, and maintains computational accuracy.',
   alternates: {
-    canonical: 'https://ttech.bond/editorial-guidelines'
+    canonical: 'https://www.ttech.bond/editorial-guidelines'
   },
   robots: {
     index: true,
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Editorial & Calculation Guidelines | TTech',
     description: 'Detailed methodology on how TTech ensures accurate mathematical, financial, and engineering computations across 400+ online tools.',
-    url: 'https://ttech.bond/editorial-guidelines',
+    url: 'https://www.ttech.bond/editorial-guidelines',
     siteName: 'TTech',
     type: 'website'
   },
@@ -34,7 +34,7 @@ export default function EditorialGuidelinesPage() {
       {
         '@type': 'WebPage',
         'name': 'Editorial Standards & Calculation Methodology - TTech',
-        'url': 'https://ttech.bond/editorial-guidelines',
+        'url': 'https://www.ttech.bond/editorial-guidelines',
         'description': 'Learn how TTech verifies mathematical formulas, adheres to NIST standards, verifies unit conversion ratios, and maintains computational accuracy.'
       },
       {
@@ -44,13 +44,13 @@ export default function EditorialGuidelinesPage() {
             '@type': 'ListItem',
             'position': 1,
             'name': 'Home',
-            'item': 'https://ttech.bond'
+            'item': 'https://www.ttech.bond'
           },
           {
             '@type': 'ListItem',
             'position': 2,
             'name': 'Editorial Guidelines',
-            'item': 'https://ttech.bond/editorial-guidelines'
+            'item': 'https://www.ttech.bond/editorial-guidelines'
           }
         ]
       }

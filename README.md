@@ -96,7 +96,7 @@ The codebase is pre-configured and ready for one-click deployment on both Vercel
 2. In the [Vercel Dashboard](https://vercel.com/new), click **Add New Project** and select your repository.
 3. Vercel automatically detects Next.js using the included `vercel.json`.
 4. (Optional) Add your environment variables from `.env.example` in the **Environment Variables** panel:
-   * `NEXT_PUBLIC_APP_URL`: `https://ttech.bond`
+   * `NEXT_PUBLIC_APP_URL`: `https://www.ttech.bond`
    * `WHOIS_API_KEY`: (Optional) Your WhoisXML API key
 5. Click **Deploy**. All 462 static routes will be built and distributed globally across Vercel Edge Network.
 
@@ -115,6 +115,6 @@ The codebase is pre-configured and ready for one-click deployment on both Vercel
 - **Client-Side Processing**: PDF files, images, CSVs, and encryption passwords never leave your browser.
 - **SSRF Protection**: All network diagnostic endpoints (`/api/seo/dns`, `/api/seo/http-check`, `/api/seo/ip-lookup`) enforce strict private IPv4/IPv6 address blocking and hostname validation.
 - **US Conventions**: Pre-configured with USD (`$`), US customary units (miles, feet, gallons, lbs), and US standard financial calculations.
-- **Production Domain**: [https://ttech.bond](https://ttech.bond)
+- **Production Domain**: [https://www.ttech.bond](https://www.ttech.bond)
 - **Support Contact**: [support@ttech.bond](mailto:support@ttech.bond)
 

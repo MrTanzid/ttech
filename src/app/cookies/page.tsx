@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: 'Cookie Policy - TTech',
   description: 'Understand how TTech uses cookies and local browser storage to maintain interface preferences with zero behavioral profiling or tracking.',
   alternates: {
-    canonical: 'https://ttech.bond/cookies'
+    canonical: 'https://www.ttech.bond/cookies'
   },
   robots: {
     index: true,
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Cookie Policy | TTech',
     description: 'Learn how TTech respects your privacy with minimal essential cookies and client-side preference storage.',
-    url: 'https://ttech.bond/cookies',
+    url: 'https://www.ttech.bond/cookies',
     siteName: 'TTech',
     type: 'website'
   },
@@ -34,7 +34,7 @@ export default function CookiePolicyPage() {
       {
         '@type': 'WebPage',
         'name': 'Cookie Policy - TTech',
-        'url': 'https://ttech.bond/cookies',
+        'url': 'https://www.ttech.bond/cookies',
         'description': 'Understand how TTech uses cookies and local browser storage to maintain interface preferences with zero behavioral profiling or tracking.'
       },
       {
@@ -44,13 +44,13 @@ export default function CookiePolicyPage() {
             '@type': 'ListItem',
             'position': 1,
             'name': 'Home',
-            'item': 'https://ttech.bond'
+            'item': 'https://www.ttech.bond'
           },
           {
             '@type': 'ListItem',
             'position': 2,
             'name': 'Cookie Policy',
-            'item': 'https://ttech.bond/cookies'
+            'item': 'https://www.ttech.bond/cookies'
           }
         ]
       }

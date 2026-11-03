@@ -59,13 +59,13 @@ export async function generateMetadata({ params }: LocalizedHomeProps): Promise<
     title: titleTag,
     description: metaDesc,
     alternates: {
-      canonical: `https://ttech.bond/${locale}`,
+      canonical: `https://www.ttech.bond/${locale}`,
       languages: buildHreflangAlternates('/')
     },
     openGraph: {
       title: titleTag,
       description: metaDesc,
-      url: `https://ttech.bond/${locale}`,
+      url: `https://www.ttech.bond/${locale}`,
       siteName: 'TTech',
       locale: meta.ogLocale,
       type: 'website'

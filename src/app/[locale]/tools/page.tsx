@@ -53,13 +53,13 @@ export async function generateMetadata({ params }: LocalizedToolsProps): Promise
     title: titleTag,
     description: metaDesc,
     alternates: {
-      canonical: `https://ttech.bond/${locale}/tools`,
+      canonical: `https://www.ttech.bond/${locale}/tools`,
       languages: buildHreflangAlternates('/tools')
     },
     openGraph: {
       title: titleTag,
       description: metaDesc,
-      url: `https://ttech.bond/${locale}/tools`,
+      url: `https://www.ttech.bond/${locale}/tools`,
       siteName: 'TTech',
       locale: meta.ogLocale,
       type: 'website'

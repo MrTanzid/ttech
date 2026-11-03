@@ -45,13 +45,13 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
     description: metaDescription,
     keywords,
     alternates: {
-      canonical: `https://ttech.bond/tools/${tool.slug}`,
+      canonical: `https://www.ttech.bond/tools/${tool.slug}`,
       languages: buildHreflangAlternates(`/tools/${tool.slug}`)
     },
     openGraph: {
       title: titleTag,
       description: metaDescription,
-      url: `https://ttech.bond/tools/${tool.slug}`,
+      url: `https://www.ttech.bond/tools/${tool.slug}`,
       siteName: 'TTech',
       type: 'website'
     },
@@ -80,7 +80,7 @@ export default function ToolPage({ params }: ToolPageProps) {
       {
         '@type': 'WebApplication',
         'name': tool.name,
-        'url': `https://ttech.bond/tools/${tool.slug}`,
+        'url': `https://www.ttech.bond/tools/${tool.slug}`,
         'operatingSystem': 'All',
         'browserRequirements': 'Requires JavaScript and HTML5 Canvas / Web APIs',
         'applicationCategory': category?.name || 'UtilitiesApplication',
@@ -117,25 +117,25 @@ export default function ToolPage({ params }: ToolPageProps) {
             '@type': 'ListItem',
             'position': 1,
             'name': 'Home',
-            'item': 'https://ttech.bond'
+            'item': 'https://www.ttech.bond'
           },
           {
             '@type': 'ListItem',
             'position': 2,
             'name': 'Tools',
-            'item': 'https://ttech.bond/tools'
+            'item': 'https://www.ttech.bond/tools'
           },
           {
             '@type': 'ListItem',
             'position': 3,
             'name': category?.name || 'Category',
-            'item': `https://ttech.bond/category/${category?.slug || 'calculators'}`
+            'item': `https://www.ttech.bond/category/${category?.slug || 'calculators'}`
           },
           {
             '@type': 'ListItem',
             'position': 4,
             'name': tool.name,
-            'item': `https://ttech.bond/tools/${tool.slug}`
+            'item': `https://www.ttech.bond/tools/${tool.slug}`
           }
         ]
       },

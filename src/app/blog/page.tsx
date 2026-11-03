@@ -20,13 +20,13 @@ export const metadata: Metadata = {
     'compound interest formulas'
   ],
   alternates: {
-    canonical: 'https://ttech.bond/blog',
+    canonical: 'https://www.ttech.bond/blog',
     languages: buildHreflangAlternates('/blog')
   },
   openGraph: {
     title: 'Practical Guides & Technical Tutorials | TTech Blog',
     description: 'Master calculations, file compression, domain management, and data formatting with step-by-step mathematical breakdowns and real-world examples.',
-    url: 'https://ttech.bond/blog',
+    url: 'https://www.ttech.bond/blog',
     siteName: 'TTech',
     type: 'website'
   },
@@ -47,7 +47,7 @@ export default function BlogIndexPage() {
       {
         '@type': 'CollectionPage',
         'name': 'TTech Practical Guides & Technical Tutorials',
-        'url': 'https://ttech.bond/blog',
+        'url': 'https://www.ttech.bond/blog',
         'description': 'In-depth mathematical formulas, technical tutorials, and practical guides on calculators, PDF processing, domain lookups, and developer utilities.'
       },
       {
@@ -57,13 +57,13 @@ export default function BlogIndexPage() {
             '@type': 'ListItem',
             'position': 1,
             'name': 'Home',
-            'item': 'https://ttech.bond'
+            'item': 'https://www.ttech.bond'
           },
           {
             '@type': 'ListItem',
             'position': 2,
             'name': 'Blog & Guides',
-            'item': 'https://ttech.bond/blog'
+            'item': 'https://www.ttech.bond/blog'
           }
         ]
       }

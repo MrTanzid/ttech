@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: 'DMCA & Copyright Policy - TTech',
   description: 'Digital Millennium Copyright Act (DMCA) notice and takedown procedure for TTech. Instructions for submitting copyright notices and counter-notifications.',
   alternates: {
-    canonical: 'https://ttech.bond/dmca'
+    canonical: 'https://www.ttech.bond/dmca'
   },
   robots: {
     index: true,
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'DMCA & Copyright Policy | TTech',
     description: 'Review TTech copyright compliance, designated agent contacts, and 17 U.S.C. § 512 takedown protocols.',
-    url: 'https://ttech.bond/dmca',
+    url: 'https://www.ttech.bond/dmca',
     siteName: 'TTech',
     type: 'website'
   },
@@ -34,7 +34,7 @@ export default function DmcaPage() {
       {
         '@type': 'WebPage',
         'name': 'DMCA & Copyright Policy - TTech',
-        'url': 'https://ttech.bond/dmca',
+        'url': 'https://www.ttech.bond/dmca',
         'description': 'Digital Millennium Copyright Act (DMCA) notice and takedown procedure for TTech.'
       },
       {
@@ -44,13 +44,13 @@ export default function DmcaPage() {
             '@type': 'ListItem',
             'position': 1,
             'name': 'Home',
-            'item': 'https://ttech.bond'
+            'item': 'https://www.ttech.bond'
           },
           {
             '@type': 'ListItem',
             'position': 2,
             'name': 'DMCA Policy',
-            'item': 'https://ttech.bond/dmca'
+            'item': 'https://www.ttech.bond/dmca'
           }
         ]
       }

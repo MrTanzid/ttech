@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: 'Privacy Policy - TTech',
   description: 'Learn how TTech protects your data with 100% client-side tool execution, zero tracking, and no server-side storage of confidential files.',
   alternates: {
-    canonical: 'https://ttech.bond/privacy-policy'
+    canonical: 'https://www.ttech.bond/privacy-policy'
   },
   robots: {
     index: true,
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Privacy Policy | TTech',
     description: 'Learn how TTech protects your data with client-side tool execution and zero server-side storage.',
-    url: 'https://ttech.bond/privacy-policy',
+    url: 'https://www.ttech.bond/privacy-policy',
     siteName: 'TTech',
     type: 'website'
   }
@@ -29,7 +29,7 @@ export default function PrivacyPolicyPage() {
       {
         '@type': 'WebPage',
         'name': 'Privacy Policy - TTech',
-        'url': 'https://ttech.bond/privacy-policy',
+        'url': 'https://www.ttech.bond/privacy-policy',
         'description': 'Learn how TTech protects your data with 100% client-side tool execution, zero tracking, and no server-side storage of confidential files.'
       },
       {
@@ -39,13 +39,13 @@ export default function PrivacyPolicyPage() {
             '@type': 'ListItem',
             'position': 1,
             'name': 'Home',
-            'item': 'https://ttech.bond'
+            'item': 'https://www.ttech.bond'
           },
           {
             '@type': 'ListItem',
             'position': 2,
             'name': 'Privacy Policy',
-            'item': 'https://ttech.bond/privacy-policy'
+            'item': 'https://www.ttech.bond/privacy-policy'
           }
         ]
       }

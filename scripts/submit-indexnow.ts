@@ -6,7 +6,7 @@ import { CATEGORIES } from '../src/lib/tools/categories'
 import { getAllPosts } from '../src/lib/blog/posts'
 import { NON_DEFAULT_LOCALES } from '../src/lib/i18n/config'
 
-const HOST = 'ttech.bond'
+const HOST = 'www.ttech.bond'
 const KEY = '6fe1d833522e6702'
 const KEY_LOCATION = `https://${HOST}/${KEY}.txt`
 

@@ -45,13 +45,13 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
       'ttech tools'
     ],
     alternates: {
-      canonical: `https://ttech.bond/category/${category.slug}`,
+      canonical: `https://www.ttech.bond/category/${category.slug}`,
       languages: buildHreflangAlternates(`/category/${category.slug}`)
     },
     openGraph: {
       title: titleTag,
       description: cleanDesc,
-      url: `https://ttech.bond/category/${category.slug}`,
+      url: `https://www.ttech.bond/category/${category.slug}`,
       siteName: 'TTech',
       type: 'website'
     },
@@ -79,7 +79,7 @@ export default function CategoryPage({ params }: CategoryPageProps) {
         '@type': 'CollectionPage',
         'name': `${category.name} Tools - TTech`,
         'description': category.description,
-        'url': `https://ttech.bond/category/${category.slug}`
+        'url': `https://www.ttech.bond/category/${category.slug}`
       },
       {
         '@type': 'BreadcrumbList',
@@ -88,19 +88,19 @@ export default function CategoryPage({ params }: CategoryPageProps) {
             '@type': 'ListItem',
             'position': 1,
             'name': 'Home',
-            'item': 'https://ttech.bond'
+            'item': 'https://www.ttech.bond'
           },
           {
             '@type': 'ListItem',
             'position': 2,
             'name': 'Tools',
-            'item': 'https://ttech.bond/tools'
+            'item': 'https://www.ttech.bond/tools'
           },
           {
             '@type': 'ListItem',
             'position': 3,
             'name': category.name,
-            'item': `https://ttech.bond/category/${category.slug}`
+            'item': `https://www.ttech.bond/category/${category.slug}`
           }
         ]
       },
@@ -112,7 +112,7 @@ export default function CategoryPage({ params }: CategoryPageProps) {
           '@type': 'ListItem',
           'position': index + 1,
           'name': tool.name,
-          'url': `https://ttech.bond/tools/${tool.slug}`
+          'url': `https://www.ttech.bond/tools/${tool.slug}`
         }))
       }
     ]

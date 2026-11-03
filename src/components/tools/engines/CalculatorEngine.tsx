@@ -1958,7 +1958,7 @@ function MoneyLongevityCalculator({ onCopy, copied }: { onCopy: (s: string) => v
 - Initial Withdrawal Rate: ${simulation.withdrawalRatePercent.toFixed(2)}%
 - Total Capital Withdrawn: ${formatUSD(simulation.totalWithdrawn)}
 - Total Investment Growth: ${formatUSD(simulation.totalGrowth)}
-Calculated on TTech (https://ttech.bond/tools/how-long-will-my-money-last-calculator)`
+Calculated on TTech (https://www.ttech.bond/tools/how-long-will-my-money-last-calculator)`
 
   return (
     <div className="space-y-6">

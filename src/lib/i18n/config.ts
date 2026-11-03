@@ -107,7 +107,7 @@ export function isValidLocale(code: string): code is Locale {
  * Builds Google & Bing compliant bidirectional hreflang alternates dictionary
  */
 export function buildHreflangAlternates(pathname: string) {
-  const baseUrl = 'https://ttech.bond'
+  const baseUrl = 'https://www.ttech.bond'
 
   // Strip existing locale prefix (/es/, /ja/, etc.) to get pure unlocalized path
   const unlocalized = pathname.replace(/^\/(es|ja|fr|de|pt|ko|it)(\/|$)/, '$2') || ''
@@ -133,7 +133,7 @@ export function buildHreflangAlternates(pathname: string) {
  * Gets canonical URL for a specific locale and path
  */
 export function getLocalizedUrl(pathname: string, locale: Locale): string {
-  const baseUrl = 'https://ttech.bond'
+  const baseUrl = 'https://www.ttech.bond'
   const unlocalized = pathname.replace(/^\/(es|ja|fr|de|pt|ko|it)(\/|$)/, '$2') || ''
   const cleanPath = unlocalized.startsWith('/') ? unlocalized : `/${unlocalized}`
   const normalizedPath = cleanPath === '/' ? '' : cleanPath

@@ -10,13 +10,13 @@ export const metadata: Metadata = {
   title: '15 Tool Categories (433+ Free Online Tools) | TTech',
   description: 'Explore 15 categories of 433 free online tools: Calculators, Date & Time, Text, PDF, Images, Developer Tools, and Business. 100% private in-browser utilities.',
   alternates: {
-    canonical: 'https://ttech.bond/categories',
+    canonical: 'https://www.ttech.bond/categories',
     languages: buildHreflangAlternates('/categories')
   },
   openGraph: {
     title: '15 Tool Categories (431+ Free Online Tools) | TTech',
     description: 'Explore 15 categories of 431 free online tools for calculations, conversions, and document processing.',
-    url: 'https://ttech.bond/categories',
+    url: 'https://www.ttech.bond/categories',
     siteName: 'TTech',
     type: 'website'
   },
@@ -33,7 +33,7 @@ export default function CategoriesPage() {
     '@type': 'CollectionPage',
     'name': '15 Tool Categories - TTech',
     'description': 'Directory of 15 tool categories encompassing 431 free online tools.',
-    'url': 'https://ttech.bond/categories'
+    'url': 'https://www.ttech.bond/categories'
   }
 
   return (

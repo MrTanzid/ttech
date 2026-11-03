@@ -15,7 +15,7 @@ export async function GET() {
       },
     })
   } catch (error) {
-    return new NextResponse('# TTech\nhttps://ttech.bond\nFree online tools for everyday tasks.', {
+    return new NextResponse('# TTech\nhttps://www.ttech.bond\nFree online tools for everyday tasks.', {
       headers: { 'Content-Type': 'text/plain; charset=utf-8' },
     })
   }

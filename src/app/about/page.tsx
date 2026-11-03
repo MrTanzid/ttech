@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: 'About TTech - Free Online Tools for Everyday Tasks',
   description: 'Learn about TTech, a practical online toolkit designed to help people complete everyday digital tasks quickly, safely, and easily without software downloads.',
   alternates: {
-    canonical: 'https://ttech.bond/about'
+    canonical: 'https://www.ttech.bond/about'
   }
 }
 

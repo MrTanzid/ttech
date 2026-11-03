@@ -16,13 +16,13 @@ export const metadata: Metadata = {
     'ttech tools list'
   ],
   alternates: {
-    canonical: 'https://ttech.bond/tools',
+    canonical: 'https://www.ttech.bond/tools',
     languages: buildHreflangAlternates('/tools')
   },
   openGraph: {
     title: 'All 433 Free Online Tools | TTech',
     description: 'Explore our complete suite of 433 free client-side online tools for calculations, conversions, PDF editing, and development.',
-    url: 'https://ttech.bond/tools',
+    url: 'https://www.ttech.bond/tools',
     siteName: 'TTech',
     type: 'website'
   },
@@ -39,7 +39,7 @@ export default function AllToolsPage() {
     '@type': 'CollectionPage',
     'name': 'All 433 Free Online Tools - TTech',
     'description': 'Directory of 433 free client-side online tools across 15 categories.',
-    'url': 'https://ttech.bond/tools'
+    'url': 'https://www.ttech.bond/tools'
   }
 
   return (

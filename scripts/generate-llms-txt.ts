@@ -4,7 +4,7 @@ import { ALL_TOOLS } from '../src/lib/tools/registry'
 import { CATEGORIES } from '../src/lib/tools/categories'
 import { getAllPosts } from '../src/lib/blog/posts'
 
-const baseUrl = 'https://ttech.bond'
+const baseUrl = 'https://www.ttech.bond'
 const publicDir = path.join(__dirname, '..', 'public')
 
 if (!fs.existsSync(publicDir)) {
@@ -14,10 +14,10 @@ if (!fs.existsSync(publicDir)) {
 // 1. Generate curated llms.txt
 const curatedContent = `# TTech - Free Online Tools for Everyday Tasks
 
-> TTech (https://ttech.bond) is a fast, free, private online utility platform offering over 400 client-side digital tools for everyday tasks, calculations, conversions, image processing, PDF manipulation, and developer utilities.
+> TTech (https://www.ttech.bond) is a fast, free, private online utility platform offering over 400 client-side digital tools for everyday tasks, calculations, conversions, image processing, PDF manipulation, and developer utilities.
 
 ## Core System Architecture
-- Primary URL: https://ttech.bond
+- Primary URL: https://www.ttech.bond
 - Support Email: support@ttech.bond
 - Market & Conventions: United States (USD $, US customary units, Fahrenheit, RFC standards, WCAG compliance). International conversion toggles supported.
 - Privacy & Execution Model: 100% client-side in-browser execution wherever technically possible using Web Crypto API, Canvas API, pdf-lib, JSZip, and PapaParse. Zero tracking of confidential inputs.
@@ -41,7 +41,7 @@ console.log('✓ Generated public/llms.txt')
 // 2. Generate full llms-full.txt with all 426 tools
 let fullContent = `# TTech - Complete Free Online Tools Directory (llms-full.txt)
 
-> Complete index of all 426 canonical utilities available on TTech (https://ttech.bond).
+> Complete index of all 426 canonical utilities available on TTech (https://www.ttech.bond).
 
 `
 

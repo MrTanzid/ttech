@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: 'Disclaimer - TTech',
   description: 'Important financial, medical, and legal calculation disclaimers for TTech online tools and calculators.',
   alternates: {
-    canonical: 'https://ttech.bond/disclaimer'
+    canonical: 'https://www.ttech.bond/disclaimer'
   },
   robots: {
     index: true,
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Disclaimer | TTech',
     description: 'Important calculation disclaimers for TTech users regarding financial, health, and construction estimates.',
-    url: 'https://ttech.bond/disclaimer',
+    url: 'https://www.ttech.bond/disclaimer',
     siteName: 'TTech',
     type: 'website'
   },
@@ -34,7 +34,7 @@ export default function DisclaimerPage() {
       {
         '@type': 'WebPage',
         'name': 'Disclaimer - TTech',
-        'url': 'https://ttech.bond/disclaimer',
+        'url': 'https://www.ttech.bond/disclaimer',
         'description': 'Important financial, medical, and legal calculation disclaimers for TTech online tools and calculators.'
       },
       {
@@ -44,13 +44,13 @@ export default function DisclaimerPage() {
             '@type': 'ListItem',
             'position': 1,
             'name': 'Home',
-            'item': 'https://ttech.bond'
+            'item': 'https://www.ttech.bond'
           },
           {
             '@type': 'ListItem',
             'position': 2,
             'name': 'Disclaimer',
-            'item': 'https://ttech.bond/disclaimer'
+            'item': 'https://www.ttech.bond/disclaimer'
           }
         ]
       }

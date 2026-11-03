@@ -52,13 +52,13 @@ export async function generateMetadata({ params }: LocalizedToolPageProps): Prom
     description: localized.metaDescription,
     keywords: localized.keywords,
     alternates: {
-      canonical: `https://ttech.bond/${locale}/tools/${tool.slug}`,
+      canonical: `https://www.ttech.bond/${locale}/tools/${tool.slug}`,
       languages: buildHreflangAlternates(`/tools/${tool.slug}`)
     },
     openGraph: {
       title: localized.titleTag,
       description: localized.metaDescription,
-      url: `https://ttech.bond/${locale}/tools/${tool.slug}`,
+      url: `https://www.ttech.bond/${locale}/tools/${tool.slug}`,
       siteName: 'TTech',
       locale: meta.ogLocale,
       type: 'website'
@@ -93,7 +93,7 @@ export default function LocalizedToolPage({ params }: LocalizedToolPageProps) {
       {
         '@type': 'WebApplication',
         'name': localized.name,
-        'url': `https://ttech.bond/${locale}/tools/${tool.slug}`,
+        'url': `https://www.ttech.bond/${locale}/tools/${tool.slug}`,
         'inLanguage': locale,
         'operatingSystem': 'All',
         'browserRequirements': 'Requires JavaScript and HTML5 Canvas / Web APIs',
@@ -124,25 +124,25 @@ export default function LocalizedToolPage({ params }: LocalizedToolPageProps) {
             '@type': 'ListItem',
             'position': 1,
             'name': 'Home',
-            'item': `https://ttech.bond/${locale}`
+            'item': `https://www.ttech.bond/${locale}`
           },
           {
             '@type': 'ListItem',
             'position': 2,
             'name': ui.allTools,
-            'item': `https://ttech.bond/${locale}/tools`
+            'item': `https://www.ttech.bond/${locale}/tools`
           },
           ...(category ? [{
             '@type': 'ListItem',
             'position': 3,
             'name': localizedCategory?.name || category.name,
-            'item': `https://ttech.bond/${locale}/category/${category.slug}`
+            'item': `https://www.ttech.bond/${locale}/category/${category.slug}`
           }] : []),
           {
             '@type': 'ListItem',
             'position': category ? 4 : 3,
             'name': localized.name,
-            'item': `https://ttech.bond/${locale}/tools/${tool.slug}`
+            'item': `https://www.ttech.bond/${locale}/tools/${tool.slug}`
           }
         ]
       }

@@ -58,13 +58,13 @@ export async function generateMetadata({ params }: LocalizedCategoryPageProps): 
       'ttech tools'
     ],
     alternates: {
-      canonical: `https://ttech.bond/${locale}/category/${category.slug}`,
+      canonical: `https://www.ttech.bond/${locale}/category/${category.slug}`,
       languages: buildHreflangAlternates(`/category/${category.slug}`)
     },
     openGraph: {
       title: titleTag,
       description: metaDesc,
-      url: `https://ttech.bond/${locale}/category/${category.slug}`,
+      url: `https://www.ttech.bond/${locale}/category/${category.slug}`,
       siteName: 'TTech',
       locale: meta.ogLocale,
       type: 'website'
@@ -99,7 +99,7 @@ export default function LocalizedCategoryPage({ params }: LocalizedCategoryPageP
         '@type': 'CollectionPage',
         'name': `${localizedCat.name} - TTech`,
         'description': localizedCat.description,
-        'url': `https://ttech.bond/${locale}/category/${category.slug}`,
+        'url': `https://www.ttech.bond/${locale}/category/${category.slug}`,
         'inLanguage': locale
       },
       {
@@ -109,19 +109,19 @@ export default function LocalizedCategoryPage({ params }: LocalizedCategoryPageP
             '@type': 'ListItem',
             'position': 1,
             'name': 'Home',
-            'item': `https://ttech.bond/${locale}`
+            'item': `https://www.ttech.bond/${locale}`
           },
           {
             '@type': 'ListItem',
             'position': 2,
             'name': ui.allTools,
-            'item': `https://ttech.bond/${locale}/tools`
+            'item': `https://www.ttech.bond/${locale}/tools`
           },
           {
             '@type': 'ListItem',
             'position': 3,
             'name': localizedCat.name,
-            'item': `https://ttech.bond/${locale}/category/${category.slug}`
+            'item': `https://www.ttech.bond/${locale}/category/${category.slug}`
           }
         ]
       },
@@ -133,7 +133,7 @@ export default function LocalizedCategoryPage({ params }: LocalizedCategoryPageP
           '@type': 'ListItem',
           'position': index + 1,
           'name': tool.name,
-          'url': `https://ttech.bond/${locale}/tools/${tool.slug}`
+          'url': `https://www.ttech.bond/${locale}/tools/${tool.slug}`
         }))
       }
     ]

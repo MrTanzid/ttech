@@ -22,7 +22,7 @@ export const viewport: Viewport = {
 }
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://ttech.bond'),
+  metadataBase: new URL('https://www.ttech.bond'),
   title: {
     default: 'TTech - Free Online Tools for Everyday Tasks',
     template: '%s | TTech'
@@ -39,17 +39,17 @@ export const metadata: Metadata = {
     'free online tools',
     'utility website'
   ],
-  authors: [{ name: 'TTech Team', url: 'https://ttech.bond' }],
+  authors: [{ name: 'TTech Team', url: 'https://www.ttech.bond' }],
   creator: 'TTech',
   publisher: 'TTech',
   alternates: {
-    canonical: 'https://ttech.bond',
+    canonical: 'https://www.ttech.bond',
     languages: buildHreflangAlternates('/')
   },
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://ttech.bond',
+    url: 'https://www.ttech.bond',
     siteName: 'TTech',
     title: 'TTech - Free Online Tools for Everyday Tasks',
     description: '431 fast, private online tools for calculations, conversions, image editing, PDF management, and development. 100% free with client-side execution.',
@@ -105,28 +105,28 @@ export default function RootLayout({
     '@graph': [
       {
         '@type': 'WebSite',
-        '@id': 'https://ttech.bond/#website',
-        'url': 'https://ttech.bond',
+        '@id': 'https://www.ttech.bond/#website',
+        'url': 'https://www.ttech.bond',
         'name': 'TTech',
         'description': 'Free Online Tools for Everyday Tasks',
         'publisher': {
-          '@id': 'https://ttech.bond/#organization'
+          '@id': 'https://www.ttech.bond/#organization'
         },
         'potentialAction': {
           '@type': 'SearchAction',
           'target': {
             '@type': 'EntryPoint',
-            'urlTemplate': 'https://ttech.bond/tools?q={search_term_string}'
+            'urlTemplate': 'https://www.ttech.bond/tools?q={search_term_string}'
           },
           'query-input': 'required name=search_term_string'
         }
       },
       {
         '@type': 'Organization',
-        '@id': 'https://ttech.bond/#organization',
+        '@id': 'https://www.ttech.bond/#organization',
         'name': 'TTech',
-        'url': 'https://ttech.bond',
-        'logo': 'https://ttech.bond/icon.png',
+        'url': 'https://www.ttech.bond',
+        'logo': 'https://www.ttech.bond/icon.png',
         'description': 'Practical online toolkit offering free, private tools for everyday digital tasks.',
         'contactPoint': {
           '@type': 'ContactPoint',

@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: 'Terms of Service - TTech',
   description: 'Review the terms and conditions governing the use of TTech online utilities, software calculators, and developer tools.',
   alternates: {
-    canonical: 'https://ttech.bond/terms'
+    canonical: 'https://www.ttech.bond/terms'
   },
   robots: {
     index: true,
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Terms of Service | TTech',
     description: 'Review the terms and conditions governing the use of TTech online utilities and tools.',
-    url: 'https://ttech.bond/terms',
+    url: 'https://www.ttech.bond/terms',
     siteName: 'TTech',
     type: 'website'
   },
@@ -33,7 +33,7 @@ export default function TermsPage() {
       {
         '@type': 'WebPage',
         'name': 'Terms of Service - TTech',
-        'url': 'https://ttech.bond/terms',
+        'url': 'https://www.ttech.bond/terms',
         'description': 'Review the terms and conditions governing the use of TTech online utilities, software calculators, and developer tools.'
       },
       {
@@ -43,13 +43,13 @@ export default function TermsPage() {
             '@type': 'ListItem',
             'position': 1,
             'name': 'Home',
-            'item': 'https://ttech.bond'
+            'item': 'https://www.ttech.bond'
           },
           {
             '@type': 'ListItem',
             'position': 2,
             'name': 'Terms of Service',
-            'item': 'https://ttech.bond/terms'
+            'item': 'https://www.ttech.bond/terms'
           }
         ]
       }

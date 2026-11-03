@@ -121,7 +121,7 @@ export default async function Image() {
             fontFamily: 'monospace',
           }}
         >
-          <span>https://ttech.bond</span>
+          <span>https://www.ttech.bond</span>
           <span>Client-Side Privacy • No Account Required</span>
         </div>
       </div>

@@ -483,7 +483,7 @@ export function getToolSEOData(tool: ToolItem): ToolSEOData {
       methodology: 'QR codes encode 2D binary matrices with embedded Reed-Solomon polynomial error correction codes. Higher correction levels allow codes to scan reliably even if parts are smudged, torn, or overlaid with brand logos.',
       example: {
         title: 'URL QR Code with Level M Redundancy',
-        input: 'Target URL: https://ttech.bond/tools | Error Correction: Level M (15%)',
+        input: 'Target URL: https://www.ttech.bond/tools | Error Correction: Level M (15%)',
         output: 'Clean vector SVG matrix with optimal 33x33 module grid (Version 4)',
         explanation: 'Generates instant in-browser vector rendering with zero tracking redirects, fully readable on iOS and Android camera scanners.'
       },

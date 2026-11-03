@@ -1164,7 +1164,7 @@ function DnsSecurityLookupTool({ onCopy, copied }: { onCopy: (s: string) => void
 
 /* ---------------- 13. HTTP Security Header Checker ---------------- */
 function HttpHeaderCheckerTool({ onCopy, copied }: { onCopy: (s: string) => void; copied: boolean }) {
-  const [url, setUrl] = useState('https://ttech.bond')
+  const [url, setUrl] = useState('https://www.ttech.bond')
   const [analyzed, setAnalyzed] = useState(true)
 
   const securityHeaders = [

@@ -1035,7 +1035,7 @@ function MoneyCounterTool({ onCopy, copied }: { onCopy: (s: string) => void; cop
       lines.push(`Variance (Over/Short): ${variance >= 0 ? '+' : '-'}${sym}${Math.abs(variance).toFixed(2)} (${variance >= 0 ? 'BALANCED/OVER' : 'SHORT'})`)
     }
     lines.push(`===============================`)
-    lines.push(`Counted on TTech (https://ttech.bond/tools/money-counter)`)
+    lines.push(`Counted on TTech (https://www.ttech.bond/tools/money-counter)`)
 
     onCopy(lines.join('\n'))
   }

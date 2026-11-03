@@ -32,7 +32,7 @@ check(1, 'build sitemap.xml', sitemapExists, 'Dynamic sitemap.ts route configure
 
 // 2. add robots.txt
 const robotsExists = fs.existsSync(path.join(process.cwd(), 'src/app/robots.ts'))
-check(2, 'add robots.txt', robotsExists, 'Dynamic robots.ts route configured allowing all crawlers and referencing https://ttech.bond/sitemap.xml.')
+check(2, 'add robots.txt', robotsExists, 'Dynamic robots.ts route configured allowing all crawlers and referencing https://www.ttech.bond/sitemap.xml.')
 
 // 3. remove no index tags
 const layoutContent = fs.readFileSync(path.join(process.cwd(), 'src/app/layout.tsx'), 'utf-8')
@@ -40,8 +40,8 @@ const hasNoIndexInLayout = layoutContent.includes('noindex') || layoutContent.in
 check(3, 'remove no index tags', !hasNoIndexInLayout, 'Root layout explicitly instructs robots: { index: true, follow: true }. No accidental noindex tags found.')
 
 // 4. add canonical tags
-const hasCanonical = layoutContent.includes("canonical: 'https://ttech.bond'")
-check(4, 'add canonical tags', hasCanonical, 'Root layout, tool templates, category templates, and legal pages enforce canonical URLs to https://ttech.bond.')
+const hasCanonical = layoutContent.includes("canonical: 'https://www.ttech.bond'")
+check(4, 'add canonical tags', hasCanonical, 'Root layout, tool templates, category templates, and legal pages enforce canonical URLs to https://www.ttech.bond.')
 
 // 5. add meta titles
 const toolsMissingTitles = ALL_TOOLS.filter(t => !t.name || t.name.trim().length === 0)
@@ -131,7 +131,7 @@ check(15, 'fix mobile layout', hasViewport, 'Viewport metadata export configured
 // 16. enforce https
 const nextConfigContent = fs.readFileSync(path.join(process.cwd(), 'next.config.js'), 'utf-8')
 const hasHsts = nextConfigContent.includes('Strict-Transport-Security')
-check(16, 'enforce https', hasHsts, 'HSTS (max-age 63072000; preload) enforced in next.config.js; all metadata and JSON-LD schemas point to https://ttech.bond.')
+check(16, 'enforce https', hasHsts, 'HSTS (max-age 63072000; preload) enforced in next.config.js; all metadata and JSON-LD schemas point to https://www.ttech.bond.')
 
 // 17. clean up URL slugs
 const invalidSlugs = ALL_TOOLS.filter(t => !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(t.slug))

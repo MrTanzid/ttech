@@ -5,7 +5,7 @@ import { getAllPosts } from '@/lib/blog/posts'
 import { NON_DEFAULT_LOCALES, buildHreflangAlternates } from '@/lib/i18n/config'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://ttech.bond'
+  const baseUrl = 'https://www.ttech.bond'
 
   // Core static routes with hreflang alternates
   const staticRoutes: MetadataRoute.Sitemap = [

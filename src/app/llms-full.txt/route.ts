@@ -15,7 +15,7 @@ export async function GET() {
       },
     })
   } catch (error) {
-    return new NextResponse('# TTech Full Directory\nhttps://ttech.bond', {
+    return new NextResponse('# TTech Full Directory\nhttps://www.ttech.bond', {
       headers: { 'Content-Type': 'text/plain; charset=utf-8' },
     })
   }

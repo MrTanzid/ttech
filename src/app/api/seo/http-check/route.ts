@@ -40,7 +40,7 @@ export async function GET(request: NextRequest) {
     const res = await fetch(parsed.toString(), {
       method: 'GET',
       headers: {
-        'User-Agent': 'TTech-SEO-Checker/1.0 (+https://ttech.bond)'
+        'User-Agent': 'TTech-SEO-Checker/1.0 (+https://www.ttech.bond)'
       },
       redirect: 'manual', // allow checking redirect status
       signal: controller.signal

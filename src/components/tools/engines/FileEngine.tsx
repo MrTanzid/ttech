@@ -290,9 +290,9 @@ export default function FileEngine({ tool }: EngineProps) {
     } else if (subType === 'json-to-xml') {
       setInputText('{\n  "user": {\n    "id": 1,\n    "name": "Alex",\n    "role": "Admin"\n  }\n}')
     } else if (subType === 'md-to-html') {
-      setInputText('# Hello World\n\nThis is **bold** text and [TTech](https://ttech.bond) link.')
+      setInputText('# Hello World\n\nThis is **bold** text and [TTech](https://www.ttech.bond) link.')
     } else if (subType === 'html-to-md') {
-      setInputText('<h1>Hello World</h1>\n<p>This is <strong>bold</strong> text and <a href="https://ttech.bond">TTech</a> link.</p>')
+      setInputText('<h1>Hello World</h1>\n<p>This is <strong>bold</strong> text and <a href="https://www.ttech.bond">TTech</a> link.</p>')
     } else if (subType === 'vtt-to-srt') {
       setInputText('WEBVTT\n\n1\n00:00:01.000 --> 00:00:04.000\nWelcome to TTech tools!')
     } else if (subType === 'srt-editor') {
