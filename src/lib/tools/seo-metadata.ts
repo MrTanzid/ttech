@@ -85,7 +85,10 @@ export function buildToolMetaDescription(tool: ToolItem): string {
   // Attempt 3: If base description is long, trim cleanly and attach trust suffix
   if (desc.length > 156) {
     const available = 156 - (trustSuffix.length + 2)
-    const trimmed = baseDesc.slice(0, available).replace(/[,; ]+\S*$/, '')
+    const trimmed =
+      baseDesc.length <= available
+        ? baseDesc
+        : baseDesc.slice(0, available).replace(/[,; ]+\S*$/, '')
     return `${trimmed}. ${trustSuffix}`
   }
 
