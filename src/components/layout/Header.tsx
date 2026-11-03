@@ -100,31 +100,10 @@ export default function Header() {
                 <span className="text-[10px] text-muted-foreground group-hover:text-foreground transition-colors">↗</span>
               </a>
             </nav>
-
-            {/* Quick Search Shortcut Button */}
-            <button
-              onClick={() => setSearchOpen(true)}
-              className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-border bg-surface-2/60 hover:bg-surface-2 text-muted-foreground text-xs font-medium transition-colors"
-              aria-label="Search tools"
-            >
-              <Search className="w-3.5 h-3.5 text-[#a7f432]" />
-              <span className="hidden lg:inline">Search tools</span>
-              <kbd className="hidden lg:inline px-1.5 py-0.5 text-[10px] font-mono bg-surface-1 border border-border rounded text-muted-foreground">
-                Ctrl+K
-              </kbd>
-            </button>
           </div>
 
-          {/* Mobile Actions: Search & Hamburger */}
+          {/* Mobile Actions: Hamburger */}
           <div className="flex md:hidden items-center gap-2">
-            <button
-              onClick={() => setSearchOpen(true)}
-              aria-label="Search tools"
-              className="w-10 h-10 rounded-xl flex items-center justify-center text-zinc-400 hover:text-[#a7f432] bg-surface-2/60 border border-border/60 hover:border-[#a7f432]/40 hover:bg-surface-2 transition-all active:scale-95"
-            >
-              <Search className="w-4 h-4" />
-            </button>
-
             <button
               onClick={() => setMobileMenuOpen(prev => !prev)}
               aria-label="Toggle mobile menu"
