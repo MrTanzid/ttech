@@ -42,7 +42,8 @@ const BLOG_SEO_TITLES: Record<string, string> = {
   'how-password-entropy-works-why-length-beats-complexity': 'How Password Entropy Works (Length vs Rules)',
   'compound-interest-formula-vs-simple-interest-guide': 'Compound Interest vs. Simple Interest Math',
   'kilograms-how-many-grams-conversion-guide': 'How Many Grams in a Kilogram? (kg to g Guide)',
-  '70-kg-in-pounds-lbs-conversion-guide': '70 kg in Pounds (lbs): Exact Conversion Guide'
+  '70-kg-in-pounds-lbs-conversion-guide': '70 kg in Pounds (lbs): Exact Conversion Guide',
+  'how-many-kg-per-pound-conversion-guide': 'How Many kg Per Pound? (lbs to kg Guide)'
 }
 
 export async function generateStaticParams() {
