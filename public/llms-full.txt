@@ -3,14 +3,14 @@
 > Complete index of all 426 canonical utilities available on TTech (https://www.ttech.bond).
 
 
-## Category: Calculator Tools (42 tools)
+## Category: Calculator Tools (44 tools)
 Category URL: https://www.ttech.bond/category/calculators
 
 ### [Percentage Calculator](https://www.ttech.bond/tools/percentage-calculator)
 - URL: https://www.ttech.bond/tools/percentage-calculator
 - Description: Calculate percentages, percentage increase or decrease, and find what percent one number is of another.
 - Engine: calculator
-- Keywords: percentage, percent, percentage increase, percentage decrease, ratio, fraction to percent
+- Keywords: percentage calculator, percent calculator, calculate percentage online, percentage increase, percentage decrease, ratio, fraction to percent, free percentage calculator
 
 ### [Average Calculator](https://www.ttech.bond/tools/average-calculator)
 - URL: https://www.ttech.bond/tools/average-calculator
@@ -156,6 +156,12 @@ Category URL: https://www.ttech.bond/category/calculators
 - Engine: calculator
 - Keywords: retirement calculator, 401k, nest egg, fire calculator, pension, ira
 
+### [How Long Will My Money Last Calculator](https://www.ttech.bond/tools/how-long-will-my-money-last-calculator)
+- URL: https://www.ttech.bond/tools/how-long-will-my-money-last-calculator
+- Description: Calculate how many years and months your savings or retirement nest egg will last based on monthly withdrawals, ROI, and inflation.
+- Engine: calculator
+- Keywords: how long will my money last calculator, savings depletion calculator, retirement drawdown calculator, how long will savings last, nest egg calculator, portfolio longevity calculator, safe withdrawal rate calculator
+
 ### [BMI Calculator](https://www.ttech.bond/tools/bmi-calculator)
 - URL: https://www.ttech.bond/tools/bmi-calculator
 - Description: Calculate Body Mass Index (BMI) using US Customary (lbs, ft/in) or Metric units with CDC classification ranges.
@@ -215,6 +221,12 @@ Category URL: https://www.ttech.bond/category/calculators
 - Description: Calculate commercial business loan payments, SBA loan interest, and total cost of borrowing for company expansion.
 - Engine: business
 - Keywords: business loan calculator, commercial loan, sba loan payment, business financing
+
+### [Money Counter & Cash Calculator](https://www.ttech.bond/tools/money-counter)
+- URL: https://www.ttech.bond/tools/money-counter
+- Description: Count cash drawers, bills, and coins with instant totals, opening float deduction, and register deposit slip export.
+- Engine: business
+- Keywords: money counter, cash calculator, currency counter, cash drawer counter, bill and coin counter, cash register tally, register closing calculator
 
 ### [Equation Solver](https://www.ttech.bond/tools/equation-solver)
 - URL: https://www.ttech.bond/tools/equation-solver
@@ -389,7 +401,7 @@ Category URL: https://www.ttech.bond/category/date-time
 - Keywords: billable hours calculator, lawyer billing tenths, client billing hours, timesheet invoice
 
 
-## Category: Text and Writing Tools (42 tools)
+## Category: Text and Writing Tools (44 tools)
 Category URL: https://www.ttech.bond/category/text-writing
 
 ### [Word Counter](https://www.ttech.bond/tools/word-counter)
@@ -566,6 +578,12 @@ Category URL: https://www.ttech.bond/category/text-writing
 - Engine: file
 - Keywords: html to markdown, convert html to md, html to gfm
 
+### [AI Prompt Token Counter & LLM Cost Calculator](https://www.ttech.bond/tools/ai-prompt-token-counter)
+- URL: https://www.ttech.bond/tools/ai-prompt-token-counter
+- Description: Calculate token counts and API inference pricing across OpenAI GPT-4o, Claude 3.5 Sonnet, Gemini 2.0 Flash, DeepSeek-V3, and LLaMA 3.
+- Engine: developer
+- Keywords: ai prompt token counter, token counter, gpt 4o token counter, claude token counter, deepseek cost calculator, llm api pricing
+
 ### [Placeholder Text Generator](https://www.ttech.bond/tools/placeholder-text-generator)
 - URL: https://www.ttech.bond/tools/placeholder-text-generator
 - Description: Generate placeholder text in Latin, tech buzzwords, culinary speak, and classic literature.
@@ -638,6 +656,12 @@ Category URL: https://www.ttech.bond/category/text-writing
 - Engine: social
 - Keywords: x post character counter, twitter character counter, 280 character limit, tweet length checker
 
+### [Social Media Hook & Viral Headline Analyzer](https://www.ttech.bond/tools/social-media-hook-analyzer)
+- URL: https://www.ttech.bond/tools/social-media-hook-analyzer
+- Description: Score hooks and headlines for viral curiosity, emotional power words, readability grade, and character limits across X, LinkedIn, YouTube, and TikTok.
+- Engine: social
+- Keywords: social media hook analyzer, viral hook analyzer, headline analyzer, youtube title score, hook grader, linkedin hook generator
+
 ### [Data Redaction Tool](https://www.ttech.bond/tools/data-redaction-tool)
 - URL: https://www.ttech.bond/tools/data-redaction-tool
 - Description: Automatically detect and redact Social Security Numbers (SSN), Credit Cards, emails, and phone numbers from text.
@@ -694,7 +718,7 @@ Category URL: https://www.ttech.bond/category/pdf-documents
 - URL: https://www.ttech.bond/tools/pdf-page-extractor
 - Description: Select and extract specific pages from a PDF to generate a new custom PDF document.
 - Engine: pdf
-- Keywords: extract pdf pages, pdf page extractor, pull pages from pdf
+- Keywords: extract pdf pages, extract pages, pdf page extractor, pull pages from pdf
 
 ### [PDF Page Rotator](https://www.ttech.bond/tools/pdf-page-rotator)
 - URL: https://www.ttech.bond/tools/pdf-page-rotator
@@ -706,7 +730,7 @@ Category URL: https://www.ttech.bond/category/pdf-documents
 - URL: https://www.ttech.bond/tools/pdf-page-reorder-tool
 - Description: Rearrange, swap, and reorder pages in your PDF document with visual thumbnail drag-and-drop.
 - Engine: pdf
-- Keywords: reorder pdf pages, rearrange pdf, swap pdf pages, organize pdf
+- Keywords: reorder pdf pages, rearrange pdf, swap pdf pages, organize pdf, organize pdf pages
 
 ### [PDF Metadata Viewer](https://www.ttech.bond/tools/pdf-metadata-viewer)
 - URL: https://www.ttech.bond/tools/pdf-metadata-viewer
@@ -760,13 +784,13 @@ Category URL: https://www.ttech.bond/category/pdf-documents
 - URL: https://www.ttech.bond/tools/pdf-watermark-tool
 - Description: Add custom text watermarks ("CONFIDENTIAL", "DRAFT", "SAMPLE") or image stamps to PDF pages.
 - Engine: pdf
-- Keywords: pdf watermark, watermark pdf, confidential stamp, draft stamp
+- Keywords: pdf watermark, watermark pdf, add watermark, confidential stamp, draft stamp
 
 ### [PDF Page Numbering Tool](https://www.ttech.bond/tools/pdf-page-numbering-tool)
 - URL: https://www.ttech.bond/tools/pdf-page-numbering-tool
 - Description: Add page numbers (e.g. Page 1 of N) to headers or footers across all PDF pages.
 - Engine: pdf
-- Keywords: pdf page numbers, number pdf pages, bates numbering, add page numbers to pdf
+- Keywords: pdf page numbers, add page numbers, page numbers, number pdf pages, bates numbering, add page numbers to pdf
 
 ### [PDF Image Extractor](https://www.ttech.bond/tools/pdf-image-extractor)
 - URL: https://www.ttech.bond/tools/pdf-image-extractor
@@ -784,7 +808,7 @@ Category URL: https://www.ttech.bond/category/pdf-documents
 - URL: https://www.ttech.bond/tools/remove-pdf-pages
 - Description: Delete unwanted pages from your PDF file and save a clean document online.
 - Engine: pdf
-- Keywords: remove pages from pdf, delete pdf pages, delete page from pdf, remove pdf pages free
+- Keywords: remove pages, remove pages from pdf, delete pdf pages, delete page from pdf, remove pdf pages free
 
 ### [Scan to PDF](https://www.ttech.bond/tools/scan-to-pdf)
 - URL: https://www.ttech.bond/tools/scan-to-pdf
@@ -844,7 +868,7 @@ Category URL: https://www.ttech.bond/category/pdf-documents
 - URL: https://www.ttech.bond/tools/pdf-forms-filler
 - Description: Fill out interactive PDF forms, check boxes, type text into form fields, and export filled documents.
 - Engine: pdf
-- Keywords: fill pdf forms, pdf form filler, complete pdf form online, interactive pdf form
+- Keywords: pdf forms, fill pdf forms, pdf form filler, complete pdf form online, interactive pdf form
 
 ### [Sign PDF](https://www.ttech.bond/tools/sign-pdf)
 - URL: https://www.ttech.bond/tools/sign-pdf
@@ -868,7 +892,7 @@ Category URL: https://www.ttech.bond/category/pdf-documents
 - URL: https://www.ttech.bond/tools/ai-pdf-summarizer
 - Description: Summarize lengthy PDF reports, academic papers, and contracts into key bullet points and executive takeaways.
 - Engine: pdf
-- Keywords: ai pdf summarizer, summarize pdf, pdf summary tool, read pdf fast
+- Keywords: ai summarizer, ai pdf summarizer, summarize pdf, pdf summary tool, read pdf fast
 
 ### [Translate PDF](https://www.ttech.bond/tools/translate-pdf)
 - URL: https://www.ttech.bond/tools/translate-pdf
@@ -895,7 +919,7 @@ Category URL: https://www.ttech.bond/category/pdf-documents
 - Keywords: epub to pdf, ebook to pdf, convert epub, read epub as pdf
 
 
-## Category: Image Tools (51 tools)
+## Category: Image Tools (52 tools)
 Category URL: https://www.ttech.bond/category/image-tools
 
 ### [PDF to JPG Converter](https://www.ttech.bond/tools/pdf-to-jpg-converter)
@@ -1192,6 +1216,12 @@ Category URL: https://www.ttech.bond/category/image-tools
 - Engine: social
 - Keywords: thumbnail file compressor, compress youtube thumbnail, make thumbnail under 2mb, reduce thumbnail size
 
+### [YouTube Thumbnail Downloader](https://www.ttech.bond/tools/youtube-thumbnail-downloader)
+- URL: https://www.ttech.bond/tools/youtube-thumbnail-downloader
+- Description: Grab and download high-resolution YouTube video thumbnails in 1080p Full HD MaxRes, SD, HQ, and MQ with one click.
+- Engine: social
+- Keywords: youtube thumbnail downloader, download youtube thumbnail 1080p, get youtube thumbnail hd, save youtube cover image, maxresdefault download
+
 ### [Metadata Removal Tool for Images](https://www.ttech.bond/tools/metadata-removal-tool-for-images)
 - URL: https://www.ttech.bond/tools/metadata-removal-tool-for-images
 - Description: Strip all hidden metadata, GPS location coordinates, and camera timestamps from image files before sharing online.
@@ -1461,7 +1491,7 @@ Category URL: https://www.ttech.bond/category/file-conversion
 - Keywords: file hash checker, verify checksum, sha256 verify, md5 check file
 
 
-## Category: Developer Tools (100 tools)
+## Category: Developer Tools (103 tools)
 Category URL: https://www.ttech.bond/category/developer-tools
 
 ### [Unix Timestamp Converter](https://www.ttech.bond/tools/unix-timestamp-converter)
@@ -1890,6 +1920,24 @@ Category URL: https://www.ttech.bond/category/developer-tools
 - Engine: developer
 - Keywords: number system converter, base converter, binary hex octal decimal, radix converter
 
+### [AI Prompt Token Counter & LLM Cost Calculator](https://www.ttech.bond/tools/ai-prompt-token-counter)
+- URL: https://www.ttech.bond/tools/ai-prompt-token-counter
+- Description: Calculate token counts and API inference pricing across OpenAI GPT-4o, Claude 3.5 Sonnet, Gemini 2.0 Flash, DeepSeek-V3, and LLaMA 3.
+- Engine: developer
+- Keywords: ai prompt token counter, token counter, gpt 4o token counter, claude token counter, deepseek cost calculator, llm api pricing
+
+### [JSON to Zod Schema Generator](https://www.ttech.bond/tools/json-to-zod-schema-generator)
+- URL: https://www.ttech.bond/tools/json-to-zod-schema-generator
+- Description: Convert JSON payloads into type-safe Zod validation schemas and inferred TypeScript types in seconds.
+- Engine: developer
+- Keywords: json to zod, zod schema generator, json to typescript zod, zod validator generator, typescript schema generator
+
+### [CSS Glassmorphism Generator](https://www.ttech.bond/tools/css-glassmorphism-generator)
+- URL: https://www.ttech.bond/tools/css-glassmorphism-generator
+- Description: Design sleek frosted glass UI cards with real-time blur, opacity, border, and specular highlight controls with copyable CSS and Tailwind.
+- Engine: developer
+- Keywords: css glassmorphism generator, glassmorphism css, frosted glass generator, tailwind glassmorphism, backdrop filter blur generator
+
 ### [Data Storage Converter](https://www.ttech.bond/tools/data-storage-converter)
 - URL: https://www.ttech.bond/tools/data-storage-converter
 - Description: Convert digital storage across Bits, Bytes, KB, MB, GB, TB, and PB in Decimal (1000) or Binary (1024).
@@ -2261,7 +2309,7 @@ Category URL: https://www.ttech.bond/category/unit-converters
 - Keywords: recipe unit converter, cups to grams flour, baking converter grams to cups, butter tablespoons to grams
 
 
-## Category: QR Codes, Passwords and Generators (36 tools)
+## Category: QR Codes, Passwords and Generators (37 tools)
 Category URL: https://www.ttech.bond/category/generators
 
 ### [Random Number Generator](https://www.ttech.bond/tools/random-number-generator)
@@ -2312,6 +2360,12 @@ Category URL: https://www.ttech.bond/category/generators
 - Engine: developer
 - Keywords: qr code generator, create qr code, free qr code, custom qr code, wifi qr code
 
+### [CSS Glassmorphism Generator](https://www.ttech.bond/tools/css-glassmorphism-generator)
+- URL: https://www.ttech.bond/tools/css-glassmorphism-generator
+- Description: Design sleek frosted glass UI cards with real-time blur, opacity, border, and specular highlight controls with copyable CSS and Tailwind.
+- Engine: developer
+- Keywords: css glassmorphism generator, glassmorphism css, frosted glass generator, tailwind glassmorphism, backdrop filter blur generator
+
 ### [Wi-Fi QR Code Generator](https://www.ttech.bond/tools/wi-fi-qr-code-generator)
 - URL: https://www.ttech.bond/tools/wi-fi-qr-code-generator
 - Description: Generate a QR code that allows guests to connect to your Wi-Fi network instantly without typing passwords.
@@ -2338,7 +2392,7 @@ Category URL: https://www.ttech.bond/category/generators
 
 ### [Strong Password Checker](https://www.ttech.bond/tools/strong-password-checker)
 - URL: https://www.ttech.bond/tools/strong-password-checker
-- Description: Test password strength, entropy bits, brute-force cracking resistance, and vulnerability against common leaks.
+- Description: Audit password complexity against corporate security policies, symbols, and length rules.
 - Engine: generator
 - Keywords: password checker, password strength test, password entropy, how strong is my password
 
@@ -2464,7 +2518,7 @@ Category URL: https://www.ttech.bond/category/generators
 
 ### [Password Strength Checker](https://www.ttech.bond/tools/password-strength-checker)
 - URL: https://www.ttech.bond/tools/password-strength-checker
-- Description: Test password strength, entropy bits, brute-force cracking resistance, and vulnerability against common leaks.
+- Description: Calculate password entropy, brute-force crack time, and attack resistance in real time.
 - Engine: security
 - Keywords: password strength checker, password checker, password entropy, how strong is my password
 
@@ -2809,14 +2863,14 @@ Category URL: https://www.ttech.bond/category/seo-website
 - Keywords: http header checker, security headers test, csp checker, hsts test, x-frame-options check
 
 
-## Category: Business and Work Tools (71 tools)
+## Category: Business and Work Tools (75 tools)
 Category URL: https://www.ttech.bond/category/business-work
 
 ### [Percentage Calculator](https://www.ttech.bond/tools/percentage-calculator)
 - URL: https://www.ttech.bond/tools/percentage-calculator
 - Description: Calculate percentages, percentage increase or decrease, and find what percent one number is of another.
 - Engine: calculator
-- Keywords: percentage, percent, percentage increase, percentage decrease, ratio, fraction to percent
+- Keywords: percentage calculator, percent calculator, calculate percentage online, percentage increase, percentage decrease, ratio, fraction to percent, free percentage calculator
 
 ### [Ratio Calculator](https://www.ttech.bond/tools/ratio-calculator)
 - URL: https://www.ttech.bond/tools/ratio-calculator
@@ -2914,6 +2968,12 @@ Category URL: https://www.ttech.bond/category/business-work
 - Engine: calculator
 - Keywords: retirement calculator, 401k, nest egg, fire calculator, pension, ira
 
+### [How Long Will My Money Last Calculator](https://www.ttech.bond/tools/how-long-will-my-money-last-calculator)
+- URL: https://www.ttech.bond/tools/how-long-will-my-money-last-calculator
+- Description: Calculate how many years and months your savings or retirement nest egg will last based on monthly withdrawals, ROI, and inflation.
+- Engine: calculator
+- Keywords: how long will my money last calculator, savings depletion calculator, retirement drawdown calculator, how long will savings last, nest egg calculator, portfolio longevity calculator, safe withdrawal rate calculator
+
 ### [Business Days Calculator](https://www.ttech.bond/tools/business-days-calculator)
 - URL: https://www.ttech.bond/tools/business-days-calculator
 - Description: Calculate working business days (Monday to Friday) between dates, excluding weekends and US federal holidays.
@@ -3008,7 +3068,7 @@ Category URL: https://www.ttech.bond/category/business-work
 - URL: https://www.ttech.bond/tools/pdf-forms-filler
 - Description: Fill out interactive PDF forms, check boxes, type text into form fields, and export filled documents.
 - Engine: pdf
-- Keywords: fill pdf forms, pdf form filler, complete pdf form online, interactive pdf form
+- Keywords: pdf forms, fill pdf forms, pdf form filler, complete pdf form online, interactive pdf form
 
 ### [Sign PDF](https://www.ttech.bond/tools/sign-pdf)
 - URL: https://www.ttech.bond/tools/sign-pdf
@@ -3021,6 +3081,12 @@ Category URL: https://www.ttech.bond/category/business-work
 - Description: Compare two PDF files side-by-side to highlight differences, changed text, and modified pages.
 - Engine: pdf
 - Keywords: compare pdf, pdf diff tool, find differences in pdf, compare two pdf documents
+
+### [AI Prompt Token Counter & LLM Cost Calculator](https://www.ttech.bond/tools/ai-prompt-token-counter)
+- URL: https://www.ttech.bond/tools/ai-prompt-token-counter
+- Description: Calculate token counts and API inference pricing across OpenAI GPT-4o, Claude 3.5 Sonnet, Gemini 2.0 Flash, DeepSeek-V3, and LLaMA 3.
+- Engine: developer
+- Keywords: ai prompt token counter, token counter, gpt 4o token counter, claude token counter, deepseek cost calculator, llm api pricing
 
 ### [vCard QR Code Generator](https://www.ttech.bond/tools/vcard-qr-code-generator)
 - URL: https://www.ttech.bond/tools/vcard-qr-code-generator
@@ -3214,6 +3280,12 @@ Category URL: https://www.ttech.bond/category/business-work
 - Engine: business
 - Keywords: work schedule generator, employee shift planner, weekly work schedule, shift roster
 
+### [Money Counter & Cash Calculator](https://www.ttech.bond/tools/money-counter)
+- URL: https://www.ttech.bond/tools/money-counter
+- Description: Count cash drawers, bills, and coins with instant totals, opening float deduction, and register deposit slip export.
+- Engine: business
+- Keywords: money counter, cash calculator, currency counter, cash drawer counter, bill and coin counter, cash register tally, register closing calculator
+
 ### [Content Calendar Generator](https://www.ttech.bond/tools/content-calendar-generator)
 - URL: https://www.ttech.bond/tools/content-calendar-generator
 - Description: Generate a 30-day social media content schedule with content pillars, hooks, and posting day rotations.
@@ -3237,6 +3309,12 @@ Category URL: https://www.ttech.bond/category/business-work
 - Description: Estimate fair sponsored post rates for Instagram posts, Stories, TikTok videos, and YouTube integrations.
 - Engine: social
 - Keywords: influencer rate calculator, how much to charge for sponsored post, influencer pricing, sponsored post rate
+
+### [Social Media Hook & Viral Headline Analyzer](https://www.ttech.bond/tools/social-media-hook-analyzer)
+- URL: https://www.ttech.bond/tools/social-media-hook-analyzer
+- Description: Score hooks and headlines for viral curiosity, emotional power words, readability grade, and character limits across X, LinkedIn, YouTube, and TikTok.
+- Engine: social
+- Keywords: social media hook analyzer, viral hook analyzer, headline analyzer, youtube title score, hook grader, linkedin hook generator
 
 
 ## Category: Student and Education Tools (43 tools)
@@ -3501,14 +3579,14 @@ Category URL: https://www.ttech.bond/category/education
 - Keywords: probability calculator, combinations calculator ncr, permutations npr, odds calculator
 
 
-## Category: Everyday Life Tools (72 tools)
+## Category: Everyday Life Tools (75 tools)
 Category URL: https://www.ttech.bond/category/everyday-life
 
 ### [Percentage Calculator](https://www.ttech.bond/tools/percentage-calculator)
 - URL: https://www.ttech.bond/tools/percentage-calculator
 - Description: Calculate percentages, percentage increase or decrease, and find what percent one number is of another.
 - Engine: calculator
-- Keywords: percentage, percent, percentage increase, percentage decrease, ratio, fraction to percent
+- Keywords: percentage calculator, percent calculator, calculate percentage online, percentage increase, percentage decrease, ratio, fraction to percent, free percentage calculator
 
 ### [Standard Calculator](https://www.ttech.bond/tools/standard-calculator)
 - URL: https://www.ttech.bond/tools/standard-calculator
@@ -3545,6 +3623,12 @@ Category URL: https://www.ttech.bond/category/everyday-life
 - Description: Calculate restaurant tips, service gratuity, and split the bill evenly between multiple guests.
 - Engine: calculator
 - Keywords: tip calculator, gratuity, split bill, restaurant tip
+
+### [How Long Will My Money Last Calculator](https://www.ttech.bond/tools/how-long-will-my-money-last-calculator)
+- URL: https://www.ttech.bond/tools/how-long-will-my-money-last-calculator
+- Description: Calculate how many years and months your savings or retirement nest egg will last based on monthly withdrawals, ROI, and inflation.
+- Engine: calculator
+- Keywords: how long will my money last calculator, savings depletion calculator, retirement drawdown calculator, how long will savings last, nest egg calculator, portfolio longevity calculator, safe withdrawal rate calculator
 
 ### [BMI Calculator](https://www.ttech.bond/tools/bmi-calculator)
 - URL: https://www.ttech.bond/tools/bmi-calculator
@@ -3744,6 +3828,12 @@ Category URL: https://www.ttech.bond/category/everyday-life
 - Engine: business
 - Keywords: shipping cost calculator, dim weight calculator, dimensional weight, fedex ups usps shipping
 
+### [Money Counter & Cash Calculator](https://www.ttech.bond/tools/money-counter)
+- URL: https://www.ttech.bond/tools/money-counter
+- Description: Count cash drawers, bills, and coins with instant totals, opening float deduction, and register deposit slip export.
+- Engine: business
+- Keywords: money counter, cash calculator, currency counter, cash drawer counter, bill and coin counter, cash register tally, register closing calculator
+
 ### [Pomodoro Timer](https://www.ttech.bond/tools/pomodoro-timer)
 - URL: https://www.ttech.bond/tools/pomodoro-timer
 - Description: Interactive Pomodoro focus timer with 25-minute study intervals, 5-minute short breaks, and 15-minute long breaks.
@@ -3936,8 +4026,14 @@ Category URL: https://www.ttech.bond/category/everyday-life
 - Engine: everyday
 - Keywords: chore schedule generator, roommate chore chart, family cleaning roster, rotating chore wheel
 
+### [YouTube Thumbnail Downloader](https://www.ttech.bond/tools/youtube-thumbnail-downloader)
+- URL: https://www.ttech.bond/tools/youtube-thumbnail-downloader
+- Description: Grab and download high-resolution YouTube video thumbnails in 1080p Full HD MaxRes, SD, HQ, and MQ with one click.
+- Engine: social
+- Keywords: youtube thumbnail downloader, download youtube thumbnail 1080p, get youtube thumbnail hd, save youtube cover image, maxresdefault download
 
-## Category: Social Media and Content Tools (45 tools)
+
+## Category: Social Media and Content Tools (47 tools)
 Category URL: https://www.ttech.bond/category/social-media
 
 ### [Character Counter](https://www.ttech.bond/tools/character-counter)
@@ -4210,6 +4306,18 @@ Category URL: https://www.ttech.bond/category/social-media
 - Engine: social
 - Keywords: influencer rate calculator, how much to charge for sponsored post, influencer pricing, sponsored post rate
 
+### [YouTube Thumbnail Downloader](https://www.ttech.bond/tools/youtube-thumbnail-downloader)
+- URL: https://www.ttech.bond/tools/youtube-thumbnail-downloader
+- Description: Grab and download high-resolution YouTube video thumbnails in 1080p Full HD MaxRes, SD, HQ, and MQ with one click.
+- Engine: social
+- Keywords: youtube thumbnail downloader, download youtube thumbnail 1080p, get youtube thumbnail hd, save youtube cover image, maxresdefault download
+
+### [Social Media Hook & Viral Headline Analyzer](https://www.ttech.bond/tools/social-media-hook-analyzer)
+- URL: https://www.ttech.bond/tools/social-media-hook-analyzer
+- Description: Score hooks and headlines for viral curiosity, emotional power words, readability grade, and character limits across X, LinkedIn, YouTube, and TikTok.
+- Engine: social
+- Keywords: social media hook analyzer, viral hook analyzer, headline analyzer, youtube title score, hook grader, linkedin hook generator
+
 
 ## Category: Privacy and Security Tools (41 tools)
 Category URL: https://www.ttech.bond/category/privacy-security
@@ -4324,7 +4432,7 @@ Category URL: https://www.ttech.bond/category/privacy-security
 
 ### [Strong Password Checker](https://www.ttech.bond/tools/strong-password-checker)
 - URL: https://www.ttech.bond/tools/strong-password-checker
-- Description: Test password strength, entropy bits, brute-force cracking resistance, and vulnerability against common leaks.
+- Description: Audit password complexity against corporate security policies, symbols, and length rules.
 - Engine: generator
 - Keywords: password checker, password strength test, password entropy, how strong is my password
 
@@ -4354,7 +4462,7 @@ Category URL: https://www.ttech.bond/category/privacy-security
 
 ### [Password Strength Checker](https://www.ttech.bond/tools/password-strength-checker)
 - URL: https://www.ttech.bond/tools/password-strength-checker
-- Description: Test password strength, entropy bits, brute-force cracking resistance, and vulnerability against common leaks.
+- Description: Calculate password entropy, brute-force crack time, and attack resistance in real time.
 - Engine: security
 - Keywords: password strength checker, password checker, password entropy, how strong is my password
 
