@@ -7,7 +7,7 @@ import { BookOpen, Clock, ArrowRight, HelpCircle } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 
 export const metadata: Metadata = {
-  title: 'Practical Guides & Tool Tutorials - TTech Blog',
+  title: 'Practical Guides & Tool Tutorials | TTech Blog',
   description: 'In-depth mathematical formulas, technical tutorials, and practical guides on calculators, PDF processing, domain lookups, and developer utilities.',
   keywords: [
     'online tools blog',

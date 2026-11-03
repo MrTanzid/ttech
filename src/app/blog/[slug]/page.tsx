@@ -16,6 +16,33 @@ interface BlogPostPageProps {
   }
 }
 
+const BLOG_SEO_TITLES: Record<string, string> = {
+  'how-long-will-my-money-last-calculator': 'How Long Will My Money Last? Drawdown Guide',
+  'how-to-convert-word-docx-to-pdf-formatting-privacy-guide': 'Convert Word DOCX to PDF (Private & Free)',
+  'how-to-convert-powerpoint-pptx-to-pdf-without-office-free-guide': 'Convert PowerPoint PPTX to PDF Online Free',
+  'how-to-electronically-sign-pdf-free-without-adobe-guide': 'How to Sign a PDF Electronically for Free',
+  'how-to-repair-corrupted-damaged-pdf-files-free-guide': 'How to Repair Corrupted PDF Files for Free',
+  'how-to-delete-and-remove-pages-from-pdf-free-guide': 'How to Delete Pages from a PDF for Free',
+  'how-to-convert-pdf-to-markdown-for-llms-chatgpt-guide': 'Convert PDF to Markdown for LLMs & AI',
+  'how-to-permanently-redact-pdf-free-sanitize-sensitive-info': 'How to Permanently Redact a PDF for Free',
+  'qr-code-error-correction-levels-explained-sizing-guide': 'QR Code Error Correction Guide (L, M, Q, H)',
+  'profit-margin-vs-markup-formulas-difference-calculator': 'Profit Margin vs. Markup: Exact Formulas',
+  'how-to-calculate-bmi-formula-metric-imperial-thresholds': 'How to Calculate BMI Accurately (Formulas)',
+  'how-to-convert-hourly-to-salary-formulas-overtime-pto': 'Convert Hourly Wage to Salary (Formulas)',
+  'how-to-calculate-sales-tax-tip-split-bills-guide': 'How to Calculate Sales Tax and Tips Easily',
+  'base64-encoding-explained-binary-to-text-guide': 'Base64 Encoding Explained: Binary to Text',
+  'how-to-calculate-business-days-turnaround-time-guide': 'How to Calculate Business Days and Deadlines',
+  'how-to-calculate-weighted-gpa-high-school-college-guide': 'How to Calculate Weighted GPA (Formulas)',
+  'webp-vs-png-vs-jpg-image-format-comparison-guide': 'WebP vs. PNG vs. JPG: Image Format Guide',
+  'how-to-calculate-mortgage-payments-amortization-formula-guide': 'Calculate Monthly Mortgage Payments (Math)',
+  'how-to-calculate-percentage-increase-decrease-formula-examples': 'Calculate Percentage Increase & Decrease',
+  'how-to-compress-pdf-without-losing-quality-free-guide': 'How to Compress a PDF Without Quality Loss',
+  'understanding-whois-domain-lookup-expiration-seo-guide': 'Understanding WHOIS Domain Data & Expirations',
+  'how-to-format-validate-json-clean-data-guide': 'How to Format and Validate JSON Data Cleanly',
+  'how-password-entropy-works-why-length-beats-complexity': 'How Password Entropy Works (Length vs Rules)',
+  'compound-interest-formula-vs-simple-interest-guide': 'Compound Interest vs. Simple Interest Math'
+}
+
 export async function generateStaticParams() {
   return getAllPosts().map(p => ({
     slug: p.slug
@@ -25,16 +52,14 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: BlogPostPageProps): Promise<Metadata> {
   const post = getPostBySlug(params.slug)
   if (!post) {
-    return { title: 'Post Not Found - TTech Blog' }
+    return { title: 'Post Not Found | TTech' }
   }
 
   const canonicalUrl = `https://www.ttech.bond/blog/${post.slug}`
 
-  // Ensure title tag stays under 60 chars to prevent truncation in Google SERPs
-  let titleTag = post.title
-  if (titleTag.length <= 48) {
-    titleTag = `${post.title} | TTech`
-  }
+  // Ensure title tag stays strictly between 35 and 58 chars to eliminate SERP truncation
+  const baseTitle = BLOG_SEO_TITLES[post.slug] || (post.title.length > 48 ? post.title.slice(0, 48).trim() : post.title)
+  const titleTag = `${baseTitle} | TTech`
 
   // Ensure description is under 158 chars with actionable punch
   const cleanExcerpt = post.excerpt.length > 158 ? `${post.excerpt.slice(0, 154).trim()}...` : post.excerpt

@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://www.ttech.bond'),
   title: {
     default: 'TTech - Free Online Tools for Everyday Tasks',
-    template: '%s | TTech'
+    template: '%s'
   },
   description: 'Use free online tools to calculate, convert, format, compress, and create. 431 fast, private tools for developers, students, freelancers, and businesses.',
   keywords: [

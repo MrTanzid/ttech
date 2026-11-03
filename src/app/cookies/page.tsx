@@ -4,7 +4,7 @@ import { Breadcrumbs } from '@/components/navigation/Breadcrumbs'
 import { Cookie, ShieldCheck, CheckCircle2, Info } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Cookie Policy - TTech',
+  title: 'Cookies & Local Storage Privacy Policy | TTech',
   description: 'Understand how TTech uses cookies and local browser storage to maintain interface preferences with zero behavioral profiling or tracking.',
   alternates: {
     canonical: 'https://www.ttech.bond/cookies'
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     follow: true
   },
   openGraph: {
-    title: 'Cookie Policy | TTech',
+    title: 'Cookies & Local Storage Privacy Policy | TTech',
     description: 'Learn how TTech respects your privacy with minimal essential cookies and client-side preference storage.',
     url: 'https://www.ttech.bond/cookies',
     siteName: 'TTech',
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary',
-    title: 'Cookie Policy | TTech',
+    title: 'Cookies & Local Storage Privacy Policy | TTech',
     description: 'Essential cookie and storage disclosures for TTech.'
   }
 }
@@ -72,7 +72,7 @@ export default function CookiePolicyPage() {
             <span>Compliance &amp; Storage Transparency</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-bold text-foreground tracking-tight">
-            Cookie &amp; Local Storage Policy
+            Cookies &amp; Local Storage Policy
           </h1>
           <p className="text-xs text-muted-foreground font-mono">Last updated: October 2026</p>
         </div>

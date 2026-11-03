@@ -19,7 +19,7 @@ import {
 } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'All 433 Free Online Tools (Calculators, Converters & PDF) | TTech',
+  title: 'All 433 Free Online Tools (Calculators & PDF) | TTech',
   description: 'Explore our complete suite of 433 free client-side online tools. Instant calculations, document converters, PDF management, and developer utilities with 100% privacy.',
   keywords: [
     'all online tools',
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     canonical: 'https://www.ttech.bond/tools'
   },
   openGraph: {
-    title: 'All 433 Free Online Tools | TTech',
+    title: 'All 433 Free Online Tools (Calculators & PDF) | TTech',
     description: 'Explore our complete suite of 433 free client-side online tools for calculations, conversions, PDF editing, and development.',
     url: 'https://www.ttech.bond/tools',
     siteName: 'TTech',

@@ -3,7 +3,7 @@ import { Metadata } from 'next'
 import { Breadcrumbs } from '@/components/navigation/Breadcrumbs'
 
 export const metadata: Metadata = {
-  title: 'Terms of Service - TTech',
+  title: 'Terms of Service & Platform User Agreement | TTech',
   description: 'Review the terms and conditions governing the use of TTech online utilities, software calculators, and developer tools.',
   alternates: {
     canonical: 'https://www.ttech.bond/terms'
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     follow: true
   },
   openGraph: {
-    title: 'Terms of Service | TTech',
+    title: 'Terms of Service & Platform User Agreement | TTech',
     description: 'Review the terms and conditions governing the use of TTech online utilities and tools.',
     url: 'https://www.ttech.bond/terms',
     siteName: 'TTech',
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary',
-    title: 'Terms of Service | TTech',
+    title: 'Terms of Service & Platform User Agreement | TTech',
     description: 'TTech terms and user agreement.'
   }
 }

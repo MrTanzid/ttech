@@ -4,7 +4,7 @@ import { Breadcrumbs } from '@/components/navigation/Breadcrumbs'
 import { ShieldCheck, Lock, EyeOff } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy - TTech',
+  title: 'Privacy Policy & In-Browser Data Protection | TTech',
   description: 'Learn how TTech protects your data with 100% client-side tool execution, zero tracking, and no server-side storage of confidential files.',
   alternates: {
     canonical: 'https://www.ttech.bond/privacy-policy'
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     follow: true
   },
   openGraph: {
-    title: 'Privacy Policy | TTech',
+    title: 'Privacy Policy & In-Browser Data Protection | TTech',
     description: 'Learn how TTech protects your data with client-side tool execution and zero server-side storage.',
     url: 'https://www.ttech.bond/privacy-policy',
     siteName: 'TTech',

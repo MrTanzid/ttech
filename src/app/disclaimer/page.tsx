@@ -4,7 +4,7 @@ import { Breadcrumbs } from '@/components/navigation/Breadcrumbs'
 import { AlertTriangle } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Disclaimer - TTech',
+  title: 'Legal Disclaimer & Calculation Accuracy Policy | TTech',
   description: 'Important financial, medical, and legal calculation disclaimers for TTech online tools and calculators.',
   alternates: {
     canonical: 'https://www.ttech.bond/disclaimer'
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     follow: true
   },
   openGraph: {
-    title: 'Disclaimer | TTech',
+    title: 'Legal Disclaimer & Calculation Accuracy Policy | TTech',
     description: 'Important calculation disclaimers for TTech users regarding financial, health, and construction estimates.',
     url: 'https://www.ttech.bond/disclaimer',
     siteName: 'TTech',
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary',
-    title: 'Disclaimer | TTech',
+    title: 'Legal Disclaimer & Calculation Accuracy Policy | TTech',
     description: 'TTech calculation and accuracy disclaimers.'
   }
 }
