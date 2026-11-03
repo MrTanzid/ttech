@@ -4,14 +4,12 @@ import { CATEGORIES } from '@/lib/tools/categories'
 import { CategoryCard } from '@/components/tools/CategoryCard'
 import { Breadcrumbs } from '@/components/navigation/Breadcrumbs'
 import { Layers } from 'lucide-react'
-import { buildHreflangAlternates } from '@/lib/i18n/config'
 
 export const metadata: Metadata = {
   title: '15 Tool Categories (433+ Free Online Tools) | TTech',
   description: 'Explore 15 categories of 433 free online tools: Calculators, Date & Time, Text, PDF, Images, Developer Tools, and Business. 100% private in-browser utilities.',
   alternates: {
-    canonical: 'https://www.ttech.bond/categories',
-    languages: buildHreflangAlternates('/categories')
+    canonical: 'https://www.ttech.bond/categories'
   },
   openGraph: {
     title: '15 Tool Categories (431+ Free Online Tools) | TTech',

@@ -5,7 +5,6 @@ import { getAllPosts } from '@/lib/blog/posts'
 import { Breadcrumbs } from '@/components/navigation/Breadcrumbs'
 import { BookOpen, Clock, ArrowRight, HelpCircle } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
-import { buildHreflangAlternates } from '@/lib/i18n/config'
 
 export const metadata: Metadata = {
   title: 'Practical Guides & Tool Tutorials - TTech Blog',
@@ -20,8 +19,7 @@ export const metadata: Metadata = {
     'compound interest formulas'
   ],
   alternates: {
-    canonical: 'https://www.ttech.bond/blog',
-    languages: buildHreflangAlternates('/blog')
+    canonical: 'https://www.ttech.bond/blog'
   },
   openGraph: {
     title: 'Practical Guides & Technical Tutorials | TTech Blog',

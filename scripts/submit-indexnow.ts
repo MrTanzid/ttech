@@ -4,7 +4,6 @@
 import { ALL_TOOLS } from '../src/lib/tools/registry'
 import { CATEGORIES } from '../src/lib/tools/categories'
 import { getAllPosts } from '../src/lib/blog/posts'
-import { NON_DEFAULT_LOCALES } from '../src/lib/i18n/config'
 
 const HOST = 'www.ttech.bond'
 const KEY = '6fe1d833522e6702'
@@ -39,19 +38,7 @@ async function main() {
   const blogUrls = getAllPosts().map(p => `${baseUrl}/blog/${p.slug}`)
   const toolUrls = ALL_TOOLS.map(t => `${baseUrl}/tools/${t.slug}`)
 
-  const localizedUrls: string[] = []
-  for (const locale of NON_DEFAULT_LOCALES) {
-    localizedUrls.push(
-      `${baseUrl}/${locale}`,
-      `${baseUrl}/${locale}/tools`,
-      `${baseUrl}/${locale}/categories`
-    )
-    for (const c of CATEGORIES) {
-      localizedUrls.push(`${baseUrl}/${locale}/category/${c.slug}`)
-    }
-  }
-
-  const allUrls = Array.from(new Set([...staticUrls, ...localizedUrls, ...categoryUrls, ...blogUrls, ...toolUrls]))
+  const allUrls = Array.from(new Set([...staticUrls, ...categoryUrls, ...blogUrls, ...toolUrls]))
 
   console.log(`Total URLs compiled for submission: ${allUrls.length}`)
 
@@ -80,24 +67,23 @@ async function main() {
         body: JSON.stringify(payload)
       })
 
-      if (res.status === 200 || res.status === 202) {
-        console.log(`✓ Success: [${res.status}] URLs accepted by ${endpoint}`)
+      if (res.ok || res.status === 202) {
+        console.log(`[SUCCESS] Submitted to ${endpoint} with status ${res.status} (${res.statusText || 'Accepted'})`)
       } else {
-        console.log(`ℹ Response: [${res.status} ${res.statusText}] from ${endpoint}`)
+        const text = await res.text()
+        console.warn(`[WARNING] Failed to submit to ${endpoint}: ${res.status} ${res.statusText} - ${text}`)
       }
     } catch (err: any) {
-      console.warn(`Warning connecting to ${endpoint}: ${err.message}`)
+      console.error(`[ERROR] Network error submitting to ${endpoint}:`, err.message)
     }
   }
 
   console.log('\n========================================================')
-  console.log('IndexNow Submission Finished!')
-  console.log('Bing & Yandex crawlers notified of all 487 routes.')
+  console.log('IndexNow submission finished.')
   console.log('========================================================')
 }
 
 main().catch(err => {
-  console.error('Fatal error during IndexNow execution:', err)
+  console.error('Fatal error:', err)
   process.exit(1)
 })
-

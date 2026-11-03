@@ -1,7 +1,6 @@
 import React from 'react'
 import { Metadata } from 'next'
 import { AllToolsView } from '@/components/tools/AllToolsView'
-import { buildHreflangAlternates } from '@/lib/i18n/config'
 
 export const metadata: Metadata = {
   title: 'All 433 Free Online Tools (Calculators, Converters & PDF) | TTech',
@@ -16,8 +15,7 @@ export const metadata: Metadata = {
     'ttech tools list'
   ],
   alternates: {
-    canonical: 'https://www.ttech.bond/tools',
-    languages: buildHreflangAlternates('/tools')
+    canonical: 'https://www.ttech.bond/tools'
   },
   openGraph: {
     title: 'All 433 Free Online Tools | TTech',

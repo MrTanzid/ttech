@@ -15,26 +15,11 @@ import {
 } from 'lucide-react'
 import Logo from '@/components/brand/Logo'
 import GlobalSearchModal from '../search/GlobalSearchModal'
-import LanguageSwitcher from './LanguageSwitcher'
-import { Locale, NON_DEFAULT_LOCALES } from '@/lib/i18n/config'
-import { getLocalizedUi } from '@/lib/i18n/translations'
 
 export default function Header() {
   const pathname = usePathname()
   const [searchOpen, setSearchOpen] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-
-  // Extract active locale from URL pathname
-  const segments = (pathname || '/').split('/')
-  const firstSegment = segments[1] || ''
-  const currentLocale: Locale = (NON_DEFAULT_LOCALES as string[]).includes(firstSegment)
-    ? (firstSegment as Locale)
-    : 'en'
-  const ui = getLocalizedUi(currentLocale)
-
-  const homeHref = currentLocale === 'en' ? '/' : `/${currentLocale}`
-  const toolsHref = currentLocale === 'en' ? '/tools' : `/${currentLocale}/tools`
-  const categoriesHref = currentLocale === 'en' ? '/categories' : `/${currentLocale}/categories`
 
   // Listen for Cmd+K / Ctrl+K keyboard shortcut
   useEffect(() => {
@@ -65,10 +50,10 @@ export default function Header() {
   }, [mobileMenuOpen])
 
   const navLinks = [
-    { name: ui.allTools, href: toolsHref, icon: Wrench },
-    { name: ui.categories, href: categoriesHref, icon: Layers },
-    { name: ui.guidesBlog, href: '/blog', icon: BookOpen },
-    { name: ui.about, href: '/about', icon: Sparkles }
+    { name: 'Tools', href: '/tools', icon: Wrench },
+    { name: 'Categories', href: '/categories', icon: Layers },
+    { name: 'Blog', href: '/blog', icon: BookOpen },
+    { name: 'About', href: '/about', icon: Sparkles }
   ]
 
   return (
@@ -76,7 +61,7 @@ export default function Header() {
       <header className="sticky top-0 z-40 w-full border-b border-border bg-background/80 backdrop-blur-md transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           {/* Brand Logo */}
-          <Link href={homeHref} aria-label="TTech Home" className="flex items-center group">
+          <Link href="/" aria-label="TTech Home" className="flex items-center group">
             <Logo size="md" />
           </Link>
 
@@ -116,24 +101,41 @@ export default function Header() {
               </a>
             </nav>
 
-            <LanguageSwitcher />
+            {/* Quick Search Shortcut Button */}
+            <button
+              onClick={() => setSearchOpen(true)}
+              className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-border bg-surface-2/60 hover:bg-surface-2 text-muted-foreground text-xs font-medium transition-colors"
+              aria-label="Search tools"
+            >
+              <Search className="w-3.5 h-3.5 text-[#a7f432]" />
+              <span className="hidden lg:inline">Search tools</span>
+              <kbd className="hidden lg:inline px-1.5 py-0.5 text-[10px] font-mono bg-surface-1 border border-border rounded text-muted-foreground">
+                Ctrl+K
+              </kbd>
+            </button>
           </div>
 
-          {/* Mobile Actions: Language Switcher & Hamburger */}
+          {/* Mobile Actions: Search & Hamburger */}
           <div className="flex md:hidden items-center gap-2">
-            <LanguageSwitcher />
+            <button
+              onClick={() => setSearchOpen(true)}
+              aria-label="Search tools"
+              className="w-10 h-10 rounded-xl flex items-center justify-center text-zinc-400 hover:text-[#a7f432] bg-surface-2/60 border border-border/60 hover:border-[#a7f432]/40 hover:bg-surface-2 transition-all active:scale-95"
+            >
+              <Search className="w-4 h-4" />
+            </button>
 
             <button
               onClick={() => setMobileMenuOpen(prev => !prev)}
               aria-label="Toggle mobile menu"
-              className="w-11 h-11 rounded-xl flex items-center justify-center text-zinc-400 hover:text-[#a7f432] bg-surface-2/60 border border-border/60 hover:border-[#a7f432]/40 hover:bg-surface-2 transition-all active:scale-95"
+              className="w-10 h-10 rounded-xl flex items-center justify-center text-zinc-400 hover:text-[#a7f432] bg-surface-2/60 border border-border/60 hover:border-[#a7f432]/40 hover:bg-surface-2 transition-all active:scale-95"
             >
               {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
           </div>
         </div>
 
-        {/* Smooth Butter Mobile Navigation Drawer */}
+        {/* Mobile Navigation Drawer */}
         <AnimatePresence>
           {mobileMenuOpen && (
             <>
@@ -148,7 +150,7 @@ export default function Header() {
                 className="fixed inset-0 top-16 z-30 bg-black/75 md:hidden"
               />
 
-              {/* Hardware-Accelerated 60/120fps Drawer */}
+              {/* Hardware-Accelerated Drawer */}
               <motion.div
                 key="mobile-nav-drawer"
                 initial={{ opacity: 0, y: -6 }}
@@ -167,7 +169,7 @@ export default function Header() {
                 >
                   <span className="flex items-center gap-2 text-foreground">
                     <Search className="w-3.5 h-3.5 text-[#a7f432]" />
-                    <span className="truncate max-w-[200px]">{ui.searchPlaceholder}</span>
+                    <span>Search 433+ tools...</span>
                   </span>
                   <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-surface-1 border border-border text-muted-foreground">
                     Find
@@ -208,9 +210,6 @@ export default function Header() {
                     </span>
                     <span className="text-xs text-muted-foreground font-mono">tlink.bond ↗</span>
                   </a>
-
-                  {/* Mobile Language Switcher */}
-                  <LanguageSwitcher variant="mobile" />
                 </div>
               </motion.div>
             </>
@@ -226,4 +225,3 @@ export default function Header() {
     </>
   )
 }
-

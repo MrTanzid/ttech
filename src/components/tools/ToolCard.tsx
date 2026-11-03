@@ -2,23 +2,15 @@ import React from 'react'
 import Link from 'next/link'
 import { ArrowUpRight, Sparkles } from 'lucide-react'
 import { ToolItem } from '@/lib/tools/types'
-import { Locale } from '@/lib/i18n/config'
-import { getLocalizedTool } from '@/lib/i18n/translations'
 
 interface ToolCardProps {
   tool: ToolItem
-  locale?: Locale
 }
 
-export function ToolCard({ tool, locale = 'en' }: ToolCardProps) {
-  const localized = locale !== 'en' ? getLocalizedTool(tool, locale) : null
-  const name = localized?.name || tool.name
-  const description = localized?.description || tool.description
-  const href = locale !== 'en' ? `/${locale}/tools/${tool.slug}` : `/tools/${tool.slug}`
-
+export function ToolCard({ tool }: ToolCardProps) {
   return (
     <Link
-      href={href}
+      href={`/tools/${tool.slug}`}
       className="group relative flex flex-col justify-between p-5 rounded-2xl border border-border/70 bg-[#0a0a0a] hover:bg-[#0f1f16]/30 hover:border-[#a7f432]/40 hover:-translate-y-1 hover:shadow-[0_8px_30px_rgba(167,244,50,0.06)] transition-all duration-300 ease-out active:scale-[0.985]"
     >
       <div>
@@ -34,12 +26,12 @@ export function ToolCard({ tool, locale = 'en' }: ToolCardProps) {
         </div>
 
         <h3 className="font-semibold text-sm sm:text-base text-foreground transition-colors flex items-center justify-between">
-          <span className="group-hover:text-white transition-colors duration-200">{name}</span>
+          <span className="group-hover:text-white transition-colors duration-200">{tool.name}</span>
           <ArrowUpRight className="w-3.5 h-3.5 text-muted-foreground group-hover:text-[#a7f432] group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300 ease-out shrink-0 ml-1" />
         </h3>
 
         <p className="text-xs leading-relaxed text-muted-foreground mt-2 line-clamp-2">
-          {description}
+          {tool.description}
         </p>
       </div>
 

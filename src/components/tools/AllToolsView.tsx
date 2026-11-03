@@ -8,15 +8,8 @@ import { CATEGORIES } from '@/lib/tools/categories'
 import { ToolCard } from '@/components/tools/ToolCard'
 import { Breadcrumbs } from '@/components/navigation/Breadcrumbs'
 import { Button } from '@/components/ui/Button'
-import { Locale } from '@/lib/i18n/config'
-import { getLocalizedUi, CATEGORY_LOCALIZED } from '@/lib/i18n/translations'
 
-interface AllToolsViewProps {
-  locale?: Locale
-}
-
-export function AllToolsView({ locale = 'en' }: AllToolsViewProps) {
-  const ui = getLocalizedUi(locale)
+export function AllToolsView() {
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedCategory, setSelectedCategory] = useState<string>('all')
   const [sortBy, setSortBy] = useState<'popularity' | 'name-asc' | 'name-desc'>('popularity')
@@ -58,20 +51,20 @@ export function AllToolsView({ locale = 'en' }: AllToolsViewProps) {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* Breadcrumbs */}
-      <Breadcrumbs items={[{ label: ui.allTools }]} />
+      <Breadcrumbs items={[{ label: 'All Tools' }]} />
 
       {/* Directory Header */}
       <div className="space-y-3">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-2 border border-border text-foreground text-xs font-mono font-medium shadow-2xs">
           <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
           <Wrench className="w-3.5 h-3.5 text-lime" />
-          <span>{ALL_TOOLS.length} {ui.allTools}</span>
+          <span>{ALL_TOOLS.length} Online Tools</span>
         </div>
         <h1 className="text-3xl sm:text-4xl font-bold text-foreground tracking-tight">
-          {ui.directoryTitle}
+          All Free Online Tools
         </h1>
         <p className="text-sm sm:text-base text-muted-foreground max-w-3xl leading-relaxed">
-          {ui.directorySubtitle.replace('{count}', ALL_TOOLS.length.toString())}
+          Browse our complete directory of {ALL_TOOLS.length} client-side web tools. No registration, no server uploads, and 100% free forever.
         </p>
       </div>
 
@@ -85,7 +78,7 @@ export function AllToolsView({ locale = 'en' }: AllToolsViewProps) {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={ui.searchPlaceholder}
+              placeholder="Search by tool name, purpose, or keyword..."
               className="w-full bg-card border border-border rounded-lg pl-10 pr-12 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30 transition-all shadow-xs"
             />
             {searchQuery && (
@@ -104,9 +97,9 @@ export function AllToolsView({ locale = 'en' }: AllToolsViewProps) {
               onChange={(e) => setSortBy(e.target.value as any)}
               className="w-full bg-card border border-border rounded-lg px-3.5 py-2 text-sm text-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30 transition-all appearance-none cursor-pointer shadow-xs"
             >
-              <option value="popularity">{ui.sortPopular}</option>
-              <option value="name-asc">{ui.sortNameAsc}</option>
-              <option value="name-desc">{ui.sortNameDesc}</option>
+              <option value="popularity">Most Popular</option>
+              <option value="name-asc">Alphabetical (A &rarr; Z)</option>
+              <option value="name-desc">Alphabetical (Z &rarr; A)</option>
             </select>
             <ArrowUpDown className="w-3.5 h-3.5 absolute right-3.5 top-3 text-muted-foreground pointer-events-none" />
           </div>
@@ -122,7 +115,7 @@ export function AllToolsView({ locale = 'en' }: AllToolsViewProps) {
                 : 'bg-secondary text-muted-foreground hover:text-foreground border border-border/60 hover:border-zinc-700'
             }`}
           >
-            {ui.filterAll} ({ALL_TOOLS.length})
+            All Categories ({ALL_TOOLS.length})
           </button>
           {CATEGORIES.map((cat) => (
             <button
@@ -134,7 +127,7 @@ export function AllToolsView({ locale = 'en' }: AllToolsViewProps) {
                   : 'bg-secondary text-muted-foreground hover:text-foreground border border-border/60 hover:border-zinc-700'
               }`}
             >
-              {CATEGORY_LOCALIZED[cat.id]?.[locale]?.name || cat.name}
+              {cat.name}
             </button>
           ))}
         </div>
@@ -143,14 +136,14 @@ export function AllToolsView({ locale = 'en' }: AllToolsViewProps) {
       {/* Results Count & Reset */}
       <div className="flex items-center justify-between text-xs text-muted-foreground border-b border-border pb-3">
         <span>
-          {ui.showingResults} <strong className="text-foreground font-semibold">{filteredTools.length}</strong> / {ALL_TOOLS.length}
+          Showing <strong className="text-foreground font-semibold">{filteredTools.length}</strong> / {ALL_TOOLS.length}
         </span>
         {selectedCategory !== 'all' && (
           <button
             onClick={() => setSelectedCategory('all')}
             className="text-foreground hover:underline transition-colors font-medium"
           >
-            {ui.resetCategoryFilter}
+            Reset Category Filter
           </button>
         )}
       </div>
@@ -161,22 +154,22 @@ export function AllToolsView({ locale = 'en' }: AllToolsViewProps) {
       {filteredTools.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
           {filteredTools.map((tool) => (
-            <ToolCard key={tool.id} tool={tool} locale={locale} />
+            <ToolCard key={tool.id} tool={tool} />
           ))}
         </div>
       ) : (
         <div className="p-12 text-center bg-card border border-border rounded-xl space-y-3">
           <Wrench className="w-8 h-8 text-muted-foreground mx-auto" />
-          <h3 className="font-semibold text-base text-foreground">{ui.noToolsFound}</h3>
+          <h3 className="font-semibold text-base text-foreground">No matching tools found</h3>
           <p className="text-xs text-muted-foreground max-w-sm mx-auto">
-            {ui.noToolsFoundDesc}
+            Try searching for a different keyword or browse all categories.
           </p>
           <div className="pt-2">
             <Button
               onClick={() => { setSearchQuery(''); setSelectedCategory('all') }}
               size="sm"
             >
-              {ui.resetAllFilters}
+              Reset Filters
             </Button>
           </div>
         </div>
@@ -184,4 +177,3 @@ export function AllToolsView({ locale = 'en' }: AllToolsViewProps) {
     </div>
   )
 }
-

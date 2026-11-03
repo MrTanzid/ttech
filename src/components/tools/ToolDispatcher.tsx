@@ -29,19 +29,13 @@ import { SecurityEngine } from './engines/SecurityEngine'
 
 import { HelpCircle, Sparkles, BookOpen, AlertCircle, ArrowRight, ShieldCheck, Calculator, CheckCircle2 } from 'lucide-react'
 import { getToolSEOData } from '@/lib/tools/seo-content'
-import { Locale } from '@/lib/i18n/config'
-import { getLocalizedTool, getLocalizedCategory, getLocalizedUi } from '@/lib/i18n/translations'
 
-export function ToolDispatcher({ tool, locale = 'en' }: { tool: ToolItem; locale?: Locale }) {
+export function ToolDispatcher({ tool }: { tool: ToolItem }) {
   useEffect(() => {
     recordRecentTool(tool.slug)
   }, [tool.slug])
 
   const category = getCategoryById(tool.primaryCategory)
-  const localizedTool = getLocalizedTool(tool, locale)
-  const localizedCategory = category ? getLocalizedCategory(category, locale) : undefined
-  const ui = getLocalizedUi(locale)
-
   const relatedTools = getRelatedTools(tool, 6)
   const matchingPosts = getAllPosts().filter(p => p.relatedToolSlugs.includes(tool.slug))
   const seoData = getToolSEOData(tool)
@@ -92,9 +86,9 @@ export function ToolDispatcher({ tool, locale = 'en' }: { tool: ToolItem; locale
       {/* Breadcrumb Navigation */}
       <Breadcrumbs
         items={[
-          { label: ui.allTools, href: locale === 'en' ? '/tools' : `/${locale}/tools` },
-          { label: localizedCategory?.name || category?.name || 'Category', href: locale === 'en' ? `/category/${category?.slug || 'calculators'}` : `/${locale}/category/${category?.slug || 'calculators'}` },
-          { label: localizedTool.name }
+          { label: 'All Tools', href: '/tools' },
+          { label: category?.name || 'Category', href: `/category/${category?.slug || 'calculators'}` },
+          { label: tool.name }
         ]}
       />
 
@@ -103,10 +97,10 @@ export function ToolDispatcher({ tool, locale = 'en' }: { tool: ToolItem; locale
         <div className="flex flex-wrap items-center gap-2">
           {category && (
             <Link
-              href={locale === 'en' ? `/category/${category.slug}` : `/${locale}/category/${category.slug}`}
+              href={`/category/${category.slug}`}
               className="text-xs font-mono font-medium px-2 py-0.5 rounded-md bg-secondary text-muted-foreground hover:text-foreground border border-border/60 transition-colors"
             >
-              {localizedCategory?.name || category.name}
+              {category.name}
             </Link>
           )}
           {tool.isFeatured && (
@@ -115,16 +109,16 @@ export function ToolDispatcher({ tool, locale = 'en' }: { tool: ToolItem; locale
             </span>
           )}
           <span className="text-xs font-mono text-muted-foreground flex items-center gap-1.5 ml-1">
-            <ShieldCheck className="w-3.5 h-3.5 text-foreground/80" /> {ui.clientSideBadge}
+            <ShieldCheck className="w-3.5 h-3.5 text-foreground/80" /> 100% In-Browser Privacy
           </span>
         </div>
 
         <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
-          {localizedTool.name}
+          {tool.name}
         </h1>
 
         <p className="text-sm sm:text-base text-muted-foreground max-w-3xl leading-relaxed">
-          {localizedTool.description}
+          {tool.description}
         </p>
       </div>
 
@@ -141,17 +135,17 @@ export function ToolDispatcher({ tool, locale = 'en' }: { tool: ToolItem; locale
           <section className="bg-[#0a0a0a] border border-border/80 rounded-2xl p-6 space-y-4 shadow-xs">
             <div className="flex items-center gap-2 text-foreground font-semibold text-base">
               <BookOpen className="w-4 h-4 text-lime" />
-              <h2>{ui.howToUseTitle}: {localizedTool.name}</h2>
+              <h2>How to Use {tool.name}</h2>
             </div>
             <ol className="space-y-2.5 text-xs sm:text-sm text-muted-foreground list-decimal pl-5 leading-relaxed">
               <li>
-                <strong className="text-foreground font-medium">{ui.howToUseStep1Title}:</strong> {ui.howToUseStep1Desc}
+                <strong className="text-foreground font-medium">Input Parameters:</strong> Enter your values, text, or load your document into the tool interface.
               </li>
               <li>
-                <strong className="text-foreground font-medium">{ui.howToUseStep2Title}:</strong> {ui.howToUseStep2Desc}
+                <strong className="text-foreground font-medium">Instant Processing:</strong> Calculations and data transformations run in real-time inside your browser.
               </li>
               <li>
-                <strong className="text-foreground font-medium">{ui.howToUseStep3Title}:</strong> {ui.howToUseStep3Desc}
+                <strong className="text-foreground font-medium">Export Results:</strong> Copy the result with one click or download the generated output securely.
               </li>
             </ol>
           </section>
@@ -160,10 +154,10 @@ export function ToolDispatcher({ tool, locale = 'en' }: { tool: ToolItem; locale
           <section className="bg-[#0a0a0a] border border-border/80 rounded-2xl p-6 space-y-3 shadow-xs">
             <div className="flex items-center gap-2 text-foreground font-semibold text-base">
               <Sparkles className="w-4 h-4 text-lime" />
-              <h2>{ui.aboutThisTool}</h2>
+              <h2>About This Tool</h2>
             </div>
             <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-              {localizedTool.longDescription || localizedTool.description}
+              {tool.longDescription || tool.description}
             </p>
           </section>
 
@@ -181,58 +175,74 @@ export function ToolDispatcher({ tool, locale = 'en' }: { tool: ToolItem; locale
             </p>
           </section>
 
-          {/* Worked Example */}
-          <section className="bg-[#0a0a0a] border border-border/80 rounded-2xl p-6 space-y-4 shadow-xs">
-            <div className="flex items-center gap-2 text-foreground font-semibold text-base">
-              <CheckCircle2 className="w-4 h-4 text-lime" />
-              <h2>{ui.workedExampleLabel}: {seoData.example.title}</h2>
-            </div>
-            <div className="space-y-2.5 text-xs">
-              <div className="p-3 bg-secondary/40 border border-border/80 rounded-lg space-y-1">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground font-semibold">{ui.exampleInputLabel}</span>
-                <p className="font-medium text-foreground">{seoData.example.input}</p>
-              </div>
-              <div className="p-3 bg-secondary/40 border border-border/80 rounded-lg space-y-1">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground font-semibold">{ui.exampleOutputLabel}</span>
-                <p className="font-semibold text-foreground">{seoData.example.output}</p>
-              </div>
-              {seoData.example.explanation && (
-                <p className="text-muted-foreground leading-relaxed pt-0.5">
-                  {seoData.example.explanation}
-                </p>
-              )}
-            </div>
-          </section>
-
-          {/* FAQ Section (People Also Ask) */}
+          {/* Frequently Asked Questions */}
           <section className="bg-[#0a0a0a] border border-border/80 rounded-2xl p-6 space-y-4 shadow-xs">
             <div className="flex items-center gap-2 text-foreground font-semibold text-base">
               <HelpCircle className="w-4 h-4 text-lime" />
-              <h2>{ui.faqTitle}</h2>
+              <h2>Frequently Asked Questions</h2>
             </div>
             <div className="space-y-4">
-              {seoData.faqs.map((faq, idx) => (
-                <div key={idx} className={idx < seoData.faqs.length - 1 ? "border-b border-border/50 pb-3" : ""}>
-                  <h3 className="font-medium text-sm text-foreground mb-1">{faq.question}</h3>
-                  <p className="text-xs text-muted-foreground leading-relaxed">{faq.answer}</p>
-                </div>
-              ))}
+              <div className="space-y-1">
+                <h3 className="font-semibold text-xs sm:text-sm text-foreground">
+                  Is this tool completely free to use?
+                </h3>
+                <p className="text-xs text-muted-foreground leading-relaxed">
+                  Yes, {tool.name} is 100% free with no usage limits, credit card requirements, or registrations.
+                </p>
+              </div>
+
+              <div className="space-y-1">
+                <h3 className="font-semibold text-xs sm:text-sm text-foreground">
+                  Are my files or inputs uploaded to a server?
+                </h3>
+                <p className="text-xs text-muted-foreground leading-relaxed">
+                  No. All computations and file parsing occur locally inside your client browser. Your sensitive files and personal data never leave your device.
+                </p>
+              </div>
+
+              <div className="space-y-1">
+                <h3 className="font-semibold text-xs sm:text-sm text-foreground">
+                  What devices and browsers are supported?
+                </h3>
+                <p className="text-xs text-muted-foreground leading-relaxed">
+                  All modern web browsers including Chrome, Safari, Firefox, Edge, and mobile browsers on iOS and Android are fully supported.
+                </p>
+              </div>
             </div>
           </section>
         </div>
 
-        {/* Right Sidebar: Limitations & Category Links */}
+        {/* Right Column: Key Features, Practical Guide, Categories */}
         <div className="space-y-6">
-          <div className="bg-[#0a0a0a] border border-border/80 rounded-2xl p-6 space-y-3 shadow-xs">
-            <div className="flex items-center gap-2 text-foreground font-semibold text-sm">
-              <AlertCircle className="w-4 h-4 text-lime" />
-              <h3>{ui.standardsTitle}</h3>
+          {/* Feature Highlights */}
+          <div className="bg-[#0a0a0a] border border-border/80 rounded-2xl p-6 space-y-4 shadow-xs">
+            <h3 className="font-semibold text-sm text-foreground">Tool Highlights</h3>
+            <div className="space-y-3">
+              <div className="flex items-start gap-2.5">
+                <CheckCircle2 className="w-4 h-4 text-lime shrink-0 mt-0.5" />
+                <div className="space-y-0.5">
+                  <p className="text-xs font-medium text-foreground">Zero Cloud Latency</p>
+                  <p className="text-[11px] text-muted-foreground">Runs on your local CPU for instant computation.</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <CheckCircle2 className="w-4 h-4 text-lime shrink-0 mt-0.5" />
+                <div className="space-y-0.5">
+                  <p className="text-xs font-medium text-foreground">No Account Required</p>
+                  <p className="text-[11px] text-muted-foreground">Jump straight into work without annoying signups.</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <CheckCircle2 className="w-4 h-4 text-lime shrink-0 mt-0.5" />
+                <div className="space-y-0.5">
+                  <p className="text-xs font-medium text-foreground">Export Ready</p>
+                  <p className="text-[11px] text-muted-foreground">Quick clipboard copy, print formatting, or file download.</p>
+                </div>
+              </div>
             </div>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              {seoData.standardsNote} {ui.standardsDisclaimer}
-            </p>
           </div>
 
+          {/* Related Blog Tutorial / Guide */}
           {matchingPosts.length > 0 && (
             <div className="bg-[#0a0a0a] border border-border/80 rounded-2xl p-6 space-y-3 shadow-xs">
               <div className="flex items-center gap-2 text-foreground font-semibold text-sm">
@@ -264,15 +274,15 @@ export function ToolDispatcher({ tool, locale = 'en' }: { tool: ToolItem; locale
 
           {category && (
             <div className="bg-[#0a0a0a] border border-border/80 rounded-2xl p-6 space-y-3 shadow-xs">
-              <h3 className="font-semibold text-sm text-foreground">{ui.exploreMoreCategory} {localizedCategory?.name || category.name}</h3>
+              <h3 className="font-semibold text-sm text-foreground">Explore More {category.name}</h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                Find more online utilities for {(localizedCategory?.name || category.name).toLowerCase()}.
+                Find more online utilities for {category.name.toLowerCase()}.
               </p>
               <Link
-                href={locale === 'en' ? `/category/${category.slug}` : `/${locale}/category/${category.slug}`}
+                href={`/category/${category.slug}`}
                 className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-[#a7f432] pt-1 transition-colors"
               >
-                <span>{ui.browseAllCategoryTools} {localizedCategory?.name || category.name}</span> <ArrowRight className="w-3.5 h-3.5" />
+                <span>Browse all {category.name} tools</span> <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
           )}
@@ -281,11 +291,11 @@ export function ToolDispatcher({ tool, locale = 'en' }: { tool: ToolItem; locale
           <div className="bg-card border border-border rounded-xl p-5 space-y-3 relative overflow-hidden group shadow-2xs">
             <div className="flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
-              <span className="text-[10px] font-mono font-bold tracking-wider uppercase text-muted-foreground">{ui.sisterPlatformBadge}</span>
+              <span className="text-[10px] font-mono font-bold tracking-wider uppercase text-muted-foreground">Free Utility Partner</span>
             </div>
-            <h3 className="font-bold text-sm text-foreground">{ui.sisterPlatformTitle}</h3>
+            <h3 className="font-bold text-sm text-foreground">Shorten &amp; Track URLs with TLink</h3>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              {ui.sisterPlatformDesc}
+              Need a clean, branded link or QR code? Use TLink for instant custom redirects and analytics.
             </p>
             <a
               href="https://tlink.bond"
@@ -293,7 +303,7 @@ export function ToolDispatcher({ tool, locale = 'en' }: { tool: ToolItem; locale
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-1.5 w-full py-2 px-3 rounded-lg text-xs font-semibold bg-primary text-primary-foreground hover:opacity-90 shadow-xs transition-all"
             >
-              <span>{ui.sisterPlatformCta}</span>
+              <span>Launch TLink (Free)</span>
             </a>
           </div>
         </div>
@@ -304,22 +314,22 @@ export function ToolDispatcher({ tool, locale = 'en' }: { tool: ToolItem; locale
         <section className="pt-8 border-t border-border space-y-6">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-xl sm:text-2xl font-bold text-foreground">{ui.relatedToolsTitle}</h2>
-              <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">{ui.relatedToolsSubtitle}</p>
+              <h2 className="text-xl sm:text-2xl font-bold text-foreground">Related Tools</h2>
+              <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">Explore more utilities designed for your workflow</p>
             </div>
             {category && (
               <Link
-                href={locale === 'en' ? `/category/${category.slug}` : `/${locale}/category/${category.slug}`}
+                href={`/category/${category.slug}`}
                 className="text-xs font-medium text-muted-foreground hover:text-foreground flex items-center gap-1 transition-colors"
               >
-                <span>{ui.browseCategory}</span> <ArrowRight className="w-3 h-3" />
+                <span>Browse Category</span> <ArrowRight className="w-3 h-3" />
               </Link>
             )}
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {relatedTools.map((rt) => (
-              <ToolCard key={rt.id} tool={rt} locale={locale} />
+              <ToolCard key={rt.id} tool={rt} />
             ))}
           </div>
         </section>

@@ -5,7 +5,6 @@ import { ThemeProvider } from '@/components/layout/ThemeContext'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import GoogleAnalytics from '@/components/analytics/GoogleAnalytics'
-import { buildHreflangAlternates } from '@/lib/i18n/config'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -43,8 +42,7 @@ export const metadata: Metadata = {
   creator: 'TTech',
   publisher: 'TTech',
   alternates: {
-    canonical: 'https://www.ttech.bond',
-    languages: buildHreflangAlternates('/')
+    canonical: 'https://www.ttech.bond'
   },
   openGraph: {
     type: 'website',
