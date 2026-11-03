@@ -41,7 +41,8 @@ const BLOG_SEO_TITLES: Record<string, string> = {
   'how-to-format-validate-json-clean-data-guide': 'How to Format and Validate JSON Data Cleanly',
   'how-password-entropy-works-why-length-beats-complexity': 'How Password Entropy Works (Length vs Rules)',
   'compound-interest-formula-vs-simple-interest-guide': 'Compound Interest vs. Simple Interest Math',
-  'kilograms-how-many-grams-conversion-guide': 'How Many Grams in a Kilogram? (kg to g Guide)'
+  'kilograms-how-many-grams-conversion-guide': 'How Many Grams in a Kilogram? (kg to g Guide)',
+  '70-kg-in-pounds-lbs-conversion-guide': '70 kg in Pounds (lbs): Exact Conversion Guide'
 }
 
 export async function generateStaticParams() {
