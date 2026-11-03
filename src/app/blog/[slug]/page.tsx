@@ -81,17 +81,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
       publishedTime: post.publishedAt,
       modifiedTime: post.updatedAt,
       authors: [post.author.name],
-      tags: post.targetKeywords,
-      ...(post.heroImage
-        ? {
-            images: [
-              {
-                url: post.heroImage.url,
-                alt: post.heroImage.alt,
-              }
-            ]
-          }
-        : {})
+      tags: post.targetKeywords
     },
     twitter: {
       card: 'summary_large_image',
@@ -120,7 +110,6 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
         '@type': 'BlogPosting',
         'headline': post.title,
         'description': post.excerpt,
-        ...(post.heroImage ? { 'image': post.heroImage.url } : {}),
         'datePublished': post.publishedAt,
         'dateModified': post.updatedAt,
         'author': {
@@ -227,22 +216,6 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
           </div>
         </header>
 
-        {post.heroImage && (
-          <figure className="rounded-2xl overflow-hidden border border-border/80 shadow-md my-6 bg-[#0a0a0a]">
-            <img
-              src={post.heroImage.url}
-              alt={post.heroImage.alt}
-              className="w-full h-auto max-h-[480px] object-cover"
-              loading="eager"
-            />
-            {post.heroImage.caption && (
-              <figcaption className="text-xs text-muted-foreground p-3 border-t border-border/60 text-center font-mono bg-secondary/30">
-                {post.heroImage.caption}
-              </figcaption>
-            )}
-          </figure>
-        )}
-
         {/* Main Content Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
           {/* Article Body */}
@@ -275,22 +248,6 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
                       {p}
                     </p>
                   ))}
-
-                  {section.image && (
-                    <figure className="rounded-2xl overflow-hidden border border-border/80 shadow-xs my-5 bg-[#0a0a0a]">
-                      <img
-                        src={section.image.url}
-                        alt={section.image.alt}
-                        className="w-full h-auto max-h-[420px] object-cover"
-                        loading="lazy"
-                      />
-                      {section.image.caption && (
-                        <figcaption className="text-xs text-muted-foreground p-2.5 border-t border-border/60 text-center font-mono bg-secondary/30">
-                          {section.image.caption}
-                        </figcaption>
-                      )}
-                    </figure>
-                  )}
 
                   {/* Callout Blocks */}
                   {section.callout && (

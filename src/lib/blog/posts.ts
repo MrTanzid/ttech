@@ -2998,11 +2998,6 @@ export const BLOG_POSTS: BlogPost[] = [
     title: 'Kilograms to Grams: How Many Grams in a Kilogram? (Full Guide)',
     subtitle: 'The definitive mathematical breakdown of kg to g conversions, decimal shift shortcuts, and practical everyday applications across cooking, shipping, and fitness.',
     excerpt: 'Learn exactly how many grams are in a kilogram (1 kg = 1,000 g). Master the 3-decimal shift rule, conversion charts, and practical kitchen, gym, and shipping math.',
-    heroImage: {
-      url: 'https://images.unsplash.com/photo-1590736969955-71cc94801759?auto=format&fit=crop&w=1200&q=80',
-      alt: 'Precision measurement scale showing metric units in grams and kilograms',
-      caption: 'Standard metric measurement relies on the base-10 system, where 1 kilogram equals exactly 1,000 grams.'
-    },
     author: {
       name: 'Marcus Vance',
       role: 'Staff Quantitative Analyst, TTech'
@@ -3149,12 +3144,7 @@ export const BLOG_POSTS: BlogPost[] = [
           'Culinary Baking and Kitchen Scaling: Professional baking is chemistry. Measuring dry flour or cocoa by volume (cups) creates wild discrepancies: depending on whether the flour is sifted, scooped, or settled, one cup can weigh anywhere from 115 grams to 155 grams. That 40-gram swing ruins dough hydration and cake crumb texture. European pastry recipes routinely specify flour in kilograms (e.g. 0.5 kg bread flour) while small kitchen scales register only grams. Knowing that 0.5 kg is exactly 500 grams allows you to tare your scale, pour the flour directly into the mixing bowl, and achieve repeatable results.',
           'Fitness and Nutrition Macro Tracking: Sports nutrition guidelines recommend protein intake based on body weight in kilograms, typically between 1.6 and 2.2 grams of protein per kilogram of body weight for active individuals. If an athlete weighs 75 kilograms, they calculate 75 * 2.0 = 150 grams of protein daily. If their body weight scale measures in pounds, they first divide pounds by 2.20462 to find kilograms, then multiply by their gram target.',
           'Courier Postage and Freight Pricing: International postal services and express couriers like DHL, FedEx, and UPS bill parcel shipments on discrete weight tiers. A common cut-off point is 1.0 kg or 2.0 kg. If your digital parcel scale displays 1,025 grams, your parcel weighs 1.025 kg. In many postal systems, that single 25-gram excess will push the parcel into the expensive 2.0 kg billing band, potentially doubling your shipping fee. Trimming excess cardboard or switching to lighter packing tape to drop the box down to 990 grams saves immediate money.'
-        ],
-        image: {
-          url: 'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1200&q=80',
-          alt: 'Baker weighing dry recipe ingredients in grams on a kitchen scale',
-          caption: 'Measuring recipe ingredients in exact grams rather than volume cups prevents moisture imbalances in baking.'
-        }
+        ]
       },
       {
         id: 'density-distinction',
@@ -3185,12 +3175,7 @@ export const BLOG_POSTS: BlogPost[] = [
           'Trap 1: Dropping Placeholder Zeros. When converting small decimal kilograms, people frequently misplace the zeros. For instance, 0.05 kg is often mistakenly written as 500 grams. Remember: 0.5 kg is 500 g, 0.05 kg is 50 g, and 0.005 kg is 5 g. Every position matters.',
           'Trap 2: Dividing When You Should Multiply. Because a kilogram is a large unit, people sometimes feel that converting to grams should produce a smaller number. Always remember that a gram is tiny compared to a kilogram. It takes a huge number of grams to build one kilogram, so the numerical value must always become larger when converting from kg to g.',
           'Trap 3: Unit Abbreviation Typos in Software. The official SI abbreviation for kilogram is lowercase "kg", and gram is lowercase "g". Writing uppercase "KG" or "GM" is not standard in scientific or technical software and can cause validation errors in inventory management databases.'
-        ],
-        image: {
-          url: 'https://images.unsplash.com/photo-1584727638096-042c45049ebe?auto=format&fit=crop&w=1200&q=80',
-          alt: 'Precision brass laboratory calibration weights showing gram and kilogram standards',
-          caption: 'Standard calibration weights from 1 gram to 1,000 grams illustrate the ten-fold scaling of the metric system.'
-        }
+        ]
       },
       {
         id: 'imperial-bridge',

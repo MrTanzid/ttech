@@ -104,16 +104,6 @@ export default function BlogIndexPage() {
               key={post.id}
               className="flex flex-col bg-[#0a0a0a] border border-border/80 rounded-2xl overflow-hidden hover:bg-[#0f1f16]/30 hover:border-[#a7f432]/40 hover:-translate-y-1 hover:shadow-[0_8px_30px_rgba(167,244,50,0.06)] transition-all duration-300 ease-out active:scale-[0.985] group"
             >
-              {post.heroImage && (
-                <div className="w-full h-44 overflow-hidden bg-secondary border-b border-border/60">
-                  <img
-                    src={post.heroImage.url}
-                    alt={post.heroImage.alt}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-                    loading="lazy"
-                  />
-                </div>
-              )}
               <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2 text-xs">

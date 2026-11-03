@@ -20,17 +20,10 @@ export interface BlogTable {
   rows: string[][]
 }
 
-export interface BlogImage {
-  url: string
-  alt: string
-  caption?: string
-}
-
 export interface BlogContentSection {
   id: string
   title: string
   paragraphs: string[]
-  image?: BlogImage
   codeSnippet?: BlogCodeSnippet
   callout?: BlogCallout
   table?: BlogTable
@@ -57,7 +50,6 @@ export interface BlogPost {
   updatedAt: string
   readingTime: string
   category: 'Calculators' | 'PDF & Files' | 'SEO & Domains' | 'Developer & Data' | 'Privacy & Security' | 'Everyday Math'
-  heroImage?: BlogImage
   targetKeywords: string[]
   searchQuestionsAnswered: string[]
   relatedToolSlugs: string[]
