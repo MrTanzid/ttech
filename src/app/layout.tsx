@@ -5,6 +5,7 @@ import { ThemeProvider } from '@/components/layout/ThemeContext'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import GoogleAnalytics from '@/components/analytics/GoogleAnalytics'
+import { ScrollToTopButton } from '@/components/blog/ScrollToTopButton'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -158,6 +159,7 @@ export default function RootLayout({
           <Header />
           <main className="flex-1 w-full max-w-full overflow-x-hidden">{children}</main>
           <Footer />
+          <ScrollToTopButton />
         </ThemeProvider>
       </body>
     </html>

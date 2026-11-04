@@ -18,6 +18,8 @@ let maxDescLen = 0
 let longestDesc = ''
 
 const categoryCoverage: Record<string, number> = {}
+const metaDescriptionsMap = new Map<string, string>()
+const titlesMap = new Map<string, string>()
 
 for (const tool of ALL_TOOLS) {
   const category = getCategoryById(tool.primaryCategory)
@@ -36,6 +38,12 @@ for (const tool of ALL_TOOLS) {
     console.error(`[ERROR] Title exceeds 58 chars (${title.length} chars): "${title}" [${tool.slug}]`)
     errors++
   }
+  if (titlesMap.has(title)) {
+    console.error(`[ERROR] Duplicate title detected: "${title}" across [${titlesMap.get(title)}] and [${tool.slug}]`)
+    errors++
+  } else {
+    titlesMap.set(title, tool.slug)
+  }
   if (title.length > maxTitleLen) {
     maxTitleLen = title.length
     longestTitle = title
@@ -50,6 +58,12 @@ for (const tool of ALL_TOOLS) {
   if (desc.length > 156) {
     console.error(`[ERROR] Meta description exceeds 156 chars (${desc.length} chars): "${desc}" [${tool.slug}]`)
     errors++
+  }
+  if (metaDescriptionsMap.has(desc)) {
+    console.error(`[ERROR] Duplicate meta description detected: "${desc}" across [${metaDescriptionsMap.get(desc)}] and [${tool.slug}]`)
+    errors++
+  } else {
+    metaDescriptionsMap.set(desc, tool.slug)
   }
   if (desc.length > maxDescLen) {
     maxDescLen = desc.length

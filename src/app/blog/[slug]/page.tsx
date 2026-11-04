@@ -9,6 +9,10 @@ import {
   Clock, ArrowLeft, ArrowRight, CheckCircle2,
   AlertTriangle, Lightbulb, Calculator, HelpCircle, Wrench
 } from 'lucide-react'
+import { ReadingProgressBar } from '@/components/blog/ReadingProgressBar'
+import { SharePageButtons } from '@/components/blog/SharePageButtons'
+import { InteractiveBlogTable } from '@/components/blog/InteractiveBlogTable'
+import { InteractiveTableOfContents } from '@/components/blog/InteractiveTableOfContents'
 
 interface BlogPostPageProps {
   params: {
@@ -100,6 +104,15 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
     notFound()
   }
 
+  // Dynamic word count and estimated reading time calculation
+  const totalWords = post.contentSections.reduce((acc, s) => {
+    const pCount = s.paragraphs.join(' ').split(/\s+/).filter(Boolean).length
+    const bCount = s.bulletPoints ? s.bulletPoints.join(' ').split(/\s+/).filter(Boolean).length : 0
+    return acc + pCount + bCount
+  }, 0) + (post.subtitle ? post.subtitle.split(/\s+/).filter(Boolean).length : 0) + (post.excerpt ? post.excerpt.split(/\s+/).filter(Boolean).length : 0)
+
+  const readingMinutes = Math.max(1, Math.ceil(totalWords / 225))
+
   const relatedTools = post.relatedToolSlugs
     .map(slug => getToolBySlug(slug))
     .filter(Boolean)
@@ -172,6 +185,7 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
 
   return (
     <>
+      <ReadingProgressBar />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -191,8 +205,8 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
             <span className="px-2 py-0.5 rounded-md bg-secondary text-foreground font-mono font-medium border border-border">
               {post.category}
             </span>
-            <span className="text-muted-foreground font-mono flex items-center gap-1">
-              <Clock className="w-3.5 h-3.5" /> {post.readingTime}
+            <span className="text-muted-foreground font-mono flex items-center gap-1.5" title={`${totalWords.toLocaleString()} words at 225 wpm`}>
+              <Clock className="w-3.5 h-3.5 text-lime" /> {readingMinutes} min read ({totalWords.toLocaleString()} words)
             </span>
             <span className="text-muted-foreground font-mono">
               Updated {new Date(post.updatedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
@@ -207,14 +221,23 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
             {post.subtitle}
           </p>
 
-          <div className="flex items-center gap-3 pt-2 text-xs text-muted-foreground">
-            <div className="w-7 h-7 rounded-md bg-secondary border border-border flex items-center justify-center font-bold font-mono text-foreground">
-              {post.author.name.charAt(0)}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+            <div className="flex items-center gap-3 text-xs text-muted-foreground">
+              <div className="w-8 h-8 rounded-md bg-secondary border border-border flex items-center justify-center font-bold font-mono text-foreground">
+                {post.author.name.charAt(0)}
+              </div>
+              <div>
+                <div className="font-medium text-foreground">{post.author.name}</div>
+                <div className="text-muted-foreground">{post.author.role}</div>
+              </div>
             </div>
-            <div>
-              <div className="font-medium text-foreground">{post.author.name}</div>
-              <div className="text-muted-foreground">{post.author.role}</div>
-            </div>
+
+            <SharePageButtons
+              url={`/blog/${post.slug}`}
+              title={post.title}
+              excerpt={post.excerpt}
+              compact
+            />
           </div>
         </header>
 
@@ -222,6 +245,11 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
           {/* Article Body */}
           <div className="lg:col-span-3 space-y-8">
+            {/* Mobile Collapsible Table of Contents */}
+            <div className="block lg:hidden">
+              <InteractiveTableOfContents items={post.tableOfContents} isMobile />
+            </div>
+
             {/* Quick Summary / Key Takeaways Box */}
             <div className="p-6 bg-[#0a0a0a] border border-border/80 rounded-2xl space-y-3 shadow-xs">
               <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
@@ -285,32 +313,12 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
                     </ul>
                   )}
 
-                  {/* Table */}
+                  {/* Interactive Table with Search, Column Sorting, and CSV Export */}
                   {section.table && (
-                    <div className="overflow-x-auto border border-border rounded-xl">
-                      <table className="w-full text-xs sm:text-sm text-left">
-                        <thead className="bg-secondary text-foreground font-semibold border-b border-border">
-                          <tr>
-                            {section.table.headers.map((h, hIdx) => (
-                              <th key={hIdx} className="px-4 py-3 font-mono">
-                                {h}
-                              </th>
-                            ))}
-                          </tr>
-                        </thead>
-                        <tbody className="divide-y divide-border/60">
-                          {section.table.rows.map((row, rIdx) => (
-                            <tr key={rIdx} className="hover:bg-secondary/40 transition-colors">
-                              {row.map((cell, cIdx) => (
-                                <td key={cIdx} className="px-4 py-3 text-muted-foreground font-mono">
-                                  {cell}
-                                </td>
-                              ))}
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
+                    <InteractiveBlogTable
+                      headers={section.table.headers}
+                      rows={section.table.rows}
+                    />
                   )}
 
                   {/* Code snippet */}
@@ -358,6 +366,13 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
               </section>
             )}
 
+            {/* Share Post Card */}
+            <SharePageButtons
+              url={`/blog/${post.slug}`}
+              title={post.title}
+              excerpt={post.excerpt}
+            />
+
             {/* Back to Blog & All Tools */}
             <div className="pt-6 border-t border-border flex flex-wrap items-center justify-between gap-4">
               <Link
@@ -378,51 +393,34 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
 
           {/* Right Sidebar: Table of Contents & Related Interactive Tools */}
           <aside className="space-y-6">
-            {/* Table of Contents */}
-            <div className="p-5 bg-[#0a0a0a] border border-border/80 rounded-2xl space-y-3 sticky top-24 shadow-sm">
-              <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground font-mono flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-lime" />
-                <span>Table of Contents</span>
-              </div>
-              <nav className="space-y-1 text-xs">
-                {post.tableOfContents.map((item) => (
-                  <a
-                    key={item.id}
-                    href={`#${item.id}`}
-                    className="block text-muted-foreground hover:text-[#a7f432] transition-colors py-1 truncate"
-                  >
-                    {item.title}
-                  </a>
-                ))}
-              </nav>
+            <InteractiveTableOfContents items={post.tableOfContents} />
 
-              {/* Related Interactive Tools Box */}
-              {relatedTools.length > 0 && (
-                <div className="pt-4 border-t border-border/60 space-y-3">
-                  <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5 font-mono">
-                    <Wrench className="w-3.5 h-3.5 text-lime" />
-                    <span>Try Related Tools</span>
-                  </div>
-                  <div className="space-y-2">
-                    {relatedTools.map((t: any) => (
-                      <Link
-                        key={t.id}
-                        href={`/tools/${t.slug}`}
-                        className="block p-3 rounded-xl bg-surface-2 hover:bg-[#0f1f16]/30 border border-border/80 hover:border-[#a7f432]/40 text-xs group transition-all duration-200"
-                      >
-                        <div className="font-medium text-foreground group-hover:text-white transition-colors truncate flex items-center justify-between">
-                          <span>{t.name}</span>
-                          <span className="text-muted-foreground group-hover:text-[#a7f432] transition-colors">↗</span>
-                        </div>
-                        <p className="text-[11px] text-muted-foreground truncate mt-0.5">
-                          {t.description}
-                        </p>
-                      </Link>
-                    ))}
-                  </div>
+            {/* Related Interactive Tools Box */}
+            {relatedTools.length > 0 && (
+              <div className="p-5 bg-[#0a0a0a] border border-border/80 rounded-2xl space-y-3 shadow-sm">
+                <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5 font-mono">
+                  <Wrench className="w-3.5 h-3.5 text-lime" />
+                  <span>Try Related Tools</span>
                 </div>
-              )}
-            </div>
+                <div className="space-y-2">
+                  {relatedTools.map((t: any) => (
+                    <Link
+                      key={t.id}
+                      href={`/tools/${t.slug}`}
+                      className="block p-3 rounded-xl bg-surface-2 hover:bg-[#0f1f16]/30 border border-border/80 hover:border-[#a7f432]/40 text-xs group transition-all duration-200"
+                    >
+                      <div className="font-medium text-foreground group-hover:text-white transition-colors truncate flex items-center justify-between">
+                        <span>{t.name}</span>
+                        <span className="text-muted-foreground group-hover:text-[#a7f432] transition-colors">↗</span>
+                      </div>
+                      <p className="text-[11px] text-muted-foreground truncate mt-0.5">
+                        {t.description}
+                      </p>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
           </aside>
         </div>
       </div>
