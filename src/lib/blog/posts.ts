@@ -3881,6 +3881,151 @@ export const BLOG_POSTS: BlogPost[] = [
         answer: 'To find a 10% discount quickly, move the decimal point one spot to the left. For example, 10% of $65.00 is $6.50. To find 20%, simply double that number ($13.00). To find 15%, take the 10% value ($6.50) and add half of it ($3.25) to get $9.75.'
       }
     ]
+  },
+  {
+    id: 'post-29',
+    slug: 'essential-text-and-writing-tools-every-student-should-know',
+    title: 'Essential Text and Writing Tools Every Student Should Know',
+    subtitle: 'Master essay formatting, word budgets, APA and MLA title casing, and text cleaning with fast, private in-browser tools.',
+    excerpt: 'Discover the essential text and writing tools every student should know. Master word counts, APA and MLA title casing, and PDF quote cleaning with 100% privacy.',
+    author: {
+      name: 'Elena Rostova',
+      role: 'Academic Workflow & Research Editor, TTech'
+    },
+    publishedAt: '2026-11-05',
+    updatedAt: '2026-11-05',
+    readingTime: '8 min read',
+    category: 'Developer & Data',
+    targetKeywords: [
+      'essential text and writing tools every student should know',
+      'student writing tools online',
+      'essay formatting tools',
+      'free word counter for students',
+      'academic case converter'
+    ],
+    searchQuestionsAnswered: [
+      'What are the essential text and writing tools every student should know?',
+      'Why do word processors struggle with word count accuracy?',
+      'How do APA and MLA title case rules differ?',
+      'How do you fix broken line breaks from copied PDF quotes?',
+      'Why does in-browser text privacy matter for student essays?'
+    ],
+    relatedToolSlugs: [
+      'word-counter',
+      'case-converter',
+      'text-cleaner',
+      'text-diff-checker'
+    ],
+    tableOfContents: [
+      { id: 'word-processor-counting-limits', title: '1. Why Do Word Processors Struggle with Real-Time Word Count Accuracy?' },
+      { id: 'five-essential-student-writing-tools', title: '2. The Essential Text and Writing Tools for Academic Success' },
+      { id: 'apa-vs-mla-title-case-rules', title: '3. How Do APA and MLA Title Case Capitalization Rules Differ?' },
+      { id: 'fixing-broken-pdf-quotes-line-breaks', title: '4. How Do You Fix Broken Line Breaks and Formatting from PDF Quotes?' },
+      { id: 'text-diff-checkers-peer-review', title: '5. How Text Diff Checkers Prevent Accidental Overwrites During Peer Review' },
+      { id: 'in-browser-privacy-academic-papers', title: '6. Why Does In-Browser Text Privacy Matter for College Assignments?' }
+    ],
+    contentSections: [
+      {
+        id: 'word-processor-counting-limits',
+        title: '1. Why Do Word Processors Struggle with Real-Time Word Count Accuracy?',
+        paragraphs: [
+          'Standard word processors often count words differently based on how they process hyphenated terms, compound nouns, and numbers. Furthermore, desktop processors often include footnotes, headers, and bibliography citations in the total count, causing students to accidentally submit essays that violate assignment word limits.',
+          'When an instructor assigns a 1,500-word essay, that metric usually applies strictly to your original prose. If your word processor silently counts 250 words of Works Cited entries, footnoted citations, and running page headers, you might think you reached the target when your actual argument is under length.',
+          'Hyphenated words create another common trap. In some software programs, a phrase like "state-of-the-art" counts as one single word. In other programs, it counts as four distinct words. The same discrepancy happens with web addresses, slash-separated choices, and dates.',
+          'To avoid grade deductions, calculate a word budget before you begin drafting. Aim for 10% for your introduction, 80% split evenly across your body paragraphs, and 10% for your conclusion. Running your body text through a dedicated online tool ensures your count reflects pure prose without citation noise.'
+        ],
+        callout: {
+          type: 'warning',
+          title: 'The Plus-or-Minus 10% Rule',
+          text: 'Most universities enforce a strict plus-or-minus 10% tolerance on assignment length. If your paper limit is 2,000 words, submitting fewer than 1,800 words or more than 2,200 words can trigger automatic percentage penalties on your final grade.'
+        }
+      },
+      {
+        id: 'five-essential-student-writing-tools',
+        title: '2. The Essential Text and Writing Tools for Academic Success',
+        paragraphs: [
+          'Writing an academic essay requires mechanical precision as well as critical thinking. Moving research notes between web browsers, digital library databases, and word processors often creates formatting clutter. These five browser-based utilities solve those friction points instantly:',
+          '1. Word and Character Counter: Delivers instant counts for words, characters (with and without spaces), sentences, paragraphs, and reading duration.',
+          '2. Case Converter: Shifts text between Title Case, Sentence case, uppercase, and lowercase in one click, helping you match strict department style manuals.',
+          '3. Text Cleaner & Line Break Remover: Strips unwanted line breaks, tabs, and duplicate spaces that hitchhike when you copy text from digital research files.',
+          '4. Text Diff Checker: Highlights every addition, deletion, and phrasing tweak between two drafts so you can monitor your editing progress.',
+          '5. Duplicate Line Remover: Cleans up brainstormed research points, bibliography entries, and vocabulary lists by sorting lines and eliminating repeats.'
+        ],
+        table: {
+          headers: ['Tool Name', 'Primary Academic Task', 'Common Student Scenario', 'Time Saved / Key Feature'],
+          rows: [
+            ['Word & Character Counter', 'Tracking assignment lengths & abstracts', 'Checking strict 1,500-word limit before submission', 'Excludes headers & Works Cited; shows reading time'],
+            ['Case Converter', 'Fixing title and section heading styles', 'Converting all-caps or lowercase notes to Title Case', 'Applies APA 7 (4-letter rule) & MLA 9 capitalization'],
+            ['Text Cleaner', 'Sanitizing pasted quotes from research PDFs', 'Removing random carriage returns and multi-spaces', 'Strips hard line breaks without deleting paragraph gaps'],
+            ['Text Diff Checker', 'Tracking revisions & peer review edits', 'Comparing your draft against professor markup', 'Highlights additions in green and deletions in red'],
+            ['Duplicate Line Remover', 'Cleaning bibliography lists & research notes', 'Eliminating repeated source citations and notes', 'Sorts alphabetically and de-duplicates with one click']
+          ]
+        }
+      },
+      {
+        id: 'apa-vs-mla-title-case-rules',
+        title: '3. How Do APA and MLA Title Case Capitalization Rules Differ?',
+        paragraphs: [
+          'APA 7th edition capitalizes all words with four or more letters regardless of part of speech, meaning prepositions like "With" and "From" are capitalized. In contrast, MLA 9th edition strictly lowercases all prepositions regardless of their length, unless they appear as the first or last word of a title or subtitle.',
+          'This difference trips up thousands of students every semester. If you switch between a psychology paper formatted in APA and an English literature essay formatted in MLA, heading capitalization rules change fundamentally.',
+          'Consider the title "A Journey Into the Mind Through Cognitive Science":',
+          'In APA 7th edition, "Into" and "Through" are capitalized because both prepositions contain four or more letters: "A Journey Into the Mind Through Cognitive Science."',
+          'In MLA 9th edition, both prepositions remain lowercase because MLA focuses on grammatical function rather than letter count: "A Journey into the Mind through Cognitive Science."',
+          'Memorizing these tiny rules wastes mental energy during finals week. Using an automated case converter applies the correct style guide logic instantly across all your section headings.'
+        ]
+      },
+      {
+        id: 'fixing-broken-pdf-quotes-line-breaks',
+        title: '4. How Do You Fix Broken Line Breaks and Formatting from PDF Quotes?',
+        paragraphs: [
+          'Copying text from academic PDFs introduces hard line breaks at the end of every visual column line rather than natural paragraph endings. You can fix this instantly by passing text through a line break remover that replaces single line breaks with spaces while preserving double breaks between distinct paragraphs.',
+          'Academic journal articles in JSTOR, ScienceDirect, or Google Scholar are typically published in two-column PDF formats. When you highlight a two-sentence quote and paste it into your word processor, the text brings hidden carriage return characters from each narrow column.',
+          'The result is a jagged paragraph where sentences break abruptly across four or five lines. If you try to fix this manually by clicking the end of every broken line and pressing backspace, a single research paper can cost you half an hour of tedious editing.',
+          'A text cleaner solves this mechanically. It identifies single carriage returns within a sentence block and replaces them with a single space. At the same time, it detects intentional double carriage returns, preserving the true paragraph structure of your writing.'
+        ]
+      },
+      {
+        id: 'text-diff-checkers-peer-review',
+        title: '5. How Text Diff Checkers Prevent Accidental Overwrites During Peer Review',
+        paragraphs: [
+          'Writing research reports is a cyclical process involving multiple drafts, peer edits, and instructor feedback. A common student frustration occurs when editing a paper late at night: you rephrase a paragraph, only to realize later that you accidentally deleted key evidence or a required citation.',
+          'A text diff checker compares two blocks of text side by side. It highlights every added word in bright green and marks every deleted phrase in soft red. This visual comparison gives you an immediate redline audit of what changed between Draft 1 and Draft 2.',
+          'Text diffing is especially valuable during peer review workshops. When a classmate returns your document with comments, pasting both versions into a diff checker reveals exactly which sentences they modified. You retain full control over your work and never risk submitting an unverified change.'
+        ]
+      },
+      {
+        id: 'in-browser-privacy-academic-papers',
+        title: '6. Why Does In-Browser Text Privacy Matter for College Assignments?',
+        paragraphs: [
+          'Many ad-supported writing and utility websites upload your pasted text to remote servers, where it can be logged, scraped for AI model training, or flagged by plagiarism databases. Client-side tools protect your academic work by running all formatting and counting algorithms locally inside your browser memory with zero server uploads.',
+          'When you paste an unpublished capstone paper, medical case study, or creative writing draft into an online tool, you are sharing intellectual property. Some free online editors retain user text in server logs to build commercial training datasets or sell behavioral marketing data to third parties.',
+          'Even worse, if an online utility archives your essay in a public database, institutional plagiarism scanners might later flag your original work as non-original content. That can trigger stressful academic integrity hearings over your own authentic writing.',
+          'When we built the text tools on TTech, we made client-side execution non-negotiable. All formatting, case changes, diff comparisons, and character counts happen inside your local browser memory. Your drafts never touch our servers, no accounts are required, and your academic privacy remains intact.'
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: 'Do footnotes and bibliographies count toward an essay total word count?',
+        answer: 'In most academic departments, footnotes, in-text parenthetical citations, and Works Cited or Reference pages are excluded from the official body word count. However, instructors set their own course policies, so check your syllabus before submitting.'
+      },
+      {
+        question: 'How does a case converter know which words to lowercase in Title Case?',
+        answer: 'Automated case converters use programmed grammatical dictionaries that recognize articles (a, an, the), coordinating conjunctions (and, but, for), and short prepositions (in, on, to). They automatically lowercase these words unless they begin or end the title.'
+      },
+      {
+        question: 'Why do copied quotes from PDFs paste with line breaks in the middle of sentences?',
+        answer: 'PDF files store text using visual coordinate positions rather than continuous text streams. When you copy across a column margin, the PDF reader captures the visual line ending as a hard carriage return character.'
+      },
+      {
+        question: 'Can free online text cleaners steal or leak my college essay?',
+        answer: 'On TTech, your text cannot be stolen because all processing runs client-side in your local web browser using JavaScript. No text is ever uploaded to a remote server, saved in a database, or shared with third parties.'
+      },
+      {
+        question: 'What is the standard tolerance for word count limits on university assignments?',
+        answer: 'Most university courses follow a plus-or-minus 10% rule. For an assignment asking for 1,000 words, an acceptable draft typically falls between 900 and 1,100 words without receiving grading penalties.'
+      }
+    ]
   }
 ]
 
