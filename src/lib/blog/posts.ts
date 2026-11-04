@@ -3887,7 +3887,7 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: 'essential-text-and-writing-tools-every-student-should-know',
     title: 'Essential Text and Writing Tools Every Student Should Know',
     subtitle: 'Master essay formatting, word budgets, APA and MLA title casing, and text cleaning with fast, private in-browser tools.',
-    excerpt: 'Discover the essential text and writing tools every student should know. Master word counts, APA and MLA title casing, and PDF quote cleaning with 100% privacy.',
+    excerpt: 'Discover essential text and writing tools every student should know. Master word counts, APA and MLA title casing, and PDF text cleaning with 100% privacy.',
     author: {
       name: 'Elena Rostova',
       role: 'Academic Workflow & Research Editor, TTech'
