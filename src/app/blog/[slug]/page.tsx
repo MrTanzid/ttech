@@ -47,7 +47,8 @@ const BLOG_SEO_TITLES: Record<string, string> = {
   'compound-interest-formula-vs-simple-interest-guide': 'Compound Interest vs. Simple Interest Math',
   'kilograms-how-many-grams-conversion-guide': 'How Many Grams in a Kilogram? (kg to g Guide)',
   '70-kg-in-pounds-lbs-conversion-guide': '70 kg in Pounds (lbs): Exact Conversion Guide',
-  'how-many-kg-per-pound-conversion-guide': 'How Many kg Per Pound? (lbs to kg Guide)'
+  'how-many-kg-per-pound-conversion-guide': 'How Many kg Per Pound? (lbs to kg Guide)',
+  'top-10-free-online-tools-for-everyday-calculations-and-conversions': 'Top 10 Free Online Tools for Calculations'
 }
 
 export async function generateStaticParams() {

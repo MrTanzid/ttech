@@ -200,3 +200,4 @@ export function InteractiveBlogTable({ headers, rows, caption }: InteractiveBlog
     </div>
   )
 }
+
