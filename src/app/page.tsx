@@ -33,7 +33,7 @@ export default function HomePage() {
             {/* Eyebrow badge */}
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-surface-2 text-foreground border border-border shadow-2xs">
               <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
-              <span>431 Free Online Tools</span>
+              <span>433 Free Online Tools</span>
             </div>
           </FadeIn>
 
@@ -61,7 +61,7 @@ export default function HomePage() {
               >
                 <div className="flex items-center gap-3 text-muted-foreground group-hover:text-foreground transition-colors min-w-0">
                   <Search className="w-4 h-4 text-muted-foreground group-hover:text-foreground shrink-0 transition-colors" />
-                  <span className="text-sm truncate">Search 431 calculators, converters, PDF tools...</span>
+                  <span className="text-sm truncate">Search 433 calculators, converters, PDF tools...</span>
                 </div>
                 <div className="hidden sm:flex items-center gap-1.5 bg-surface-2 border border-border px-2.5 py-1 rounded-md text-xs font-mono text-muted-foreground shrink-0">
                   <span>Ctrl + K</span>

@@ -8,6 +8,28 @@ export default function robots(): MetadataRoute.Robots {
         allow: '/',
         disallow: ['/api/', '/icon*', '/apple-icon*'],
       },
+      // AI Search Engines, Answer Engines & LLM Retrieval Bots
+      {
+        userAgent: [
+          'GPTBot',
+          'ChatGPT-User',
+          'OAI-SearchBot',
+          'ClaudeBot',
+          'Claude-Web',
+          'PerplexityBot',
+          'Google-Extended',
+          'Applebot',
+          'Applebot-Extended',
+          'Meta-ExternalAgent',
+          'Meta-ExternalFetcher',
+          'cohere-ai',
+          'Diffbot',
+          'Bytespider'
+        ],
+        allow: '/',
+        disallow: ['/api/', '/icon*', '/apple-icon*'],
+      },
+      // Traditional Web Search Engine Crawlers
       {
         userAgent: [
           'Googlebot',
@@ -24,8 +46,10 @@ export default function robots(): MetadataRoute.Robots {
           'YandexDirect',
           'YandexMedia',
           'YandexAccessibilityBot',
-          'Applebot',
-          'DuckDuckBot'
+          'DuckDuckBot',
+          'Baiduspider',
+          'Sogou web spider',
+          'SeznamBot'
         ],
         allow: '/',
         disallow: ['/api/', '/icon*', '/apple-icon*'],

@@ -111,6 +111,6 @@ console.log('Category Distribution:', categoryCoverage)
 if (errors > 0) {
   process.exit(1)
 } else {
-  console.log('SUCCESS: All 431 tools passed 100% of SEO quality checks!')
+  console.log(`SUCCESS: All ${ALL_TOOLS.length} tools passed 100% of SEO quality checks!`)
 }
 

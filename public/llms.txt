@@ -26,6 +26,7 @@
 - [Privacy and Security Tools](https://www.ttech.bond/category/privacy-security): Evaluate password strength, encrypt and decrypt text, calculate IP subnets, scrub image metadata, and compute hashes. (41 tools)
 
 ## Comprehensive Guides & Technical Documentation
+- [Top 10 Free Online Tools for Everyday Calculations and Conversions](https://www.ttech.bond/blog/top-10-free-online-tools-for-everyday-calculations-and-conversions): Essential collection of fast, private in-browser calculators and unit converters for daily math, personal finances, kitchen measurements, and travel with zero tracking.
 - [How Many kg Per Pound? Exact Formula, Math & Conversion Guide](https://www.ttech.bond/blog/how-many-kg-per-pound-conversion-guide): Learn exactly how many kg are in a pound (0.45359237 kg). Master mental math shortcuts, reference charts, barbell plate calculations, and clinical dosing rules.
 - [70 kg in Pounds (lbs): Exact Conversion, Math & Body Weight Guide](https://www.ttech.bond/blog/70-kg-in-pounds-lbs-conversion-guide): Convert 70 kg to pounds (154.32 lbs) with exact formulas, ounces breakdowns, 3-second mental math tricks, BMI charts across heights, and athletic standards.
 - [Kilograms to Grams: How Many Grams in a Kilogram? (Full Guide)](https://www.ttech.bond/blog/kilograms-how-many-grams-conversion-guide): Learn exactly how many grams are in a kilogram (1 kg = 1,000 g). Master the 3-decimal shift rule, conversion charts, and practical kitchen, gym, and shipping math.
