@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/api/'],
+        disallow: ['/api/', '/icon*', '/apple-icon*'],
       },
       {
         userAgent: [
@@ -28,7 +28,7 @@ export default function robots(): MetadataRoute.Robots {
           'DuckDuckBot'
         ],
         allow: '/',
-        disallow: ['/api/'],
+        disallow: ['/api/', '/icon*', '/apple-icon*'],
       }
     ],
     sitemap: 'https://www.ttech.bond/sitemap.xml',
