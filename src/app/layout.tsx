@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     default: 'TTech - Free Online Tools for Everyday Tasks',
     template: '%s'
   },
-  description: 'Use free online tools to calculate, convert, format, compress, and create. 433 fast, private tools for developers, students, freelancers, and businesses.',
+  description: 'Use free online tools to calculate, convert, format, compress, and create. 437 fast, private tools for developers, students, freelancers, and businesses.',
   keywords: [
     'online tools',
     'free calculator',
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     url: 'https://www.ttech.bond',
     siteName: 'TTech',
     title: 'TTech - Free Online Tools for Everyday Tasks',
-    description: '433 fast, private online tools for calculations, conversions, image editing, PDF management, and development. 100% free with client-side execution.',
+    description: '437 fast, private online tools for calculations, conversions, image editing, PDF management, and development. 100% free with client-side execution.',
     images: [
       {
         url: '/opengraph-image',

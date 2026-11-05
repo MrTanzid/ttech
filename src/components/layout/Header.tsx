@@ -150,7 +150,7 @@ export default function Header() {
                 >
                   <span className="flex items-center gap-2 text-foreground">
                     <Search className="w-3.5 h-3.5 text-[#a7f432]" />
-                    <span>Search 433+ tools...</span>
+                    <span>Search 437+ tools...</span>
                   </span>
                   <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-surface-1 border border-border text-muted-foreground">
                     Find

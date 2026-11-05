@@ -1,6 +1,6 @@
 # TTech - Free Online Tools for Everyday Tasks
 
-> TTech (https://www.ttech.bond) is a fast, free, private online utility platform offering over 400 client-side digital tools for everyday tasks, calculations, conversions, image processing, PDF manipulation, and developer utilities.
+> TTech (https://www.ttech.bond) is a fast, free, private online utility platform offering over 437 client-side digital tools for everyday tasks, calculations, conversions, image processing, PDF manipulation, and developer utilities.
 
 ## Core System Architecture
 - Primary URL: https://www.ttech.bond
@@ -9,25 +9,25 @@
 - Privacy & Execution Model: 100% client-side in-browser execution wherever technically possible using Web Crypto API, Canvas API, pdf-lib, JSZip, and PapaParse. Zero tracking of confidential inputs.
 
 ## Tool Categories
-- [Calculator Tools](https://www.ttech.bond/category/calculators): Precision calculators for math, personal finance, loans, mortgages, investments, health, and fitness metrics. (44 tools)
+- [Calculator Tools](https://www.ttech.bond/category/calculators): Precision calculators for math, personal finance, loans, mortgages, investments, health, and fitness metrics. (45 tools)
 - [Date, Time and Age Tools](https://www.ttech.bond/category/date-time): Calculate ages, business days, work hours, overtime, time duration between dates, and world timezone conversions. (21 tools)
-- [Text and Writing Tools](https://www.ttech.bond/category/text-writing): Format, clean, count, sort, and inspect text. Analyze word counts, convert cases, detect diffs, and generate placeholder copy. (44 tools)
+- [Text and Writing Tools](https://www.ttech.bond/category/text-writing): Format, clean, count, sort, and inspect text. Analyze word counts, convert cases, detect diffs, and generate placeholder copy. (46 tools)
 - [PDF and Document Tools](https://www.ttech.bond/category/pdf-documents): Merge, split, compress, watermark, rotate, protect, and convert PDF documents directly in your web browser securely. (41 tools)
-- [Image Tools](https://www.ttech.bond/category/image-tools): Compress, resize, crop, filter, convert formats, extract colors, inspect EXIF metadata, and generate social media images. (52 tools)
-- [File Conversion and Compression](https://www.ttech.bond/category/file-conversion): Extract and build ZIP archives, convert CSV, JSON, XML, Markdown, HTML, images, and inspect file hashes and MIME types. (42 tools)
-- [Developer Tools](https://www.ttech.bond/category/developer-tools): Essential utilities for programmers: code formatters, validators, regex testing, encoders, JWT decoder, and token generators. (103 tools)
+- [Image Tools](https://www.ttech.bond/category/image-tools): Compress, resize, crop, filter, convert formats, extract colors, inspect EXIF metadata, and generate social media images. (53 tools)
+- [File Conversion and Compression](https://www.ttech.bond/category/file-conversion): Extract and build ZIP archives, convert CSV, JSON, XML, Markdown, HTML, images, and inspect file hashes and MIME types. (44 tools)
+- [Developer Tools](https://www.ttech.bond/category/developer-tools): Essential utilities for programmers: code formatters, validators, regex testing, encoders, JWT decoder, and token generators. (106 tools)
 - [Unit and Measurement Converters](https://www.ttech.bond/category/unit-converters): Instant conversions for length, weight, temperature, cooking, speed, pressure, energy, and US Customary to Metric units. (32 tools)
 - [QR Codes, Passwords and Generators](https://www.ttech.bond/category/generators): Generate high-resolution QR codes, barcodes, cryptographically secure passwords, random data, and CSS styles. (37 tools)
 - [SEO and Website Tools](https://www.ttech.bond/category/seo-website): Inspect meta tags, preview Google SERP snippets, analyze keyword density, generate sitemaps, and test site headers. (54 tools)
-- [Business and Work Tools](https://www.ttech.bond/category/business-work): Generate invoices, receipts, quotes, calculate profit margins, break-even thresholds, freelance rates, and billable hours. (75 tools)
+- [Business and Work Tools](https://www.ttech.bond/category/business-work): Generate invoices, receipts, quotes, calculate profit margins, break-even thresholds, freelance rates, and billable hours. (77 tools)
 - [Student and Education Tools](https://www.ttech.bond/category/education): Calculate GPA, weighted grades, exam scores, format citations in APA/MLA, study with Pomodoro timers and flashcards. (43 tools)
 - [Everyday Life Tools](https://www.ttech.bond/category/everyday-life): Split bills, calculate tips, estimate fuel costs, plan home renovation supplies, scale recipes, and manage pet ages. (75 tools)
 - [Social Media and Content Tools](https://www.ttech.bond/category/social-media): Resize assets for YouTube, Instagram, TikTok, and LinkedIn. Generate hashtags, captions, and track character limits. (47 tools)
 - [Privacy and Security Tools](https://www.ttech.bond/category/privacy-security): Evaluate password strength, encrypt and decrypt text, calculate IP subnets, scrub image metadata, and compute hashes. (41 tools)
 
 ## Comprehensive Guides & Technical Documentation
-- [Essential Text and Writing Tools Every Student Should Know](https://www.ttech.bond/blog/essential-text-and-writing-tools-every-student-should-know): Master essay formatting, word budgets, APA and MLA title casing, and text cleaning with fast, private in-browser tools.
-- [Top 10 Free Online Tools for Everyday Calculations and Conversions](https://www.ttech.bond/blog/top-10-free-online-tools-for-everyday-calculations-and-conversions): Essential collection of fast, private in-browser calculators and unit converters for daily math, personal finances, kitchen measurements, and travel with zero tracking.
+- [Essential Text and Writing Tools Every Student Should Know](https://www.ttech.bond/blog/essential-text-and-writing-tools-every-student-should-know): Discover essential text and writing tools every student should know. Master word counts, APA and MLA title casing, and PDF text cleaning with 100% privacy.
+- [Top 10 Free Online Tools for Everyday Calculations and Conversions](https://www.ttech.bond/blog/top-10-free-online-tools-for-everyday-calculations-and-conversions): Discover the top 10 free online tools for everyday calculations and conversions. Calculate discounts, metric units, wages, and interest with 100% privacy.
 - [How Many kg Per Pound? Exact Formula, Math & Conversion Guide](https://www.ttech.bond/blog/how-many-kg-per-pound-conversion-guide): Learn exactly how many kg are in a pound (0.45359237 kg). Master mental math shortcuts, reference charts, barbell plate calculations, and clinical dosing rules.
 - [70 kg in Pounds (lbs): Exact Conversion, Math & Body Weight Guide](https://www.ttech.bond/blog/70-kg-in-pounds-lbs-conversion-guide): Convert 70 kg to pounds (154.32 lbs) with exact formulas, ounces breakdowns, 3-second mental math tricks, BMI charts across heights, and athletic standards.
 - [Kilograms to Grams: How Many Grams in a Kilogram? (Full Guide)](https://www.ttech.bond/blog/kilograms-how-many-grams-conversion-guide): Learn exactly how many grams are in a kilogram (1 kg = 1,000 g). Master the 3-decimal shift rule, conversion charts, and practical kitchen, gym, and shipping math.
@@ -62,6 +62,7 @@
 - [Mortgage Calculator](https://www.ttech.bond/tools/mortgage-calculator): Calculate monthly mortgage payments (PITI) including principal, interest, property taxes, and home insurance.
 - [Compound Interest Calculator](https://www.ttech.bond/tools/compound-interest-calculator): Simulate long-term investment growth with monthly contributions and annual compound interest.
 - [Tip Calculator](https://www.ttech.bond/tools/tip-calculator): Calculate restaurant tips, service gratuity, and split the bill evenly between multiple guests.
+- [US Take-Home Paycheck Calculator](https://www.ttech.bond/tools/us-take-home-paycheck-calculator): Calculate net US take-home pay with 2024 and 2025 federal tax brackets, FICA taxes, state withholding, and 401k.
 - [BMI Calculator](https://www.ttech.bond/tools/bmi-calculator): Calculate Body Mass Index (BMI) using US Customary (lbs, ft/in) or Metric units with CDC classification ranges.
 - [Age Calculator](https://www.ttech.bond/tools/age-calculator): Calculate your exact age in years, months, weeks, days, hours, and minutes from your date of birth.
 - [Business Days Calculator](https://www.ttech.bond/tools/business-days-calculator): Calculate working business days (Monday to Friday) between dates, excluding weekends and US federal holidays.
@@ -86,7 +87,6 @@
 - [PDF to Markdown Converter](https://www.ttech.bond/tools/pdf-to-markdown-converter): Convert PDF documentation, technical papers, and articles into clean GitHub Flavored Markdown (.md).
 - [Image Compressor](https://www.ttech.bond/tools/image-compressor): Compress JPG, PNG, and WebP images to drastically reduce file size while maintaining visual clarity.
 - [Image Resizer](https://www.ttech.bond/tools/image-resizer): Resize images by exact pixel width and height, or scale by percentage with locked aspect ratio.
-- [Color Picker from Image](https://www.ttech.bond/tools/color-picker-from-image): Upload any image and click any pixel to sample exact HEX, RGB, and HSL color values.
 
 ## Full Index
-For the complete list of all 400+ utilities with technical specifications, see [llms-full.txt](https://www.ttech.bond/llms-full.txt).
+For the complete list of all 437 utilities with technical specifications, see [llms-full.txt](https://www.ttech.bond/llms-full.txt).

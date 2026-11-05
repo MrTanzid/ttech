@@ -14,7 +14,7 @@ if (!fs.existsSync(publicDir)) {
 // 1. Generate curated llms.txt
 const curatedContent = `# TTech - Free Online Tools for Everyday Tasks
 
-> TTech (https://www.ttech.bond) is a fast, free, private online utility platform offering over 400 client-side digital tools for everyday tasks, calculations, conversions, image processing, PDF manipulation, and developer utilities.
+> TTech (https://www.ttech.bond) is a fast, free, private online utility platform offering over ${ALL_TOOLS.length} client-side digital tools for everyday tasks, calculations, conversions, image processing, PDF manipulation, and developer utilities.
 
 ## Core System Architecture
 - Primary URL: https://www.ttech.bond
@@ -32,16 +32,16 @@ ${getAllPosts().map(p => `- [${p.title}](${baseUrl}/blog/${p.slug}): ${p.excerpt
 ${ALL_TOOLS.filter(t => t.isFeatured).slice(0, 30).map(t => `- [${t.name}](${baseUrl}/tools/${t.slug}): ${t.description}`).join('\n')}
 
 ## Full Index
-For the complete list of all 400+ utilities with technical specifications, see [llms-full.txt](${baseUrl}/llms-full.txt).
+For the complete list of all ${ALL_TOOLS.length} utilities with technical specifications, see [llms-full.txt](${baseUrl}/llms-full.txt).
 `
 
 fs.writeFileSync(path.join(publicDir, 'llms.txt'), curatedContent, 'utf-8')
 console.log('✓ Generated public/llms.txt')
 
-// 2. Generate full llms-full.txt with all 426 tools
+// 2. Generate full llms-full.txt with all tools
 let fullContent = `# TTech - Complete Free Online Tools Directory (llms-full.txt)
 
-> Complete index of all 426 canonical utilities available on TTech (https://www.ttech.bond).
+> Complete index of all ${ALL_TOOLS.length} canonical utilities available on TTech (https://www.ttech.bond).
 
 `
 
@@ -61,4 +61,3 @@ CATEGORIES.forEach(category => {
 
 fs.writeFileSync(path.join(publicDir, 'llms-full.txt'), fullContent, 'utf-8')
 console.log('✓ Generated public/llms-full.txt')
-

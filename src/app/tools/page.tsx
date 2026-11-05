@@ -19,8 +19,8 @@ import {
 } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'All 433 Free Online Tools (Calculators & PDF) | TTech',
-  description: 'Explore our complete suite of 433 free client-side online tools. Instant calculations, document converters, PDF management, and developer utilities with 100% privacy.',
+  title: 'All 437 Free Online Tools (Calculators & PDF) | TTech',
+  description: 'Explore our complete suite of 437 free client-side online tools. Instant calculations, document converters, PDF management, and developer utilities with 100% privacy.',
   keywords: [
     'all online tools',
     'free online tools',
@@ -34,16 +34,16 @@ export const metadata: Metadata = {
     canonical: 'https://www.ttech.bond/tools'
   },
   openGraph: {
-    title: 'All 433 Free Online Tools (Calculators & PDF) | TTech',
-    description: 'Explore our complete suite of 433 free client-side online tools for calculations, conversions, PDF editing, and development.',
+    title: 'All 437 Free Online Tools (Calculators & PDF) | TTech',
+    description: 'Explore our complete suite of 437 free client-side online tools for calculations, conversions, PDF editing, and development.',
     url: 'https://www.ttech.bond/tools',
     siteName: 'TTech',
     type: 'website'
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'All 433 Free Online Tools | TTech',
-    description: 'Explore 433 free client-side online tools for calculations, conversions, PDF editing, and development.'
+    title: 'All 437 Free Online Tools | TTech',
+    description: 'Explore 437 free client-side online tools for calculations, conversions, PDF editing, and development.'
   }
 }
 
@@ -51,8 +51,8 @@ export default function AllToolsPage() {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    'name': 'All 433 Free Online Tools - TTech',
-    'description': 'Directory of 433 free client-side online tools across 15 categories.',
+    'name': 'All 437 Free Online Tools - TTech',
+    'description': 'Directory of 437 free client-side online tools across 15 categories.',
     'url': 'https://www.ttech.bond/tools'
   }
 
@@ -73,9 +73,9 @@ export default function AllToolsPage() {
             <BookOpen className="w-3.5 h-3.5 text-lime" />
             <span>Master Directory Reference</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground tracking-tight">
-            Comprehensive Directory of 433 Free Client-Side Web Utilities
-          </h2>
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground tracking-tight">
+            Comprehensive Directory of 437 Free Client-Side Web Utilities
+          </h1>
           <p className="text-sm sm:text-base text-muted-foreground max-w-4xl leading-relaxed">
             TTech is an open-access utility repository designed to replace fragmented desktop software, ad-heavy web apps, and subscription utilities. Every tool in this directory is built from the ground up to execute locally inside your web browser. By leveraging modern client-side standards—including WebAssembly, the Web Crypto API, HTML5 Canvas, and native JavaScript engines—computations and file conversions execute instantly on your hardware without transmitting sensitive information across the network.
           </p>
@@ -88,7 +88,7 @@ export default function AllToolsPage() {
               Specialized Tool Suites Across 15 Functional Categories
             </h3>
             <p className="text-xs sm:text-sm text-muted-foreground max-w-3xl leading-relaxed">
-              Our 433 tools are logically structured across fifteen operational disciplines to support developers, accountants, students, marketers, and businesses in everyday tasks.
+              Our 437 tools are logically structured across fifteen operational disciplines to support developers, accountants, students, marketers, and businesses in everyday tasks.
             </p>
           </div>
 
@@ -234,7 +234,7 @@ export default function AllToolsPage() {
             </div>
 
             <div className="p-6 rounded-2xl bg-surface-2/40 border border-border/80 space-y-2">
-              <h4 className="text-sm font-semibold text-foreground">Are all 433 tools permanently free?</h4>
+              <h4 className="text-sm font-semibold text-foreground">Are all 437 tools permanently free?</h4>
               <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
                 Yes. Every tool in our index is 100% free with unlimited calculations and downloads. We do not impose credit caps, paywalls, or feature tier restrictions.
               </p>

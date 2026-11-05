@@ -387,7 +387,7 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
                 href="/tools"
                 className="text-xs font-medium text-muted-foreground hover:text-[#a7f432] inline-flex items-center gap-1.5 transition-colors"
               >
-                <span>Browse all 433 online tools</span>
+                <span>Browse all 437 online tools</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>

@@ -332,6 +332,71 @@ export const CALCULATOR_TOOLS: ToolItem[] = [
     isFeatured: true
   },
   {
+    id: 'us-take-home-paycheck-calculator',
+    name: 'US Take-Home Paycheck Calculator',
+    slug: 'us-take-home-paycheck-calculator',
+    primaryCategory: 'calculators',
+    categories: ['calculators', 'business-work'],
+    description: 'Calculate net US take-home pay with 2024 and 2025 federal tax brackets, FICA taxes, state withholding, and 401k.',
+    longDescription: 'Calculate your exact net take-home paycheck across federal income tax brackets, FICA Social Security and Medicare withholding, state income tax, and pre-tax deductions for weekly, biweekly, semimonthly, and monthly pay frequencies.',
+    keywords: [
+      'us paycheck calculator',
+      'take home pay calculator',
+      'net pay calculator',
+      'salary take home pay',
+      'federal tax withholding calculator',
+      'fica calculator',
+      'biweekly paycheck calculator',
+      'hourly to take home pay'
+    ],
+    engine: 'calculator',
+    subType: 'us-paycheck',
+    relatedSlugs: ['paycheck-calculator', 'hourly-to-salary-calculator', 'overtime-pay-calculator', 'compound-interest-calculator'],
+    formula: 'Net Pay = Gross Income - Federal Tax - FICA (6.2% SS + 1.45% Medicare) - State Tax - Pre-Tax Deductions',
+    howToUse: [
+      'Enter your gross annual salary or hourly wage with standard working hours per week.',
+      'Select your pay frequency (Weekly, Bi-Weekly 26x, Semi-Monthly 24x, or Monthly).',
+      'Choose your tax filing status (Single, Married Filing Jointly, or Head of Household).',
+      'Select your US state to apply state income tax rates or choose 0% for tax-free states.',
+      'Input optional pre-tax deductions like 401(k) contributions or health insurance premiums.',
+      'Review your estimated net paycheck, tax breakdown progress bar, and annualized deductions.'
+    ],
+    examples: [
+      {
+        title: 'Single Earner in Texas ($75,000 Annual Salary)',
+        input: '$75,000 / year, Single, Texas (0% State Tax), Biweekly Pay',
+        output: '$2,328.85 Net Biweekly ($60,550.00 Annual Take-Home)',
+        explanation: 'Gross ($75k) minus Federal Tax (~$8,712) minus FICA ($5,738) equals $60,550 net annual pay divided by 26 biweekly paychecks.'
+      },
+      {
+        title: 'Hourly Worker ($30/hour, 40 hours/week, Single)',
+        input: '$30.00 / hour, 40 hrs / week ($62,400 Gross), Biweekly Pay',
+        output: '$1,972.15 Net Biweekly ($51,276.00 Annual Take-Home)',
+        explanation: '$62,400 annual gross minus standard deductions, federal brackets, and 7.65% FICA withholding.'
+      }
+    ],
+    faqs: [
+      {
+        question: 'How is net take-home pay calculated in the United States?',
+        answer: 'Take-home pay starts with gross wages and subtracts pre-tax deductions (like 401k and HSA), federal income tax withholding based on IRS brackets, FICA taxes (6.2% Social Security up to wage caps and 1.45% Medicare), and applicable state and local income taxes.'
+      },
+      {
+        question: 'What is FICA tax and how much is deducted from my paycheck?',
+        answer: 'FICA (Federal Insurance Contributions Act) consists of two mandatory taxes: 6.2% for Social Security (capped at $168,600 for 2024 and $176,100 for 2025) and 1.45% for Medicare (with an additional 0.9% surtax on income over $200,000 for single filers).'
+      },
+      {
+        question: 'Which US states do not have state income tax on earned wages?',
+        answer: 'Nine US states have zero state income tax on earned wages: Alaska, Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington, and Wyoming.'
+      },
+      {
+        question: 'What is the difference between biweekly and semimonthly paychecks?',
+        answer: 'Biweekly workers are paid every two weeks resulting in 26 paychecks per year (two months have three paychecks). Semimonthly workers are paid twice per month (usually on the 15th and last day), resulting in exactly 24 paychecks per year.'
+      }
+    ],
+    popularity: 99,
+    isFeatured: true
+  },
+  {
     id: 'paycheck-calculator',
     name: 'Paycheck Calculator',
     slug: 'paycheck-calculator',
@@ -342,7 +407,7 @@ export const CALCULATOR_TOOLS: ToolItem[] = [
     keywords: ['paycheck calculator', 'salary take home', 'net pay', 'payroll deductions', 'income tax'],
     engine: 'calculator',
     subType: 'paycheck',
-    relatedSlugs: ['hourly-to-salary-calculator', 'payroll-calculator', 'budget-calculator'],
+    relatedSlugs: ['us-take-home-paycheck-calculator', 'hourly-to-salary-calculator', 'payroll-calculator', 'budget-calculator'],
     popularity: 95
   },
   {

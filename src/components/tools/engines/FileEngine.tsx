@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useRef, useEffect, useCallback } from 'react'
+import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react'
 import {
   Archive,
   Upload,
@@ -448,9 +448,18 @@ export default function FileEngine({ tool }: EngineProps) {
         </div>
       )}
 
-      {/* 4. Vector SVG to PNG / JPG */}
-      {(subType === 'svg-to-png' || subType === 'svg-to-jpg') && (
-        <SvgConverterSub targetFormat={subType === 'svg-to-jpg' ? 'jpg' : 'png'} onCopy={handleCopy} copied={copied} />
+      {/* 3. Markdown Table to CSV / Excel Converter */}
+      {subType === 'markdown-to-csv' && (
+        <MarkdownTableToCsvSub onCopy={handleCopy} copied={copied} />
+      )}
+
+      {/* 4. Vector SVG to PNG / JPG / WebP */}
+      {(subType === 'svg-to-png' || subType === 'svg-to-jpg' || subType === 'svg-to-webp') && (
+        <SvgConverterSub
+          defaultFormat={subType === 'svg-to-webp' ? 'webp' : subType === 'svg-to-jpg' ? 'jpg' : 'png'}
+          onCopy={handleCopy}
+          copied={copied}
+        />
       )}
 
       {/* 5. Apple HEIC Photo Converter */}
@@ -512,12 +521,347 @@ export default function FileEngine({ tool }: EngineProps) {
   )
 }
 
-/* Sub-component: Vector SVG to PNG / JPG */
-function SvgConverterSub({ targetFormat, onCopy, copied }: { targetFormat: 'png' | 'jpg'; onCopy: (s: string) => void; copied: boolean }) {
-  const [svgInput, setSvgInput] = useState('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 100 100">\n  <circle cx="50" cy="50" r="40" fill="#a7f432" />\n  <polygon points="50,25 65,70 35,70" fill="#000" />\n</svg>')
-  const [scale, setScale] = useState(2)
+/* Sub-component: Markdown Table to CSV / Excel Converter */
+function MarkdownTableToCsvSub({ onCopy, copied }: { onCopy: (s: string) => void; copied: boolean }) {
+  const [markdownInput, setMarkdownInput] = useState(
+`| Model | Context Window | Input Cost / 1M | Output Cost / 1M | Latency |
+|---|---|---|---|---|
+| OpenAI GPT-4o | 128,000 | $2.50 | $10.00 | 450 ms |
+| Claude 3.5 Sonnet | 200,000 | $3.00 | $15.00 | 520 ms |
+| Google Gemini 2.0 Flash | 1,000,000 | $0.10 | $0.40 | 180 ms |
+| DeepSeek-V3 | 64,000 | $0.14 | $0.28 | 320 ms |
+| LLaMA 3.3 (70B) | 128,000 | $0.59 | $0.79 | 290 ms |`
+  )
+  const [activeTab, setActiveTab] = useState<'preview' | 'csv' | 'tsv'>('preview')
+
+  const parsedTable = useMemo(() => {
+    const lines = markdownInput.split(/\r?\n/).map(l => l.trim()).filter(Boolean)
+    const tableLines = lines.filter(l => l.includes('|'))
+
+    if (tableLines.length < 2) {
+      return { headers: [], rows: [], csvOutput: '', tsvOutput: '', totalRows: 0, totalCols: 0 }
+    }
+
+    const parseLine = (line: string) => {
+      let trimmed = line
+      if (trimmed.startsWith('|')) trimmed = trimmed.slice(1)
+      if (trimmed.endsWith('|')) trimmed = trimmed.slice(0, -1)
+      return trimmed.split('|').map(cell => cell.trim().replace(/\\\|/g, '|'))
+    }
+
+    const headers = parseLine(tableLines[0])
+    const rows: string[][] = []
+
+    for (let i = 1; i < tableLines.length; i++) {
+      const line = tableLines[i]
+      if (/^\|?(\s*:?-+:?\s*\|?)+$/.test(line)) continue
+      const cells = parseLine(line)
+      while (cells.length < headers.length) cells.push('')
+      rows.push(cells.slice(0, headers.length))
+    }
+
+    const escapeCell = (c: string, delim: string) => {
+      if (c.includes(delim) || c.includes('"') || c.includes('\n')) {
+        return `"${c.replace(/"/g, '""')}"`
+      }
+      return c
+    }
+
+    const csvOutput = [
+      headers.map(h => escapeCell(h, ',')).join(','),
+      ...rows.map(r => r.map(c => escapeCell(c, ',')).join(','))
+    ].join('\n')
+
+    const tsvOutput = [
+      headers.map(h => escapeCell(h, '\t')).join('\t'),
+      ...rows.map(r => r.map(c => escapeCell(c, '\t')).join('\t'))
+    ].join('\n')
+
+    return {
+      headers,
+      rows,
+      csvOutput,
+      tsvOutput,
+      totalRows: rows.length,
+      totalCols: headers.length
+    }
+  }, [markdownInput])
+
+  const handleDownload = (format: 'csv' | 'tsv') => {
+    const content = format === 'csv' ? parsedTable.csvOutput : parsedTable.tsvOutput
+    const blob = new Blob([content], {
+      type: format === 'csv' ? 'text/csv;charset=utf-8;' : 'text/tab-separated-values;charset=utf-8;'
+    })
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = `table-export.${format}`
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
+    URL.revokeObjectURL(url)
+  }
+
+  const loadPreset = (type: string) => {
+    if (type === 'ai') {
+      setMarkdownInput(
+`| Model | Context Window | Input Cost / 1M | Output Cost / 1M | Latency |
+|---|---|---|---|---|
+| OpenAI GPT-4o | 128,000 | $2.50 | $10.00 | 450 ms |
+| Claude 3.5 Sonnet | 200,000 | $3.00 | $15.00 | 520 ms |
+| Google Gemini 2.0 Flash | 1,000,000 | $0.10 | $0.40 | 180 ms |
+| DeepSeek-V3 | 64,000 | $0.14 | $0.28 | 320 ms |
+| LLaMA 3.3 (70B) | 128,000 | $0.59 | $0.79 | 290 ms |`
+      )
+    } else if (type === 'financial') {
+      setMarkdownInput(
+`| Quarter | Revenue ($M) | Gross Margin | Operating Profit | YoY Growth |
+|---|---|---|---|---|
+| Q1 2026 | $124.5 | 68.2% | $34.2 | +24.1% |
+| Q2 2026 | $142.0 | 70.1% | $41.8 | +28.5% |
+| Q3 2026 | $158.4 | 71.5% | $48.6 | +31.2% |
+| Q4 2026 | $185.2 | 73.0% | $62.1 | +35.8% |`
+      )
+    } else if (type === 'team') {
+      setMarkdownInput(
+`| Employee ID | Name | Role | Department | Location | Status |
+|---|---|---|---|---|---|
+| EMP-101 | Sarah Jenkins | Lead AI Engineer | Platform | Austin, TX | Active |
+| EMP-102 | Marcus Chen | Principal Architect | Cloud Infra | Seattle, WA | Active |
+| EMP-103 | Elena Rostova | Senior Product Designer | UX Research | New York, NY | Active |
+| EMP-104 | David Okafor | Data Reliability Engineer | Operations | London, UK | Active |`
+      )
+    }
+  }
+
+  return (
+    <div className="space-y-6">
+      {/* Top Banner & Presets */}
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-3 border-b border-[#222222]">
+        <div>
+          <h2 className="text-sm font-bold text-white flex items-center gap-2">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#a7f432]" /> Markdown Table to CSV / Excel Converter
+          </h2>
+          <p className="text-[11px] text-zinc-400 mt-0.5">
+            Convert ChatGPT, Claude, and GitHub Markdown pipe tables into clean Excel sheets and CSV downloads.
+          </p>
+        </div>
+
+        {/* Presets */}
+        <div className="flex items-center gap-1.5 self-end sm:self-auto">
+          <span className="text-[10px] text-zinc-500 uppercase font-semibold">Load Sample:</span>
+          <button
+            type="button"
+            onClick={() => loadPreset('ai')}
+            className="px-2.5 py-1 rounded-lg bg-[#141414] hover:bg-[#1f1f1f] border border-[#262626] text-zinc-300 text-[11px]"
+          >
+            AI Models
+          </button>
+          <button
+            type="button"
+            onClick={() => loadPreset('financial')}
+            className="px-2.5 py-1 rounded-lg bg-[#141414] hover:bg-[#1f1f1f] border border-[#262626] text-zinc-300 text-[11px]"
+          >
+            Financial
+          </button>
+          <button
+            type="button"
+            onClick={() => loadPreset('team')}
+            className="px-2.5 py-1 rounded-lg bg-[#141414] hover:bg-[#1f1f1f] border border-[#262626] text-zinc-300 text-[11px]"
+          >
+            Directory
+          </button>
+        </div>
+      </div>
+
+      {/* Input Markdown Textarea */}
+      <div className="space-y-2">
+        <div className="flex justify-between items-center text-xs">
+          <label className="text-zinc-300 font-semibold">Paste Markdown Pipe Table:</label>
+          <span className="text-zinc-500 text-[11px]">
+            {parsedTable.totalRows} rows &bull; {parsedTable.totalCols} columns parsed
+          </span>
+        </div>
+        <textarea
+          rows={7}
+          value={markdownInput}
+          onChange={e => setMarkdownInput(e.target.value)}
+          placeholder="| Header 1 | Header 2 |\n|---|---|\n| Cell 1 | Cell 2 |"
+          className="w-full p-3.5 rounded-xl bg-[#000000] border border-[#262626] text-zinc-200 font-mono text-xs leading-relaxed focus:border-[#a7f432] focus:outline-none transition-colors"
+        />
+      </div>
+
+      {/* Tabs for Output / Live Preview */}
+      <div className="space-y-3">
+        <div className="flex items-center justify-between border-b border-[#222222] pb-2">
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setActiveTab('preview')}
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                activeTab === 'preview'
+                  ? 'bg-[#a7f432] text-black font-bold shadow-sm'
+                  : 'bg-[#141414] text-zinc-400 hover:text-white'
+              }`}
+            >
+              Interactive Preview Table
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('tsv')}
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                activeTab === 'tsv'
+                  ? 'bg-[#a7f432] text-black font-bold shadow-sm'
+                  : 'bg-[#141414] text-zinc-400 hover:text-white'
+              }`}
+            >
+              Excel TSV Format
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('csv')}
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                activeTab === 'csv'
+                  ? 'bg-[#a7f432] text-black font-bold shadow-sm'
+                  : 'bg-[#141414] text-zinc-400 hover:text-white'
+              }`}
+            >
+              Standard CSV
+            </button>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                onCopy(parsedTable.tsvOutput)
+              }}
+              className="px-3 py-1.5 rounded-lg bg-[#141414] hover:bg-[#1f1f1f] border border-[#a7f432]/40 text-[#a7f432] text-xs font-medium flex items-center gap-1.5 transition-all"
+            >
+              {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+              {copied ? 'Copied' : 'Copy for Excel'}
+            </button>
+            <button
+              type="button"
+              onClick={() => handleDownload('csv')}
+              className="px-3 py-1.5 rounded-lg bg-[#a7f432] hover:bg-[#92dc27] text-black text-xs font-bold flex items-center gap-1.5 transition-all"
+            >
+              <Download className="w-3.5 h-3.5" /> Download .csv
+            </button>
+          </div>
+        </div>
+
+        {/* Tab 1: Interactive Table Preview */}
+        {activeTab === 'preview' && (
+          <div className="overflow-x-auto rounded-xl border border-[#262626] bg-[#000000]">
+            {parsedTable.headers.length > 0 ? (
+              <table className="w-full text-left text-xs font-mono">
+                <thead className="bg-[#111111] text-zinc-300 border-b border-[#262626]">
+                  <tr>
+                    <th className="p-2.5 text-zinc-500 w-10 text-center">#</th>
+                    {parsedTable.headers.map((h, i) => (
+                      <th key={i} className="p-2.5 font-bold text-white border-l border-[#262626]">
+                        {h}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#1e1e1e] text-zinc-300">
+                  {parsedTable.rows.map((row, rIdx) => (
+                    <tr key={rIdx} className="hover:bg-[#0c0c0c] transition-colors">
+                      <td className="p-2.5 text-zinc-600 text-center">{rIdx + 1}</td>
+                      {row.map((cell, cIdx) => (
+                        <td key={cIdx} className="p-2.5 border-l border-[#1e1e1e]">
+                          {cell}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            ) : (
+              <div className="p-8 text-center text-zinc-500 text-xs">
+                No valid Markdown table detected. Paste a pipe table above to see the interactive preview.
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Tab 2: Excel TSV */}
+        {activeTab === 'tsv' && (
+          <div className="space-y-2">
+            <textarea
+              readOnly
+              rows={8}
+              value={parsedTable.tsvOutput}
+              className="w-full p-3.5 rounded-xl bg-[#000000] border border-[#262626] text-zinc-200 font-mono text-xs leading-relaxed"
+            />
+            <p className="text-[11px] text-zinc-500">
+              Tab-separated format is optimized for direct pasting into Microsoft Excel and Google Sheets without parsing dialogs.
+            </p>
+          </div>
+        )}
+
+        {/* Tab 3: Standard CSV */}
+        {activeTab === 'csv' && (
+          <div className="space-y-2">
+            <textarea
+              readOnly
+              rows={8}
+              value={parsedTable.csvOutput}
+              className="w-full p-3.5 rounded-xl bg-[#000000] border border-[#262626] text-zinc-200 font-mono text-xs leading-relaxed"
+            />
+            <p className="text-[11px] text-zinc-500">
+              RFC-4180 compliant comma-separated format. Safe for database imports, Pandas dataframes, and business intelligence suites.
+            </p>
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}
+
+/* Sub-component: Vector SVG to PNG / JPG / WebP with DPI Scaling */
+function SvgConverterSub({
+  defaultFormat = 'png',
+  onCopy,
+  copied
+}: {
+  defaultFormat?: 'png' | 'jpg' | 'webp'
+  onCopy: (s: string) => void
+  copied: boolean
+}) {
+  const [svgInput, setSvgInput] = useState(
+`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#a7f432" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" rx="48" fill="#0f172a" />
+  <circle cx="200" cy="200" r="120" fill="url(#grad)" />
+  <polygon points="200,120 260,260 140,260" fill="#0f172a" />
+</svg>`
+  )
+  const [format, setFormat] = useState<'png' | 'webp' | 'jpg'>(defaultFormat)
+  const [scale, setScale] = useState<number>(2)
+  const [bgMode, setBgMode] = useState<'transparent' | 'white' | 'dark' | 'custom'>('transparent')
+  const [customBgColor, setCustomBgColor] = useState('#ffffff')
   const [resultUrl, setResultUrl] = useState<string | null>(null)
+  const [dimensions, setDimensions] = useState<{ width: number; height: number }>({ width: 800, height: 800 })
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const fileInputRef = useRef<HTMLInputElement>(null)
+
+  const handleFileUpload = (file: File) => {
+    if (!file) return
+    const reader = new FileReader()
+    reader.onload = e => {
+      const text = e.target?.result as string
+      if (text) setSvgInput(text)
+    }
+    reader.readAsText(file)
+  }
 
   const renderSvg = useCallback(() => {
     try {
@@ -527,73 +871,195 @@ function SvgConverterSub({ targetFormat, onCopy, copied }: { targetFormat: 'png'
       img.onload = () => {
         if (!canvasRef.current) return
         const canvas = canvasRef.current
-        canvas.width = (img.width || 300) * scale
-        canvas.height = (img.height || 300) * scale
+        const baseW = img.width || 400
+        const baseH = img.height || 400
+        const outW = Math.round(baseW * scale)
+        const outH = Math.round(baseH * scale)
+        canvas.width = outW
+        canvas.height = outH
+        setDimensions({ width: outW, height: outH })
+
         const ctx = canvas.getContext('2d')
         if (ctx) {
-          if (targetFormat === 'jpg') {
+          ctx.clearRect(0, 0, outW, outH)
+          if (format === 'jpg' || bgMode === 'white') {
             ctx.fillStyle = '#FFFFFF'
-            ctx.fillRect(0, 0, canvas.width, canvas.height)
-          } else {
-            ctx.clearRect(0, 0, canvas.width, canvas.height)
+            ctx.fillRect(0, 0, outW, outH)
+          } else if (bgMode === 'dark') {
+            ctx.fillStyle = '#0a0a0a'
+            ctx.fillRect(0, 0, outW, outH)
+          } else if (bgMode === 'custom') {
+            ctx.fillStyle = customBgColor
+            ctx.fillRect(0, 0, outW, outH)
           }
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
-          const outUrl = canvas.toDataURL(targetFormat === 'jpg' ? 'image/jpeg' : 'image/png')
+          ctx.drawImage(img, 0, 0, outW, outH)
+
+          const mimeType = format === 'jpg' ? 'image/jpeg' : format === 'webp' ? 'image/webp' : 'image/png'
+          const outUrl = canvas.toDataURL(mimeType, 0.95)
           setResultUrl(outUrl)
         }
+        URL.revokeObjectURL(url)
       }
       img.src = url
     } catch {
       // ignore
     }
-  }, [svgInput, scale, targetFormat])
+  }, [svgInput, scale, format, bgMode, customBgColor])
 
   useEffect(() => {
     renderSvg()
   }, [renderSvg])
 
   return (
-    <div className="space-y-4">
-      <div className="flex justify-between items-center">
-        <label className="text-zinc-400 font-semibold">SVG Code or Markup:</label>
-        <div className="flex items-center gap-2">
-          <span className="text-zinc-500">Scale:</span>
-          {[1, 2, 4].map(s => (
-            <button
-              key={s}
-              type="button"
-              onClick={() => setScale(s)}
-              className={`px-2 py-0.5 rounded ${scale === s ? 'bg-[#a7f432] text-black font-bold' : 'bg-[#141414] text-zinc-300'}`}
-            >
-              {s}x
-            </button>
-          ))}
+    <div className="space-y-6">
+      {/* Top Controls Bar */}
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-3 border-b border-[#222222]">
+        <div>
+          <h2 className="text-sm font-bold text-white flex items-center gap-2">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#a7f432]" /> Vector SVG to High-Res PNG / WebP Rasterizer
+          </h2>
+          <p className="text-[11px] text-zinc-400 mt-0.5">
+            Render crisp vector graphics at 1x to 8x resolution scaling with transparent or solid background.
+          </p>
+        </div>
+
+        {/* Upload Button */}
+        <div>
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept=".svg,image/svg+xml"
+            onChange={e => e.target.files?.[0] && handleFileUpload(e.target.files[0])}
+            className="hidden"
+          />
+          <button
+            type="button"
+            onClick={() => fileInputRef.current?.click()}
+            className="px-3.5 py-1.5 rounded-xl bg-[#141414] hover:bg-[#1f1f1f] border border-[#2a2a2a] text-zinc-200 text-xs font-medium flex items-center gap-1.5 transition-all shadow-sm"
+          >
+            <Upload className="w-3.5 h-3.5 text-[#a7f432]" /> Upload .SVG File
+          </button>
         </div>
       </div>
-      <textarea
-        rows={8}
-        value={svgInput}
-        onChange={e => setSvgInput(e.target.value)}
-        className="w-full p-3 rounded-xl bg-[#000000] border border-[#222222] text-zinc-200 font-mono text-xs"
-      />
-      <div className="flex justify-between items-center">
-        <button
-          type="button"
-          onClick={renderSvg}
-          className="px-4 py-2 bg-[#a7f432] text-black font-semibold rounded-xl"
-        >
-          Render Raster Image
-        </button>
+
+      {/* Settings Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-xl bg-[#000000] border border-[#222222]">
+        {/* Output Format */}
+        <div>
+          <span className="text-[11px] text-zinc-400 block mb-1.5 font-semibold">Output Format</span>
+          <div className="flex rounded-lg bg-[#111111] p-1 border border-[#262626]">
+            {(['webp', 'png', 'jpg'] as const).map(f => (
+              <button
+                key={f}
+                type="button"
+                onClick={() => setFormat(f)}
+                className={`flex-1 py-1 rounded text-xs font-semibold uppercase transition-all ${
+                  format === f ? 'bg-[#a7f432] text-black shadow-sm' : 'text-zinc-400 hover:text-white'
+                }`}
+              >
+                {f}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Scale Multiplier */}
+        <div>
+          <span className="text-[11px] text-zinc-400 block mb-1.5 font-semibold">Resolution Scale</span>
+          <div className="flex rounded-lg bg-[#111111] p-1 border border-[#262626]">
+            {[1, 2, 4, 8].map(s => (
+              <button
+                key={s}
+                type="button"
+                onClick={() => setScale(s)}
+                className={`flex-1 py-1 rounded text-xs font-semibold transition-all ${
+                  scale === s ? 'bg-[#a7f432] text-black shadow-sm' : 'text-zinc-400 hover:text-white'
+                }`}
+              >
+                {s}x
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Background Mode */}
+        <div>
+          <span className="text-[11px] text-zinc-400 block mb-1.5 font-semibold">Background Fill</span>
+          <select
+            value={bgMode}
+            onChange={e => setBgMode(e.target.value as any)}
+            className="w-full px-3 py-1.5 rounded-lg bg-[#111111] border border-[#262626] text-zinc-200 text-xs font-mono"
+          >
+            <option value="transparent">Transparent (Alpha)</option>
+            <option value="white">Solid White (#FFFFFF)</option>
+            <option value="dark">Dark Canvas (#0A0A0A)</option>
+            <option value="custom">Custom Color Hex</option>
+          </select>
+        </div>
+      </div>
+
+      {/* Editor & Preview Split */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {/* SVG Code Input */}
+        <div className="space-y-2">
+          <label className="text-xs text-zinc-400 font-semibold block">SVG Vector Markup:</label>
+          <textarea
+            rows={10}
+            value={svgInput}
+            onChange={e => setSvgInput(e.target.value)}
+            className="w-full p-3.5 rounded-xl bg-[#000000] border border-[#262626] text-zinc-200 font-mono text-xs leading-relaxed focus:border-[#a7f432] focus:outline-none transition-colors"
+          />
+        </div>
+
+        {/* Raster Preview */}
+        <div className="space-y-2">
+          <div className="flex justify-between items-center text-xs">
+            <span className="text-zinc-400 font-semibold">Raster Output Preview:</span>
+            <span className="text-zinc-500 font-mono text-[11px]">
+              {dimensions.width} &times; {dimensions.height} px ({scale}x)
+            </span>
+          </div>
+
+          <div
+            className={`h-[195px] rounded-xl border border-[#262626] flex items-center justify-center p-4 overflow-hidden ${
+              bgMode === 'transparent'
+                ? 'bg-[radial-gradient(#222_1px,transparent_1px)] [background-size:12px_12px] bg-[#0c0c0c]'
+                : bgMode === 'white'
+                ? 'bg-white'
+                : bgMode === 'dark'
+                ? 'bg-[#0a0a0a]'
+                : ''
+            }`}
+            style={bgMode === 'custom' ? { backgroundColor: customBgColor } : undefined}
+          >
+            {resultUrl && (
+              <img
+                src={resultUrl}
+                alt="Vector Render Preview"
+                className="max-h-full max-w-full object-contain rounded drop-shadow-md"
+              />
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Download Action Bar */}
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-[#222222]">
+        <span className="text-[11px] text-zinc-500">
+          Rendered locally using HTML5 Canvas API &bull; 100% private in-browser execution
+        </span>
+
         {resultUrl && (
           <a
             href={resultUrl}
-            download={`vector-render.${targetFormat}`}
-            className="px-4 py-2 bg-[#141414] border border-[#a7f432]/50 text-[#a7f432] font-semibold rounded-xl flex items-center gap-1.5"
+            download={`vector-render-${scale}x.${format}`}
+            className="w-full sm:w-auto px-5 py-2.5 bg-[#a7f432] hover:bg-[#92dc27] text-black font-bold text-xs rounded-xl flex items-center justify-center gap-2 transition-all shadow-md shadow-[#a7f432]/10"
           >
-            <Download className="w-3.5 h-3.5" /> Download {targetFormat.toUpperCase()}
+            <Download className="w-4 h-4" /> Download {format.toUpperCase()} ({dimensions.width} &times; {dimensions.height} px)
           </a>
         )}
       </div>
+
       <canvas ref={canvasRef} className="hidden" />
     </div>
   )

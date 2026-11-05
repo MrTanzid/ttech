@@ -697,8 +697,62 @@ export const DEVELOPER_TOOLS: ToolItem[] = [
     keywords: ['ai prompt token counter', 'token counter', 'gpt 4o token counter', 'claude token counter', 'deepseek cost calculator', 'llm api pricing'],
     engine: 'developer',
     subType: 'ai-token-counter',
-    relatedSlugs: ['word-counter', 'character-counter', 'json-to-typescript-converter'],
+    relatedSlugs: ['ai-prompt-cost-calculator', 'word-counter', 'character-counter', 'json-to-typescript-converter'],
     popularity: 99,
+    isFeatured: true,
+    isNew: true
+  },
+  {
+    id: 'ai-prompt-cost-calculator',
+    name: 'AI Prompt Cost & Token Budget Calculator',
+    slug: 'ai-prompt-cost-calculator',
+    primaryCategory: 'developer-tools',
+    categories: ['developer-tools', 'business-work', 'text-writing'],
+    description: 'Estimate LLM API token costs and batch inference budgets for GPT-4o, Claude 3.5 Sonnet, Gemini 2.0, and DeepSeek.',
+    longDescription: 'Plan your AI infrastructure budget by calculating prompt input and response output token pricing across frontier LLMs. Model volume costs for 1,000, 10,000, and 100,000 API requests.',
+    keywords: [
+      'ai prompt cost calculator',
+      'llm api pricing calculator',
+      'openai cost calculator',
+      'claude api cost',
+      'deepseek api pricing',
+      'token cost calculator',
+      'ai token budget',
+      'gpt 4o pricing calculator'
+    ],
+    engine: 'developer',
+    subType: 'ai-token-counter',
+    relatedSlugs: ['ai-prompt-token-counter', 'word-counter', 'json-to-zod-schema-generator'],
+    formula: 'Total Cost = (Input Tokens / 1,000,000 * Input Rate) + (Output Tokens / 1,000,000 * Output Rate)',
+    howToUse: [
+      'Enter or paste your system prompt and user input into the text editor.',
+      'Select your LLM target model (GPT-4o, Claude 3.5 Sonnet, Gemini 2.0 Flash, DeepSeek-V3, or LLaMA 3.3).',
+      'Adjust the expected response completion ratio slider based on your task.',
+      'Review single request cost, token count breakdown, and high-volume batch price estimates (1k to 100k requests).'
+    ],
+    examples: [
+      {
+        title: 'Enterprise Code Review Prompt on Claude 3.5 Sonnet',
+        input: '1,500 token input prompt with 2,250 token generated code review response',
+        output: '$0.0045 input cost + $0.03375 output cost = $0.03825 per query ($38.25 per 1,000 calls)',
+        explanation: 'Claude 3.5 Sonnet charges $3.00 per million input tokens and $15.00 per million output tokens.'
+      }
+    ],
+    faqs: [
+      {
+        question: 'How do LLM providers like OpenAI and Anthropic charge for API usage?',
+        answer: 'API providers price their models per 1 million tokens, with separate rates for input tokens (your prompt and context) and output tokens (the generated response). Output tokens are typically 3x to 5x more expensive due to autoregressive generation latency.'
+      },
+      {
+        question: 'Which frontier AI model currently offers the lowest API pricing?',
+        answer: 'DeepSeek-V3 and Google Gemini 2.0 Flash offer the most competitive pricing, with input costs as low as $0.10 to $0.14 per 1 million tokens, making them up to 90% cheaper than legacy frontier models.'
+      },
+      {
+        question: 'How many words equal one token in English?',
+        answer: 'As a rule of thumb for English text, 1 token is approximately 0.75 words, or 4 characters. A 750-word prompt translates to roughly 1,000 tokens.'
+      }
+    ],
+    popularity: 98,
     isFeatured: true,
     isNew: true
   },

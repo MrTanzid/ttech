@@ -57,7 +57,7 @@ export default function CalculatorEngine({ tool }: EngineProps) {
       {subType === 'sales-tax' && <SalesTaxCalculator onCopy={handleCopy} copied={copied} />}
       {subType === 'discount' && <DiscountCalculator onCopy={handleCopy} copied={copied} />}
       {subType === 'tip' && <TipCalculator onCopy={handleCopy} copied={copied} />}
-      {subType === 'paycheck' && <PaycheckCalculator onCopy={handleCopy} copied={copied} />}
+      {(subType === 'paycheck' || subType === 'us-paycheck') && <PaycheckCalculator onCopy={handleCopy} copied={copied} />}
       {subType === 'hourly-salary' && <HourlySalaryCalculator onCopy={handleCopy} copied={copied} />}
       {subType === 'inflation' && <InflationCalculator onCopy={handleCopy} copied={copied} />}
       {subType === 'retirement' && <RetirementCalculator onCopy={handleCopy} copied={copied} />}
@@ -1483,39 +1483,489 @@ function DiscountCalculator({ onCopy, copied }: { onCopy: (s: string) => void; c
   )
 }
 
-function PaycheckCalculator({ onCopy, copied }: { onCopy: (s: string) => void; copied: boolean }) {
-  const [grossSalary, setGrossSalary] = useState('65000')
+const US_TAX_STATES = [
+  { code: 'TX', name: 'Texas (0%)', rate: 0 },
+  { code: 'FL', name: 'Florida (0%)', rate: 0 },
+  { code: 'WA', name: 'Washington (0%)', rate: 0 },
+  { code: 'NV', name: 'Nevada (0%)', rate: 0 },
+  { code: 'TN', name: 'Tennessee (0%)', rate: 0 },
+  { code: 'WY', name: 'Wyoming (0%)', rate: 0 },
+  { code: 'SD', name: 'South Dakota (0%)', rate: 0 },
+  { code: 'AK', name: 'Alaska (0%)', rate: 0 },
+  { code: 'NH', name: 'New Hampshire (0%)', rate: 0 },
+  { code: 'CA', name: 'California (~6.5%)', rate: 6.5 },
+  { code: 'NY', name: 'New York (~5.5%)', rate: 5.5 },
+  { code: 'IL', name: 'Illinois (4.95%)', rate: 4.95 },
+  { code: 'PA', name: 'Pennsylvania (3.07%)', rate: 3.07 },
+  { code: 'MA', name: 'Massachusetts (5.0%)', rate: 5.0 },
+  { code: 'OH', name: 'Ohio (~2.75%)', rate: 2.75 },
+  { code: 'GA', name: 'Georgia (5.49%)', rate: 5.49 },
+  { code: 'NC', name: 'North Carolina (4.5%)', rate: 4.5 },
+  { code: 'MI', name: 'Michigan (4.05%)', rate: 4.05 },
+  { code: 'NJ', name: 'New Jersey (~5.5%)', rate: 5.5 },
+  { code: 'VA', name: 'Virginia (~5.75%)', rate: 5.75 },
+  { code: 'AZ', name: 'Arizona (2.5%)', rate: 2.5 },
+  { code: 'CO', name: 'Colorado (4.4%)', rate: 4.4 },
+  { code: 'IN', name: 'Indiana (3.05%)', rate: 3.05 },
+  { code: 'CUSTOM', name: 'Custom State Rate (%)', rate: 0 }
+]
 
-  const net = useMemo(() => {
-    const gross = parseFloat(grossSalary) || 0
-    // Standard estimated US federal (approx 12%), state (approx 4%), FICA (7.65%)
-    const fed = gross * 0.12
-    const state = gross * 0.04
-    const fica = gross * 0.0765
-    const netAnnual = gross - fed - state - fica
-    return {
-      netAnnual,
-      netBiweekly: netAnnual / 26,
-      netMonthly: netAnnual / 12
+function calculateFederalTax(taxable: number, status: 'single' | 'married' | 'hoh'): number {
+  if (taxable <= 0) return 0
+  const brackets =
+    status === 'married'
+      ? [
+          { cap: 23200, rate: 0.1 },
+          { cap: 94300, rate: 0.12 },
+          { cap: 201050, rate: 0.22 },
+          { cap: 383900, rate: 0.24 },
+          { cap: 487450, rate: 0.32 },
+          { cap: 731200, rate: 0.35 },
+          { cap: Infinity, rate: 0.37 }
+        ]
+      : status === 'hoh'
+      ? [
+          { cap: 16550, rate: 0.1 },
+          { cap: 63100, rate: 0.12 },
+          { cap: 100500, rate: 0.22 },
+          { cap: 191950, rate: 0.24 },
+          { cap: 243700, rate: 0.32 },
+          { cap: 609350, rate: 0.35 },
+          { cap: Infinity, rate: 0.37 }
+        ]
+      : [
+          { cap: 11600, rate: 0.1 },
+          { cap: 47150, rate: 0.12 },
+          { cap: 100525, rate: 0.22 },
+          { cap: 191950, rate: 0.24 },
+          { cap: 243725, rate: 0.32 },
+          { cap: 609350, rate: 0.35 },
+          { cap: Infinity, rate: 0.37 }
+        ]
+
+  let tax = 0
+  let prevCap = 0
+  for (const b of brackets) {
+    if (taxable > prevCap) {
+      const taxableInBracket = Math.min(taxable, b.cap) - prevCap
+      tax += taxableInBracket * b.rate
+      prevCap = b.cap
+    } else {
+      break
     }
-  }, [grossSalary])
+  }
+  return tax
+}
+
+function PaycheckCalculator({ onCopy, copied }: { onCopy: (s: string) => void; copied: boolean }) {
+  const [payType, setPayType] = useState<'salary' | 'hourly'>('salary')
+  const [salaryInput, setSalaryInput] = useState('75000')
+  const [hourlyInput, setHourlyInput] = useState('35')
+  const [hoursPerWeek, setHoursPerWeek] = useState('40')
+  const [payFrequency, setPayFrequency] = useState<'biweekly' | 'semimonthly' | 'monthly' | 'weekly' | 'annual'>('biweekly')
+  const [filingStatus, setFilingStatus] = useState<'single' | 'married' | 'hoh'>('single')
+  const [stateCode, setStateCode] = useState('TX')
+  const [customStateRate, setCustomStateRate] = useState('4.5')
+  const [k401Percent, setK401Percent] = useState('5')
+  const [healthMonthly, setHealthMonthly] = useState('150')
+
+  const calc = useMemo(() => {
+    const grossAnnual =
+      payType === 'salary'
+        ? Math.max(0, parseFloat(salaryInput) || 0)
+        : Math.max(0, (parseFloat(hourlyInput) || 0) * (parseFloat(hoursPerWeek) || 0) * 52)
+
+    // Pre-tax deductions
+    const k401Rate = (parseFloat(k401Percent) || 0) / 100
+    const annual401k = grossAnnual * k401Rate
+    const annualHealth = (parseFloat(healthMonthly) || 0) * 12
+    const totalPreTax = annual401k + annualHealth
+
+    // Adjusted Gross Income (AGI)
+    const agi = Math.max(0, grossAnnual - totalPreTax)
+
+    // Standard deduction
+    const standardDeduction =
+      filingStatus === 'married' ? 29200 : filingStatus === 'hoh' ? 21900 : 14600
+
+    const taxableIncome = Math.max(0, agi - standardDeduction)
+
+    // Federal income tax
+    const federalTax = calculateFederalTax(taxableIncome, filingStatus)
+
+    // FICA taxes (2024 / 2025: Social Security 6.2% up to $168,600, Medicare 1.45% + 0.9% surtax)
+    const ssCap = 168600
+    const ssTaxable = Math.min(grossAnnual, ssCap)
+    const socialSecurityTax = ssTaxable * 0.062
+
+    const medicareBase = grossAnnual * 0.0145
+    const surtaxThreshold = filingStatus === 'married' ? 250000 : 200000
+    const medicareSurtax = grossAnnual > surtaxThreshold ? (grossAnnual - surtaxThreshold) * 0.009 : 0
+    const medicareTax = medicareBase + medicareSurtax
+    const totalFICA = socialSecurityTax + medicareTax
+
+    // State tax
+    let stateRate = 0
+    if (stateCode === 'CUSTOM') {
+      stateRate = (parseFloat(customStateRate) || 0) / 100
+    } else {
+      const found = US_TAX_STATES.find(s => s.code === stateCode)
+      stateRate = (found?.rate || 0) / 100
+    }
+    const stateTax = Math.max(0, taxableIncome * stateRate)
+
+    const totalTaxes = federalTax + totalFICA + stateTax
+    const netAnnual = Math.max(0, grossAnnual - totalTaxes - totalPreTax)
+
+    const periods = {
+      annual: 1,
+      monthly: 12,
+      semimonthly: 24,
+      biweekly: 26,
+      weekly: 52
+    }
+
+    const freqFactor = periods[payFrequency]
+    const netSelected = netAnnual / freqFactor
+    const grossSelected = grossAnnual / freqFactor
+    const fedSelected = federalTax / freqFactor
+    const ficaSelected = totalFICA / freqFactor
+    const stateSelected = stateTax / freqFactor
+    const preTaxSelected = totalPreTax / freqFactor
+
+    const effectiveTaxRate = grossAnnual > 0 ? (totalTaxes / grossAnnual) * 100 : 0
+
+    return {
+      grossAnnual,
+      totalPreTax,
+      annual401k,
+      annualHealth,
+      taxableIncome,
+      federalTax,
+      socialSecurityTax,
+      medicareTax,
+      totalFICA,
+      stateTax,
+      totalTaxes,
+      netAnnual,
+      effectiveTaxRate,
+      netSelected,
+      grossSelected,
+      fedSelected,
+      ficaSelected,
+      stateSelected,
+      preTaxSelected,
+      breakdown: [
+        { label: 'Weekly (52x)', gross: grossAnnual / 52, fed: federalTax / 52, fica: totalFICA / 52, state: stateTax / 52, preTax: totalPreTax / 52, net: netAnnual / 52 },
+        { label: 'Bi-Weekly (26x)', gross: grossAnnual / 26, fed: federalTax / 26, fica: totalFICA / 26, state: stateTax / 26, preTax: totalPreTax / 26, net: netAnnual / 26 },
+        { label: 'Semi-Monthly (24x)', gross: grossAnnual / 24, fed: federalTax / 24, fica: totalFICA / 24, state: stateTax / 24, preTax: totalPreTax / 24, net: netAnnual / 24 },
+        { label: 'Monthly (12x)', gross: grossAnnual / 12, fed: federalTax / 12, fica: totalFICA / 12, state: stateTax / 12, preTax: totalPreTax / 12, net: netAnnual / 12 },
+        { label: 'Annual (1x)', gross: grossAnnual, fed: federalTax, fica: totalFICA, state: stateTax, preTax: totalPreTax, net: netAnnual }
+      ]
+    }
+  }, [payType, salaryInput, hourlyInput, hoursPerWeek, payFrequency, filingStatus, stateCode, customStateRate, k401Percent, healthMonthly])
+
+  const copySummary = () => {
+    const summary = `US Take-Home Paycheck Breakdown:
+Gross Annual: ${formatUSD(calc.grossAnnual)}
+Filing Status: ${filingStatus.toUpperCase()} | State: ${stateCode}
+Pay Frequency: ${payFrequency.toUpperCase()}
+-------------------------------------------
+Net Take-Home per Check: ${formatUSD(calc.netSelected)}
+Gross Pay per Check: ${formatUSD(calc.grossSelected)}
+Federal Income Tax: ${formatUSD(calc.fedSelected)}
+FICA (Social Security & Medicare): ${formatUSD(calc.ficaSelected)}
+State Income Tax: ${formatUSD(calc.stateSelected)}
+Pre-Tax Deductions (401k & Health): ${formatUSD(calc.preTaxSelected)}
+-------------------------------------------
+Net Annual Take-Home: ${formatUSD(calc.netAnnual)}
+Effective Total Tax Rate: ${calc.effectiveTaxRate.toFixed(2)}%
+Calculated via TTech (https://www.ttech.bond)`
+    onCopy(summary)
+  }
 
   return (
-    <div className="bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm font-mono">
-      <label className="block text-xs text-slate-500 mb-1">Gross Annual Salary ($)</label>
-      <input type="number" value={grossSalary} onChange={e => setGrossSalary(e.target.value)} className="w-full max-w-sm p-2 border rounded mb-4" />
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 bg-slate-50 dark:bg-dark-surface rounded-xl">
-        <div>
-          <span className="text-xs text-slate-500">Estimated Net Annual</span>
-          <div className="text-2xl font-bold text-brand-600">{formatUSD(net.netAnnual)}</div>
+    <div className="bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm space-y-6">
+      {/* Top Banner: Hero Take-Home Pay Display */}
+      <div className="p-6 rounded-2xl bg-gradient-to-br from-emerald-500/10 via-emerald-500/5 to-transparent border border-emerald-500/20 dark:border-emerald-500/30">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-bold">
+                Estimated Net Take-Home Pay
+              </span>
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                {payFrequency.toUpperCase()}
+              </span>
+            </div>
+            <div className="text-4xl sm:text-5xl font-black text-slate-900 dark:text-white font-mono mt-1 tracking-tight">
+              {formatUSD(calc.netSelected)}
+            </div>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              Annual Net: <strong className="text-slate-700 dark:text-slate-300 font-mono">{formatUSD(calc.netAnnual)}</strong> | Effective Tax Rate:{' '}
+              <strong className="text-emerald-600 dark:text-emerald-400 font-mono">{calc.effectiveTaxRate.toFixed(1)}%</strong>
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={copySummary}
+            className="self-start md:self-center px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-dark-surface dark:hover:bg-slate-800 text-white border border-slate-700 text-xs font-medium flex items-center gap-2 transition-all shadow-sm"
+          >
+            {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+            {copied ? 'Copied Breakdown' : 'Copy Paycheck Breakdown'}
+          </button>
         </div>
-        <div>
-          <span className="text-xs text-slate-500">Net Monthly</span>
-          <div className="text-xl font-bold">{formatUSD(net.netMonthly)}</div>
+
+        {/* Visual Stacked Progress Bar */}
+        <div className="mt-5 space-y-2">
+          <div className="flex justify-between text-[11px] font-mono text-slate-600 dark:text-slate-400">
+            <span>Take-Home: {calc.grossAnnual > 0 ? ((calc.netAnnual / calc.grossAnnual) * 100).toFixed(1) : 0}%</span>
+            <span>Total Withholdings: {calc.grossAnnual > 0 ? (((calc.totalTaxes + calc.totalPreTax) / calc.grossAnnual) * 100).toFixed(1) : 0}%</span>
+          </div>
+          <div className="h-3 w-full bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden flex">
+            <div
+              style={{ width: `${calc.grossAnnual > 0 ? (calc.netAnnual / calc.grossAnnual) * 100 : 0}%` }}
+              className="bg-emerald-500 transition-all duration-300"
+              title={`Net Take-Home: ${formatUSD(calc.netAnnual)}`}
+            />
+            <div
+              style={{ width: `${calc.grossAnnual > 0 ? (calc.federalTax / calc.grossAnnual) * 100 : 0}%` }}
+              className="bg-sky-500 transition-all duration-300"
+              title={`Federal Tax: ${formatUSD(calc.federalTax)}`}
+            />
+            <div
+              style={{ width: `${calc.grossAnnual > 0 ? (calc.totalFICA / calc.grossAnnual) * 100 : 0}%` }}
+              className="bg-amber-500 transition-all duration-300"
+              title={`FICA (SS & Medicare): ${formatUSD(calc.totalFICA)}`}
+            />
+            <div
+              style={{ width: `${calc.grossAnnual > 0 ? (calc.stateTax / calc.grossAnnual) * 100 : 0}%` }}
+              className="bg-purple-500 transition-all duration-300"
+              title={`State Tax: ${formatUSD(calc.stateTax)}`}
+            />
+            <div
+              style={{ width: `${calc.grossAnnual > 0 ? (calc.totalPreTax / calc.grossAnnual) * 100 : 0}%` }}
+              className="bg-teal-500 transition-all duration-300"
+              title={`Pre-Tax Deductions: ${formatUSD(calc.totalPreTax)}`}
+            />
+          </div>
+
+          <div className="flex flex-wrap gap-x-4 gap-y-1 pt-1 text-[10px] font-mono text-slate-500 dark:text-slate-400">
+            <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm bg-emerald-500" /> Net Pay</span>
+            <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm bg-sky-500" /> Federal ({formatUSD(calc.fedSelected)})</span>
+            <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm bg-amber-500" /> FICA ({formatUSD(calc.ficaSelected)})</span>
+            {calc.stateTax > 0 && (
+              <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm bg-purple-500" /> State ({formatUSD(calc.stateSelected)})</span>
+            )}
+            {calc.totalPreTax > 0 && (
+              <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm bg-teal-500" /> Pre-Tax ({formatUSD(calc.preTaxSelected)})</span>
+            )}
+          </div>
         </div>
-        <div>
-          <span className="text-xs text-slate-500">Net Bi-Weekly (26x)</span>
-          <div className="text-xl font-bold">{formatUSD(net.netBiweekly)}</div>
+      </div>
+
+      {/* Inputs Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {/* Pay Type & Gross */}
+        <div className="space-y-3">
+          <label className="block text-xs font-mono font-semibold text-slate-700 dark:text-slate-300">
+            1. Compensation &amp; Earnings
+          </label>
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={() => setPayType('salary')}
+              className={`py-2 px-3 rounded-xl text-xs font-medium border transition-all ${
+                payType === 'salary'
+                  ? 'bg-brand-600 text-white border-brand-500 shadow-sm'
+                  : 'bg-slate-50 dark:bg-dark-surface text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800'
+              }`}
+            >
+              Annual Salary ($)
+            </button>
+            <button
+              type="button"
+              onClick={() => setPayType('hourly')}
+              className={`py-2 px-3 rounded-xl text-xs font-medium border transition-all ${
+                payType === 'hourly'
+                  ? 'bg-brand-600 text-white border-brand-500 shadow-sm'
+                  : 'bg-slate-50 dark:bg-dark-surface text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800'
+              }`}
+            >
+              Hourly Wage ($/hr)
+            </button>
+          </div>
+
+          {payType === 'salary' ? (
+            <div>
+              <span className="text-[11px] text-slate-500 block mb-1">Gross Annual Salary ($)</span>
+              <input
+                type="number"
+                min="0"
+                step="1000"
+                value={salaryInput}
+                onChange={e => setSalaryInput(e.target.value)}
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-dark-surface font-mono text-sm"
+              />
+            </div>
+          ) : (
+            <div className="grid grid-cols-2 gap-2">
+              <div>
+                <span className="text-[11px] text-slate-500 block mb-1">Hourly Rate ($)</span>
+                <input
+                  type="number"
+                  min="0"
+                  step="0.5"
+                  value={hourlyInput}
+                  onChange={e => setHourlyInput(e.target.value)}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-dark-surface font-mono text-sm"
+                />
+              </div>
+              <div>
+                <span className="text-[11px] text-slate-500 block mb-1">Hours / Week</span>
+                <input
+                  type="number"
+                  min="1"
+                  max="168"
+                  value={hoursPerWeek}
+                  onChange={e => setHoursPerWeek(e.target.value)}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-dark-surface font-mono text-sm"
+                />
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Frequency & Tax Filing Status */}
+        <div className="space-y-3">
+          <label className="block text-xs font-mono font-semibold text-slate-700 dark:text-slate-300">
+            2. Schedule &amp; Filing Status
+          </label>
+          <div>
+            <span className="text-[11px] text-slate-500 block mb-1">Pay Frequency</span>
+            <select
+              value={payFrequency}
+              onChange={e => setPayFrequency(e.target.value as any)}
+              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-dark-surface font-mono text-sm"
+            >
+              <option value="biweekly">Bi-Weekly (Every 2 Weeks, 26x/year)</option>
+              <option value="semimonthly">Semi-Monthly (Twice a Month, 24x/year)</option>
+              <option value="monthly">Monthly (12x/year)</option>
+              <option value="weekly">Weekly (52x/year)</option>
+              <option value="annual">Annual (1x/year)</option>
+            </select>
+          </div>
+
+          <div>
+            <span className="text-[11px] text-slate-500 block mb-1">IRS Filing Status (2024 / 2025)</span>
+            <select
+              value={filingStatus}
+              onChange={e => setFilingStatus(e.target.value as any)}
+              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-dark-surface font-mono text-sm"
+            >
+              <option value="single">Single ($14,600 Std. Deduction)</option>
+              <option value="married">Married Filing Jointly ($29,200 Std. Deduction)</option>
+              <option value="hoh">Head of Household ($21,900 Std. Deduction)</option>
+            </select>
+          </div>
+        </div>
+
+        {/* State & Deductions */}
+        <div className="space-y-3">
+          <label className="block text-xs font-mono font-semibold text-slate-700 dark:text-slate-300">
+            3. State &amp; Pre-Tax Deductions
+          </label>
+          <div>
+            <span className="text-[11px] text-slate-500 block mb-1">US State Withholding</span>
+            <select
+              value={stateCode}
+              onChange={e => setStateCode(e.target.value)}
+              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-dark-surface font-mono text-sm"
+            >
+              {US_TAX_STATES.map(st => (
+                <option key={st.code} value={st.code}>
+                  {st.name}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {stateCode === 'CUSTOM' ? (
+            <div>
+              <span className="text-[11px] text-slate-500 block mb-1">Custom State Tax Rate (%)</span>
+              <input
+                type="number"
+                min="0"
+                max="20"
+                step="0.1"
+                value={customStateRate}
+                onChange={e => setCustomStateRate(e.target.value)}
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-dark-surface font-mono text-sm"
+              />
+            </div>
+          ) : (
+            <div className="grid grid-cols-2 gap-2">
+              <div>
+                <span className="text-[11px] text-slate-500 block mb-1">401(k) / IRA (%)</span>
+                <input
+                  type="number"
+                  min="0"
+                  max="100"
+                  step="1"
+                  value={k401Percent}
+                  onChange={e => setK401Percent(e.target.value)}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-dark-surface font-mono text-sm"
+                />
+              </div>
+              <div>
+                <span className="text-[11px] text-slate-500 block mb-1">Health / HSA ($/mo)</span>
+                <input
+                  type="number"
+                  min="0"
+                  step="25"
+                  value={healthMonthly}
+                  onChange={e => setHealthMonthly(e.target.value)}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-dark-surface font-mono text-sm"
+                />
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Pay Frequency Comparison Table */}
+      <div className="pt-4 border-t border-slate-200 dark:border-slate-800">
+        <h3 className="text-xs font-mono uppercase tracking-wider text-slate-500 font-bold mb-3">
+          Cross-Schedule Paycheck Comparison
+        </h3>
+        <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+          <table className="w-full text-xs font-mono text-left">
+            <thead className="bg-slate-50 dark:bg-dark-surface text-slate-500 border-b border-slate-200 dark:border-slate-800">
+              <tr>
+                <th className="p-3">Frequency</th>
+                <th className="p-3">Gross Pay</th>
+                <th className="p-3">Federal Tax</th>
+                <th className="p-3">FICA (SS+Med)</th>
+                <th className="p-3">State Tax</th>
+                <th className="p-3">Pre-Tax</th>
+                <th className="p-3 text-emerald-600 dark:text-emerald-400 font-bold">Net Take-Home</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-200 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
+              {calc.breakdown.map(row => (
+                <tr key={row.label} className={row.label.toLowerCase().includes(payFrequency) ? 'bg-emerald-500/5 font-semibold' : ''}>
+                  <td className="p-3 font-medium">{row.label}</td>
+                  <td className="p-3">{formatUSD(row.gross)}</td>
+                  <td className="p-3 text-sky-600 dark:text-sky-400">{formatUSD(row.fed)}</td>
+                  <td className="p-3 text-amber-600 dark:text-amber-400">{formatUSD(row.fica)}</td>
+                  <td className="p-3 text-purple-600 dark:text-purple-400">{formatUSD(row.state)}</td>
+                  <td className="p-3 text-teal-600 dark:text-teal-400">{formatUSD(row.preTax)}</td>
+                  <td className="p-3 text-emerald-600 dark:text-emerald-400 font-bold text-sm">{formatUSD(row.net)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </div>
     </div>

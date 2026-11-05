@@ -1,9 +1,9 @@
 # TTech - Complete Free Online Tools Directory (llms-full.txt)
 
-> Complete index of all 433 canonical utilities available on TTech (https://www.ttech.bond).
+> Complete index of all 437 canonical utilities available on TTech (https://www.ttech.bond).
 
 
-## Category: Calculator Tools (44 tools)
+## Category: Calculator Tools (45 tools)
 Category URL: https://www.ttech.bond/category/calculators
 
 ### [Percentage Calculator](https://www.ttech.bond/tools/percentage-calculator)
@@ -131,6 +131,12 @@ Category URL: https://www.ttech.bond/category/calculators
 - Description: Calculate restaurant tips, service gratuity, and split the bill evenly between multiple guests.
 - Engine: calculator
 - Keywords: tip calculator, gratuity, split bill, restaurant tip
+
+### [US Take-Home Paycheck Calculator](https://www.ttech.bond/tools/us-take-home-paycheck-calculator)
+- URL: https://www.ttech.bond/tools/us-take-home-paycheck-calculator
+- Description: Calculate net US take-home pay with 2024 and 2025 federal tax brackets, FICA taxes, state withholding, and 401k.
+- Engine: calculator
+- Keywords: us paycheck calculator, take home pay calculator, net pay calculator, salary take home pay, federal tax withholding calculator, fica calculator, biweekly paycheck calculator, hourly to take home pay
 
 ### [Paycheck Calculator](https://www.ttech.bond/tools/paycheck-calculator)
 - URL: https://www.ttech.bond/tools/paycheck-calculator
@@ -401,7 +407,7 @@ Category URL: https://www.ttech.bond/category/date-time
 - Keywords: billable hours calculator, lawyer billing tenths, client billing hours, timesheet invoice
 
 
-## Category: Text and Writing Tools (44 tools)
+## Category: Text and Writing Tools (46 tools)
 Category URL: https://www.ttech.bond/category/text-writing
 
 ### [Word Counter](https://www.ttech.bond/tools/word-counter)
@@ -566,6 +572,12 @@ Category URL: https://www.ttech.bond/category/text-writing
 - Engine: pdf
 - Keywords: ocr pdf, searchable pdf, recognize text in pdf, scanned pdf to text
 
+### [Markdown Table to CSV & Excel Converter](https://www.ttech.bond/tools/markdown-table-to-csv)
+- URL: https://www.ttech.bond/tools/markdown-table-to-csv
+- Description: Convert Markdown pipe tables into clean CSV and Excel TSV sheets with live preview and one-click export.
+- Engine: file
+- Keywords: markdown table to csv, markdown to excel, convert markdown table, chatgpt table to csv, markdown table to tsv, md table converter, markdown to google sheets, pipe table to csv
+
 ### [Markdown to HTML Converter](https://www.ttech.bond/tools/markdown-to-html-converter)
 - URL: https://www.ttech.bond/tools/markdown-to-html-converter
 - Description: Convert GitHub-Flavored Markdown (GFM) with tables, headers, and code blocks into clean HTML.
@@ -583,6 +595,12 @@ Category URL: https://www.ttech.bond/category/text-writing
 - Description: Calculate token counts and API inference pricing across OpenAI GPT-4o, Claude 3.5 Sonnet, Gemini 2.0 Flash, DeepSeek-V3, and LLaMA 3.
 - Engine: developer
 - Keywords: ai prompt token counter, token counter, gpt 4o token counter, claude token counter, deepseek cost calculator, llm api pricing
+
+### [AI Prompt Cost & Token Budget Calculator](https://www.ttech.bond/tools/ai-prompt-cost-calculator)
+- URL: https://www.ttech.bond/tools/ai-prompt-cost-calculator
+- Description: Estimate LLM API token costs and batch inference budgets for GPT-4o, Claude 3.5 Sonnet, Gemini 2.0, and DeepSeek.
+- Engine: developer
+- Keywords: ai prompt cost calculator, llm api pricing calculator, openai cost calculator, claude api cost, deepseek api pricing, token cost calculator, ai token budget, gpt 4o pricing calculator
 
 ### [Placeholder Text Generator](https://www.ttech.bond/tools/placeholder-text-generator)
 - URL: https://www.ttech.bond/tools/placeholder-text-generator
@@ -919,7 +937,7 @@ Category URL: https://www.ttech.bond/category/pdf-documents
 - Keywords: epub to pdf, ebook to pdf, convert epub, read epub as pdf
 
 
-## Category: Image Tools (52 tools)
+## Category: Image Tools (53 tools)
 Category URL: https://www.ttech.bond/category/image-tools
 
 ### [PDF to JPG Converter](https://www.ttech.bond/tools/pdf-to-jpg-converter)
@@ -1114,6 +1132,12 @@ Category URL: https://www.ttech.bond/category/image-tools
 - Engine: image
 - Keywords: profile picture resizer, avatar resizer, circular crop, pfp maker
 
+### [SVG to WebP & High-Res PNG Converter](https://www.ttech.bond/tools/svg-to-webp-converter)
+- URL: https://www.ttech.bond/tools/svg-to-webp-converter
+- Description: Rasterize vector SVG files into high-resolution WebP and PNG images with custom DPI scaling up to 8x.
+- Engine: file
+- Keywords: svg to webp, convert svg to webp, svg to high res png, rasterize svg online, vector to webp, svg to png 4k, svg scale converter, transparent svg to webp
+
 ### [Transparent Background Checker](https://www.ttech.bond/tools/transparent-background-checker)
 - URL: https://www.ttech.bond/tools/transparent-background-checker
 - Description: Check if an image actually has a transparent background or a fake checkerboard JPEG pattern.
@@ -1235,27 +1259,7 @@ Category URL: https://www.ttech.bond/category/image-tools
 - Keywords: exif data remover, remove exif, delete exif tags, strip exif from jpg
 
 
-## Technical Guides & Documentation
-- [Essential Text and Writing Tools Every Student Should Know](https://www.ttech.bond/blog/essential-text-and-writing-tools-every-student-should-know): Master essay formatting, word budgets, APA and MLA title casing, and text cleaning with fast, private in-browser tools.
-- [Top 10 Free Online Tools for Everyday Calculations and Conversions](https://www.ttech.bond/blog/top-10-free-online-tools-for-everyday-calculations-and-conversions): Essential collection of fast, private in-browser calculators and unit converters for daily math, personal finances, kitchen measurements, and travel with zero tracking.
-- [How Many kg Per Pound? Exact Formula, Math & Conversion Guide](https://www.ttech.bond/blog/how-many-kg-per-pound-conversion-guide): Learn exactly how many kg are in a pound (0.45359237 kg). Master mental math shortcuts, reference charts, barbell plate calculations, and clinical dosing rules.
-- [70 kg in Pounds (lbs): Exact Conversion, Math & Body Weight Guide](https://www.ttech.bond/blog/70-kg-in-pounds-lbs-conversion-guide): Convert 70 kg to pounds (154.32 lbs) with exact formulas, ounces breakdowns, 3-second mental math tricks, BMI charts across heights, and athletic standards.
-- [Kilograms to Grams: How Many Grams in a Kilogram? (Full Guide)](https://www.ttech.bond/blog/kilograms-how-many-grams-conversion-guide): Learn exactly how many grams are in a kilogram (1 kg = 1,000 g). Master the 3-decimal shift rule, conversion charts, and practical kitchen, gym, and shipping math.
-- [How Long Will My Money Last? Complete Drawdown Guide & Calculator](https://www.ttech.bond/blog/how-long-will-my-money-last-calculator): Calculate how long your retirement savings will last. Learn how safe withdrawal rates, sequence of returns risk, inflation adjustments, and dynamic guardrails protect your nest egg.
-- [How to Electronically Sign a PDF for Free (Without Printing or Paid Subscriptions)](https://www.ttech.bond/blog/how-to-electronically-sign-pdf-free-without-adobe-guide): Printing a contract just to sign it with ink and scan it back creates blurry documents and wasted time. Learn how electronic signatures are legally binding under US and EU law, and how to sign PDFs for free directly in your browser.
-- [How to Repair Corrupted and Unreadable PDF Files (XREF Table Recovery)](https://www.ttech.bond/blog/how-to-repair-corrupted-damaged-pdf-files-free-guide): Encountering "The file is damaged and could not be repaired" in Adobe Reader? Learn what causes PDF stream corruption, how cross-reference tables break during downloads, and how to recover unreadable pages for free.
-- [How to Remove Pages from a PDF for Free (Without Adobe Acrobat or Email Signups)](https://www.ttech.bond/blog/how-to-delete-and-remove-pages-from-pdf-free-guide): Need to delete unwanted pages from a PDF without paying for Adobe Acrobat or signing up for email trials? Learn how PDF page dictionaries work, how to specify custom ranges, and how to remove pages instantly in your browser.
-- [How to Convert PDFs to Clean Markdown for ChatGPT, Claude, and Local LLMs](https://www.ttech.bond/blog/how-to-convert-pdf-to-markdown-for-llms-chatgpt-guide): Pasting raw PDF text into ChatGPT or Claude wastes up to 40% of your prompt context window on layout noise and scrambles tabular data. Learn how to parse PDFs into clean GitHub Flavored Markdown with precise table pipe syntax.
-- [How to Permanently Redact a PDF for Free (And Why Black Boxes Leak Data)](https://www.ttech.bond/blog/how-to-permanently-redact-pdf-free-sanitize-sensitive-info): Drawing a black rectangle over sensitive text in standard PDF viewers leaves the text copyable beneath the box. Learn how true byte-level PDF redaction works, why major legal filings leak data, and how to permanently sanitize files in your browser.
-- [QR Code Error Correction Explained: Levels L, M, Q, H & Print Sizing Guide](https://www.ttech.bond/blog/qr-code-error-correction-levels-explained-sizing-guide): Understand QR code Reed-Solomon error correction levels (L, M, Q, H) and how they restore damaged data. Includes technical redundancy thresholds, logo embedding rules, and optical print sizing formulas.
-- [Profit Margin vs. Markup: The Exact Formulas, Differences & Conversion Tables](https://www.ttech.bond/blog/profit-margin-vs-markup-formulas-difference-calculator): Master the mathematical distinction between profit margin and markup. Learn the exact formulas to convert markup to margin, price inventory profitably, and avoid costly retail underpricing mistakes.
-- [How to Calculate BMI Accurately: Metric vs. Imperial Formulas & Threshold Tables](https://www.ttech.bond/blog/how-to-calculate-bmi-formula-metric-imperial-thresholds): Learn the exact mathematical formulas for calculating Body Mass Index (BMI) in metric and US imperial units. Includes worked examples, official CDC/WHO adult category thresholds, and athletic muscle mass caveats.
-- [How to Convert Hourly Wage to Annual Salary (Formulas, Overtime & 2,080 Hours)](https://www.ttech.bond/blog/how-to-calculate-hourly-to-salary-formulas-overtime-pto): Convert any hourly pay rate to an annual salary with exact mathematical formulas. Includes standard 2,080 work-hour baselines, overtime compensation at 1.5x, biweekly schedules, and Excel formulas.
-- [How to Calculate Percentage Increase and Decrease (Formulas & Real Examples)](https://www.ttech.bond/blog/how-to-calculate-percentage-increase-decrease-formula-examples): Learn the exact mathematical formula to calculate percentage increase and decrease between two numbers. Includes worked financial examples, negative number handling, and Excel syntax.
-
-
-
-## Category: File Conversion and Compression (42 tools)
+## Category: File Conversion and Compression (44 tools)
 Category URL: https://www.ttech.bond/category/file-conversion
 
 ### [PDF to JPG Converter](https://www.ttech.bond/tools/pdf-to-jpg-converter)
@@ -1348,6 +1352,12 @@ Category URL: https://www.ttech.bond/category/file-conversion
 - Engine: image
 - Keywords: png to webp, convert transparent png to webp, alpha webp
 
+### [SVG to WebP & High-Res PNG Converter](https://www.ttech.bond/tools/svg-to-webp-converter)
+- URL: https://www.ttech.bond/tools/svg-to-webp-converter
+- Description: Rasterize vector SVG files into high-resolution WebP and PNG images with custom DPI scaling up to 8x.
+- Engine: file
+- Keywords: svg to webp, convert svg to webp, svg to high res png, rasterize svg online, vector to webp, svg to png 4k, svg scale converter, transparent svg to webp
+
 ### [ZIP File Creator](https://www.ttech.bond/tools/zip-file-creator)
 - URL: https://www.ttech.bond/tools/zip-file-creator
 - Description: Compress and bundle multiple files or folders into a downloadable ZIP archive in your browser.
@@ -1389,6 +1399,12 @@ Category URL: https://www.ttech.bond/category/file-conversion
 - Description: Convert JSON data into valid XML tags and markup structure.
 - Engine: file
 - Keywords: json to xml, convert json, json to xml markup
+
+### [Markdown Table to CSV & Excel Converter](https://www.ttech.bond/tools/markdown-table-to-csv)
+- URL: https://www.ttech.bond/tools/markdown-table-to-csv
+- Description: Convert Markdown pipe tables into clean CSV and Excel TSV sheets with live preview and one-click export.
+- Engine: file
+- Keywords: markdown table to csv, markdown to excel, convert markdown table, chatgpt table to csv, markdown table to tsv, md table converter, markdown to google sheets, pipe table to csv
 
 ### [Markdown to HTML Converter](https://www.ttech.bond/tools/markdown-to-html-converter)
 - URL: https://www.ttech.bond/tools/markdown-to-html-converter
@@ -1511,7 +1527,7 @@ Category URL: https://www.ttech.bond/category/file-conversion
 - Keywords: file hash checker, verify checksum, sha256 verify, md5 check file
 
 
-## Category: Developer Tools (103 tools)
+## Category: Developer Tools (106 tools)
 Category URL: https://www.ttech.bond/category/developer-tools
 
 ### [Unix Timestamp Converter](https://www.ttech.bond/tools/unix-timestamp-converter)
@@ -1592,6 +1608,12 @@ Category URL: https://www.ttech.bond/category/developer-tools
 - Engine: image
 - Keywords: favicon generator, generate favicon, apple touch icon, favicon ico, website icon
 
+### [SVG to WebP & High-Res PNG Converter](https://www.ttech.bond/tools/svg-to-webp-converter)
+- URL: https://www.ttech.bond/tools/svg-to-webp-converter
+- Description: Rasterize vector SVG files into high-resolution WebP and PNG images with custom DPI scaling up to 8x.
+- Engine: file
+- Keywords: svg to webp, convert svg to webp, svg to high res png, rasterize svg online, vector to webp, svg to png 4k, svg scale converter, transparent svg to webp
+
 ### [File Size Converter](https://www.ttech.bond/tools/file-size-converter)
 - URL: https://www.ttech.bond/tools/file-size-converter
 - Description: Convert between Bytes (B), Kilobytes (KB), Megabytes (MB), Gigabytes (GB), and Terabytes (TB) using binary (1024) or decimal (1000) base.
@@ -1621,6 +1643,12 @@ Category URL: https://www.ttech.bond/category/developer-tools
 - Description: Convert JSON data into valid XML tags and markup structure.
 - Engine: file
 - Keywords: json to xml, convert json, json to xml markup
+
+### [Markdown Table to CSV & Excel Converter](https://www.ttech.bond/tools/markdown-table-to-csv)
+- URL: https://www.ttech.bond/tools/markdown-table-to-csv
+- Description: Convert Markdown pipe tables into clean CSV and Excel TSV sheets with live preview and one-click export.
+- Engine: file
+- Keywords: markdown table to csv, markdown to excel, convert markdown table, chatgpt table to csv, markdown table to tsv, md table converter, markdown to google sheets, pipe table to csv
 
 ### [Markdown to HTML Converter](https://www.ttech.bond/tools/markdown-to-html-converter)
 - URL: https://www.ttech.bond/tools/markdown-to-html-converter
@@ -1945,6 +1973,12 @@ Category URL: https://www.ttech.bond/category/developer-tools
 - Description: Calculate token counts and API inference pricing across OpenAI GPT-4o, Claude 3.5 Sonnet, Gemini 2.0 Flash, DeepSeek-V3, and LLaMA 3.
 - Engine: developer
 - Keywords: ai prompt token counter, token counter, gpt 4o token counter, claude token counter, deepseek cost calculator, llm api pricing
+
+### [AI Prompt Cost & Token Budget Calculator](https://www.ttech.bond/tools/ai-prompt-cost-calculator)
+- URL: https://www.ttech.bond/tools/ai-prompt-cost-calculator
+- Description: Estimate LLM API token costs and batch inference budgets for GPT-4o, Claude 3.5 Sonnet, Gemini 2.0, and DeepSeek.
+- Engine: developer
+- Keywords: ai prompt cost calculator, llm api pricing calculator, openai cost calculator, claude api cost, deepseek api pricing, token cost calculator, ai token budget, gpt 4o pricing calculator
 
 ### [JSON to Zod Schema Generator](https://www.ttech.bond/tools/json-to-zod-schema-generator)
 - URL: https://www.ttech.bond/tools/json-to-zod-schema-generator
@@ -2883,7 +2917,7 @@ Category URL: https://www.ttech.bond/category/seo-website
 - Keywords: http header checker, security headers test, csp checker, hsts test, x-frame-options check
 
 
-## Category: Business and Work Tools (75 tools)
+## Category: Business and Work Tools (77 tools)
 Category URL: https://www.ttech.bond/category/business-work
 
 ### [Percentage Calculator](https://www.ttech.bond/tools/percentage-calculator)
@@ -2963,6 +2997,12 @@ Category URL: https://www.ttech.bond/category/business-work
 - Description: Calculate restaurant tips, service gratuity, and split the bill evenly between multiple guests.
 - Engine: calculator
 - Keywords: tip calculator, gratuity, split bill, restaurant tip
+
+### [US Take-Home Paycheck Calculator](https://www.ttech.bond/tools/us-take-home-paycheck-calculator)
+- URL: https://www.ttech.bond/tools/us-take-home-paycheck-calculator
+- Description: Calculate net US take-home pay with 2024 and 2025 federal tax brackets, FICA taxes, state withholding, and 401k.
+- Engine: calculator
+- Keywords: us paycheck calculator, take home pay calculator, net pay calculator, salary take home pay, federal tax withholding calculator, fica calculator, biweekly paycheck calculator, hourly to take home pay
 
 ### [Paycheck Calculator](https://www.ttech.bond/tools/paycheck-calculator)
 - URL: https://www.ttech.bond/tools/paycheck-calculator
@@ -3107,6 +3147,12 @@ Category URL: https://www.ttech.bond/category/business-work
 - Description: Calculate token counts and API inference pricing across OpenAI GPT-4o, Claude 3.5 Sonnet, Gemini 2.0 Flash, DeepSeek-V3, and LLaMA 3.
 - Engine: developer
 - Keywords: ai prompt token counter, token counter, gpt 4o token counter, claude token counter, deepseek cost calculator, llm api pricing
+
+### [AI Prompt Cost & Token Budget Calculator](https://www.ttech.bond/tools/ai-prompt-cost-calculator)
+- URL: https://www.ttech.bond/tools/ai-prompt-cost-calculator
+- Description: Estimate LLM API token costs and batch inference budgets for GPT-4o, Claude 3.5 Sonnet, Gemini 2.0, and DeepSeek.
+- Engine: developer
+- Keywords: ai prompt cost calculator, llm api pricing calculator, openai cost calculator, claude api cost, deepseek api pricing, token cost calculator, ai token budget, gpt 4o pricing calculator
 
 ### [vCard QR Code Generator](https://www.ttech.bond/tools/vcard-qr-code-generator)
 - URL: https://www.ttech.bond/tools/vcard-qr-code-generator
@@ -4587,24 +4633,4 @@ Category URL: https://www.ttech.bond/category/privacy-security
 - Description: Remove EXIF tags (shutter speed, camera model, date taken, serial number, GPS) from JPG and PNG photos.
 - Engine: security
 - Keywords: exif data remover, remove exif, delete exif tags, strip exif from jpg
-
-
-## Technical Guides & Documentation
-- [Essential Text and Writing Tools Every Student Should Know](https://www.ttech.bond/blog/essential-text-and-writing-tools-every-student-should-know): Master essay formatting, word budgets, APA and MLA title casing, and text cleaning with fast, private in-browser tools.
-- [Top 10 Free Online Tools for Everyday Calculations and Conversions](https://www.ttech.bond/blog/top-10-free-online-tools-for-everyday-calculations-and-conversions): Essential collection of fast, private in-browser calculators and unit converters for daily math, personal finances, kitchen measurements, and travel with zero tracking.
-- [How Many kg Per Pound? Exact Formula, Math & Conversion Guide](https://www.ttech.bond/blog/how-many-kg-per-pound-conversion-guide): Learn exactly how many kg are in a pound (0.45359237 kg). Master mental math shortcuts, reference charts, barbell plate calculations, and clinical dosing rules.
-- [70 kg in Pounds (lbs): Exact Conversion, Math & Body Weight Guide](https://www.ttech.bond/blog/70-kg-in-pounds-lbs-conversion-guide): Convert 70 kg to pounds (154.32 lbs) with exact formulas, ounces breakdowns, 3-second mental math tricks, BMI charts across heights, and athletic standards.
-- [Kilograms to Grams: How Many Grams in a Kilogram? (Full Guide)](https://www.ttech.bond/blog/kilograms-how-many-grams-conversion-guide): Learn exactly how many grams are in a kilogram (1 kg = 1,000 g). Master the 3-decimal shift rule, conversion charts, and practical kitchen, gym, and shipping math.
-- [How Long Will My Money Last? Complete Drawdown Guide & Calculator](https://www.ttech.bond/blog/how-long-will-my-money-last-calculator): Calculate how long your retirement savings will last. Learn how safe withdrawal rates, sequence of returns risk, inflation adjustments, and dynamic guardrails protect your nest egg.
-- [How to Electronically Sign a PDF for Free (Without Printing or Paid Subscriptions)](https://www.ttech.bond/blog/how-to-electronically-sign-pdf-free-without-adobe-guide): Printing a contract just to sign it with ink and scan it back creates blurry documents and wasted time. Learn how electronic signatures are legally binding under US and EU law, and how to sign PDFs for free directly in your browser.
-- [How to Repair Corrupted and Unreadable PDF Files (XREF Table Recovery)](https://www.ttech.bond/blog/how-to-repair-corrupted-damaged-pdf-files-free-guide): Encountering "The file is damaged and could not be repaired" in Adobe Reader? Learn what causes PDF stream corruption, how cross-reference tables break during downloads, and how to recover unreadable pages for free.
-- [How to Remove Pages from a PDF for Free (Without Adobe Acrobat or Email Signups)](https://www.ttech.bond/blog/how-to-delete-and-remove-pages-from-pdf-free-guide): Need to delete unwanted pages from a PDF without paying for Adobe Acrobat or signing up for email trials? Learn how PDF page dictionaries work, how to specify custom ranges, and how to remove pages instantly in your browser.
-- [How to Convert PDFs to Clean Markdown for ChatGPT, Claude, and Local LLMs](https://www.ttech.bond/blog/how-to-convert-pdf-to-markdown-for-llms-chatgpt-guide): Pasting raw PDF text into ChatGPT or Claude wastes up to 40% of your prompt context window on layout noise and scrambles tabular data. Learn how to parse PDFs into clean GitHub Flavored Markdown with precise table pipe syntax.
-- [How to Permanently Redact a PDF for Free (And Why Black Boxes Leak Data)](https://www.ttech.bond/blog/how-to-permanently-redact-pdf-free-sanitize-sensitive-info): Drawing a black rectangle over sensitive text in standard PDF viewers leaves the text copyable beneath the box. Learn how true byte-level PDF redaction works, why major legal filings leak data, and how to permanently sanitize files in your browser.
-- [QR Code Error Correction Explained: Levels L, M, Q, H & Print Sizing Guide](https://www.ttech.bond/blog/qr-code-error-correction-levels-explained-sizing-guide): Understand QR code Reed-Solomon error correction levels (L, M, Q, H) and how they restore damaged data. Includes technical redundancy thresholds, logo embedding rules, and optical print sizing formulas.
-- [Profit Margin vs. Markup: The Exact Formulas, Differences & Conversion Tables](https://www.ttech.bond/blog/profit-margin-vs-markup-formulas-difference-calculator): Master the mathematical distinction between profit margin and markup. Learn the exact formulas to convert markup to margin, price inventory profitably, and avoid costly retail underpricing mistakes.
-- [How to Calculate BMI Accurately: Metric vs. Imperial Formulas & Threshold Tables](https://www.ttech.bond/blog/how-to-calculate-bmi-formula-metric-imperial-thresholds): Learn the exact mathematical formulas for calculating Body Mass Index (BMI) in metric and US imperial units. Includes worked examples, official CDC/WHO adult category thresholds, and athletic muscle mass caveats.
-- [How to Convert Hourly Wage to Annual Salary (Formulas, Overtime & 2,080 Hours)](https://www.ttech.bond/blog/how-to-calculate-hourly-to-salary-formulas-overtime-pto): Convert any hourly pay rate to an annual salary with exact mathematical formulas. Includes standard 2,080 work-hour baselines, overtime compensation at 1.5x, biweekly schedules, and Excel formulas.
-- [How to Calculate Percentage Increase and Decrease (Formulas & Real Examples)](https://www.ttech.bond/blog/how-to-calculate-percentage-increase-decrease-formula-examples): Learn the exact mathematical formula to calculate percentage increase and decrease between two numbers. Includes worked financial examples, negative number handling, and Excel syntax.
-
 
