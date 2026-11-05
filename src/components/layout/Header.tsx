@@ -104,14 +104,21 @@ export default function Header() {
             </nav>
           </div>
 
-          {/* Mobile Actions: Hamburger */}
+          {/* Mobile Actions: Quick Search & Hamburger Menu */}
           <div className="flex md:hidden items-center gap-2">
+            <button
+              onClick={() => setSearchOpen(true)}
+              aria-label="Open search dialog"
+              className="w-11 h-11 rounded-xl flex items-center justify-center text-zinc-400 hover:text-[#a7f432] bg-surface-2/60 border border-border/60 hover:border-[#a7f432]/40 hover:bg-surface-2 transition-all active:scale-95"
+            >
+              <Search className="w-4 h-4" />
+            </button>
             <button
               onClick={() => setMobileMenuOpen(prev => !prev)}
               aria-label="Toggle mobile menu"
-              className="w-10 h-10 rounded-xl flex items-center justify-center text-zinc-400 hover:text-[#a7f432] bg-surface-2/60 border border-border/60 hover:border-[#a7f432]/40 hover:bg-surface-2 transition-all active:scale-95"
+              className="w-11 h-11 rounded-xl flex items-center justify-center text-zinc-400 hover:text-[#a7f432] bg-surface-2/60 border border-border/60 hover:border-[#a7f432]/40 hover:bg-surface-2 transition-all active:scale-95"
             >
-              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>

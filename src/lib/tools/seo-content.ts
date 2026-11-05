@@ -115,33 +115,393 @@ export function getToolSEOData(tool: ToolItem): ToolSEOData {
     }
   }
 
-  // 4. PDF TOOLS
-  if (cat === 'pdf-documents' || slug.includes('pdf')) {
+  // 4. PDF TO HIGH-RESOLUTION IMAGE RASTERIZATION (PDF TO JPG / PNG)
+  if (slug.includes('pdf-to-jpg') || slug.includes('pdf-to-jpeg') || slug.includes('pdf-to-png') || slug.includes('pdf-to-image')) {
     return {
-      formulaTitle: 'Client-Side PDF Document Pipeline',
-      formula: 'In-Browser WebAssembly (Wasm) & pdf-lib Binary Stream Manipulation',
-      methodology: 'PDFs are processed directly inside your browser memory sandbox using modern Web APIs. Document cross-reference tables are modified and written without transmitting binary streams to remote servers.',
+      formulaTitle: 'High-DPI PDF Page Rasterization & Color Quantization',
+      formula: 'Raster Pixel Dimensions = (Points / 72) * Target DPI | Render: OffscreenCanvas.toBlob(format, quality)',
+      methodology: 'PDF vector drawing instructions, embedded font glyphs, and raster image layers are rendered onto an offscreen HTML5 2D Canvas at print-ready 150 to 300 DPI. Each page is converted to an uncompressed PNG or high-fidelity JPEG image without transmitting binary document streams to external servers.',
       example: {
-        title: 'Local Document Processing Example',
-        input: 'Two PDF contracts (1.8 MB and 2.4 MB) selected from local disk',
-        output: 'Single merged 4.2 MB PDF document generated in under 1 second',
-        explanation: 'All page tree references, fonts, and embedded image dictionaries are re-indexed locally on your machine.'
+        title: 'Multi-Page PDF to High-Resolution JPEG Conversion',
+        input: '5-page presentation contract (presentation.pdf, 3.2 MB) rendered at 300 DPI',
+        output: '5 standalone crisp JPEG images (2480 x 3508 px each) downloaded in a single ZIP package',
+        explanation: 'Every typographical path, vector graphic, and embedded photo is anti-aliased with high sharpness at 92% JPEG compression with zero server upload.'
       },
       faqs: [
         {
-          question: 'Does compressing a PDF reduce text sharpness or print quality?',
-          answer: 'No. Vector fonts, typography paths, and lines remain mathematically crisp. Compression primarily optimizes high-DPI raster scans and strips unreferenced metadata.'
+          question: 'What DPI resolution is used when converting PDF pages to JPG?',
+          answer: 'TTech rasterizes pages at up to 300 DPI (dots per inch), matching commercial print standards. Standard web preview conversions use 150 DPI for fast rendering.'
         },
         {
-          question: 'Are my confidential documents uploaded to any remote server?',
-          answer: 'No. Processing occurs entirely in your browser sandbox via WebAssembly and HTML5 File APIs. Your files never touch our servers.'
+          question: 'Does converting PDF to JPG compromise private document data?',
+          answer: 'Never. All rasterization and image encoding execute entirely inside your local browser memory sandbox. Your contracts, invoices, and IDs never leave your computer.'
         },
         {
-          question: 'What is the maximum PDF file size I can process?',
-          answer: 'Because processing runs in browser memory, files up to 200 MB are typically handled smoothly on modern desktops and laptops.'
+          question: 'Can I convert multi-page PDF documents simultaneously?',
+          answer: 'Yes. Every page in your PDF document is parsed sequentially and exported as individual sequentially numbered image files ready for instant download.'
         }
       ],
-      standardsNote: 'Compliant with ISO 32000-1 (PDF 1.7) and ISO 32000-2 (PDF 2.0) international document specifications.'
+      standardsNote: 'Compliant with ISO 32000-1 document rendering specifications and JFIF 1.02 standard.'
+    }
+  }
+
+  // 5. SOCIAL MEDIA COVER & PROFILE BANNER RESIZING
+  if (slug.includes('facebook-cover') || slug.includes('twitter-header') || slug.includes('linkedin-banner') || slug.includes('youtube-banner') || slug.includes('banner-resizer') || slug.includes('profile-photo-resizer')) {
+    return {
+      formulaTitle: 'Social Media Cover & Profile Banner Dimension Optimization',
+      formula: 'Desktop Canvas: 820 x 312 px (2.63:1) | Mobile Viewport Safe Zone: 640 x 360 px (16:9 Center Zone)',
+      methodology: 'Social platforms apply aggressive adaptive cropping across mobile screens and desktop monitors. Our resizing engine positions your image on a calibrated canvas with automatic safe zone centering, ensuring essential logos, headlines, and callouts remain visible on iOS, Android, and large desktop screens without blurry upsampling.',
+      example: {
+        title: 'High-Resolution Brand Facebook Cover Optimization',
+        input: '4000 x 3000 px RAW brand banner graphic',
+        output: 'Pixel-perfect 820 x 312 px Facebook cover photo (< 100 KB sRGB JPEG)',
+        explanation: 'Image is resampled using multi-pass bicubic downscaling to avoid Facebook compression artifacts while centering critical text in the mobile safe zone.'
+      },
+      faqs: [
+        {
+          question: 'What are the official Facebook cover photo dimensions in 2026?',
+          answer: 'Facebook displays cover photos at 820 x 312 pixels on desktop computers and 640 x 360 pixels on smartphones. Keeping important text and logos within the central 640 x 312 px area guarantees visibility across all devices.'
+        },
+        {
+          question: 'Why do Facebook cover photos look blurry or pixelated after uploading?',
+          answer: 'Facebook heavily compresses images larger than 100 KB or images saved in non-sRGB color spaces. Exporting exact sRGB dimensions under 100 KB prevents Facebook compression algorithms from ruining clarity.'
+        },
+        {
+          question: 'Does this tool support Facebook Event and Group banner dimensions?',
+          answer: 'Yes. Preset dimensions for Facebook Groups (1640 x 856 px) and Facebook Events (1920 x 1005 px) are supported with real-time aspect ratio preview.'
+        }
+      ],
+      standardsNote: 'Follows official Meta Business Help Center graphics guidelines.'
+    }
+  }
+
+  // 6. COLOR SPACE CONVERSION (RGB TO HEX, HEX TO RGB, HSL, CMYK)
+  if (slug.includes('rgb-to-hex') || slug.includes('hex-to-rgb') || slug.includes('color-converter') || slug.includes('hsl-to-hex') || slug.includes('hex-to-hsl') || slug.includes('cmyk-to-rgb') || slug.includes('rgb-to-cmyk')) {
+    return {
+      formulaTitle: 'sRGB Color Space to Hexadecimal Web Notation',
+      formula: 'HEX = "#" + R.toString(16).padStart(2, "0") + G.toString(16).padStart(2, "0") + B.toString(16).padStart(2, "0")',
+      methodology: 'Standard 24-bit sRGB color channels (Red, Green, Blue from 0 to 255) are mapped to 8-bit base-16 hexadecimal notation. Linear and gamma-corrected components are converted with sub-pixel precision across sRGB, HSL, and CMYK color spaces for CSS, SVG, and design systems.',
+      example: {
+        title: 'Neon Brand Accent Color Conversion',
+        input: 'RGB(167, 244, 50)',
+        output: '#a7f432 (HSL: 84 deg, 90%, 58% | CMYK: 32%, 0%, 80%, 4%)',
+        explanation: 'Channel R=167 converts to a7, G=244 converts to f4, and B=50 converts to 32. The resulting standard 6-digit hex string is #a7f432.'
+      },
+      faqs: [
+        {
+          question: 'How do you convert an RGB color code to HEX notation?',
+          answer: 'Divide each RGB value (0-255) by 16 to find the first hexadecimal digit, and take the remainder for the second digit. Concatenate the two-digit hex pairs for Red, Green, and Blue with a leading hash # symbol.'
+        },
+        {
+          question: 'What is the purpose of an 8-character HEX code (#RRGGBBAA)?',
+          answer: 'An 8-character hex code adds a fourth 2-digit channel for alpha transparency. For example, #a7f43280 specifies 50% opacity (128 / 255 = 0.50).'
+        },
+        {
+          question: 'Is there any loss of color fidelity when converting RGB to HEX?',
+          answer: 'No. 24-bit RGB and 6-digit HEX represent the identical 16,777,216 color gamut in base-10 and base-16 mathematical representations.'
+        }
+      ],
+      standardsNote: 'Compliant with W3C CSS Color Module Level 4 and IEC 61966-2-1 sRGB color space specifications.'
+    }
+  }
+
+  // 7. HOME IMPROVEMENT, WALLPAPER, FLOORING & PAINT CALCULATORS
+  if (slug.includes('wallpaper-calculator') || slug.includes('flooring-calculator') || slug.includes('tile-calculator') || slug.includes('paint-calculator') || slug.includes('room-area') || slug.includes('concrete-calculator') || slug.includes('mulch-calculator') || slug.includes('garden-soil')) {
+    return {
+      formulaTitle: 'Wall Surface & Roll Quantity Calculation with Pattern Repeat',
+      formula: 'Net Wall Area = 2 * (Length + Width) * Height - (Doors + Windows) | Rolls Needed = ceil((Net Area * (1 + Waste%)) / Roll Area)',
+      methodology: 'Accurate architectural estimation calculates gross perimeter surface area, subtracts non-covered openings (doors, windows, built-in cabinetry), and applies a calibrated 10% to 20% pattern repeat waste allowance depending on drop match pattern repeats and installer cuts.',
+      example: {
+        title: 'Master Bedroom Accent Wall Wallpapering Example',
+        input: 'Room: 14 ft x 12 ft x 9 ft height | 2 standard windows (30 sq ft), 1 standard door (21 sq ft) | Standard American Roll (56 sq ft) | 15% pattern waste',
+        output: '9 Single Rolls (or 5 Double Rolls) required for 417 sq ft net wall area',
+        explanation: 'Gross wall area is 468 sq ft. Deducting 51 sq ft for openings leaves 417 sq ft net. With 15% pattern match waste, 479.55 sq ft is required. Divided by 56 sq ft/roll equals 8.56 rolls, rounded up to 9 single rolls.'
+      },
+      faqs: [
+        {
+          question: 'What is the difference between a single roll and a double roll of wallpaper?',
+          answer: 'Wallpaper is priced by the single roll (typically 28 sq ft) but almost universally packaged and shipped as double rolls (56 sq ft) to reduce unusable offcuts and scrap during installation.'
+        },
+        {
+          question: 'How much extra wallpaper should I order for pattern matching?',
+          answer: 'For plain or random match patterns, add 10% for cutting waste. For small straight match patterns (under 12 inches), add 15%. For large drop match patterns (over 12 inches), add 20% to account for horizontal pattern alignment.'
+        },
+        {
+          question: 'Should I subtract windows and doors from my wallpaper calculation?',
+          answer: 'Yes, but only standard full-size openings. Windows and doors typically subtract 15 to 21 square feet each. Leaving a slight waste buffer ensures you never run out of the same dye lot.'
+        }
+      ],
+      standardsNote: 'Follows Wallcovering Installers Association (WIA) industry estimating guidelines.'
+    }
+  }
+
+  // 8. CRYPTOGRAPHIC HASH GENERATION & CHECKSUMS (HASH GENERATOR, SHA-256, MD5)
+  if (slug.includes('hash-generator') || slug.includes('md5-generator') || slug.includes('sha-256') || slug.includes('sha-512') || slug.includes('sha-1') || slug.includes('file-hash') || slug.includes('checksum')) {
+    return {
+      formulaTitle: 'Cryptographic Hash Digest & Message Integrity Pipeline',
+      formula: 'Hash = H(M) where H in {MD5, SHA-1, SHA-256, SHA-384, SHA-512} via Web Cryptography API (SubtleCrypto)',
+      methodology: 'Transforms input text or binary streams into fixed-length hexadecimal cryptographic digests using the browser native W3C Web Cryptography API (SubtleCrypto). Features strict avalanche effect where flipping a single bit in the input message mutates more than 50% of the resulting digest bits with zero remote server exposure.',
+      example: {
+        title: 'Cryptographic Integrity Checksum Verification',
+        input: 'Input String: "Hello World"',
+        output: 'SHA-256: a591a6d40bf420404a011733cfb7b190d62c65bf0bcda32b57b277d9ad9f146e (64 hex characters)',
+        explanation: 'Computed in under 1 millisecond inside browser memory with zero network latency and no external server access.'
+      },
+      faqs: [
+        {
+          question: 'Can a cryptographic hash like SHA-256 or MD5 be reversed to reveal the original text?',
+          answer: 'No. Cryptographic hash functions are one-way mathematical operations designed to compress variable data into a fixed-length digest. Information is intentionally destroyed during compression, making mathematical reversal impossible.'
+        },
+        {
+          question: 'What is the main difference between SHA-256 and MD5?',
+          answer: 'MD5 generates a 128-bit digest and is cryptographically broken due to known collision vulnerabilities; it should only be used for fast non-security checksums. SHA-256 produces a 256-bit digest and remains the industry gold standard for cryptographic integrity and digital signatures.'
+        },
+        {
+          question: 'Is it safe to generate hashes for sensitive passwords or API keys here?',
+          answer: 'Yes. All hash computations run entirely inside your browser via client-side WebAssembly and Web Crypto APIs. Your sensitive strings and file contents never touch our servers.'
+        }
+      ],
+      standardsNote: 'Compliant with FIPS PUB 180-4 Secure Hash Standard and W3C Web Cryptography API specifications.'
+    }
+  }
+
+  // 9. EVENT, HOLIDAY & GIFT BUDGETING CALCULATORS
+  if (slug.includes('gift-budget') || slug.includes('holiday-budget') || slug.includes('wedding-budget') || slug.includes('event-budget') || slug.includes('party-budget')) {
+    return {
+      formulaTitle: 'Event & Holiday Gift Allocation Framework',
+      formula: 'Total Budget = Sum(Recipient_Tier_i * Amount_i) + Contingency & Wrapping Buffer (15%)',
+      methodology: 'Structures discretionary holiday and event spending across prioritized recipient tiers (immediate family, close friends, extended relatives, colleagues, service providers) while allocating an automatic 15% contingency buffer for gift wrap, greeting cards, sales tax, and parcel shipping costs.',
+      example: {
+        title: 'Holiday Family Gift Budget Plan Example',
+        input: '$1,000 Total Budget distributed across 8 recipients',
+        output: 'Immediate Family: $600 (3 people @ $200) | Close Friends: $200 (4 people @ $50) | Service/Host: $50 | Reserve Buffer: $150',
+        explanation: 'Establishing clear per-person spending caps and allocating an upfront wrapping and postage reserve prevents high-interest credit card debt.'
+      },
+      faqs: [
+        {
+          question: 'How much should you budget for holiday and birthday gifts each year?',
+          answer: 'Financial planners recommend keeping total annual holiday spending under 1% to 1.5% of your annual gross household income. For a $60,000 household, that represents a maximum holiday budget of $600 to $900.'
+        },
+        {
+          question: 'Why should you include a 15% buffer for wrapping and shipping?',
+          answer: 'Hidden holiday costs such as wrapping paper, gift bags, ribbons, greeting cards, and express shipping fees often add 10% to 20% to total expenses. Building this into the upfront budget prevents mid-December overruns.'
+        },
+        {
+          question: 'How do you stick to a gift budget without feeling cheap?',
+          answer: 'Set firm spending caps per person, track purchases in real-time, take advantage of seasonal sales, and consider family gift exchanges (Secret Santa) to reduce the total number of gifts needed.'
+        }
+      ],
+      standardsNote: 'Adheres to Consumer Financial Protection Bureau (CFPB) personal financial planning guidelines and the 50/30/20 discretionary budgeting framework.'
+    }
+  }
+
+  // 10. PDF MERGING, SPLITTING, ORGANIZING & REMOVING PAGES
+  if (slug.includes('merge') || slug.includes('split') || slug.includes('remove-pdf') || slug.includes('extract-page') || slug.includes('reorder') || slug.includes('organize')) {
+    return {
+      formulaTitle: 'ISO 32000-1 Cross-Reference & Page Tree Restructuring',
+      formula: 'Document Stream Assembly: TargetPageTree = CopyPages(SourceDocs, [PageIndices]) -> BuildXRefTable()',
+      methodology: 'PDF documents are organized as acyclic directed object graphs. When merging or extracting pages, indirect object streams, font descriptors, and content streams are re-indexed into a clean page tree catalog without rasterization, preserving full vector quality and selectable text.',
+      example: {
+        title: 'Multi-Document Assembly & Page Extraction Example',
+        input: 'Merging Document_A.pdf (4 pages) and Document_B.pdf (6 pages), excluding blank Page 3',
+        output: 'Consolidated 9-page unified PDF document with serialized linear stream indexing',
+        explanation: 'Every source page dictionary is cloned in browser memory via binary ArrayBuffers. Page pointers are linked sequentially and cross-reference offsets are calculated instantaneously with zero server transmission.'
+      },
+      faqs: [
+        {
+          question: 'Does merging or splitting PDFs decrease the print quality or resolution?',
+          answer: 'No. Unlike image-based tools, TTech manipulates the native binary PDF object tree directly. Vector lines, true fonts, bookmarks, and high-resolution raster images remain 100% untouched at their original DPI.'
+        },
+        {
+          question: 'Are my private contracts and bank statements uploaded to a remote server?',
+          answer: 'Never. TTech executes all PDF operations 100% inside your local web browser sandbox using WebAssembly and Web Workers. Your files are never transmitted across the network, ensuring strict HIPAA and GDPR compliance.'
+        },
+        {
+          question: 'How do I specify non-consecutive page ranges for extraction or removal?',
+          answer: 'Use comma-separated numbers and hyphens. For example, entering "1-3, 5, 8-10" will select pages 1, 2, 3, 5, 8, 9, and 10 while omitting all other unlisted pages.'
+        }
+      ],
+      standardsNote: 'Engineered in strict accordance with ISO 32000-1:2008 Document Management Portable Document Format specifications.'
+    }
+  }
+
+  // 11. PDF COMPRESSION & STREAM OPTIMIZATION
+  if (slug.includes('compress') || slug.includes('shrink-pdf')) {
+    return {
+      formulaTitle: 'FlateDecode Stream Compaction & Object Stream Packing',
+      formula: 'Compression Savings % = ((Original File Size - Optimized File Size) / Original File Size) * 100',
+      methodology: 'PDF bloat is primarily caused by uncompressed metadata dictionaries, redundant embedded font subsets, and uncompacted content streams. TTech restructures cross-reference streams using modern Cross-Reference Streams (PDF 1.5+) and FlateDecode deflate compression.',
+      example: {
+        title: 'Executive Contract PDF Compression Example',
+        input: '18.4 MB scanned contract with high-resolution image attachments',
+        output: '4.6 MB web-optimized PDF (75% file size reduction)',
+        explanation: 'Unused font glyphs are culled, redundant trailer dictionaries stripped, and image stream headers compacted for seamless email dispatch.'
+      },
+      faqs: [
+        {
+          question: 'What is the difference between Extreme and Recommended PDF compression?',
+          answer: 'Recommended compression removes redundant metadata, packs object streams, and retains crisp text and print fidelity. Extreme compression strips all optional author metadata and aggressively optimizes streams for maximum email attachment compatibility.'
+        },
+        {
+          question: 'Will compressed PDFs open normally on all devices and PDF readers?',
+          answer: 'Yes. Output files strictly conform to the universal ISO 32000 standard and open smoothly in Adobe Acrobat, Apple Preview, Google Chrome, Microsoft Edge, and mobile document viewers.'
+        },
+        {
+          question: 'Can I compress password-protected PDF files?',
+          answer: 'If the document has an open password, unlock it first using our PDF Unlocker tool so the browser engine can decrypt and optimize the underlying streams.'
+        }
+      ],
+      standardsNote: 'Adheres to Adobe PDF 1.7 Stream Specifications and RFC 1951 DEFLATE Compressed Data Format standard.'
+    }
+  }
+
+  // 12. PDF OCR & SEARCHABLE TEXT LAYER
+  if (slug.includes('ocr') || slug.includes('searchable') || slug.includes('scan-to-pdf')) {
+    return {
+      formulaTitle: 'Optical Character Recognition & Invisible Glyph Overlay Logic',
+      formula: 'Glyph Positioning: DrawText(RecognizedChar, Matrix[X, Y], BoundingBox) with Opacity: 0.001',
+      methodology: 'Scanned paper receipts and contracts contain pure raster pixel grids without selectable typography. The OCR engine scans character contours, derives Unicode mappings, and overlays an invisible, aligned text layer directly over the original image, making every word copyable and searchable.',
+      example: {
+        title: 'Scanned Legal Deposition OCR Example',
+        input: 'Flat TIFF scan embedded inside a 2-page non-selectable PDF',
+        output: 'Fully searchable PDF with text selection, copy-paste, and Cmd+F lookup enabled',
+        explanation: 'Text coordinates match original printed letter positions with sub-pixel precision, allowing instant text extraction and indexing in desktop search.'
+      },
+      faqs: [
+        {
+          question: 'What is a searchable PDF?',
+          answer: 'A searchable PDF retains the authentic visual scan of your document while overlaying an invisible, synchronized text layer underneath. You see the original document while retaining the ability to search, highlight, and copy words.'
+        },
+        {
+          question: 'Does running OCR alter the visual appearance of my document scan?',
+          answer: 'No. The visual scan remains bit-for-bit identical. The OCR text layer is embedded transparently so the original signatures, stamps, and layout remain unchanged.'
+        },
+        {
+          question: 'Can I scan paper documents directly using my smartphone camera?',
+          answer: 'Yes. Our Scan to PDF tool connects to your mobile camera or desktop webcam, applies instant document perspective flattening and contrast enhancement, and generates a clean PDF.'
+        }
+      ],
+      standardsNote: 'Compliant with ANSI/AIIM MS44-1988 Micrographic and Document Scanning Recommended Practices.'
+    }
+  }
+
+  // 13. PDF SECURITY (SIGN, REDACT, PROTECT, UNLOCK)
+  if (slug.includes('sign') || slug.includes('redact') || slug.includes('protect') || slug.includes('unlock')) {
+    return {
+      formulaTitle: 'Cryptographic Sanitization & Standard AES Security Handler',
+      formula: 'Sanitization: RemoveObject(RedactedRegion) + DrawOpaqueRect(0,0,0) | Encryption: AES-256 (ISO 32000-2)',
+      methodology: 'True redaction permanently excises underlying text characters and vector paths from the binary file structure rather than merely covering them with a visual mask. Electronic signatures are embedded as vector stamp annotations containing precise timestamp metadata.',
+      example: {
+        title: 'Financial Agreement E-Signature & SSN Redaction Example',
+        input: 'Mortgage application containing visible Social Security Number and signature line',
+        output: 'Permanently blacked-out SSN data stream + validated cryptographic signature stamp',
+        explanation: 'Redacted data cannot be uncovered by copying or inspecting page source. E-signature is stamped cleanly with transparent vector PNG rendering.'
+      },
+      faqs: [
+        {
+          question: 'Is blacking out text with a shape the same as permanent PDF redaction?',
+          answer: 'No! Putting a black box over text in basic editors leaves the underlying text extractable via copy-paste. TTech true redaction removes the underlying characters from the document content stream entirely.'
+        },
+        {
+          question: 'Are electronic signatures created on TTech legally binding?',
+          answer: 'Yes. In the United States under the ESIGN Act and UETA, and in the European Union under eIDAS, electronic signatures enjoy equal legal validity to wet-ink handwritten signatures for most commercial contracts.'
+        },
+        {
+          question: 'Can TTech crack forgotten user passwords on locked PDFs?',
+          answer: 'TTech allows stripping permission restrictions (printing, copying) from files you own. Strong user-open passwords encrypted with 128/256-bit AES require providing the valid passphrase to decrypt.'
+        }
+      ],
+      standardsNote: 'Adheres to NIST SP 800-88 Revision 1 Guidelines for Media Sanitization and Adobe PDF Reference Section 3.5 Encryption.'
+    }
+  }
+
+  // 14. OFFICE & FORMAT CONVERSIONS (WORD, EXCEL, PPT, HTML, MARKDOWN)
+  if (slug.includes('word-to-pdf') || slug.includes('pdf-to-word') || slug.includes('excel-to-pdf') || slug.includes('pdf-to-excel') || slug.includes('powerpoint-to-pdf') || slug.includes('pdf-to-powerpoint') || slug.includes('html-to-pdf') || slug.includes('pdf-to-markdown')) {
+    return {
+      formulaTitle: 'Cross-Format Schema Translation & Tabular Parsing',
+      formula: 'Schema Mapping: OpenXML/HTML AST -> Typography / Layout Grid -> ISO 32000 PDF Vector Streams',
+      methodology: 'Office document formats (DOCX, XLSX, PPTX) are parsed down to their XML schema components. Headings, paragraphs, table rows, and slide layouts are translated into coordinate-exact PDF typographical structures with automatic page-wrapping and standardized margins.',
+      example: {
+        title: 'Spreadsheet to PDF & PDF to Excel Conversion Example',
+        input: 'Quarterly financial balance sheet with 12 columns and 45 rows',
+        output: 'Structured, printable PDF table and clean CSV/Excel spreadsheet',
+        explanation: 'Cell boundaries and numerical data types are detected automatically, preserving data integrity without table warping.'
+      },
+      faqs: [
+        {
+          question: 'Can I edit the Word or Excel document after converting from PDF?',
+          answer: 'Yes. Converted files download in standard editable formats (.docx, .xlsx, .csv, .md) that open directly in Microsoft Office, Google Workspace, LibreOffice, and modern code editors.'
+        },
+        {
+          question: 'How does PDF to Markdown conversion help with AI and LLM prompts?',
+          answer: 'PDFs contain formatting binary bloat. Converting to clean Markdown strips excess PDF tags and outputs crisp # headings, bullet points, and tables that fit efficiently into ChatGPT, Claude, and Gemini prompt context windows.'
+        },
+        {
+          question: 'Do I need Microsoft Office installed on my computer?',
+          answer: 'No. The entire conversion engine executes natively within your browser using JavaScript and WebAssembly. No third-party software or office suites are needed.'
+        }
+      ],
+      standardsNote: 'Conforms to ISO/IEC 29500 Office Open XML (OOXML) and CommonMark Markdown specifications.'
+    }
+  }
+
+  // 15. PDF/A ARCHIVAL STANDARD & REPAIR
+  if (slug.includes('pdfa') || slug.includes('repair')) {
+    return {
+      formulaTitle: 'ISO 19005-1 (PDF/A-1b) Validation & Broken XREF Reconstruction',
+      formula: 'Conformance Requirement: EmbedFonts(100%) + StripDynamicContent() + InjectOutputIntent(sRGB)',
+      methodology: 'PDF/A ensures documents can be accurately reproduced decades into the future. All active content (JavaScript, audio, external font references) is eliminated, standard sRGB color spaces are mandated, and XMP metadata packets are embedded. For damaged files, the repair engine reconstructs torn cross-reference tables and recovers uncorrupted page streams.',
+      example: {
+        title: 'Legal Archive Standardization & Corrupt PDF Recovery Example',
+        input: 'Damaged court brief with broken cross-reference trailer table',
+        output: 'ISO 19005-1 compliant, fully recovered archival PDF/A document',
+        explanation: 'Page dictionaries are scanned sequentially, object identifiers rebuilt, and PDF/A-1b conformance tags injected into the document catalog.'
+      },
+      faqs: [
+        {
+          question: 'What is the purpose of converting a document to PDF/A?',
+          answer: 'PDF/A is the ISO standard designed specifically for digital preservation and legal archiving. Government agencies, court systems, and libraries require PDF/A to guarantee documents will open identically 50 years from now.'
+        },
+        {
+          question: 'How does the PDF Repair tool recover corrupt documents?',
+          answer: 'PDF files frequently become unreadable when download interruptions corrupt the cross-reference (XREF) table at the end of the file. Our repair engine bypasses the broken trailer, parses surviving object streams from scratch, and reconstructs a fresh, valid catalog.'
+        },
+        {
+          question: 'Will PDF/A documents open in normal PDF readers?',
+          answer: 'Yes. PDF/A is a subset of standard PDF, meaning it opens seamlessly in Adobe Acrobat, mobile browsers, and all standard document viewers with an added badge verifying archival compliance.'
+        }
+      ],
+      standardsNote: 'Certified conformance with ISO 19005-1:2005 (PDF/A-1) Long-Term Electronic Document Preservation.'
+    }
+  }
+
+  // 16. GENERAL PDF DOCUMENTS FALLBACK
+  if (cat === 'pdf-documents' || slug.includes('pdf')) {
+    return {
+      formulaTitle: 'ISO 32000-1 Portable Document Format Specification',
+      formula: 'PDF Processing Pipeline: ArrayBuffer -> PDFDocument.load() -> Transform -> PDFDocument.save()',
+      methodology: 'All document operations execute client-side inside your browser sandbox. PDF byte streams are analyzed directly, manipulating vector graphics, true type typography, and page dictionaries without uploading your sensitive files to cloud servers.',
+      example: {
+        title: `${tool.name} Instant Execution Example`,
+        input: `Document processed through ${tool.name} with custom user parameters`,
+        output: 'Validated, standard-compliant output document available for instant download',
+        explanation: 'Local in-memory execution guarantees zero upload delays, maximum processing speed, and 100% data privacy.'
+      },
+      faqs: [
+        {
+          question: `Is ${tool.name} safe for confidential and private documents?`,
+          answer: 'Yes. All file processing happens locally in your browser memory. Your files are never uploaded to any remote server or stored in any database.'
+        },
+        {
+          question: `Are there file size limits on ${tool.name}?`,
+          answer: 'Because processing runs on your local machine hardware, you can process documents up to several hundred megabytes without artificial upload bandwidth caps.'
+        },
+        {
+          question: `Does ${tool.name} work on Mac, Windows, Linux, and mobile?`,
+          answer: 'Yes. The engine executes inside any modern web browser across desktop and mobile devices without requiring extra plugins or software installs.'
+        }
+      ],
+      standardsNote: 'Engineered in strict accordance with ISO 32000-1 Portable Document Format specifications.'
     }
   }
 
@@ -535,217 +895,7 @@ export function getToolSEOData(tool: ToolItem): ToolSEOData {
     }
   }
 
-  // 18. PDF MERGING, SPLITTING, ORGANIZING & REMOVING PAGES
-  if (slug.includes('merge') || slug.includes('split') || slug.includes('remove-pdf') || slug.includes('extract-page') || slug.includes('reorder') || slug.includes('organize')) {
-    return {
-      formulaTitle: 'ISO 32000-1 Cross-Reference & Page Tree Restructuring',
-      formula: 'Document Stream Assembly: TargetPageTree = CopyPages(SourceDocs, [PageIndices]) -> BuildXRefTable()',
-      methodology: 'PDF documents are organized as acyclic directed object graphs. When merging or extracting pages, indirect object streams, font descriptors, and content streams are re-indexed into a clean page tree catalog without rasterization, preserving full vector quality and selectable text.',
-      example: {
-        title: 'Multi-Document Assembly & Page Extraction Example',
-        input: 'Merging Document_A.pdf (4 pages) and Document_B.pdf (6 pages), excluding blank Page 3',
-        output: 'Consolidated 9-page unified PDF document with serialized linear stream indexing',
-        explanation: 'Every source page dictionary is cloned in browser memory via binary ArrayBuffers. Page pointers are linked sequentially and cross-reference offsets are calculated instantaneously with zero server transmission.'
-      },
-      faqs: [
-        {
-          question: 'Does merging or splitting PDFs decrease the print quality or resolution?',
-          answer: 'No. Unlike image-based tools, TTech manipulates the native binary PDF object tree directly. Vector lines, true fonts, bookmarks, and high-resolution raster images remain 100% untouched at their original DPI.'
-        },
-        {
-          question: 'Are my private contracts and bank statements uploaded to a remote server?',
-          answer: 'Never. TTech executes all PDF operations 100% inside your local web browser sandbox using WebAssembly and Web Workers. Your files are never transmitted across the network, ensuring strict HIPAA and GDPR compliance.'
-        },
-        {
-          question: 'How do I specify non-consecutive page ranges for extraction or removal?',
-          answer: 'Use comma-separated numbers and hyphens. For example, entering "1-3, 5, 8-10" will select pages 1, 2, 3, 5, 8, 9, and 10 while omitting all other unlisted pages.'
-        }
-      ],
-      standardsNote: 'Engineered in strict accordance with ISO 32000-1:2008 Document Management — Portable Document Format specifications.'
-    }
-  }
-
-  // 19. PDF COMPRESSION & STREAM OPTIMIZATION
-  if (slug.includes('compress') || slug.includes('shrink-pdf')) {
-    return {
-      formulaTitle: 'FlateDecode Stream Compaction & Object Stream Packing',
-      formula: 'Compression Savings % = ((Original File Size - Optimized File Size) / Original File Size) * 100',
-      methodology: 'PDF bloat is primarily caused by uncompressed metadata dictionaries, redundant embedded font subsets, and uncompacted content streams. TTech restructures cross-reference streams using modern Cross-Reference Streams (PDF 1.5+) and FlateDecode deflate compression.',
-      example: {
-        title: 'Executive Contract PDF Compression Example',
-        input: '18.4 MB scanned contract with high-resolution image attachments',
-        output: '4.6 MB web-optimized PDF (75% file size reduction)',
-        explanation: 'Unused font glyphs are culled, redundant trailer dictionaries stripped, and image stream headers compacted for seamless email dispatch.'
-      },
-      faqs: [
-        {
-          question: 'What is the difference between Extreme and Recommended PDF compression?',
-          answer: 'Recommended compression removes redundant metadata, packs object streams, and retains crisp text and print fidelity. Extreme compression strips all optional author metadata and aggressively optimizes streams for maximum email attachment compatibility.'
-        },
-        {
-          question: 'Will compressed PDFs open normally on all devices and PDF readers?',
-          answer: 'Yes. Output files strictly conform to the universal ISO 32000 standard and open smoothly in Adobe Acrobat, Apple Preview, Google Chrome, Microsoft Edge, and mobile document viewers.'
-        },
-        {
-          question: 'Can I compress password-protected PDF files?',
-          answer: 'If the document has an open password, unlock it first using our PDF Unlocker tool so the browser engine can decrypt and optimize the underlying streams.'
-        }
-      ],
-      standardsNote: 'Adheres to Adobe PDF 1.7 Stream Specifications and RFC 1951 DEFLATE Compressed Data Format standard.'
-    }
-  }
-
-  // 20. PDF OCR & SEARCHABLE TEXT LAYER
-  if (slug.includes('ocr') || slug.includes('searchable') || slug.includes('scan-to-pdf')) {
-    return {
-      formulaTitle: 'Optical Character Recognition & Invisible Glyph Overlay Logic',
-      formula: 'Glyph Positioning: DrawText(RecognizedChar, Matrix[X, Y], BoundingBox) with Opacity: 0.001',
-      methodology: 'Scanned paper receipts and contracts contain pure raster pixel grids without selectable typography. The OCR engine scans character contours, derives Unicode mappings, and overlays an invisible, aligned text layer directly over the original image, making every word copyable and searchable.',
-      example: {
-        title: 'Scanned Legal Deposition OCR Example',
-        input: 'Flat TIFF scan embedded inside a 2-page non-selectable PDF',
-        output: 'Fully searchable PDF with text selection, copy-paste, and Cmd+F lookup enabled',
-        explanation: 'Text coordinates match original printed letter positions with sub-pixel precision, allowing instant text extraction and indexing in desktop search.'
-      },
-      faqs: [
-        {
-          question: 'What is a searchable PDF?',
-          answer: 'A searchable PDF retains the authentic visual scan of your document while overlaying an invisible, synchronized text layer underneath. You see the original document while retaining the ability to search, highlight, and copy words.'
-        },
-        {
-          question: 'Does running OCR alter the visual appearance of my document scan?',
-          answer: 'No. The visual scan remains bit-for-bit identical. The OCR text layer is embedded transparently so the original signatures, stamps, and layout remain unchanged.'
-        },
-        {
-          question: 'Can I scan paper documents directly using my smartphone camera?',
-          answer: 'Yes. Our Scan to PDF tool connects to your mobile camera or desktop webcam, applies instant document perspective flattening and contrast enhancement, and generates a clean PDF.'
-        }
-      ],
-      standardsNote: 'Compliant with ANSI/AIIM MS44-1988 Micrographic and Document Scanning Recommended Practices.'
-    }
-  }
-
-  // 21. PDF SECURITY (SIGN, REDACT, PROTECT, UNLOCK)
-  if (slug.includes('sign') || slug.includes('redact') || slug.includes('protect') || slug.includes('unlock')) {
-    return {
-      formulaTitle: 'Cryptographic Sanitization & Standard AES Security Handler',
-      formula: 'Sanitization: RemoveObject(RedactedRegion) + DrawOpaqueRect(0,0,0) | Encryption: AES-256 (ISO 32000-2)',
-      methodology: 'True redaction permanently excises underlying text characters and vector paths from the binary file structure rather than merely covering them with a visual mask. Electronic signatures are embedded as vector stamp annotations containing precise timestamp metadata.',
-      example: {
-        title: 'Financial Agreement E-Signature & SSN Redaction Example',
-        input: 'Mortgage application containing visible Social Security Number and signature line',
-        output: 'Permanently blacked-out SSN data stream + validated cryptographic signature stamp',
-        explanation: 'Redacted data cannot be uncovered by copying or inspecting page source. E-signature is stamped cleanly with transparent vector PNG rendering.'
-      },
-      faqs: [
-        {
-          question: 'Is blacking out text with a shape the same as permanent PDF redaction?',
-          answer: 'No! Putting a black box over text in basic editors leaves the underlying text extractable via copy-paste. TTech true redaction removes the underlying characters from the document content stream entirely.'
-        },
-        {
-          question: 'Are electronic signatures created on TTech legally binding?',
-          answer: 'Yes. In the United States under the ESIGN Act and UETA, and in the European Union under eIDAS, electronic signatures enjoy equal legal validity to wet-ink handwritten signatures for most commercial contracts.'
-        },
-        {
-          question: 'Can TTech crack forgotten user passwords on locked PDFs?',
-          answer: 'TTech allows stripping permission restrictions (printing, copying) from files you own. Strong user-open passwords encrypted with 128/256-bit AES require providing the valid passphrase to decrypt.'
-        }
-      ],
-      standardsNote: 'Adheres to NIST SP 800-88 Revision 1 Guidelines for Media Sanitization and Adobe PDF Reference Section 3.5 Encryption.'
-    }
-  }
-
-  // 22. OFFICE & FORMAT CONVERSIONS (WORD, EXCEL, PPT, HTML, MARKDOWN)
-  if (slug.includes('word-to-pdf') || slug.includes('pdf-to-word') || slug.includes('excel-to-pdf') || slug.includes('pdf-to-excel') || slug.includes('powerpoint-to-pdf') || slug.includes('pdf-to-powerpoint') || slug.includes('html-to-pdf') || slug.includes('pdf-to-markdown')) {
-    return {
-      formulaTitle: 'Cross-Format Schema Translation & Tabular Parsing',
-      formula: 'Schema Mapping: OpenXML/HTML AST -> Typography / Layout Grid -> ISO 32000 PDF Vector Streams',
-      methodology: 'Office document formats (DOCX, XLSX, PPTX) are parsed down to their XML schema components. Headings, paragraphs, table rows, and slide layouts are translated into coordinate-exact PDF typographical structures with automatic page-wrapping and standardized margins.',
-      example: {
-        title: 'Spreadsheet to PDF & PDF to Excel Conversion Example',
-        input: 'Quarterly financial balance sheet with 12 columns and 45 rows',
-        output: 'Structured, printable PDF table and clean CSV/Excel spreadsheet',
-        explanation: 'Cell boundaries and numerical data types are detected automatically, preserving data integrity without table warping.'
-      },
-      faqs: [
-        {
-          question: 'Can I edit the Word or Excel document after converting from PDF?',
-          answer: 'Yes. Converted files download in standard editable formats (.docx, .xlsx, .csv, .md) that open directly in Microsoft Office, Google Workspace, LibreOffice, and modern code editors.'
-        },
-        {
-          question: 'How does PDF to Markdown conversion help with AI and LLM prompts?',
-          answer: 'PDFs contain formatting binary bloat. Converting to clean Markdown strips excess PDF tags and outputs crisp # headings, bullet points, and tables that fit efficiently into ChatGPT, Claude, and Gemini prompt context windows.'
-        },
-        {
-          question: 'Do I need Microsoft Office installed on my computer?',
-          answer: 'No. The entire conversion engine executes natively within your browser using JavaScript and WebAssembly. No third-party software or office suites are needed.'
-        }
-      ],
-      standardsNote: 'Conforms to ISO/IEC 29500 Office Open XML (OOXML) and CommonMark Markdown specifications.'
-    }
-  }
-
-  // 23. PDF/A ARCHIVAL STANDARD & REPAIR
-  if (slug.includes('pdfa') || slug.includes('repair')) {
-    return {
-      formulaTitle: 'ISO 19005-1 (PDF/A-1b) Validation & Broken XREF Reconstruction',
-      formula: 'Conformance Requirement: EmbedFonts(100%) + StripDynamicContent() + InjectOutputIntent(sRGB)',
-      methodology: 'PDF/A ensures documents can be accurately reproduced decades into the future. All active content (JavaScript, audio, external font references) is eliminated, standard sRGB color spaces are mandated, and XMP metadata packets are embedded. For damaged files, the repair engine reconstructs torn cross-reference tables and recovers uncorrupted page streams.',
-      example: {
-        title: 'Legal Archive Standardization & Corrupt PDF Recovery Example',
-        input: 'Damaged court brief with broken cross-reference trailer table',
-        output: 'ISO 19005-1 compliant, fully recovered archival PDF/A document',
-        explanation: 'Page dictionaries are scanned sequentially, object identifiers rebuilt, and PDF/A-1b conformance tags injected into the document catalog.'
-      },
-      faqs: [
-        {
-          question: 'What is the purpose of converting a document to PDF/A?',
-          answer: 'PDF/A is the ISO standard designed specifically for digital preservation and legal archiving. Government agencies, court systems, and libraries require PDF/A to guarantee documents will open identically 50 years from now.'
-        },
-        {
-          question: 'How does the PDF Repair tool recover corrupt documents?',
-          answer: 'PDF files frequently become unreadable when download interruptions corrupt the cross-reference (XREF) table at the end of the file. Our repair engine bypasses the broken trailer, parses surviving object streams from scratch, and reconstructs a fresh, valid catalog.'
-        },
-        {
-          question: 'Will PDF/A documents open in normal PDF readers?',
-          answer: 'Yes. PDF/A is a subset of standard PDF, meaning it opens seamlessly in Adobe Acrobat, mobile browsers, and all standard document viewers with an added badge verifying archival compliance.'
-        }
-      ],
-      standardsNote: 'Certified conformance with ISO 19005-1:2005 (PDF/A-1) Long-Term Electronic Document Preservation.'
-    }
-  }
-
-  // 24. GENERAL PDF DOCUMENTS CATEGORY
-  if (cat === 'pdf-documents' || slug.includes('pdf')) {
-    return {
-      formulaTitle: 'ISO 32000-1 Portable Document Format Specification',
-      formula: 'PDF Processing Pipeline: ArrayBuffer -> PDFDocument.load() -> Transform -> PDFDocument.save()',
-      methodology: 'All document operations execute client-side inside your browser sandbox. PDF byte streams are analyzed directly, manipulating vector graphics, true type typography, and page dictionaries without uploading your sensitive files to cloud servers.',
-      example: {
-        title: `${tool.name} Instant Execution Example`,
-        input: `Document processed through ${tool.name} with custom user parameters`,
-        output: 'Validated, standard-compliant output document available for instant download',
-        explanation: 'Local in-memory execution guarantees zero upload delays, maximum processing speed, and 100% data privacy.'
-      },
-      faqs: [
-        {
-          question: `Is ${tool.name} safe for confidential and private documents?`,
-          answer: 'Yes. All file processing happens locally in your browser memory. Your files are never uploaded to any remote server or stored in any database.'
-        },
-        {
-          question: `Are there file size limits on ${tool.name}?`,
-          answer: 'Because processing runs on your local machine hardware, you can process documents up to several hundred megabytes without artificial upload bandwidth caps.'
-        },
-        {
-          question: `Does ${tool.name} work on Mac, Windows, Linux, and mobile?`,
-          answer: 'Yes. The engine runs on modern Web Standards and is fully compatible with Chrome, Safari, Firefox, Edge, iOS Safari, and Android Chrome.'
-        }
-      ],
-      standardsNote: 'Engineered in compliance with ISO 32000-1:2008 and W3C WebAssembly specifications.'
-    }
-  }
-
-  // 25. AI, LLM, PROMPT & TOKEN TOOLS
+  // 17. AI, LLM, PROMPT & TOKEN TOOLS
   if (slug.includes('token') || slug.includes('prompt') || slug.includes('ai-') || slug.includes('llm') || slug.includes('gpt') || slug.includes('claude')) {
     return {
       formulaTitle: 'Byte-Pair Encoding (BPE) & LLM Tokenization Cost Model',

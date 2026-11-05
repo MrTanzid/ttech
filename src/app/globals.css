@@ -72,6 +72,29 @@ a[role="button"]:active {
   transform: scale(0.985);
 }
 
+/* Prevent accidental text selection and callouts on buttons and interactive chips */
+button,
+[role="button"],
+a[role="button"],
+.tab-item {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Safe Area insets for modern mobile edge-to-edge displays (iPhone dynamic island, home indicator) */
+.pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+.pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+.pl-safe { padding-left: env(safe-area-inset-left, 0px); }
+.pr-safe { padding-right: env(safe-area-inset-right, 0px); }
+
+/* Buttery-smooth momentum scrolling and boundary containment for scroll containers */
+.overflow-x-auto,
+.overflow-y-auto {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
 /* Card and container smooth hover glide exclusively on pointer-fine devices */
 .tool-card, .category-card {
   transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1), border-color 280ms ease, box-shadow 280ms ease;
