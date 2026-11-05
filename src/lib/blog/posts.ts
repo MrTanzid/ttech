@@ -4378,6 +4378,185 @@ export const BLOG_POSTS: BlogPost[] = [
         answer: 'Always pair your QR code with a clear call-to-action frame displaying your official website domain name. Use SSL encryption on your destination pages and advise customers to verify the URL preview on their phone screen before tapping.'
       }
     ]
+  },
+  {
+    id: 'post-32',
+    slug: 'understanding-mortgage-calculations-complete-beginners-guide',
+    title: "Understanding Mortgage Calculations: A Complete Beginner's Guide",
+    subtitle: 'Learn how principal, interest, taxes, and insurance shape your monthly payment, how amortization schedules work, and how to avoid costly borrowing mistakes.',
+    excerpt: 'Master home financing with this complete beginner guide to understanding mortgage calculations. Learn how PITI payments work, why amortization front-loads interest, how to eliminate PMI, and how extra principal payments save thousands.',
+    author: {
+      name: 'Marcus Vance',
+      role: 'Staff Quantitative Analyst & Financial Systems Engineer, TTech'
+    },
+    publishedAt: '2026-11-06',
+    updatedAt: '2026-11-06',
+    readingTime: '10 min read',
+    category: 'Calculators',
+    targetKeywords: [
+      'understanding mortgage calculations a complete beginners guide',
+      'how mortgage calculations work',
+      'piti mortgage breakdown',
+      'mortgage amortization schedule explained',
+      '28 36 rule mortgage qualifying',
+      '15 vs 30 year mortgage math'
+    ],
+    searchQuestionsAnswered: [
+      'What are the four components of a PITI mortgage payment?',
+      'How do mortgage lenders calculate maximum borrowing limits using DTI ratios?',
+      'Why does most of your mortgage payment go toward interest in the early years?',
+      'How does private mortgage insurance work and when does it automatically cancel?',
+      'How much lifetime interest can you save with small extra monthly principal payments?'
+    ],
+    relatedToolSlugs: [
+      'mortgage-calculator',
+      'loan-calculator',
+      'refinance-calculator',
+      'compound-interest-calculator',
+      'percentage-calculator'
+    ],
+    tableOfContents: [
+      { id: 'core-components-piti', title: '1. What Are the Core Parts of a Monthly Mortgage Payment?' },
+      { id: 'how-lenders-calculate-affordability', title: '2. How Do Lenders Calculate How Much House You Can Afford?' },
+      { id: 'math-of-mortgage-amortization', title: '3. The Mathematics of Mortgage Amortization: Why Early Payments Are Mostly Interest' },
+      { id: 'down-payments-and-pmi-rules', title: '4. How Does Down Payment Size and Private Mortgage Insurance (PMI) Affect Your Loan?' },
+      { id: '15-vs-30-year-comparison', title: '5. 15-Year vs 30-Year Mortgages: Comparing Monthly Cash Flow and Lifetime Interest' },
+      { id: 'accelerated-payoff-strategies', title: '6. How Can Extra Principal Payments Shorten Your Mortgage Payoff Timeline?' }
+    ],
+    contentSections: [
+      {
+        id: 'core-components-piti',
+        title: '1. What Are the Core Parts of a Monthly Mortgage Payment?',
+        paragraphs: [
+          'A monthly mortgage payment consists of four core parts known as PITI: principal (loan repayment), interest (lender finance charge), property taxes (local government assessments), and homeowners insurance (hazard protection). If your down payment is under twenty percent, your monthly check also includes private mortgage insurance and any mandatory homeowners association dues.',
+          'Many first-time homebuyers make the dangerous mistake of looking only at the principal and interest figure shown on real estate listing websites. You might see an advertised payment of $2,100 per month on a $350,000 home and assume you can easily afford the purchase.',
+          'However, your actual monthly check to the mortgage servicer is almost always hundreds of dollars higher. Lenders require you to pay property taxes and insurance premiums into an escrow account every month. The lender holds these funds in reserve and pays your county tax assessor and insurance carrier on your behalf when bills come due.',
+          'According to annual homebuyer research from the National Association of Realtors, non-mortgage housing expenses such as property taxes, insurance, and maintenance add twenty-five to thirty-five percent on top of base loan payments. Understanding every line item prevents painful financial surprises.'
+        ],
+        callout: {
+          type: 'tip',
+          title: 'The PITI Framework',
+          text: 'P = Principal (repaying the borrowed money)\nI = Interest (fee charged by the lender)\nT = Taxes (city and county property levies)\nI = Insurance (hazard insurance plus optional flood or PMI coverage)'
+        }
+      },
+      {
+        id: 'how-lenders-calculate-affordability',
+        title: '2. How Do Lenders Calculate How Much House You Can Afford?',
+        paragraphs: [
+          'Lenders evaluate home affordability using the 28/36 debt-to-income rule approved by Fannie Mae and the CFPB. Your total monthly housing expenses (PITI) should not exceed twenty-eight percent of your gross monthly income, while your total debt obligations, including car loans, student loans, and credit cards, should remain below thirty-six percent.',
+          'Debt-to-income (DTI) is the primary financial yardstick underwriting teams use to evaluate your loan application. It compares your recurring monthly debt obligations against your gross monthly income before taxes are withheld.',
+          'The front-end ratio examines housing expenses only. If your household earns $8,000 in gross income per month, a 28 percent limit means your complete PITI payment should not exceed $2,240.',
+          'The back-end ratio examines all monthly liabilities combined. With the same $8,000 income, a 36 percent ceiling means your housing payment plus your minimum credit card payments, auto loans, and student debt cannot exceed $2,880. If your existing consumer debt totals $800 per month, your allowable housing budget drops from $2,240 down to $2,080.',
+          'While some government-backed programs like FHA loans permit back-end ratios up to 43 or even 50 percent in exceptional cases, staying within the standard 28/36 guideline ensures you maintain sufficient cash flow for home maintenance, emergencies, and retirement savings.'
+        ],
+        table: {
+          headers: ['Gross Monthly Income', 'Max Front-End Housing (28%)', 'Max Total Monthly Debt (36%)', 'Max Debt Ceiling (43% Cap)'],
+          rows: [
+            ['$5,000 / month ($60k/yr)', '$1,400 / month', '$1,800 / month', '$2,150 / month'],
+            ['$7,500 / month ($90k/yr)', '$2,100 / month', '$2,700 / month', '$3,225 / month'],
+            ['$10,000 / month ($120k/yr)', '$2,800 / month', '$3,600 / month', '$4,300 / month'],
+            ['$12,500 / month ($150k/yr)', '$3,500 / month', '$4,500 / month', '$5,375 / month'],
+            ['$15,000 / month ($180k/yr)', '$4,200 / month', '$5,400 / month', '$6,450 / month']
+          ]
+        }
+      },
+      {
+        id: 'math-of-mortgage-amortization',
+        title: '3. The Mathematics of Mortgage Amortization: Why Early Payments Are Mostly Interest',
+        paragraphs: [
+          'When you take out a fixed-rate mortgage, your total monthly principal and interest payment remains completely flat for all 360 months. However, the internal distribution between principal repayment and interest charges shifts dramatically over time.',
+          'Mortgage amortization is calculated using the standard annuity formula: M = P * [r(1 + r)^n] / [(1 + r)^n - 1]. In this formula, P represents the initial loan balance, r represents the monthly interest rate (annual interest divided by 12), and n represents the total number of monthly payments.',
+          'Because interest is calculated every single month against your remaining unpaid principal balance, early payments carry enormous interest burdens. On a $400,000 loan at a 6.75 percent interest rate, your monthly principal and interest payment is $2,594.30.',
+          'In month one, your interest charge is $400,000 multiplied by (0.0675 / 12), which equals $2,250.00. That leaves only $344.30 to reduce your actual loan balance. More than 86 percent of your very first mortgage check goes straight into the bank profit column.',
+          'It takes roughly 19 years on a 30-year schedule to reach the tipping point where more of your monthly payment goes toward equity than toward financing interest. You can test your own specific loan details using our free mortgage calculator to see your custom month-by-month equity breakdown.'
+        ],
+        callout: {
+          type: 'formula',
+          title: 'The Monthly Interest Calculation Rule',
+          text: 'Monthly Interest Charge = Remaining Principal Balance * (Annual Interest Rate / 12)\nPrincipal Reduction = Total Monthly Payment - Monthly Interest Charge'
+        }
+      },
+      {
+        id: 'down-payments-and-pmi-rules',
+        title: '4. How Does Down Payment Size and Private Mortgage Insurance (PMI) Affect Your Loan?',
+        paragraphs: [
+          'Your down payment directly determines your loan-to-value ratio and whether you must pay private mortgage insurance (PMI). Under the federal Homeowners Protection Act, putting down less than twenty percent requires PMI, which you can cancel once your loan balance reaches eighty percent of the original home appraisal value.',
+          'Private mortgage insurance does not protect you as the borrower. It protects the lender in case you default on the loan. PMI typically costs between 0.5 percent and 1.5 percent of your total original loan balance each year, divided evenly across your twelve monthly payments.',
+          'On a $400,000 purchase with a 5 percent down payment ($20,000 down, $380,000 loan balance), a 1.0 percent annual PMI premium adds approximately $316.67 to your monthly housing expense.',
+          'Under the federal Homeowners Protection Act of 1998, you have the legal right to submit a written request to cancel PMI once your regular payments reduce your loan balance to 80 percent of the original purchase value. Furthermore, your mortgage servicer is legally mandated to automatically terminate PMI once your balance reaches 78 percent of original value, provided your account remains current.',
+          'You can use our percentage calculator to quickly compute your exact equity thresholds and determine how much cash you need to bypass PMI entirely.'
+        ],
+        table: {
+          headers: ['Down Payment %', 'Down Payment ($400k Home)', 'Loan Balance', 'Monthly PMI Estimate (0.8%)', '5-Year PMI Cost'],
+          rows: [
+            ['3.0% (Conventional Min)', '$12,000', '$388,000', '$258.67 / month', '$15,520'],
+            ['5.0% (Standard Starter)', '$20,000', '$380,000', '$253.33 / month', '$15,200'],
+            ['10.0% (Mid-Tier Down)', '$40,000', '$360,000', '$240.00 / month', '$14,400'],
+            ['15.0% (High Equity)', '$60,000', '$340,000', '$226.67 / month', '$13,600'],
+            ['20.0% (PMI Exemption)', '$80,000', '$320,000', '$0.00 (Exempt)', '$0.00']
+          ]
+        }
+      },
+      {
+        id: '15-vs-30-year-comparison',
+        title: '5. 15-Year vs 30-Year Mortgages: Comparing Monthly Cash Flow and Lifetime Interest',
+        paragraphs: [
+          'Choosing between a 15-year and a 30-year fixed-rate mortgage is a fundamental trade-off between monthly budget breathing room and long-term wealth preservation. While a 30-year loan offers lower mandatory monthly payments, a 15-year loan dramatically cuts your lifetime interest expense.',
+          'Lenders generally offer 15-year loans at interest rates that are 0.50 to 0.75 percentage points lower than 30-year notes because the bank recovers its capital twice as fast. According to weekly market tracking from the Freddie Mac Primary Mortgage Market Survey, this rate discount creates compounding savings over the life of the loan.',
+          'Consider a homebuyer financing $350,000. On a 30-year term at 6.75 percent, the monthly principal and interest payment is $2,270.01, producing total lifetime interest of $467,204.',
+          'On a 15-year term at 6.00 percent, the monthly payment rises to $2,953.50, an increase of $683.49 per month. However, total lifetime interest drops to just $181,630. Choosing the 15-year option saves an astounding $285,574 in pure interest, allowing you to own your home debt-free in half the time.',
+          'If you want the flexibility of lower mandatory payments during tight months, you can take a 30-year loan and voluntarily make extra principal payments. That gives you the safety of a lower required obligation without sacrificing the ability to pay off your mortgage early.'
+        ],
+        table: {
+          headers: ['Metric', '30-Year Fixed Loan', '15-Year Fixed Loan', 'Difference / Savings'],
+          rows: [
+            ['Assumed Interest Rate', '6.75% annual rate', '6.00% annual rate', '0.75% lower interest rate'],
+            ['Monthly P&I Payment', '$2,270.01 / month', '$2,953.50 / month', '+$683.49 / month higher payment'],
+            ['Total Payments Over Term', '$817,204 (360 months)', '$531,630 (180 months)', '$285,574 less cash paid out'],
+            ['Total Lifetime Interest', '$467,204 in interest', '$181,630 in interest', '$285,574 saved in pure interest'],
+            ['Equity After 5 Years', '$22,540 paid off (6.4%)', '$84,790 paid off (24.2%)', '+$62,250 more equity built']
+          ]
+        }
+      },
+      {
+        id: 'accelerated-payoff-strategies',
+        title: '6. How Can Extra Principal Payments Shorten Your Mortgage Payoff Timeline?',
+        paragraphs: [
+          'Extra principal payments accelerate your loan payoff by directly reducing the compounding balance that generates monthly interest charges. Because lenders calculate interest against your remaining loan balance every month, paying even one hundred dollars extra per month toward principal can shave several years and tens of thousands of dollars off your mortgage.',
+          'Whenever you write an additional check to your mortgage servicer, you must specify that the funds apply directly to the principal balance rather than prepaying next month interest. Every dollar applied directly to principal stops compounding immediately.',
+          'On a $350,000 30-year mortgage at 6.75 percent, adding just $150 per month directly to principal cuts 4 years and 3 months off your payoff calendar, saving over $68,000 in interest.',
+          'When we built the financial calculation engines on TTech, we analyzed how commercial banking websites display mortgage estimates. Many tools deliberately hide property tax escrow and private mortgage insurance behind expandable fine print, leading first-time buyers to underestimate their true monthly housing expense by hundreds of dollars. That was why we engineered our mortgage calculator to calculate all PITI components in local memory with complete transparency.',
+          'If you plan to adjust your loan terms or compare potential refinancing options as interest rates shift, our refinance calculator and compound interest calculator provide instant mathematical comparisons to optimize your family financial roadmap.'
+        ],
+        callout: {
+          type: 'tip',
+          title: 'The Biweekly Payment Strategy',
+          text: 'Paying half your mortgage payment every two weeks results in 26 half-payments per year, which equals 13 full payments instead of 12. That single extra payment each year knocks 4 to 6 years off a 30-year mortgage with minimal budgeting friction.'
+        }
+      }
+    ],
+    faqs: [
+      {
+        question: 'What is the difference between an interest rate and an annual percentage rate (APR)?',
+        answer: 'The interest rate is the base percentage cost of borrowing the principal balance. The annual percentage rate (APR) reflects the total cost of borrowing, incorporating both the interest rate and upfront lender fees, discount points, and origination charges.'
+      },
+      {
+        question: 'Are property taxes and homeowners insurance included in all mortgage payments?',
+        answer: 'Yes, for most conventional and government-backed loans where the down payment is under 20 percent, lenders require an escrow account. The servicer collects one-twelfth of your annual property taxes and homeowners insurance each month to pay bills on your behalf.'
+      },
+      {
+        question: 'How do mortgage discount points work and when do they break even?',
+        answer: 'One discount point costs 1 percent of your loan amount upfront and typically reduces your interest rate by 0.25 percentage points. To find the break-even point in months, divide the total upfront cost of points by your monthly payment savings.'
+      },
+      {
+        question: 'Can I cancel private mortgage insurance if my home market value increases?',
+        answer: 'Yes. If significant property appreciation increases your equity to at least 20 percent, you can request an early cancellation of PMI by paying for a new professional appraisal through your mortgage servicer to verify current market value.'
+      },
+      {
+        question: 'Is it better to make a larger down payment or keep cash reserves for home maintenance?',
+        answer: 'Financial planners recommend balancing your down payment with an emergency reserve of three to six months of living expenses. Depleting all liquid savings to reach a 20 percent down payment leaves you vulnerable to unexpected home repairs or medical emergencies.'
+      }
+    ]
   }
 ]
 
