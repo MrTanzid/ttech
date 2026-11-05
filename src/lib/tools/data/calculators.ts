@@ -332,9 +332,9 @@ export const CALCULATOR_TOOLS: ToolItem[] = [
     isFeatured: true
   },
   {
-    id: 'us-take-home-paycheck-calculator',
+    id: 'paycheck-calculator',
     name: 'US Take-Home Paycheck Calculator',
-    slug: 'us-take-home-paycheck-calculator',
+    slug: 'paycheck-calculator',
     primaryCategory: 'calculators',
     categories: ['calculators', 'business-work'],
     description: 'Calculate net US take-home pay with 2024 and 2025 federal tax brackets, FICA taxes, state withholding, and 401k.',
@@ -350,8 +350,8 @@ export const CALCULATOR_TOOLS: ToolItem[] = [
       'hourly to take home pay'
     ],
     engine: 'calculator',
-    subType: 'us-paycheck',
-    relatedSlugs: ['paycheck-calculator', 'hourly-to-salary-calculator', 'overtime-pay-calculator', 'compound-interest-calculator'],
+    subType: 'paycheck',
+    relatedSlugs: ['hourly-to-salary-calculator', 'overtime-pay-calculator', 'compound-interest-calculator', 'household-budget-planner'],
     formula: 'Net Pay = Gross Income - Federal Tax - FICA (6.2% SS + 1.45% Medicare) - State Tax - Pre-Tax Deductions',
     howToUse: [
       'Enter your gross annual salary or hourly wage with standard working hours per week.',
@@ -395,20 +395,6 @@ export const CALCULATOR_TOOLS: ToolItem[] = [
     ],
     popularity: 99,
     isFeatured: true
-  },
-  {
-    id: 'paycheck-calculator',
-    name: 'Paycheck Calculator',
-    slug: 'paycheck-calculator',
-    primaryCategory: 'calculators',
-    categories: ['calculators', 'business-work'],
-    description: 'Estimate take-home pay after federal taxes, state taxes, Social Security, and Medicare deductions.',
-    longDescription: 'Estimate your net paycheck amount based on gross salary, pay frequency (bi-weekly, weekly, monthly), and standard deductions.',
-    keywords: ['paycheck calculator', 'salary take home', 'net pay', 'payroll deductions', 'income tax'],
-    engine: 'calculator',
-    subType: 'paycheck',
-    relatedSlugs: ['us-take-home-paycheck-calculator', 'hourly-to-salary-calculator', 'payroll-calculator', 'budget-calculator'],
-    popularity: 95
   },
   {
     id: 'hourly-to-salary-calculator',

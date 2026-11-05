@@ -17,22 +17,22 @@ import {
 } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: '15 Tool Categories (437+ Free Online Tools) | TTech',
-  description: 'Explore 15 categories of 437 free online tools: Calculators, Date & Time, Text, PDF, Images, Developer Tools, and Business. 100% private in-browser utilities.',
+  title: '15 Tool Categories (433+ Free Online Tools) | TTech',
+  description: 'Explore 15 categories of 433 free online tools: Calculators, Date & Time, Text, PDF, Images, Developer Tools, and Business. 100% private in-browser utilities.',
   alternates: {
     canonical: 'https://www.ttech.bond/categories'
   },
   openGraph: {
-    title: '15 Tool Categories (437+ Free Online Tools) | TTech',
-    description: 'Explore 15 categories of 437 free online tools for calculations, conversions, and document processing.',
+    title: '15 Tool Categories (433+ Free Online Tools) | TTech',
+    description: 'Explore 15 categories of 433 free online tools for calculations, conversions, and document processing.',
     url: 'https://www.ttech.bond/categories',
     siteName: 'TTech',
     type: 'website'
   },
   twitter: {
     card: 'summary_large_image',
-    title: '15 Tool Categories (437+ Free Online Tools) | TTech',
-    description: 'Explore 15 categories of 437 free online tools.'
+    title: '15 Tool Categories (433+ Free Online Tools) | TTech',
+    description: 'Explore 15 categories of 433 free online tools.'
   }
 }
 
@@ -41,7 +41,7 @@ export default function CategoriesPage() {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     'name': '15 Tool Categories - TTech',
-    'description': 'Directory of 15 tool categories encompassing 437 free online tools.',
+    'description': 'Directory of 15 tool categories encompassing 433 free online tools.',
     'url': 'https://www.ttech.bond/categories'
   }
 
@@ -66,7 +66,7 @@ export default function CategoriesPage() {
           Browse Tools by Category
         </h1>
         <p className="text-base sm:text-lg text-muted-foreground max-w-3xl leading-relaxed">
-          Explore our structured directory of over 437 client-side web utilities. Each category provides purpose-built engines designed for zero server latency, complete cryptographic privacy, and instant computational output.
+          Explore our structured directory of over 433 client-side web utilities. Each category provides purpose-built engines designed for zero server latency, complete cryptographic privacy, and instant computational output.
         </p>
       </div>
 
@@ -173,7 +173,7 @@ export default function CategoriesPage() {
               <span>Zero Subscription Paywalls</span>
             </div>
             <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-              All 437+ tools across every category are 100% free with unlimited usage. There are no credit limits, no watermarks forced onto your documents, and no forced account registrations required to export your completed work.
+              All 433+ tools across every category are 100% free with unlimited usage. There are no credit limits, no watermarks forced onto your documents, and no forced account registrations required to export your completed work.
             </p>
           </div>
         </div>
@@ -234,7 +234,7 @@ export default function CategoriesPage() {
           href="/tools"
           className="px-5 py-2.5 rounded-xl bg-primary text-primary-foreground font-semibold text-xs sm:text-sm hover:opacity-90 transition-all flex items-center gap-2 shrink-0 shadow-xs"
         >
-          <span>View All 437 Tools</span>
+          <span>View All 433 Tools</span>
           <ArrowRight className="w-4 h-4" />
         </Link>
       </section>

@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'TTech - Free Online Tools for Everyday Tasks',
     short_name: 'TTech',
-    description: '437 free client-side online tools for calculations, conversions, and document operations.',
+    description: '433 free client-side online tools for calculations, conversions, and document operations.',
     start_url: '/',
     display: 'standalone',
     background_color: '#09090b',

@@ -371,60 +371,6 @@ export const IMAGE_TOOLS: ToolItem[] = [
     popularity: 90
   },
   {
-    id: 'svg-to-webp-converter',
-    name: 'SVG to WebP & High-Res PNG Converter',
-    slug: 'svg-to-webp-converter',
-    primaryCategory: 'image-tools',
-    categories: ['image-tools', 'file-conversion', 'developer-tools'],
-    description: 'Rasterize vector SVG files into high-resolution WebP and PNG images with custom DPI scaling up to 8x.',
-    longDescription: 'Convert scalable vector graphics (SVG) into lightweight modern WebP or lossless PNG raster images. Supports 1x, 2x, 4x, and 8x retina scale factors, transparent or colored backgrounds, and instant client-side rendering.',
-    keywords: [
-      'svg to webp',
-      'convert svg to webp',
-      'svg to high res png',
-      'rasterize svg online',
-      'vector to webp',
-      'svg to png 4k',
-      'svg scale converter',
-      'transparent svg to webp'
-    ],
-    engine: 'file',
-    subType: 'svg-to-webp',
-    relatedSlugs: ['svg-to-png-converter', 'image-format-converter', 'image-compressor', 'image-resizer'],
-    formula: 'SVG DOM Matrix -> Canvas Context2D (width * scale, height * scale) -> toDataURL(image/webp)',
-    howToUse: [
-      'Upload an SVG file from your device or paste raw SVG XML markup into the editor.',
-      'Select your desired output resolution scale (1x, 2x for Retina, 4x for Print, or 8x Ultra HD).',
-      'Choose your background mode: Transparent (alpha preserved) or Solid Custom Color.',
-      'Select output format: Modern WebP (smallest file size) or PNG (lossless fidelity).',
-      'Click "Download Image" to save your high-resolution graphic immediately.'
-    ],
-    examples: [
-      {
-        title: 'Vector Logo to 4x High-Res WebP',
-        input: 'Vector logo 200x200 SVG rendered at 4x scale',
-        output: '800x800 px WebP file (~18 KB with preserved alpha transparency)',
-        explanation: 'Crisp vector rendering without pixelation or blurry edges, converted into modern WebP compression.'
-      }
-    ],
-    faqs: [
-      {
-        question: 'Why convert SVG to WebP instead of PNG or JPEG?',
-        answer: 'WebP provides superior compression compared to PNG and JPEG while supporting full alpha channel transparency. WebP files are typically 25% to 35% smaller than equivalent PNGs, resulting in faster web page load times.'
-      },
-      {
-        question: 'Does scaling an SVG to 4x or 8x degrade its quality?',
-        answer: 'No. Because SVG files consist of mathematical vector paths and coordinates rather than fixed pixel grids, rasterizing at 4x or 8x produces razor-sharp high-density graphics without pixelation or quality loss.'
-      },
-      {
-        question: 'Are uploaded SVG graphics sent to a remote server?',
-        answer: 'No. The entire rendering process happens locally inside your browser using the HTML5 Canvas API. Your graphic assets remain completely private on your machine.'
-      }
-    ],
-    popularity: 96,
-    isFeatured: true
-  },
-  {
     id: 'transparent-background-checker',
     name: 'Transparent Background Checker',
     slug: 'transparent-background-checker',

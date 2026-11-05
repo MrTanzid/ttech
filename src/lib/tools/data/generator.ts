@@ -60,21 +60,6 @@ export const GENERATOR_TOOLS: ToolItem[] = [
     isFeatured: true
   },
   {
-    id: 'strong-password-checker',
-    name: 'Strong Password Checker',
-    slug: 'strong-password-checker',
-    primaryCategory: 'generators',
-    categories: ['generators', 'privacy-security'],
-    description: 'Audit password complexity against corporate security policies, symbols, and length rules.',
-    longDescription: 'Ensure credentials meet enterprise security standards with instant validation of length requirements, uppercase, lowercase, numeric, and symbol criteria.',
-    keywords: ['password checker', 'password strength test', 'password entropy', 'how strong is my password'],
-    engine: 'generator',
-    subType: 'password-strength',
-    relatedSlugs: ['password-generator', 'passphrase-generator'],
-    popularity: 97,
-    isFeatured: true
-  },
-  {
     id: 'username-generator',
     name: 'Username Generator',
     slug: 'username-generator',

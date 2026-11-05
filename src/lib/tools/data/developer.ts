@@ -385,7 +385,7 @@ export const DEVELOPER_TOOLS: ToolItem[] = [
     keywords: ['password generator', 'strong password', 'secure password', 'random password', 'passphrase generator'],
     engine: 'developer',
     subType: 'password-gen',
-    relatedSlugs: ['strong-password-checker', 'passphrase-generator', 'random-string-generator'],
+    relatedSlugs: ['password-strength-checker', 'passphrase-generator', 'random-string-generator'],
     popularity: 99,
     isFeatured: true
   },
@@ -697,32 +697,7 @@ export const DEVELOPER_TOOLS: ToolItem[] = [
     keywords: ['ai prompt token counter', 'token counter', 'gpt 4o token counter', 'claude token counter', 'deepseek cost calculator', 'llm api pricing'],
     engine: 'developer',
     subType: 'ai-token-counter',
-    relatedSlugs: ['ai-prompt-cost-calculator', 'word-counter', 'character-counter', 'json-to-typescript-converter'],
-    popularity: 99,
-    isFeatured: true,
-    isNew: true
-  },
-  {
-    id: 'ai-prompt-cost-calculator',
-    name: 'AI Prompt Cost & Token Budget Calculator',
-    slug: 'ai-prompt-cost-calculator',
-    primaryCategory: 'developer-tools',
-    categories: ['developer-tools', 'business-work', 'text-writing'],
-    description: 'Estimate LLM API token costs and batch inference budgets for GPT-4o, Claude 3.5 Sonnet, Gemini 2.0, and DeepSeek.',
-    longDescription: 'Plan your AI infrastructure budget by calculating prompt input and response output token pricing across frontier LLMs. Model volume costs for 1,000, 10,000, and 100,000 API requests.',
-    keywords: [
-      'ai prompt cost calculator',
-      'llm api pricing calculator',
-      'openai cost calculator',
-      'claude api cost',
-      'deepseek api pricing',
-      'token cost calculator',
-      'ai token budget',
-      'gpt 4o pricing calculator'
-    ],
-    engine: 'developer',
-    subType: 'ai-token-counter',
-    relatedSlugs: ['ai-prompt-token-counter', 'word-counter', 'json-to-zod-schema-generator'],
+    relatedSlugs: ['word-counter', 'character-counter', 'json-to-typescript-converter', 'json-to-zod-schema-generator'],
     formula: 'Total Cost = (Input Tokens / 1,000,000 * Input Rate) + (Output Tokens / 1,000,000 * Output Rate)',
     howToUse: [
       'Enter or paste your system prompt and user input into the text editor.',
@@ -752,7 +727,7 @@ export const DEVELOPER_TOOLS: ToolItem[] = [
         answer: 'As a rule of thumb for English text, 1 token is approximately 0.75 words, or 4 characters. A 750-word prompt translates to roughly 1,000 tokens.'
       }
     ],
-    popularity: 98,
+    popularity: 99,
     isFeatured: true,
     isNew: true
   },

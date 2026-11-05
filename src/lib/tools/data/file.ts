@@ -228,17 +228,57 @@ export const FILE_TOOLS: ToolItem[] = [
   },
   {
     id: 'svg-to-png-converter',
-    name: 'SVG to PNG Converter',
+    name: 'SVG to High-Res PNG & WebP Converter',
     slug: 'svg-to-png-converter',
     primaryCategory: 'file-conversion',
-    categories: ['file-conversion', 'image-tools'],
-    description: 'Rasterize scalable vector SVG code and graphics into high-resolution PNG images with transparent backgrounds.',
-    longDescription: 'Render vector SVG files to PNG at 1x, 2x, 4x, or custom resolutions while maintaining crisp edges.',
-    keywords: ['svg to png', 'vector to png', 'convert svg', 'rasterize svg'],
+    categories: ['file-conversion', 'image-tools', 'developer-tools'],
+    description: 'Rasterize scalable vector SVG graphics into high-resolution PNG, WebP, and JPG images with DPI scaling up to 8x.',
+    longDescription: 'Convert scalable vector graphics (SVG) into lightweight modern WebP or lossless PNG raster images. Supports 1x, 2x, 4x, and 8x retina scale factors, transparent or colored backgrounds, and instant client-side rendering.',
+    keywords: [
+      'svg to png',
+      'svg to webp',
+      'convert svg to webp',
+      'svg to high res png',
+      'rasterize svg online',
+      'vector to png',
+      'svg scale converter',
+      'transparent svg to png'
+    ],
     engine: 'file',
     subType: 'svg-to-png',
-    relatedSlugs: ['svg-to-jpg-converter', 'image-format-converter'],
-    popularity: 93
+    relatedSlugs: ['svg-to-jpg-converter', 'image-format-converter', 'image-compressor', 'image-resizer'],
+    formula: 'SVG DOM Matrix -> Canvas Context2D (width * scale, height * scale) -> toDataURL(image/png | image/webp)',
+    howToUse: [
+      'Upload an SVG file from your device or paste raw SVG XML markup into the editor.',
+      'Select your desired output resolution scale (1x, 2x for Retina, 4x for Print, or 8x Ultra HD).',
+      'Choose your background mode: Transparent (alpha preserved) or Solid Custom Color.',
+      'Select output format: Modern WebP (smallest file size) or PNG (lossless fidelity).',
+      'Click "Download Image" to save your high-resolution graphic immediately.'
+    ],
+    examples: [
+      {
+        title: 'Vector Logo to 4x High-Res PNG / WebP',
+        input: 'Vector logo 200x200 SVG rendered at 4x scale',
+        output: '800x800 px lossless graphic with preserved alpha transparency',
+        explanation: 'Crisp vector rendering without pixelation or blurry edges, exported in high-density resolution.'
+      }
+    ],
+    faqs: [
+      {
+        question: 'Why convert SVG to high-resolution PNG or WebP?',
+        answer: 'While SVG is ideal for web vector graphics, many image editors, email clients, social media platforms, and slide decks do not support raw SVG. Converting to 2x, 4x, or 8x high-res PNG or WebP ensures maximum sharpness on retina and 4K displays.'
+      },
+      {
+        question: 'Does scaling an SVG to 4x or 8x cause pixelation?',
+        answer: 'No. Because SVG files consist of mathematical vector paths rather than fixed raster pixels, scaling up to 4x or 8x produces razor-sharp graphics with zero blurriness or loss of quality.'
+      },
+      {
+        question: 'Are my vector assets uploaded to any server?',
+        answer: 'No. All rendering and rasterization executes 100% locally in your browser memory using the HTML5 Canvas API.'
+      }
+    ],
+    popularity: 96,
+    isFeatured: true
   },
   {
     id: 'svg-to-jpg-converter',

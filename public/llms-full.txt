@@ -1,9 +1,9 @@
 # TTech - Complete Free Online Tools Directory (llms-full.txt)
 
-> Complete index of all 437 canonical utilities available on TTech (https://www.ttech.bond).
+> Complete index of all 433 canonical utilities available on TTech (https://www.ttech.bond).
 
 
-## Category: Calculator Tools (45 tools)
+## Category: Calculator Tools (44 tools)
 Category URL: https://www.ttech.bond/category/calculators
 
 ### [Percentage Calculator](https://www.ttech.bond/tools/percentage-calculator)
@@ -132,17 +132,11 @@ Category URL: https://www.ttech.bond/category/calculators
 - Engine: calculator
 - Keywords: tip calculator, gratuity, split bill, restaurant tip
 
-### [US Take-Home Paycheck Calculator](https://www.ttech.bond/tools/us-take-home-paycheck-calculator)
-- URL: https://www.ttech.bond/tools/us-take-home-paycheck-calculator
+### [US Take-Home Paycheck Calculator](https://www.ttech.bond/tools/paycheck-calculator)
+- URL: https://www.ttech.bond/tools/paycheck-calculator
 - Description: Calculate net US take-home pay with 2024 and 2025 federal tax brackets, FICA taxes, state withholding, and 401k.
 - Engine: calculator
 - Keywords: us paycheck calculator, take home pay calculator, net pay calculator, salary take home pay, federal tax withholding calculator, fica calculator, biweekly paycheck calculator, hourly to take home pay
-
-### [Paycheck Calculator](https://www.ttech.bond/tools/paycheck-calculator)
-- URL: https://www.ttech.bond/tools/paycheck-calculator
-- Description: Estimate take-home pay after federal taxes, state taxes, Social Security, and Medicare deductions.
-- Engine: calculator
-- Keywords: paycheck calculator, salary take home, net pay, payroll deductions, income tax
 
 ### [Hourly to Salary Calculator](https://www.ttech.bond/tools/hourly-to-salary-calculator)
 - URL: https://www.ttech.bond/tools/hourly-to-salary-calculator
@@ -407,7 +401,7 @@ Category URL: https://www.ttech.bond/category/date-time
 - Keywords: billable hours calculator, lawyer billing tenths, client billing hours, timesheet invoice
 
 
-## Category: Text and Writing Tools (46 tools)
+## Category: Text and Writing Tools (45 tools)
 Category URL: https://www.ttech.bond/category/text-writing
 
 ### [Word Counter](https://www.ttech.bond/tools/word-counter)
@@ -595,12 +589,6 @@ Category URL: https://www.ttech.bond/category/text-writing
 - Description: Calculate token counts and API inference pricing across OpenAI GPT-4o, Claude 3.5 Sonnet, Gemini 2.0 Flash, DeepSeek-V3, and LLaMA 3.
 - Engine: developer
 - Keywords: ai prompt token counter, token counter, gpt 4o token counter, claude token counter, deepseek cost calculator, llm api pricing
-
-### [AI Prompt Cost & Token Budget Calculator](https://www.ttech.bond/tools/ai-prompt-cost-calculator)
-- URL: https://www.ttech.bond/tools/ai-prompt-cost-calculator
-- Description: Estimate LLM API token costs and batch inference budgets for GPT-4o, Claude 3.5 Sonnet, Gemini 2.0, and DeepSeek.
-- Engine: developer
-- Keywords: ai prompt cost calculator, llm api pricing calculator, openai cost calculator, claude api cost, deepseek api pricing, token cost calculator, ai token budget, gpt 4o pricing calculator
 
 ### [Placeholder Text Generator](https://www.ttech.bond/tools/placeholder-text-generator)
 - URL: https://www.ttech.bond/tools/placeholder-text-generator
@@ -937,7 +925,7 @@ Category URL: https://www.ttech.bond/category/pdf-documents
 - Keywords: epub to pdf, ebook to pdf, convert epub, read epub as pdf
 
 
-## Category: Image Tools (53 tools)
+## Category: Image Tools (52 tools)
 Category URL: https://www.ttech.bond/category/image-tools
 
 ### [PDF to JPG Converter](https://www.ttech.bond/tools/pdf-to-jpg-converter)
@@ -1132,23 +1120,17 @@ Category URL: https://www.ttech.bond/category/image-tools
 - Engine: image
 - Keywords: profile picture resizer, avatar resizer, circular crop, pfp maker
 
-### [SVG to WebP & High-Res PNG Converter](https://www.ttech.bond/tools/svg-to-webp-converter)
-- URL: https://www.ttech.bond/tools/svg-to-webp-converter
-- Description: Rasterize vector SVG files into high-resolution WebP and PNG images with custom DPI scaling up to 8x.
-- Engine: file
-- Keywords: svg to webp, convert svg to webp, svg to high res png, rasterize svg online, vector to webp, svg to png 4k, svg scale converter, transparent svg to webp
-
 ### [Transparent Background Checker](https://www.ttech.bond/tools/transparent-background-checker)
 - URL: https://www.ttech.bond/tools/transparent-background-checker
 - Description: Check if an image actually has a transparent background or a fake checkerboard JPEG pattern.
 - Engine: image
 - Keywords: transparent background checker, check png transparency, is background transparent, alpha channel check
 
-### [SVG to PNG Converter](https://www.ttech.bond/tools/svg-to-png-converter)
+### [SVG to High-Res PNG & WebP Converter](https://www.ttech.bond/tools/svg-to-png-converter)
 - URL: https://www.ttech.bond/tools/svg-to-png-converter
-- Description: Rasterize scalable vector SVG code and graphics into high-resolution PNG images with transparent backgrounds.
+- Description: Rasterize scalable vector SVG graphics into high-resolution PNG, WebP, and JPG images with DPI scaling up to 8x.
 - Engine: file
-- Keywords: svg to png, vector to png, convert svg, rasterize svg
+- Keywords: svg to png, svg to webp, convert svg to webp, svg to high res png, rasterize svg online, vector to png, svg scale converter, transparent svg to png
 
 ### [SVG to JPG Converter](https://www.ttech.bond/tools/svg-to-jpg-converter)
 - URL: https://www.ttech.bond/tools/svg-to-jpg-converter
@@ -1259,7 +1241,7 @@ Category URL: https://www.ttech.bond/category/image-tools
 - Keywords: exif data remover, remove exif, delete exif tags, strip exif from jpg
 
 
-## Category: File Conversion and Compression (44 tools)
+## Category: File Conversion and Compression (43 tools)
 Category URL: https://www.ttech.bond/category/file-conversion
 
 ### [PDF to JPG Converter](https://www.ttech.bond/tools/pdf-to-jpg-converter)
@@ -1352,12 +1334,6 @@ Category URL: https://www.ttech.bond/category/file-conversion
 - Engine: image
 - Keywords: png to webp, convert transparent png to webp, alpha webp
 
-### [SVG to WebP & High-Res PNG Converter](https://www.ttech.bond/tools/svg-to-webp-converter)
-- URL: https://www.ttech.bond/tools/svg-to-webp-converter
-- Description: Rasterize vector SVG files into high-resolution WebP and PNG images with custom DPI scaling up to 8x.
-- Engine: file
-- Keywords: svg to webp, convert svg to webp, svg to high res png, rasterize svg online, vector to webp, svg to png 4k, svg scale converter, transparent svg to webp
-
 ### [ZIP File Creator](https://www.ttech.bond/tools/zip-file-creator)
 - URL: https://www.ttech.bond/tools/zip-file-creator
 - Description: Compress and bundle multiple files or folders into a downloadable ZIP archive in your browser.
@@ -1430,11 +1406,11 @@ Category URL: https://www.ttech.bond/category/file-conversion
 - Engine: file
 - Keywords: epub to pdf, ebook to pdf, convert epub, read epub as pdf
 
-### [SVG to PNG Converter](https://www.ttech.bond/tools/svg-to-png-converter)
+### [SVG to High-Res PNG & WebP Converter](https://www.ttech.bond/tools/svg-to-png-converter)
 - URL: https://www.ttech.bond/tools/svg-to-png-converter
-- Description: Rasterize scalable vector SVG code and graphics into high-resolution PNG images with transparent backgrounds.
+- Description: Rasterize scalable vector SVG graphics into high-resolution PNG, WebP, and JPG images with DPI scaling up to 8x.
 - Engine: file
-- Keywords: svg to png, vector to png, convert svg, rasterize svg
+- Keywords: svg to png, svg to webp, convert svg to webp, svg to high res png, rasterize svg online, vector to png, svg scale converter, transparent svg to png
 
 ### [SVG to JPG Converter](https://www.ttech.bond/tools/svg-to-jpg-converter)
 - URL: https://www.ttech.bond/tools/svg-to-jpg-converter
@@ -1527,7 +1503,7 @@ Category URL: https://www.ttech.bond/category/file-conversion
 - Keywords: file hash checker, verify checksum, sha256 verify, md5 check file
 
 
-## Category: Developer Tools (106 tools)
+## Category: Developer Tools (105 tools)
 Category URL: https://www.ttech.bond/category/developer-tools
 
 ### [Unix Timestamp Converter](https://www.ttech.bond/tools/unix-timestamp-converter)
@@ -1608,12 +1584,6 @@ Category URL: https://www.ttech.bond/category/developer-tools
 - Engine: image
 - Keywords: favicon generator, generate favicon, apple touch icon, favicon ico, website icon
 
-### [SVG to WebP & High-Res PNG Converter](https://www.ttech.bond/tools/svg-to-webp-converter)
-- URL: https://www.ttech.bond/tools/svg-to-webp-converter
-- Description: Rasterize vector SVG files into high-resolution WebP and PNG images with custom DPI scaling up to 8x.
-- Engine: file
-- Keywords: svg to webp, convert svg to webp, svg to high res png, rasterize svg online, vector to webp, svg to png 4k, svg scale converter, transparent svg to webp
-
 ### [File Size Converter](https://www.ttech.bond/tools/file-size-converter)
 - URL: https://www.ttech.bond/tools/file-size-converter
 - Description: Convert between Bytes (B), Kilobytes (KB), Megabytes (MB), Gigabytes (GB), and Terabytes (TB) using binary (1024) or decimal (1000) base.
@@ -1661,6 +1631,12 @@ Category URL: https://www.ttech.bond/category/developer-tools
 - Description: Convert rich HTML webpage markup and blog posts into clean, portable Markdown syntax.
 - Engine: file
 - Keywords: html to markdown, convert html to md, html to gfm
+
+### [SVG to High-Res PNG & WebP Converter](https://www.ttech.bond/tools/svg-to-png-converter)
+- URL: https://www.ttech.bond/tools/svg-to-png-converter
+- Description: Rasterize scalable vector SVG graphics into high-resolution PNG, WebP, and JPG images with DPI scaling up to 8x.
+- Engine: file
+- Keywords: svg to png, svg to webp, convert svg to webp, svg to high res png, rasterize svg online, vector to png, svg scale converter, transparent svg to png
 
 ### [File Hash Generator](https://www.ttech.bond/tools/file-hash-generator)
 - URL: https://www.ttech.bond/tools/file-hash-generator
@@ -1973,12 +1949,6 @@ Category URL: https://www.ttech.bond/category/developer-tools
 - Description: Calculate token counts and API inference pricing across OpenAI GPT-4o, Claude 3.5 Sonnet, Gemini 2.0 Flash, DeepSeek-V3, and LLaMA 3.
 - Engine: developer
 - Keywords: ai prompt token counter, token counter, gpt 4o token counter, claude token counter, deepseek cost calculator, llm api pricing
-
-### [AI Prompt Cost & Token Budget Calculator](https://www.ttech.bond/tools/ai-prompt-cost-calculator)
-- URL: https://www.ttech.bond/tools/ai-prompt-cost-calculator
-- Description: Estimate LLM API token costs and batch inference budgets for GPT-4o, Claude 3.5 Sonnet, Gemini 2.0, and DeepSeek.
-- Engine: developer
-- Keywords: ai prompt cost calculator, llm api pricing calculator, openai cost calculator, claude api cost, deepseek api pricing, token cost calculator, ai token budget, gpt 4o pricing calculator
 
 ### [JSON to Zod Schema Generator](https://www.ttech.bond/tools/json-to-zod-schema-generator)
 - URL: https://www.ttech.bond/tools/json-to-zod-schema-generator
@@ -2363,7 +2333,7 @@ Category URL: https://www.ttech.bond/category/unit-converters
 - Keywords: recipe unit converter, cups to grams flour, baking converter grams to cups, butter tablespoons to grams
 
 
-## Category: QR Codes, Passwords and Generators (37 tools)
+## Category: QR Codes, Passwords and Generators (36 tools)
 Category URL: https://www.ttech.bond/category/generators
 
 ### [Random Number Generator](https://www.ttech.bond/tools/random-number-generator)
@@ -2443,12 +2413,6 @@ Category URL: https://www.ttech.bond/category/generators
 - Description: Create a digital business card QR code encoding your name, phone number, email, company, and website.
 - Engine: generator
 - Keywords: vcard qr code, digital business card qr, contact qr code, save contact qr
-
-### [Strong Password Checker](https://www.ttech.bond/tools/strong-password-checker)
-- URL: https://www.ttech.bond/tools/strong-password-checker
-- Description: Audit password complexity against corporate security policies, symbols, and length rules.
-- Engine: generator
-- Keywords: password checker, password strength test, password entropy, how strong is my password
 
 ### [Username Generator](https://www.ttech.bond/tools/username-generator)
 - URL: https://www.ttech.bond/tools/username-generator
@@ -2917,7 +2881,7 @@ Category URL: https://www.ttech.bond/category/seo-website
 - Keywords: http header checker, security headers test, csp checker, hsts test, x-frame-options check
 
 
-## Category: Business and Work Tools (77 tools)
+## Category: Business and Work Tools (75 tools)
 Category URL: https://www.ttech.bond/category/business-work
 
 ### [Percentage Calculator](https://www.ttech.bond/tools/percentage-calculator)
@@ -2998,17 +2962,11 @@ Category URL: https://www.ttech.bond/category/business-work
 - Engine: calculator
 - Keywords: tip calculator, gratuity, split bill, restaurant tip
 
-### [US Take-Home Paycheck Calculator](https://www.ttech.bond/tools/us-take-home-paycheck-calculator)
-- URL: https://www.ttech.bond/tools/us-take-home-paycheck-calculator
+### [US Take-Home Paycheck Calculator](https://www.ttech.bond/tools/paycheck-calculator)
+- URL: https://www.ttech.bond/tools/paycheck-calculator
 - Description: Calculate net US take-home pay with 2024 and 2025 federal tax brackets, FICA taxes, state withholding, and 401k.
 - Engine: calculator
 - Keywords: us paycheck calculator, take home pay calculator, net pay calculator, salary take home pay, federal tax withholding calculator, fica calculator, biweekly paycheck calculator, hourly to take home pay
-
-### [Paycheck Calculator](https://www.ttech.bond/tools/paycheck-calculator)
-- URL: https://www.ttech.bond/tools/paycheck-calculator
-- Description: Estimate take-home pay after federal taxes, state taxes, Social Security, and Medicare deductions.
-- Engine: calculator
-- Keywords: paycheck calculator, salary take home, net pay, payroll deductions, income tax
 
 ### [Hourly to Salary Calculator](https://www.ttech.bond/tools/hourly-to-salary-calculator)
 - URL: https://www.ttech.bond/tools/hourly-to-salary-calculator
@@ -3147,12 +3105,6 @@ Category URL: https://www.ttech.bond/category/business-work
 - Description: Calculate token counts and API inference pricing across OpenAI GPT-4o, Claude 3.5 Sonnet, Gemini 2.0 Flash, DeepSeek-V3, and LLaMA 3.
 - Engine: developer
 - Keywords: ai prompt token counter, token counter, gpt 4o token counter, claude token counter, deepseek cost calculator, llm api pricing
-
-### [AI Prompt Cost & Token Budget Calculator](https://www.ttech.bond/tools/ai-prompt-cost-calculator)
-- URL: https://www.ttech.bond/tools/ai-prompt-cost-calculator
-- Description: Estimate LLM API token costs and batch inference budgets for GPT-4o, Claude 3.5 Sonnet, Gemini 2.0, and DeepSeek.
-- Engine: developer
-- Keywords: ai prompt cost calculator, llm api pricing calculator, openai cost calculator, claude api cost, deepseek api pricing, token cost calculator, ai token budget, gpt 4o pricing calculator
 
 ### [vCard QR Code Generator](https://www.ttech.bond/tools/vcard-qr-code-generator)
 - URL: https://www.ttech.bond/tools/vcard-qr-code-generator
@@ -4385,7 +4337,7 @@ Category URL: https://www.ttech.bond/category/social-media
 - Keywords: social media hook analyzer, viral hook analyzer, headline analyzer, youtube title score, hook grader, linkedin hook generator
 
 
-## Category: Privacy and Security Tools (41 tools)
+## Category: Privacy and Security Tools (40 tools)
 Category URL: https://www.ttech.bond/category/privacy-security
 
 ### [PDF Metadata Viewer](https://www.ttech.bond/tools/pdf-metadata-viewer)
@@ -4495,12 +4447,6 @@ Category URL: https://www.ttech.bond/category/privacy-security
 - Description: Scan and decode QR codes from uploaded images, screenshots, or camera streams directly in browser.
 - Engine: developer
 - Keywords: qr code reader, scan qr code from image, decode qr code, read qr image
-
-### [Strong Password Checker](https://www.ttech.bond/tools/strong-password-checker)
-- URL: https://www.ttech.bond/tools/strong-password-checker
-- Description: Audit password complexity against corporate security policies, symbols, and length rules.
-- Engine: generator
-- Keywords: password checker, password strength test, password entropy, how strong is my password
 
 ### [SSL Certificate Checker](https://www.ttech.bond/tools/ssl-certificate-checker)
 - URL: https://www.ttech.bond/tools/ssl-certificate-checker

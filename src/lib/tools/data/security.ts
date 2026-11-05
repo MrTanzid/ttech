@@ -27,7 +27,7 @@ export const SECURITY_TOOLS: ToolItem[] = [
     keywords: ['passphrase generator', 'diceware generator', 'memorable password', 'random words password'],
     engine: 'security',
     subType: 'passphrase-gen',
-    relatedSlugs: ['password-generator', 'strong-password-checker'],
+    relatedSlugs: ['password-generator', 'password-strength-checker'],
     popularity: 95,
     isFeatured: true
   },

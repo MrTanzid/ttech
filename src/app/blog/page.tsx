@@ -93,7 +93,7 @@ export default function BlogIndexPage() {
             How-To Guides, Formulas &amp; References
           </h1>
           <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-            Step-by-step explanations designed to answer real questions. Verified mathematical formulas, worked financial examples, and technical guides for our 437 free online tools.
+            Step-by-step explanations designed to answer real questions. Verified mathematical formulas, worked financial examples, and technical guides for our 433 free online tools.
           </p>
         </div>
 
@@ -176,12 +176,12 @@ export default function BlogIndexPage() {
               Try the online tools for these guides
             </h3>
             <p className="text-xs sm:text-sm text-muted-foreground max-w-xl">
-              Access 437 free calculators, converters, image editors, and PDF utilities directly in your browser.
+              Access 433 free calculators, converters, image editors, and PDF utilities directly in your browser.
             </p>
           </div>
           <Button asChild size="lg" className="rounded-xl shrink-0 font-semibold glow-lime relative z-10">
             <Link href="/tools">
-              <span>Open 437 Free Tools</span>
+              <span>Open 433 Free Tools</span>
               <ArrowRight className="w-4 h-4 ml-1.5" />
             </Link>
           </Button>
