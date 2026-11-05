@@ -6,6 +6,7 @@ export const CATEGORIES: CategoryItem[] = [
   {
     id: 'calculators',
     name: 'Calculator Tools',
+    shortTitle: 'Calculator Tools',
     slug: 'calculators',
     description: 'Precision calculators for math, personal finance, loans, mortgages, investments, health, and fitness metrics.',
     iconName: 'Calculator',
@@ -16,6 +17,7 @@ export const CATEGORIES: CategoryItem[] = [
   {
     id: 'date-time',
     name: 'Date, Time and Age Tools',
+    shortTitle: 'Date & Time Tools',
     slug: 'date-time',
     description: 'Calculate ages, business days, work hours, overtime, time duration between dates, and world timezone conversions.',
     iconName: 'Calendar',
@@ -26,6 +28,7 @@ export const CATEGORIES: CategoryItem[] = [
   {
     id: 'text-writing',
     name: 'Text and Writing Tools',
+    shortTitle: 'Text & Writing Tools',
     slug: 'text-writing',
     description: 'Format, clean, count, sort, and inspect text. Analyze word counts, convert cases, detect diffs, and generate placeholder copy.',
     iconName: 'FileText',
@@ -36,6 +39,7 @@ export const CATEGORIES: CategoryItem[] = [
   {
     id: 'pdf-documents',
     name: 'PDF and Document Tools',
+    shortTitle: 'PDF & Document Tools',
     slug: 'pdf-documents',
     description: 'Merge, split, compress, watermark, rotate, protect, and convert PDF documents directly in your web browser securely.',
     iconName: 'FileCode',
@@ -46,6 +50,7 @@ export const CATEGORIES: CategoryItem[] = [
   {
     id: 'image-tools',
     name: 'Image Tools',
+    shortTitle: 'Image Tools',
     slug: 'image-tools',
     description: 'Compress, resize, crop, filter, convert formats, extract colors, inspect EXIF metadata, and generate social media images.',
     iconName: 'Image',
@@ -56,6 +61,7 @@ export const CATEGORIES: CategoryItem[] = [
   {
     id: 'file-conversion',
     name: 'File Conversion and Compression',
+    shortTitle: 'File Conversion Tools',
     slug: 'file-conversion',
     description: 'Extract and build ZIP archives, convert CSV, JSON, XML, Markdown, HTML, images, and inspect file hashes and MIME types.',
     iconName: 'Archive',
@@ -66,6 +72,7 @@ export const CATEGORIES: CategoryItem[] = [
   {
     id: 'developer-tools',
     name: 'Developer Tools',
+    shortTitle: 'Developer Tools',
     slug: 'developer-tools',
     description: 'Essential utilities for programmers: code formatters, validators, regex testing, encoders, JWT decoder, and token generators.',
     iconName: 'Code',
@@ -76,6 +83,7 @@ export const CATEGORIES: CategoryItem[] = [
   {
     id: 'unit-converters',
     name: 'Unit and Measurement Converters',
+    shortTitle: 'Unit Converters',
     slug: 'unit-converters',
     description: 'Instant conversions for length, weight, temperature, cooking, speed, pressure, energy, and US Customary to Metric units.',
     iconName: 'ArrowLeftRight',
@@ -86,6 +94,7 @@ export const CATEGORIES: CategoryItem[] = [
   {
     id: 'generators',
     name: 'QR Codes, Passwords and Generators',
+    shortTitle: 'Generators & QR Tools',
     slug: 'generators',
     description: 'Generate high-resolution QR codes, barcodes, cryptographically secure passwords, random data, and CSS styles.',
     iconName: 'QrCode',
@@ -96,6 +105,7 @@ export const CATEGORIES: CategoryItem[] = [
   {
     id: 'seo-website',
     name: 'SEO and Website Tools',
+    shortTitle: 'SEO & Website Tools',
     slug: 'seo-website',
     description: 'Inspect meta tags, preview Google SERP snippets, analyze keyword density, generate sitemaps, and test site headers.',
     iconName: 'Globe',
@@ -106,6 +116,7 @@ export const CATEGORIES: CategoryItem[] = [
   {
     id: 'business-work',
     name: 'Business and Work Tools',
+    shortTitle: 'Business & Work Tools',
     slug: 'business-work',
     description: 'Generate invoices, receipts, quotes, calculate profit margins, break-even thresholds, freelance rates, and billable hours.',
     iconName: 'Briefcase',
@@ -116,6 +127,7 @@ export const CATEGORIES: CategoryItem[] = [
   {
     id: 'education',
     name: 'Student and Education Tools',
+    shortTitle: 'Education & Student Tools',
     slug: 'education',
     description: 'Calculate GPA, weighted grades, exam scores, format citations in APA/MLA, study with Pomodoro timers and flashcards.',
     iconName: 'GraduationCap',
@@ -126,6 +138,7 @@ export const CATEGORIES: CategoryItem[] = [
   {
     id: 'everyday-life',
     name: 'Everyday Life Tools',
+    shortTitle: 'Everyday Life Tools',
     slug: 'everyday-life',
     description: 'Split bills, calculate tips, estimate fuel costs, plan home renovation supplies, scale recipes, and manage pet ages.',
     iconName: 'Home',
@@ -136,6 +149,7 @@ export const CATEGORIES: CategoryItem[] = [
   {
     id: 'social-media',
     name: 'Social Media and Content Tools',
+    shortTitle: 'Social Media Tools',
     slug: 'social-media',
     description: 'Resize assets for YouTube, Instagram, TikTok, and LinkedIn. Generate hashtags, captions, and track character limits.',
     iconName: 'Share2',
@@ -146,6 +160,7 @@ export const CATEGORIES: CategoryItem[] = [
   {
     id: 'privacy-security',
     name: 'Privacy and Security Tools',
+    shortTitle: 'Privacy & Security Tools',
     slug: 'privacy-security',
     description: 'Evaluate password strength, encrypt and decrypt text, calculate IP subnets, scrub image metadata, and compute hashes.',
     iconName: 'ShieldCheck',

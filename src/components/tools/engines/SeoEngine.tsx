@@ -161,7 +161,7 @@ function SerpPreviewTool({ defaultMode, onCopy, copied }: { defaultMode: string;
         {/* Live SERP Mockup */}
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Google Search Preview</h4>
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Google Search Preview</h3>
             <div className="flex bg-surface-2 rounded-lg border border-border p-0.5">
               <button
                 onClick={() => setDevice('desktop')}
@@ -487,7 +487,7 @@ function SchemaMarkupGeneratorTool({ type, onCopy, copied }: { type: 'FAQPage' |
   return (
     <div className="space-y-4">
       <div className="flex justify-between items-center">
-        <h4 className="text-sm font-medium">JSON-LD Structured Data Schema ({type})</h4>
+        <h3 className="text-sm font-medium">JSON-LD Structured Data Schema ({type})</h3>
         <button
           onClick={() => onCopy(scriptTag)}
           className="px-3 py-1.5 bg-primary text-primary-foreground font-medium rounded-lg text-xs flex items-center gap-1.5 hover:opacity-90"
@@ -625,12 +625,12 @@ function SocialCardPreviewTool({ type, onCopy, copied }: { type: 'og' | 'twitter
       </div>
 
       <div className="space-y-3">
-        <h4 className="text-xs font-semibold uppercase text-muted-foreground">{type === 'twitter' ? 'Twitter / X Card Preview' : 'Facebook / Open Graph Preview'}</h4>
+        <h3 className="text-xs font-semibold uppercase text-muted-foreground">{type === 'twitter' ? 'Twitter / X Card Preview' : 'Facebook / Open Graph Preview'}</h3>
         <div className="rounded-xl border border-border bg-surface-1 overflow-hidden shadow-md max-w-md mx-auto">
           <div className="h-48 w-full bg-cover bg-center" style={{ backgroundImage: `url(${image})` }} />
           <div className="p-4 space-y-1">
             <span className="text-[11px] font-mono text-muted-foreground uppercase">{domain}</span>
-            <h4 className="font-bold text-foreground text-sm line-clamp-1">{title}</h4>
+            <p className="font-bold text-foreground text-sm line-clamp-1">{title}</p>
             <p className="text-xs text-muted-foreground line-clamp-2">{desc}</p>
           </div>
         </div>
@@ -1372,9 +1372,9 @@ function UrlShortenerTool({ onCopy, copied }: { onCopy: (t: string) => void; cop
 
       {/* Interactive In-Page Shortener */}
       <div className="rounded-2xl border border-border bg-card p-6 space-y-5">
-        <h4 className="text-sm font-bold text-foreground flex items-center gap-2">
+        <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
           <span>Instant Link Shortening &amp; Alias Generator</span>
-        </h4>
+        </h3>
 
         <div className="space-y-4">
           <div>

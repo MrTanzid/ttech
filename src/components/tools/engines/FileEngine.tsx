@@ -1138,7 +1138,7 @@ function VideoUtilitySub({ mode }: { mode: string }) {
     <div className="space-y-4">
       <div className="flex items-center gap-2">
         <Video className="w-4 h-4 text-[#a7f432]" />
-        <h4 className="font-semibold text-white">Video In-Browser Processor ({mode === 'mp4-to-gif' ? 'MP4 to GIF' : 'Video Compressor'})</h4>
+        <h3 className="font-semibold text-white">Video In-Browser Processor ({mode === 'mp4-to-gif' ? 'MP4 to GIF' : 'Video Compressor'})</h3>
       </div>
       <input
         type="file"
@@ -1185,7 +1185,7 @@ function AudioUtilitySub({ mode }: { mode: string }) {
     <div className="space-y-4">
       <div className="flex items-center gap-2">
         <Music className="w-4 h-4 text-[#a7f432]" />
-        <h4 className="font-semibold text-white">Audio Processing Engine ({mode})</h4>
+        <h3 className="font-semibold text-white">Audio Processing Engine ({mode})</h3>
       </div>
       <input
         type="file"
@@ -1378,7 +1378,7 @@ function FileSizeConverterSub() {
     <div className="space-y-4">
       <div className="flex items-center gap-2">
         <FileCode className="w-4 h-4 text-[#a7f432]" />
-        <h4 className="font-semibold text-white">File Storage Size Converter</h4>
+        <h3 className="font-semibold text-white">File Storage Size Converter</h3>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>

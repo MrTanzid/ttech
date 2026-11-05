@@ -20,7 +20,7 @@ import {
 
 export const metadata: Metadata = {
   title: 'All 433 Free Online Tools (Calculators & PDF) | TTech',
-  description: 'Explore our complete suite of 433 free client-side online tools. Instant calculations, document converters, PDF management, and developer utilities with 100% privacy.',
+  description: 'Explore our complete suite of 433 free client-side online tools. Instant calculations, document converters, PDF tools, and developer utilities with 100% privacy.',
   keywords: [
     'all online tools',
     'free online tools',
@@ -73,9 +73,9 @@ export default function AllToolsPage() {
             <BookOpen className="w-3.5 h-3.5 text-lime" />
             <span>Master Directory Reference</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground tracking-tight">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground tracking-tight">
             Comprehensive Directory of 433 Free Client-Side Web Utilities
-          </h1>
+          </h2>
           <p className="text-sm sm:text-base text-muted-foreground max-w-4xl leading-relaxed">
             TTech is an open-access utility repository designed to replace fragmented desktop software, ad-heavy web apps, and subscription utilities. Every tool in this directory is built from the ground up to execute locally inside your web browser. By leveraging modern client-side standards—including WebAssembly, the Web Crypto API, HTML5 Canvas, and native JavaScript engines—computations and file conversions execute instantly on your hardware without transmitting sensitive information across the network.
           </p>
@@ -84,9 +84,9 @@ export default function AllToolsPage() {
         {/* Section 2: Core Domain Suites Breakdown */}
         <section className="space-y-8">
           <div className="space-y-2">
-            <h3 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">
+            <h2 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">
               Specialized Tool Suites Across 15 Functional Categories
-            </h3>
+            </h2>
             <p className="text-xs sm:text-sm text-muted-foreground max-w-3xl leading-relaxed">
               Our 433 tools are logically structured across fifteen operational disciplines to support developers, accountants, students, marketers, and businesses in everyday tasks.
             </p>
@@ -97,7 +97,7 @@ export default function AllToolsPage() {
               <div className="w-10 h-10 rounded-xl bg-surface-1 border border-border flex items-center justify-center text-lime">
                 <Calculator className="w-5 h-5" />
               </div>
-              <h4 className="text-base font-semibold text-foreground">Financial &amp; Math Engines</h4>
+              <h3 className="text-base font-semibold text-foreground">Financial &amp; Math Engines</h3>
               <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
                 Analyze financial investments with precision. Includes mortgage payment calculators, compound interest modeling, debt avalanche and snowball payoff planners, retirement timeline projections, sales tax calculators, and hourly-to-salary equivalency calculators. Every calculation adheres to standard economic formulas with real-time dynamic re-computation.
               </p>
@@ -107,7 +107,7 @@ export default function AllToolsPage() {
               <div className="w-10 h-10 rounded-xl bg-surface-1 border border-border flex items-center justify-center text-lime">
                 <FileCode className="w-5 h-5" />
               </div>
-              <h4 className="text-base font-semibold text-foreground">PDF &amp; Document Management</h4>
+              <h3 className="text-base font-semibold text-foreground">PDF &amp; Document Management</h3>
               <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
                 Manipulate PDF contracts, research papers, and forms with zero server risk. Merge multiple PDFs, extract or delete specific page ranges, compress file sizes, add digital watermarks, rotate orientations, and convert documents between Word, PowerPoint, Excel, and PDF formats entirely in local memory.
               </p>
@@ -117,7 +117,7 @@ export default function AllToolsPage() {
               <div className="w-10 h-10 rounded-xl bg-surface-1 border border-border flex items-center justify-center text-lime">
                 <Cpu className="w-5 h-5" />
               </div>
-              <h4 className="text-base font-semibold text-foreground">Developer &amp; Code Utilities</h4>
+              <h3 className="text-base font-semibold text-foreground">Developer &amp; Code Utilities</h3>
               <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
                 Streamline development workflows with zero-latency data utilities. Format and validate JSON, encode or decode Base64 and URL strings, inspect JWT authentication tokens, test regular expressions, minify SQL queries, generate v4 UUIDs, and convert data structures between TypeScript, Zod, and JSON schemas.
               </p>
@@ -127,7 +127,7 @@ export default function AllToolsPage() {
               <div className="w-10 h-10 rounded-xl bg-surface-1 border border-border flex items-center justify-center text-lime">
                 <ImageIcon className="w-5 h-5" />
               </div>
-              <h4 className="text-base font-semibold text-foreground">Image &amp; Media Processing</h4>
+              <h3 className="text-base font-semibold text-foreground">Image &amp; Media Processing</h3>
               <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
                 Optimize visual assets for the web. Compress JPEG, PNG, WebP, and AVIF images with granular quality controls, crop or resize dimensions to exact social media proportions, generate SVG color palettes, extract image color codes (HEX, RGB, HSL), and batch convert legacy graphics into modern lightweight formats.
               </p>
@@ -137,7 +137,7 @@ export default function AllToolsPage() {
               <div className="w-10 h-10 rounded-xl bg-surface-1 border border-border flex items-center justify-center text-lime">
                 <Lock className="w-5 h-5" />
               </div>
-              <h4 className="text-base font-semibold text-foreground">Security &amp; Network Auditing</h4>
+              <h3 className="text-base font-semibold text-foreground">Security &amp; Network Auditing</h3>
               <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
                 Audit network infrastructure and verify digital hygiene. Perform DNS record lookups, IP address geolocation analysis, WHOIS domain expiration checks, SSL certificate validity verifications, password entropy evaluations, and cryptographic hash computations (SHA-256, SHA-512, MD5) with zero telemetry.
               </p>
@@ -147,7 +147,7 @@ export default function AllToolsPage() {
               <div className="w-10 h-10 rounded-xl bg-surface-1 border border-border flex items-center justify-center text-lime">
                 <Layers className="w-5 h-5" />
               </div>
-              <h4 className="text-base font-semibold text-foreground">Unit Converters &amp; Daily Tools</h4>
+              <h3 className="text-base font-semibold text-foreground">Unit Converters &amp; Daily Tools</h3>
               <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
                 Convert metric and imperial units across length, weight, area, volume, temperature, pressure, digital storage (Bytes to Terabytes), and energy. Calculate working business days between dates, time zone offsets, word counts, character frequencies, and random number distributions.
               </p>
@@ -162,9 +162,9 @@ export default function AllToolsPage() {
               <ShieldCheck className="w-4 h-4" />
               <span>Client-Side Security Standard</span>
             </div>
-            <h3 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight">
               Why In-Browser Execution Eliminates Cloud Security Risks
-            </h3>
+            </h2>
             <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
               Traditional web utilities rely on remote backend infrastructure. When you use conventional online file converters or calculators, your sensitive documents, personal financial budgets, and proprietary code snippets must traverse the public internet to an unknown cloud server.
             </p>
@@ -218,7 +218,7 @@ export default function AllToolsPage() {
           <div className="space-y-2">
             <div className="flex items-center gap-2 text-foreground font-semibold text-base">
               <HelpCircle className="w-4 h-4 text-lime" />
-              <h3 className="text-2xl font-bold tracking-tight">Directory Frequently Asked Questions</h3>
+              <h2 className="text-2xl font-bold tracking-tight">Directory Frequently Asked Questions</h2>
             </div>
             <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl">
               Learn more about tool navigation, formula verifications, and browser compatibility.
@@ -227,28 +227,28 @@ export default function AllToolsPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="p-6 rounded-2xl bg-surface-2/40 border border-border/80 space-y-2">
-              <h4 className="text-sm font-semibold text-foreground">How do I find a specific tool quickly?</h4>
+              <h3 className="text-sm font-semibold text-foreground">How do I find a specific tool quickly?</h3>
               <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
                 Use the live search filter at the top of this directory to match tools by title, keyword, or purpose. You can also press <kbd className="px-1.5 py-0.5 text-[10px] font-mono bg-surface-1 border border-border rounded text-muted-foreground">Ctrl+K</kbd> anywhere on TTech to invoke the global command palette.
               </p>
             </div>
 
             <div className="p-6 rounded-2xl bg-surface-2/40 border border-border/80 space-y-2">
-              <h4 className="text-sm font-semibold text-foreground">Are all 433 tools permanently free?</h4>
+              <h3 className="text-sm font-semibold text-foreground">Are all 433 tools permanently free?</h3>
               <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
                 Yes. Every tool in our index is 100% free with unlimited calculations and downloads. We do not impose credit caps, paywalls, or feature tier restrictions.
               </p>
             </div>
 
             <div className="p-6 rounded-2xl bg-surface-2/40 border border-border/80 space-y-2">
-              <h4 className="text-sm font-semibold text-foreground">How are calculation results verified?</h4>
+              <h3 className="text-sm font-semibold text-foreground">How are calculation results verified?</h3>
               <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
                 All algorithms are cross-validated during development against standardized reference benchmarks, regulatory tax guidelines, and established mathematical libraries to ensure IEEE floating-point correctness.
               </p>
             </div>
 
             <div className="p-6 rounded-2xl bg-surface-2/40 border border-border/80 space-y-2">
-              <h4 className="text-sm font-semibold text-foreground">Can I bookmark individual tool pages?</h4>
+              <h3 className="text-sm font-semibold text-foreground">Can I bookmark individual tool pages?</h3>
               <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
                 Yes. Every tool has its own dedicated canonical URL (e.g., <code className="text-xs font-mono text-lime">https://www.ttech.bond/tools/mortgage-calculator</code>) that you can bookmark, share with teammates, or embed in documentation.
               </p>
@@ -259,7 +259,7 @@ export default function AllToolsPage() {
         {/* Directory Categorical Index Navigation */}
         <section className="p-8 rounded-2xl bg-surface-2/70 border border-border flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xs">
           <div className="space-y-1 text-center sm:text-left">
-            <h3 className="text-lg font-bold text-foreground">Prefer Browsing by Topic Area?</h3>
+            <h2 className="text-lg font-bold text-foreground">Prefer Browsing by Topic Area?</h2>
             <p className="text-xs sm:text-sm text-muted-foreground">
               Explore our structured category hubs to view tools organized by specialized domain.
             </p>

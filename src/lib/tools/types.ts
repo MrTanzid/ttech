@@ -53,6 +53,7 @@ export interface ToolItem {
 export interface CategoryItem {
   id: string
   name: string
+  shortTitle?: string
   slug: string
   description: string
   iconName: string

@@ -579,7 +579,7 @@ function PeriodicTableTool() {
       {selected && (
         <div className="p-4 bg-surface-2 border border-border rounded-xl flex items-center justify-between">
           <div>
-            <h4 className="font-bold text-lg text-foreground">{selected.name} ({selected.sym})</h4>
+            <h3 className="font-bold text-lg text-foreground">{selected.name} ({selected.sym})</h3>
             <span className="text-xs text-muted-foreground">{selected.group} | Atomic Mass: {selected.mass} u</span>
           </div>
           <span className="text-2xl font-bold font-mono text-primary">#{selected.num}</span>

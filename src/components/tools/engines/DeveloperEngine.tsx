@@ -1750,9 +1750,9 @@ function XmlValidatorSub({ onCopy, copied }: { onCopy: (s: string) => void; copi
             <div className="w-5 h-5 rounded-full bg-red-500 text-black font-bold flex items-center justify-center shrink-0 text-xs mt-0.5">!</div>
           )}
           <div className="space-y-1">
-            <h4 className={`font-semibold text-sm ${validationResult.isValid ? 'text-[#a7f432]' : 'text-red-400'}`}>
+            <div className={`font-semibold text-sm ${validationResult.isValid ? 'text-[#a7f432]' : 'text-red-400'}`}>
               {validationResult.isValid ? 'Valid XML: Well-Formed Markup' : 'XML Parsing Syntax Error'}
-            </h4>
+            </div>
             <p className="text-zinc-300 text-xs leading-relaxed whitespace-pre-wrap">
               {validationResult.message}
             </p>
@@ -1925,9 +1925,9 @@ LIMIT 50;`)
           )}
           <div className="space-y-2 w-full">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h4 className={`font-semibold text-sm ${analysis.isValid ? (analysis.warnings.length > 0 ? 'text-amber-300' : 'text-[#a7f432]') : 'text-red-400'}`}>
+              <div className={`font-semibold text-sm ${analysis.isValid ? (analysis.warnings.length > 0 ? 'text-amber-300' : 'text-[#a7f432]') : 'text-red-400'}`}>
                 {analysis.isValid ? (analysis.warnings.length > 0 ? 'Syntax Valid with Precautions' : 'Valid SQL Query Syntax') : 'SQL Syntax Errors Detected'}
-              </h4>
+              </div>
               <span className="px-2 py-0.5 rounded bg-[#111111] border border-[#222222] text-zinc-300 text-[10px] uppercase tracking-wider">
                 Type: {analysis.statementType}
               </span>

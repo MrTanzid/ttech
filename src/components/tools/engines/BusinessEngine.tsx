@@ -1140,7 +1140,7 @@ function MoneyCounterTool({ onCopy, copied }: { onCopy: (s: string) => void; cop
       <div className="space-y-4">
         {/* Bills Section */}
         <div className="space-y-2">
-          <h4 className="text-xs font-semibold uppercase tracking-wider text-zinc-400">Paper Currency &amp; Banknotes</h4>
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-400">Paper Currency &amp; Banknotes</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
             {currentConfig.denominations.filter(d => d.type === 'bill').map(d => {
               const qty = counts[d.label] || 0
@@ -1193,7 +1193,7 @@ function MoneyCounterTool({ onCopy, copied }: { onCopy: (s: string) => void; cop
 
         {/* Coins Section */}
         <div className="space-y-2 pt-2">
-          <h4 className="text-xs font-semibold uppercase tracking-wider text-zinc-400">Coins &amp; Loose Change</h4>
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-400">Coins &amp; Loose Change</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
             {currentConfig.denominations.filter(d => d.type === 'coin').map(d => {
               const qty = counts[d.label] || 0

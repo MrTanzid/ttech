@@ -146,7 +146,7 @@ function GroceryUnitPriceTool({ onCopy, copied }: { onCopy: (t: string) => void;
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className={`p-6 rounded-xl border ${isACheaper ? 'border-emerald-500/50 bg-emerald-500/10' : 'border-border bg-surface-2'}`}>
           <div className="flex justify-between items-center mb-3">
-            <h4 className="font-bold text-sm">Item Option A</h4>
+            <h3 className="font-bold text-sm">Item Option A</h3>
             {isACheaper && <span className="text-xs font-bold bg-emerald-500 text-white px-2 py-0.5 rounded">BETTER VALUE ({diffPercent}% cheaper)</span>}
           </div>
           <div className="grid grid-cols-2 gap-3 mb-4">
@@ -167,7 +167,7 @@ function GroceryUnitPriceTool({ onCopy, copied }: { onCopy: (t: string) => void;
 
         <div className={`p-6 rounded-xl border ${!isACheaper ? 'border-emerald-500/50 bg-emerald-500/10' : 'border-border bg-surface-2'}`}>
           <div className="flex justify-between items-center mb-3">
-            <h4 className="font-bold text-sm">Item Option B</h4>
+            <h3 className="font-bold text-sm">Item Option B</h3>
             {!isACheaper && <span className="text-xs font-bold bg-emerald-500 text-white px-2 py-0.5 rounded">BETTER VALUE ({diffPercent}% cheaper)</span>}
           </div>
           <div className="grid grid-cols-2 gap-3 mb-4">

@@ -2566,8 +2566,8 @@ Calculated on TTech (https://www.ttech.bond/tools/how-long-will-my-money-last-ca
       {simulation.schedule.length > 0 && (
         <div className="space-y-3">
           <div className="flex justify-between items-center">
-            <h4 className="text-sm font-semibold text-white">Year-by-Year Drawdown Schedule</h4>
-            <span className="text-xs text-zinc-500 font-mono">Showing Years 1–{simulation.schedule.length}</span>
+            <h3 className="text-sm font-semibold text-white">Year-by-Year Drawdown Schedule</h3>
+            <span className="text-xs text-zinc-500 font-mono">Showing Years 1 to {simulation.schedule.length}</span>
           </div>
 
           <div className="overflow-x-auto rounded-xl border border-[#222222] bg-[#000000]">

@@ -567,7 +567,7 @@ export default function ImageEngine({ tool }: EngineProps) {
                 <img src={processedUrl || imageSrc} alt="OG Card" className="w-full aspect-[1.91/1] object-cover" />
                 <div className="p-3 border-t border-[#222222] space-y-1">
                   <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider">ttech.bond</span>
-                  <h4 className="font-bold text-white text-sm">Example Social Preview Title</h4>
+                  <p className="font-bold text-white text-sm">Example Social Preview Title</p>
                   <p className="text-zinc-400 text-xs">Previewing how your open graph image displays when shared on X, Facebook, and LinkedIn.</p>
                 </div>
               </div>

@@ -68,6 +68,9 @@ function getPageH1Counts(dir: string): { file: string; count: number }[] {
       if (full.includes('tools\\[slug]\\page.tsx') || full.includes('tools/[slug]/page.tsx')) {
         const dispatcherContent = fs.readFileSync(path.join(process.cwd(), 'src/components/tools/ToolDispatcher.tsx'), 'utf-8')
         count += (dispatcherContent.match(/<h1[\s>]/g) || []).length
+      } else if ((full.includes('app\\tools\\page.tsx') || full.includes('app/tools/page.tsx')) && !full.includes('[slug]')) {
+        const viewContent = fs.readFileSync(path.join(process.cwd(), 'src/components/tools/AllToolsView.tsx'), 'utf-8')
+        count += (viewContent.match(/<h1[\s>]/g) || []).length
       }
       list.push({ file: full, count })
     }

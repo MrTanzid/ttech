@@ -125,7 +125,8 @@ export function ToolDispatcher({ tool }: { tool: ToolItem }) {
       </div>
 
       {/* Main Working Tool Engine */}
-      <section className="w-full min-w-0">
+      <section className="w-full min-w-0" aria-label={`Interactive ${tool.name} Workspace`}>
+        <h2 className="sr-only">Interactive {tool.name} Workspace</h2>
         {renderEngine()}
       </section>
 
