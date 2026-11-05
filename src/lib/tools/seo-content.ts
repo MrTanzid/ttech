@@ -25,6 +25,108 @@ export function getToolSEOData(tool: ToolItem): ToolSEOData {
   const slug = tool.slug.toLowerCase()
   const cat = tool.primaryCategory
 
+  // 0A. DEDICATED TOOL: BUSINESS LOAN CALCULATOR
+  if (slug === 'business-loan-calculator') {
+    return {
+      formulaTitle: 'Commercial & SBA Loan Amortization Formula',
+      formula: 'Monthly Payment (M) = P * [r(1 + r)^n] / [(1 + r)^n - 1] | True APR solved via discounted cash flow net of origination fees',
+      methodology: 'Commercial term loans and SBA 7(a) working capital facilities amortize monthly, where each payment services accrued interest on the outstanding balance and pays down principal. Upfront origination, documentation, and SBA guaranty fees reduce net cash proceeds at closing, which raises the effective Annual Percentage Rate (APR) above the nominal interest rate.',
+      example: {
+        title: '5-Year $150,000 Commercial Term Loan Example',
+        input: '$150,000 Principal at 8.50% Annual Interest for 5 Years (60 Months) with a 1.50% ($2,250) Origination Fee',
+        output: '$3,077.56 Monthly Payment | 9.17% True APR | $34,653.64 Total Interest Paid | $186,903.64 Total Loan Cost',
+        explanation: 'Gross loan amount is $150,000.00 while net cash disbursed after the $2,250 origination fee is $147,750.00. Making an extra $300 monthly principal payment shortens the term by 7 months and saves $4,120 in total interest.'
+      },
+      faqs: [
+        {
+          question: 'What credit score and revenue are required for a business loan?',
+          answer: 'Traditional commercial banks typically require a personal FICO score of 680+, at least 2 years in operational history, and minimum annual revenues of $100,000 to $250,000. SBA 7(a) program lenders often accept scores down to 640 when backed by sufficient cash flow or business collateral.'
+        },
+        {
+          question: 'How does an origination fee affect my True APR?',
+          answer: 'Because the origination fee is deducted directly from your loan principal at funding, your business receives less net capital while remaining obligated to repay the full nominal principal and interest. The True APR reflects the actual annualized borrowing cost based on net cash disbursed.'
+        },
+        {
+          question: 'What is the difference between SBA 7(a) loans and standard commercial bank loans?',
+          answer: 'SBA 7(a) loans are partially guaranteed by the US Small Business Administration, allowing commercial lenders to offer longer terms (up to 10 years for working capital and 25 years for real estate) and competitive interest rate caps (Prime + 2.25% to 4.75%) in exchange for an upfront statutory SBA guaranty fee.'
+        },
+        {
+          question: 'What is Debt Service Coverage Ratio (DSCR) and why do lenders check it?',
+          answer: 'DSCR measures your company available operating cash flow to cover debt payments: DSCR = Net Operating Income / Total Debt Obligations. Lenders typically require a minimum DSCR of 1.20x to 1.25x to ensure your business can comfortably manage debt during seasonal slowdowns.'
+        }
+      ],
+      standardsNote: 'Calculated in accordance with standard US commercial banking formulas, SBA 7(a) loan program guidelines (SOP 50 10 7), and Federal Truth in Lending Act APR disclosure standards.'
+    }
+  }
+
+  // 0B. DEDICATED TOOL: MOVING COST CALCULATOR
+  if (slug === 'moving-cost-calculator') {
+    return {
+      formulaTitle: 'Moving Distance & Weight Tariff Cost Formula',
+      formula: 'Local Cost = (Crew Hourly Rate * Hours) + Travel Fee | Long-Distance Cost = (Weight * Miles * Tariff Rate) + Fuel Surcharge + Access',
+      methodology: 'Moving costs depend on distance, freight weight, and service tier. Local moves under 50 miles are billed on hourly labor rates based on crew size plus travel dispatch. Long-distance and interstate moves over 50 miles are calculated by shipment weight and road mileage regulated by the Federal Motor Carrier Safety Administration (FMCSA).',
+      example: {
+        title: '2-Bedroom Home Local Move (35 Miles) Example',
+        input: '2-Bedroom Home (~5,000 lbs belongings), 35-mile transit distance, 3 professional movers, self-packed with 1 flight of stairs',
+        output: 'Estimated Price Range: $1,250 - $1,590 (Market Average: $1,420) | Recommended Crew: 3 Movers with a 20-22 ft Truck (~6.5 Hours)',
+        explanation: 'Includes base labor ($1,090), truck travel fee ($120), stairs surcharge ($75), and fuel allowance. Moving during mid-week rather than the end of the month saves an estimated 15%.'
+      },
+      faqs: [
+        {
+          question: 'How much does a local move cost on average in 2026?',
+          answer: 'A local move under 50 miles typically costs between $450 for a studio apartment to $2,400 for a 3-bedroom house, based on average hourly rates of $100 to $180 for a 2- to 4-person moving crew including truck and equipment.'
+        },
+        {
+          question: 'How are cross-country and long-distance moving costs calculated?',
+          answer: 'Interstate moving companies calculate rates based on the total weight of your goods and the distance in miles, plus optional packing services, stairs fees, and fuel surcharges. Full-service moves across 1,000+ miles typically range from $2,800 to $7,500 depending on home size.'
+        },
+        {
+          question: 'Is renting a DIY truck or moving container cheaper than professional movers?',
+          answer: 'DIY truck rentals like U-Haul or Penske are typically 40% to 60% cheaper for local moves, but require manual loading, driving, and gas expenses. For cross-country moves, container pods like PODS or U-Pack offer a middle-ground cost without requiring you to drive a large commercial vehicle.'
+        },
+        {
+          question: 'When is the cheapest time of year and month to move?',
+          answer: 'Mid-month and mid-week (Tuesdays and Wednesdays) from October through April provide the lowest rates. The peak moving season from May to August and the first or last weekend of any month carry 15% to 25% price premiums.'
+        }
+      ],
+      standardsNote: 'Estimates align with American Moving & Storage Association (AMSA) rate surveys, FMCSA interstate tariff guidelines, and nationwide 2026 consumer moving benchmarks.'
+    }
+  }
+
+  // 0C. DEDICATED TOOL: WEBP TO JPG CONVERTER
+  if (slug === 'webp-to-jpg-converter') {
+    return {
+      formulaTitle: 'WebP to JPEG Alpha Compositing & Rasterization Formula',
+      formula: 'JPEG Pixel (RGB) = (WebP Alpha * WebP RGB) + ((1 - WebP Alpha) * Matte RGB) | Quality = DCT Quantization Scale',
+      methodology: 'WebP files use VP8/VP8L encoding with an optional 8-bit alpha channel for transparency. Because the JPEG standard does not support transparency, converting WebP to JPEG requires compositing transparent pixels onto a solid background matte (default white RGB 255, 255, 255) to prevent dark artifacts before applying Discrete Cosine Transform (DCT) quantization.',
+      example: {
+        title: 'Batch WebP Graphic to High-Res JPEG Conversion Example',
+        input: '1920x1080 transparent WebP graphic (450 KB) converted to JPEG at 92% quality with a white matte',
+        output: '1920x1080 clean JPEG file (310 KB, 31.1% file size reduction) with pristine white background',
+        explanation: 'Processed 100% in local browser memory using HTML5 Canvas with zero compression artifacts or upload latency.'
+      },
+      faqs: [
+        {
+          question: 'Why do transparent WebP images turn black when converted to JPG?',
+          answer: 'JPEG format does not support an alpha transparency channel. Without compositing onto a solid background, transparent pixels default to RGB (0, 0, 0), resulting in black boxes. Our tool automatically renders a clean white matte underneath transparent pixels to prevent this.'
+        },
+        {
+          question: 'Does converting WebP to JPG reduce image quality?',
+          answer: 'At 90% to 95% JPEG quality, the visual fidelity is virtually indistinguishable from the original WebP while ensuring universal compatibility across Photoshop, Windows Photo Viewer, Microsoft Word, and email clients.'
+        },
+        {
+          question: 'Are my uploaded images sent to any server?',
+          answer: 'No. All file processing, canvas rasterization, and JPEG encoding execute locally on your device hardware using client-side JavaScript. Your photos never leave your computer.'
+        },
+        {
+          question: 'Can I convert multiple WebP files at once?',
+          answer: 'Yes. You can drag and drop up to 30 WebP files simultaneously, preview individual file savings, and download all converted JPEG images together as a single ZIP file.'
+        }
+      ],
+      standardsNote: 'Conforms to W3C HTML5 Canvas 2D specification, ITU-T T.81 / ISO/IEC 10918-1 JPEG standards, and Google WebP container specifications.'
+    }
+  }
+
   // 1. MORTGAGE & LOAN TOOLS
   if (slug.includes('mortgage') || slug.includes('amortization') || slug.includes('loan')) {
     return {

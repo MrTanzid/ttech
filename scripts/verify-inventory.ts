@@ -485,7 +485,13 @@ for (const cat of CATEGORIES) {
   }
 }
 
-// Build map of tools by normalized name
+// Build map of tools by normalized name and known aliases
+const NAME_ALIASES: Record<string, string> = {
+  'paycheck calculator': 'us take-home paycheck calculator',
+  'svg to png converter': 'svg to high-res png & webp converter',
+  'strong password checker': 'password strength checker'
+}
+
 const nameToToolMap = new Map<string, typeof ALL_TOOLS[0]>()
 for (const tool of ALL_TOOLS) {
   const norm = tool.name.toLowerCase().trim()
@@ -501,7 +507,10 @@ for (const [catId, toolsList] of Object.entries(SPEC_INVENTORY)) {
 
   for (const toolName of toolsList) {
     totalSpecItems++
-    const norm = toolName.toLowerCase().trim()
+    let norm = toolName.toLowerCase().trim()
+    if (NAME_ALIASES[norm]) {
+      norm = NAME_ALIASES[norm]
+    }
     const tool = nameToToolMap.get(norm)
 
     if (!tool) {

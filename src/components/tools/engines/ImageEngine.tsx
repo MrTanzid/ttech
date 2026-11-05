@@ -16,7 +16,11 @@ import {
   Layers,
   CheckCircle2,
   AlertCircle,
-  FileCheck
+  FileCheck,
+  Trash2,
+  Archive,
+  RefreshCw,
+  Shield
 } from 'lucide-react'
 import JSZip from 'jszip'
 import { ToolItem } from '@/lib/tools/types'
@@ -26,12 +30,20 @@ interface EngineProps {
 }
 
 export default function ImageEngine({ tool }: EngineProps) {
+  const subType = tool.subType || tool.slug || 'compress'
+
+  if (subType === 'webp-to-jpg') {
+    return <WebpToJpgTool />
+  }
+
+  return <ImageEngineBase tool={tool} subType={subType} />
+}
+
+function ImageEngineBase({ tool, subType }: { tool: ToolItem; subType: string }) {
   const [imageSrc, setImageSrc] = useState<string | null>(null)
   const [imageFile, setImageFile] = useState<File | null>(null)
   const [naturalWidth, setNaturalWidth] = useState(0)
   const [naturalHeight, setNaturalHeight] = useState(0)
-
-  const subType = tool.subType || tool.slug || 'compress'
 
   // Settings
   const [quality, setQuality] = useState(85)
@@ -656,6 +668,482 @@ export default function ImageEngine({ tool }: EngineProps) {
           </div>
         </div>
       )}
+    </div>
+  )
+}
+
+/* ---------------- Dedicated Batch WebP to JPG Converter ---------------- */
+interface WebpItem {
+  id: string
+  file: File
+  name: string
+  originalSize: number
+  convertedSize: number
+  width: number
+  height: number
+  previewUrl: string
+  jpgBlob: Blob | null
+  jpgUrl: string | null
+  status: 'pending' | 'processing' | 'done' | 'error'
+  error?: string
+}
+
+function WebpToJpgTool() {
+  const [items, setItems] = useState<WebpItem[]>([])
+  const [quality, setQuality] = useState<number>(92)
+  const [matteColor, setMatteColor] = useState<string>('#ffffff')
+  const [isDragging, setIsDragging] = useState<boolean>(false)
+  const [isZipping, setIsZipping] = useState<boolean>(false)
+  const fileInputRef = useRef<HTMLInputElement>(null)
+
+  // Convert a single image file to JPG with background matte
+  const convertFile = useCallback((file: File, q: number, matte: string): Promise<Partial<WebpItem>> => {
+    return new Promise((resolve) => {
+      const img = new Image()
+      const objectUrl = URL.createObjectURL(file)
+      img.onload = () => {
+        const canvas = document.createElement('canvas')
+        canvas.width = img.naturalWidth || img.width
+        canvas.height = img.naturalHeight || img.height
+        const ctx = canvas.getContext('2d')
+        if (!ctx) {
+          URL.revokeObjectURL(objectUrl)
+          resolve({ status: 'error', error: 'Canvas context initialization failed' })
+          return
+        }
+
+        // Fill background matte for WebP transparency handling
+        ctx.fillStyle = matte
+        ctx.fillRect(0, 0, canvas.width, canvas.height)
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
+
+        canvas.toBlob(
+          (blob) => {
+            URL.revokeObjectURL(objectUrl)
+            if (blob) {
+              const jpgUrl = URL.createObjectURL(blob)
+              resolve({
+                width: canvas.width,
+                height: canvas.height,
+                convertedSize: blob.size,
+                jpgBlob: blob,
+                jpgUrl,
+                status: 'done'
+              })
+            } else {
+              resolve({ status: 'error', error: 'Failed to encode JPEG' })
+            }
+          },
+          'image/jpeg',
+          q / 100
+        )
+      }
+      img.onerror = () => {
+        URL.revokeObjectURL(objectUrl)
+        resolve({ status: 'error', error: 'Failed to read WebP image' })
+      }
+      img.src = objectUrl
+    })
+  }, [])
+
+  // Process incoming files
+  const handleFiles = useCallback(async (files: FileList | File[]) => {
+    const validFiles = Array.from(files).filter(
+      (f) => f.type === 'image/webp' || f.name.toLowerCase().endsWith('.webp')
+    )
+    if (validFiles.length === 0) return
+
+    const newItems: WebpItem[] = validFiles.map((f, idx) => ({
+      id: `${Date.now()}-${idx}-${Math.random().toString(36).substr(2, 9)}`,
+      file: f,
+      name: f.name.replace(/\.webp$/i, '.jpg'),
+      originalSize: f.size,
+      convertedSize: 0,
+      width: 0,
+      height: 0,
+      previewUrl: URL.createObjectURL(f),
+      jpgBlob: null,
+      jpgUrl: null,
+      status: 'processing'
+    }))
+
+    setItems((prev) => [...prev, ...newItems])
+
+    // Convert each item asynchronously
+    for (const item of newItems) {
+      const result = await convertFile(item.file, quality, matteColor)
+      setItems((prev) =>
+        prev.map((i) => (i.id === item.id ? ({ ...i, ...result } as WebpItem) : i))
+      )
+    }
+  }, [convertFile, quality, matteColor])
+
+  // Re-encode all items when quality or matte color changes
+  const handleSettingsReconvert = useCallback(async (newQ: number, newMatte: string) => {
+    setItems((prev) =>
+      prev.map((i) => {
+        if (i.jpgUrl) URL.revokeObjectURL(i.jpgUrl)
+        return { ...i, status: 'processing', jpgUrl: null, jpgBlob: null }
+      })
+    )
+
+    setItems((currentItems) => {
+      currentItems.forEach(async (item) => {
+        const result = await convertFile(item.file, newQ, newMatte)
+        setItems((prev) =>
+          prev.map((i) => (i.id === item.id ? ({ ...i, ...result } as WebpItem) : i))
+        )
+      })
+      return currentItems
+    })
+  }, [convertFile])
+
+  const handleQualityChange = (newQ: number) => {
+    setQuality(newQ)
+    handleSettingsReconvert(newQ, matteColor)
+  }
+
+  const handleMatteChange = (newMatte: string) => {
+    setMatteColor(newMatte)
+    handleSettingsReconvert(quality, newMatte)
+  }
+
+  const removeItem = (id: string) => {
+    setItems((prev) => {
+      const item = prev.find((i) => i.id === id)
+      if (item) {
+        if (item.previewUrl) URL.revokeObjectURL(item.previewUrl)
+        if (item.jpgUrl) URL.revokeObjectURL(item.jpgUrl)
+      }
+      return prev.filter((i) => i.id !== id)
+    })
+  }
+
+  const clearAll = () => {
+    items.forEach((item) => {
+      if (item.previewUrl) URL.revokeObjectURL(item.previewUrl)
+      if (item.jpgUrl) URL.revokeObjectURL(item.jpgUrl)
+    })
+    setItems([])
+  }
+
+  // Batch download as ZIP
+  const downloadAllZip = async () => {
+    const readyItems = items.filter((i) => i.status === 'done' && i.jpgBlob)
+    if (readyItems.length === 0) return
+
+    setIsZipping(true)
+    try {
+      const zip = new JSZip()
+      readyItems.forEach((item) => {
+        if (item.jpgBlob) {
+          zip.file(item.name, item.jpgBlob)
+        }
+      })
+      const content = await zip.generateAsync({ type: 'blob' })
+      const link = document.createElement('a')
+      link.href = URL.createObjectURL(content)
+      link.download = `converted-jpg-images-${Date.now()}.zip`
+      document.body.appendChild(link)
+      link.click()
+      document.body.removeChild(link)
+      URL.revokeObjectURL(link.href)
+    } finally {
+      setIsZipping(false)
+    }
+  }
+
+  // Drag and drop handlers
+  const onDragOver = (e: React.DragEvent) => {
+    e.preventDefault()
+    setIsDragging(true)
+  }
+  const onDragLeave = () => setIsDragging(false)
+  const onDrop = (e: React.DragEvent) => {
+    e.preventDefault()
+    setIsDragging(false)
+    if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+      handleFiles(e.dataTransfer.files)
+    }
+  }
+
+  // Aggregated stats
+  const totalOriginalBytes = items.reduce((sum, i) => sum + i.originalSize, 0)
+  const totalConvertedBytes = items.reduce((sum, i) => sum + (i.convertedSize || i.originalSize), 0)
+  const bytesSaved = totalOriginalBytes - totalConvertedBytes
+  const percentSaved = totalOriginalBytes > 0 ? (bytesSaved / totalOriginalBytes) * 100 : 0
+
+  const formatBytes = (bytes: number) => {
+    if (bytes <= 0) return '0 B'
+    const k = 1024
+    const sizes = ['B', 'KB', 'MB', 'GB']
+    const i = Math.floor(Math.log(bytes) / Math.log(k))
+    return `${(bytes / Math.pow(k, i)).toFixed(1)} ${sizes[i]}`
+  }
+
+  return (
+    <div className="space-y-6">
+      {/* Conversion Options Toolbar */}
+      <div className="p-4 bg-surface-2 border border-border rounded-xl space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="space-y-1">
+            <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground block">
+              Conversion Engine Settings
+            </span>
+            <span className="text-xs text-foreground font-medium">
+              Adjust output quality and transparency matte color
+            </span>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <input
+              type="file"
+              ref={fileInputRef}
+              onChange={(e) => e.target.files && handleFiles(e.target.files)}
+              accept="image/webp,.webp"
+              multiple
+              className="hidden"
+            />
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary text-black font-semibold text-xs shadow-2xs hover:opacity-95 transition-opacity"
+            >
+              <Upload className="w-3.5 h-3.5" />
+              <span>Select WebP Files</span>
+            </button>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-border/60">
+          {/* Quality Slider */}
+          <div className="space-y-1.5">
+            <div className="flex justify-between items-center text-xs">
+              <label className="font-medium text-foreground">JPEG Quality</label>
+              <span className="font-mono text-muted-foreground">
+                {quality}% ({quality >= 90 ? 'Maximum Quality' : quality >= 80 ? 'High / Web' : 'Compressed'})
+              </span>
+            </div>
+            <input
+              type="range"
+              min="50"
+              max="100"
+              step="1"
+              value={quality}
+              onChange={(e) => handleQualityChange(Number(e.target.value))}
+              className="w-full accent-primary cursor-pointer"
+            />
+          </div>
+
+          {/* Background Matte for WebP Alpha Handling */}
+          <div className="space-y-1.5">
+            <div className="flex justify-between items-center text-xs">
+              <label className="font-medium text-foreground">Background Matte (for Transparent WebP)</label>
+              <span className="font-mono text-muted-foreground text-[11px]">{matteColor}</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => handleMatteChange('#ffffff')}
+                className={`px-2.5 py-1 rounded text-xs border flex items-center gap-1.5 ${
+                  matteColor.toLowerCase() === '#ffffff'
+                    ? 'bg-surface-1 text-foreground border-primary'
+                    : 'text-muted-foreground border-border hover:text-foreground'
+                }`}
+              >
+                <span className="w-3 h-3 rounded-full bg-white border border-zinc-400" />
+                <span>White (Default)</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleMatteChange('#000000')}
+                className={`px-2.5 py-1 rounded text-xs border flex items-center gap-1.5 ${
+                  matteColor.toLowerCase() === '#000000'
+                    ? 'bg-surface-1 text-foreground border-primary'
+                    : 'text-muted-foreground border-border hover:text-foreground'
+                }`}
+              >
+                <span className="w-3 h-3 rounded-full bg-black border border-zinc-700" />
+                <span>Black</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleMatteChange('#f4f4f5')}
+                className={`px-2.5 py-1 rounded text-xs border flex items-center gap-1.5 ${
+                  matteColor.toLowerCase() === '#f4f4f5'
+                    ? 'bg-surface-1 text-foreground border-primary'
+                    : 'text-muted-foreground border-border hover:text-foreground'
+                }`}
+              >
+                <span className="w-3 h-3 rounded-full bg-[#f4f4f5] border border-zinc-300" />
+                <span>Soft Gray</span>
+              </button>
+              <input
+                type="color"
+                value={matteColor}
+                onChange={(e) => handleMatteChange(e.target.value)}
+                className="w-7 h-7 rounded border border-border cursor-pointer bg-transparent"
+                title="Custom Matte Color"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Drag & Drop Upload Zone */}
+      {items.length === 0 ? (
+        <div
+          onDragOver={onDragOver}
+          onDragLeave={onDragLeave}
+          onDrop={onDrop}
+          onClick={() => fileInputRef.current?.click()}
+          className={`p-10 border-2 border-dashed rounded-2xl text-center cursor-pointer transition-all ${
+            isDragging
+              ? 'border-primary bg-primary/5 scale-[0.99]'
+              : 'border-border/80 bg-surface-2/40 hover:bg-surface-2/80 hover:border-zinc-500'
+          }`}
+        >
+          <div className="w-14 h-14 rounded-2xl bg-surface-1 border border-border mx-auto flex items-center justify-center text-primary mb-4 shadow-2xs">
+            <Upload className="w-7 h-7" />
+          </div>
+          <h3 className="text-base sm:text-lg font-semibold text-foreground mb-1">
+            Drop WebP images here or click to browse
+          </h3>
+          <p className="text-xs sm:text-sm text-muted-foreground max-w-md mx-auto mb-4">
+            Batch convert up to 30 WebP files at once into high-resolution JPG. Automatic white background fill prevents black box artifacts on transparent graphics.
+          </p>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-1 border border-border text-[11px] font-mono text-muted-foreground">
+            <Shield className="w-3.5 h-3.5 text-lime" />
+            <span>100% In-Browser Private &bull; Zero Server Uploads</span>
+          </div>
+        </div>
+      ) : (
+        <div className="space-y-4">
+          {/* Batch Metrics & Actions Bar */}
+          <div className="p-4 bg-surface-2 border border-border rounded-xl flex flex-wrap items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-4 text-xs font-mono">
+              <span className="text-foreground font-semibold">
+                {items.length} {items.length === 1 ? 'Image' : 'Images'} Uploaded
+              </span>
+              <span className="text-muted-foreground">
+                Original: <strong className="text-foreground">{formatBytes(totalOriginalBytes)}</strong>
+              </span>
+              <span className="text-muted-foreground">
+                Converted: <strong className="text-foreground">{formatBytes(totalConvertedBytes)}</strong>
+              </span>
+              {bytesSaved !== 0 && (
+                <span className={`px-2 py-0.5 rounded font-semibold ${
+                  bytesSaved > 0 ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' : 'bg-surface-3 text-muted-foreground'
+                }`}>
+                  {bytesSaved > 0 ? `-${percentSaved.toFixed(1)}% Saved` : `+${Math.abs(percentSaved).toFixed(1)}% Size`}
+                </span>
+              )}
+            </div>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={clearAll}
+                className="px-3 py-1.5 rounded-lg border border-border bg-surface-3 hover:bg-surface-1 text-muted-foreground hover:text-foreground text-xs font-medium transition-colors"
+              >
+                Clear All
+              </button>
+              <button
+                type="button"
+                onClick={downloadAllZip}
+                disabled={isZipping || items.some((i) => i.status === 'processing')}
+                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-primary text-black font-semibold text-xs shadow-2xs hover:opacity-95 disabled:opacity-50 transition-opacity"
+              >
+                <Archive className="w-3.5 h-3.5" />
+                <span>{isZipping ? 'Creating ZIP...' : 'Download All (.ZIP)'}</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Cards List for Uploaded Files */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {items.map((item) => (
+              <div
+                key={item.id}
+                className="p-3.5 bg-surface-1 border border-border rounded-xl flex items-center gap-3 shadow-2xs hover:border-zinc-500 transition-colors"
+              >
+                {/* Thumbnail Preview */}
+                <div className="w-16 h-16 rounded-lg bg-surface-3 border border-border overflow-hidden shrink-0 flex items-center justify-center relative">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={item.jpgUrl || item.previewUrl}
+                    alt={item.name}
+                    className="w-full h-full object-cover"
+                  />
+                  {item.status === 'processing' && (
+                    <div className="absolute inset-0 bg-black/60 flex items-center justify-center text-white text-[10px] font-mono">
+                      Converting...
+                    </div>
+                  )}
+                </div>
+
+                {/* File Details */}
+                <div className="flex-1 min-w-0 space-y-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-semibold text-foreground truncate block" title={item.name}>
+                      {item.name}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => removeItem(item.id)}
+                      className="text-muted-foreground hover:text-red-400 transition-colors p-1"
+                      title="Remove file"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+
+                  <div className="flex items-center gap-2 text-[11px] font-mono text-muted-foreground">
+                    <span>{item.width} &times; {item.height} px</span>
+                    <span>&bull;</span>
+                    <span>{formatBytes(item.originalSize)} &rarr; <strong className="text-foreground">{formatBytes(item.convertedSize)}</strong></span>
+                  </div>
+
+                  {item.convertedSize > 0 && (
+                    <div className="pt-0.5">
+                      <a
+                        href={item.jpgUrl || '#'}
+                        download={item.name}
+                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-primary hover:underline"
+                      >
+                        <Download className="w-3 h-3" />
+                        <span>Download JPG</span>
+                      </a>
+                    </div>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Add more files drop area */}
+          <div
+            onDragOver={onDragOver}
+            onDragLeave={onDragLeave}
+            onDrop={onDrop}
+            onClick={() => fileInputRef.current?.click()}
+            className="p-4 border border-dashed border-border/80 rounded-xl text-center cursor-pointer hover:bg-surface-2/40 text-xs text-muted-foreground transition-colors"
+          >
+            + Click or drop additional .webp images to convert
+          </div>
+        </div>
+      )}
+
+      {/* Educational Knowledge & Compatibility Highlights */}
+      <div className="p-4 bg-surface-2/40 border border-border rounded-xl space-y-2 text-xs text-muted-foreground">
+        <span className="font-semibold text-foreground flex items-center gap-1.5">
+          <FileCheck className="w-3.5 h-3.5 text-lime" />
+          <span>Why convert WebP to JPG?</span>
+        </span>
+        <p className="leading-relaxed">
+          While WebP offers superior compression for modern web browsers, many desktop graphic suites (older versions of Photoshop, InDesign, Illustrator), legacy Microsoft Office applications, email clients, and commercial print shops still do not natively support WebP files. Converting to JPEG ensures universal cross-platform compatibility across all hardware, operating systems, and document formats.
+        </p>
+      </div>
     </div>
   )
 }

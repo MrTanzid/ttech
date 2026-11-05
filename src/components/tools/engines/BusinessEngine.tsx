@@ -1,9 +1,10 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useState, useMemo } from 'react'
 import {
   FileText, DollarSign, Printer, Plus, Trash2, Copy, Check,
-  Calculator, PieChart, Users, TrendingUp, Mail, Calendar, Briefcase
+  Calculator, PieChart, Users, TrendingUp, Mail, Calendar, Briefcase,
+  ChevronDown, ChevronUp, Download, Info, ShieldCheck
 } from 'lucide-react'
 import { ToolItem } from '@/lib/tools/types'
 
@@ -419,49 +420,525 @@ function BreakEvenTool({ onCopy, copied }: { onCopy: (t: string) => void; copied
 }
 
 /* ---------------- Business Loan Calculator ---------------- */
-function BusinessLoanTool({ onCopy, copied }: { onCopy: (t: string) => void; copied: boolean }) {
-  const [loanAmount, setLoanAmount] = useState(50000)
-  const [rate, setRate] = useState(7.5)
-  const [termYears, setTermYears] = useState(5)
+type BusinessLoanType = 'commercial' | 'sba7a' | 'interest-only'
 
-  const monthlyRate = rate / 100 / 12
-  const numPayments = termYears * 12
-  const monthlyPayment = monthlyRate > 0
-    ? (loanAmount * (monthlyRate * Math.pow(1 + monthlyRate, numPayments))) / (Math.pow(1 + monthlyRate, numPayments) - 1)
-    : loanAmount / numPayments
-  const totalPayment = monthlyPayment * numPayments
-  const totalInterest = totalPayment - loanAmount
+function BusinessLoanTool({ onCopy, copied }: { onCopy: (t: string) => void; copied: boolean }) {
+  const [loanType, setLoanType] = useState<BusinessLoanType>('commercial')
+  const [loanAmount, setLoanAmount] = useState<number>(150000)
+  const [rate, setRate] = useState<number>(8.5)
+  const [termYears, setTermYears] = useState<number>(5)
+  const [originationFeePct, setOriginationFeePct] = useState<number>(1.5)
+  const [extraMonthlyPayment, setExtraMonthlyPayment] = useState<number>(0)
+  const [showSchedule, setShowSchedule] = useState<boolean>(false)
+  const [scheduleView, setScheduleView] = useState<'yearly' | 'monthly'>('yearly')
+  const [copiedSchedule, setCopiedSchedule] = useState<boolean>(false)
+
+  // Auto-tune parameters when loan type changes
+  const handleTypeChange = (type: BusinessLoanType) => {
+    setLoanType(type)
+    if (type === 'sba7a') {
+      if (termYears < 10) setTermYears(10)
+      // Standard SBA guaranty fee benchmark
+      if (loanAmount <= 150000) setOriginationFeePct(2.0)
+      else if (loanAmount <= 700000) setOriginationFeePct(3.0)
+      else setOriginationFeePct(3.5)
+    } else if (type === 'interest-only') {
+      if (termYears > 5) setTermYears(2)
+      setOriginationFeePct(1.0)
+    }
+  }
+
+  // Amortization & Financial Computations
+  const calculations = useMemo(() => {
+    const principal = Math.max(0, loanAmount)
+    const annualRate = Math.max(0, rate) / 100
+    const monthlyRate = annualRate / 12
+    const totalMonths = Math.max(1, termYears * 12)
+    const upfrontFee = principal * (originationFeePct / 100)
+    const netDisbursed = Math.max(0, principal - upfrontFee)
+
+    let standardMonthlyPayment = 0
+    if (loanType === 'interest-only') {
+      standardMonthlyPayment = principal * monthlyRate
+    } else {
+      if (monthlyRate > 0) {
+        const factor = Math.pow(1 + monthlyRate, totalMonths)
+        standardMonthlyPayment = (principal * (monthlyRate * factor)) / (factor - 1)
+      } else {
+        standardMonthlyPayment = principal / totalMonths
+      }
+    }
+
+    // Month-by-month amortization schedule
+    interface MonthlyRecord {
+      month: number
+      year: number
+      startBalance: number
+      scheduledPayment: number
+      extraPayment: number
+      principalPaid: number
+      interestPaid: number
+      endBalance: number
+    }
+
+    const monthlyRecords: MonthlyRecord[] = []
+    let currentBalance = principal
+    let totalInterestPaid = 0
+    let totalPrincipalPaid = 0
+    let monthsToPayoff = 0
+
+    if (loanType === 'interest-only') {
+      for (let m = 1; m <= totalMonths; m++) {
+        const interest = currentBalance * monthlyRate
+        totalInterestPaid += interest
+        const extra = Math.min(extraMonthlyPayment, currentBalance)
+        currentBalance -= extra
+        totalPrincipalPaid += extra
+        const yr = Math.ceil(m / 12)
+        monthlyRecords.push({
+          month: m,
+          year: yr,
+          startBalance: currentBalance + extra,
+          scheduledPayment: interest,
+          extraPayment: extra,
+          principalPaid: extra,
+          interestPaid: interest,
+          endBalance: currentBalance
+        })
+        if (currentBalance <= 0.01) {
+          monthsToPayoff = m
+          break
+        }
+      }
+      if (currentBalance > 0.01) {
+        // Balloon principal at maturity
+        totalPrincipalPaid += currentBalance
+        monthsToPayoff = totalMonths
+      }
+    } else {
+      for (let m = 1; m <= totalMonths; m++) {
+        if (currentBalance <= 0.01) break
+        const interest = currentBalance * monthlyRate
+        totalInterestPaid += interest
+
+        let principalComponent = standardMonthlyPayment - interest
+        if (principalComponent > currentBalance) {
+          principalComponent = currentBalance
+        }
+        let extra = extraMonthlyPayment
+        if (currentBalance - principalComponent < extra) {
+          extra = Math.max(0, currentBalance - principalComponent)
+        }
+
+        const totalPrincipalThisMonth = principalComponent + extra
+        const start = currentBalance
+        currentBalance = Math.max(0, currentBalance - totalPrincipalThisMonth)
+        totalPrincipalPaid += totalPrincipalThisMonth
+        monthsToPayoff = m
+
+        const yr = Math.ceil(m / 12)
+        monthlyRecords.push({
+          month: m,
+          year: yr,
+          startBalance: start,
+          scheduledPayment: principalComponent + interest,
+          extraPayment: extra,
+          principalPaid: totalPrincipalThisMonth,
+          interestPaid: interest,
+          endBalance: currentBalance
+        })
+      }
+    }
+
+    // Yearly Aggregation
+    interface YearlyRecord {
+      year: number
+      startBalance: number
+      totalPayment: number
+      totalPrincipal: number
+      totalInterest: number
+      endBalance: number
+    }
+    const yearlyMap = new Map<number, YearlyRecord>()
+    monthlyRecords.forEach((rec) => {
+      if (!yearlyMap.has(rec.year)) {
+        yearlyMap.set(rec.year, {
+          year: rec.year,
+          startBalance: rec.startBalance,
+          totalPayment: rec.scheduledPayment + rec.extraPayment,
+          totalPrincipal: rec.principalPaid,
+          totalInterest: rec.interestPaid,
+          endBalance: rec.endBalance
+        })
+      } else {
+        const y = yearlyMap.get(rec.year)!
+        y.totalPayment += rec.scheduledPayment + rec.extraPayment
+        y.totalPrincipal += rec.principalPaid
+        y.totalInterest += rec.interestPaid
+        y.endBalance = rec.endBalance
+      }
+    })
+    const yearlyRecords = Array.from(yearlyMap.values())
+
+    // True APR calculation via Newton-Raphson
+    let trueApr = annualRate * 100
+    if (upfrontFee > 0 && netDisbursed > 0 && standardMonthlyPayment > 0) {
+      let r = monthlyRate || 0.005
+      for (let iter = 0; iter < 12; iter++) {
+        let npv = -netDisbursed
+        let dNpv = 0
+        for (let t = 1; t <= totalMonths; t++) {
+          const discount = Math.pow(1 + r, -t)
+          npv += standardMonthlyPayment * discount
+          dNpv += -t * standardMonthlyPayment * discount / (1 + r)
+        }
+        if (Math.abs(dNpv) < 1e-9) break
+        const nextR = r - npv / dNpv
+        if (nextR <= 0 || isNaN(nextR)) break
+        r = nextR
+      }
+      trueApr = r * 12 * 100
+    }
+
+    const totalCostOfLoan = principal + totalInterestPaid + upfrontFee
+
+    return {
+      principal,
+      upfrontFee,
+      netDisbursed,
+      standardMonthlyPayment,
+      totalInterestPaid,
+      totalCostOfLoan,
+      trueApr,
+      monthsToPayoff,
+      monthlyRecords,
+      yearlyRecords
+    }
+  }, [loanType, loanAmount, rate, termYears, originationFeePct, extraMonthlyPayment])
+
+  const copyScheduleCsv = () => {
+    let csv = 'Period,Beginning Balance,Total Payment,Principal,Interest,Ending Balance\n'
+    if (scheduleView === 'yearly') {
+      calculations.yearlyRecords.forEach(r => {
+        csv += `Year ${r.year},${r.startBalance.toFixed(2)},${r.totalPayment.toFixed(2)},${r.totalPrincipal.toFixed(2)},${r.totalInterest.toFixed(2)},${r.endBalance.toFixed(2)}\n`
+      })
+    } else {
+      calculations.monthlyRecords.forEach(r => {
+        csv += `Month ${r.month},${r.startBalance.toFixed(2)},${(r.scheduledPayment + r.extraPayment).toFixed(2)},${r.principalPaid.toFixed(2)},${r.interestPaid.toFixed(2)},${r.endBalance.toFixed(2)}\n`
+      })
+    }
+    navigator.clipboard.writeText(csv)
+    setCopiedSchedule(true)
+    setTimeout(() => setCopiedSchedule(false), 2000)
+  }
+
+  // Visual breakdown percentages
+  const principalShare = calculations.totalCostOfLoan > 0
+    ? (calculations.principal / calculations.totalCostOfLoan) * 100
+    : 0
+  const interestShare = calculations.totalCostOfLoan > 0
+    ? (calculations.totalInterestPaid / calculations.totalCostOfLoan) * 100
+    : 0
+  const feeShare = calculations.totalCostOfLoan > 0
+    ? (calculations.upfrontFee / calculations.totalCostOfLoan) * 100
+    : 0
 
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      {/* Loan Type Selector */}
+      <div className="flex flex-wrap gap-2 p-1.5 bg-surface-2 border border-border rounded-xl">
+        <button
+          type="button"
+          onClick={() => handleTypeChange('commercial')}
+          className={`flex-1 min-w-[140px] px-3.5 py-2 rounded-lg text-xs font-medium transition-all ${
+            loanType === 'commercial'
+              ? 'bg-surface-1 text-foreground shadow-2xs border border-border'
+              : 'text-muted-foreground hover:text-foreground'
+          }`}
+        >
+          Commercial Term Loan
+        </button>
+        <button
+          type="button"
+          onClick={() => handleTypeChange('sba7a')}
+          className={`flex-1 min-w-[140px] px-3.5 py-2 rounded-lg text-xs font-medium transition-all ${
+            loanType === 'sba7a'
+              ? 'bg-surface-1 text-foreground shadow-2xs border border-border'
+              : 'text-muted-foreground hover:text-foreground'
+          }`}
+        >
+          SBA 7(a) Working Capital
+        </button>
+        <button
+          type="button"
+          onClick={() => handleTypeChange('interest-only')}
+          className={`flex-1 min-w-[140px] px-3.5 py-2 rounded-lg text-xs font-medium transition-all ${
+            loanType === 'interest-only'
+              ? 'bg-surface-1 text-foreground shadow-2xs border border-border'
+              : 'text-muted-foreground hover:text-foreground'
+          }`}
+        >
+          Interest-Only Line / Bridge
+        </button>
+      </div>
+
+      {/* Input Form Controls */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         <div>
-          <label className="block text-xs font-medium mb-1">Loan Principal ($)</label>
-          <input type="number" value={loanAmount} onChange={(e) => setLoanAmount(Number(e.target.value))} className="w-full bg-surface-2 border border-border rounded px-3 py-2 text-sm font-mono" />
+          <label className="block text-xs font-medium mb-1.5 text-foreground">
+            Loan Principal ($)
+          </label>
+          <input
+            type="number"
+            min="1000"
+            step="5000"
+            value={loanAmount}
+            onChange={(e) => setLoanAmount(Number(e.target.value))}
+            className="w-full bg-surface-2 border border-border rounded-lg px-3 py-2 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary/50"
+          />
         </div>
         <div>
-          <label className="block text-xs font-medium mb-1">Annual Interest Rate (%)</label>
-          <input type="number" step="0.1" value={rate} onChange={(e) => setRate(Number(e.target.value))} className="w-full bg-surface-2 border border-border rounded px-3 py-2 text-sm font-mono" />
+          <label className="block text-xs font-medium mb-1.5 text-foreground">
+            Annual Interest Rate (%)
+          </label>
+          <input
+            type="number"
+            min="0.1"
+            max="36"
+            step="0.1"
+            value={rate}
+            onChange={(e) => setRate(Number(e.target.value))}
+            className="w-full bg-surface-2 border border-border rounded-lg px-3 py-2 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary/50"
+          />
         </div>
         <div>
-          <label className="block text-xs font-medium mb-1">Loan Term (Years)</label>
-          <input type="number" value={termYears} onChange={(e) => setTermYears(Number(e.target.value))} className="w-full bg-surface-2 border border-border rounded px-3 py-2 text-sm font-mono" />
+          <label className="block text-xs font-medium mb-1.5 text-foreground">
+            Term Length ({termYears} {termYears === 1 ? 'Year' : 'Years'})
+          </label>
+          <select
+            value={termYears}
+            onChange={(e) => setTermYears(Number(e.target.value))}
+            className="w-full bg-surface-2 border border-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
+          >
+            <option value="1">1 Year (12 mo)</option>
+            <option value="2">2 Years (24 mo)</option>
+            <option value="3">3 Years (36 mo)</option>
+            <option value="5">5 Years (60 mo)</option>
+            <option value="7">7 Years (84 mo)</option>
+            <option value="10">10 Years (120 mo - SBA)</option>
+            <option value="15">15 Years (180 mo)</option>
+            <option value="20">20 Years (240 mo)</option>
+            <option value="25">25 Years (300 mo - SBA Real Estate)</option>
+          </select>
+        </div>
+        <div>
+          <label className="block text-xs font-medium mb-1.5 text-foreground">
+            Origination / SBA Fee (%)
+          </label>
+          <input
+            type="number"
+            min="0"
+            max="10"
+            step="0.25"
+            value={originationFeePct}
+            onChange={(e) => setOriginationFeePct(Number(e.target.value))}
+            className="w-full bg-surface-2 border border-border rounded-lg px-3 py-2 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary/50"
+          />
+        </div>
+        <div>
+          <label className="block text-xs font-medium mb-1.5 text-foreground">
+            Extra Monthly Principal ($)
+          </label>
+          <input
+            type="number"
+            min="0"
+            step="100"
+            value={extraMonthlyPayment}
+            onChange={(e) => setExtraMonthlyPayment(Number(e.target.value))}
+            className="w-full bg-surface-2 border border-border rounded-lg px-3 py-2 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary/50"
+          />
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="p-4 bg-surface-2 border border-border rounded-xl">
-          <span className="text-xs text-muted-foreground block mb-1">Monthly Payment</span>
-          <span className="text-2xl font-bold font-mono text-primary">${monthlyPayment.toFixed(2)}</span>
+      {/* Primary Financial Metric Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="p-5 bg-surface-2 border border-border rounded-xl space-y-1">
+          <span className="text-xs text-muted-foreground block">
+            {loanType === 'interest-only' ? 'Monthly Interest Due' : 'Monthly Payment (P&I)'}
+          </span>
+          <div className="text-3xl font-extrabold font-mono text-primary">
+            ${calculations.standardMonthlyPayment.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+          </div>
+          <span className="text-[11px] text-muted-foreground block">
+            {extraMonthlyPayment > 0 ? `+ $${extraMonthlyPayment.toLocaleString()} extra principal` : 'Fixed regular installment'}
+          </span>
         </div>
-        <div className="p-4 bg-surface-2 border border-border rounded-xl">
-          <span className="text-xs text-muted-foreground block mb-1">Total Interest Paid</span>
-          <span className="text-2xl font-bold font-mono text-amber-500">${totalInterest.toFixed(2)}</span>
+
+        <div className="p-5 bg-surface-2 border border-border rounded-xl space-y-1">
+          <span className="text-xs text-muted-foreground block">True Effective APR</span>
+          <div className="text-3xl font-extrabold font-mono text-emerald-500">
+            {calculations.trueApr.toFixed(2)}%
+          </div>
+          <span className="text-[11px] text-muted-foreground block">
+            Stated rate: {rate.toFixed(2)}% + amortized fees
+          </span>
         </div>
-        <div className="p-4 bg-surface-2 border border-border rounded-xl">
-          <span className="text-xs text-muted-foreground block mb-1">Total Cost of Loan</span>
-          <span className="text-2xl font-bold font-mono text-foreground">${totalPayment.toFixed(2)}</span>
+
+        <div className="p-5 bg-surface-2 border border-border rounded-xl space-y-1">
+          <span className="text-xs text-muted-foreground block">Total Interest Paid</span>
+          <div className="text-3xl font-extrabold font-mono text-amber-500">
+            ${calculations.totalInterestPaid.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+          </div>
+          <span className="text-[11px] text-muted-foreground block">
+            Over {Math.ceil(calculations.monthsToPayoff / 12)} years ({calculations.monthsToPayoff} months)
+          </span>
         </div>
+
+        <div className="p-5 bg-surface-2 border border-border rounded-xl space-y-1">
+          <span className="text-xs text-muted-foreground block">Total Loan Cost</span>
+          <div className="text-3xl font-extrabold font-mono text-foreground">
+            ${calculations.totalCostOfLoan.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+          </div>
+          <span className="text-[11px] text-muted-foreground block">
+            Disbursed: ${calculations.netDisbursed.toLocaleString('en-US', { maximumFractionDigits: 0 })} (Fee: ${calculations.upfrontFee.toLocaleString('en-US', { maximumFractionDigits: 0 })})
+          </span>
+        </div>
+      </div>
+
+      {/* Visual Composition Bar */}
+      <div className="p-4 bg-surface-2/60 border border-border rounded-xl space-y-3">
+        <div className="flex justify-between items-center text-xs text-muted-foreground">
+          <span className="font-medium text-foreground">Total Out-of-Pocket Breakdown</span>
+          <span>100% Repayment Share</span>
+        </div>
+        <div className="w-full h-3 rounded-full bg-surface-3 overflow-hidden flex">
+          <div
+            style={{ width: `${principalShare}%` }}
+            className="bg-primary h-full transition-all duration-300"
+            title={`Principal: ${principalShare.toFixed(1)}%`}
+          />
+          <div
+            style={{ width: `${interestShare}%` }}
+            className="bg-amber-500 h-full transition-all duration-300"
+            title={`Interest: ${interestShare.toFixed(1)}%`}
+          />
+          <div
+            style={{ width: `${feeShare}%` }}
+            className="bg-emerald-500 h-full transition-all duration-300"
+            title={`Origination Fees: ${feeShare.toFixed(1)}%`}
+          />
+        </div>
+        <div className="flex flex-wrap items-center justify-between gap-4 text-xs">
+          <div className="flex items-center gap-2">
+            <span className="w-2.5 h-2.5 rounded-full bg-primary" />
+            <span className="text-muted-foreground">
+              Principal: <strong className="text-foreground">${calculations.principal.toLocaleString()}</strong> ({principalShare.toFixed(1)}%)
+            </span>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
+            <span className="text-muted-foreground">
+              Interest: <strong className="text-foreground">${calculations.totalInterestPaid.toLocaleString('en-US', { maximumFractionDigits: 0 })}</strong> ({interestShare.toFixed(1)}%)
+            </span>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
+            <span className="text-muted-foreground">
+              Fees: <strong className="text-foreground">${calculations.upfrontFee.toLocaleString('en-US', { maximumFractionDigits: 0 })}</strong> ({feeShare.toFixed(1)}%)
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* Collapsible Amortization Table */}
+      <div className="border border-border rounded-xl overflow-hidden bg-surface-1">
+        <div className="p-4 bg-surface-2/60 border-b border-border flex flex-wrap items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={() => setShowSchedule(!showSchedule)}
+            className="flex items-center gap-2 text-sm font-semibold text-foreground hover:text-primary transition-colors"
+          >
+            {showSchedule ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+            <span>Amortization Schedule</span>
+            <span className="text-xs text-muted-foreground font-normal">
+              ({scheduleView === 'yearly' ? `${calculations.yearlyRecords.length} Years` : `${calculations.monthlyRecords.length} Months`})
+            </span>
+          </button>
+
+          {showSchedule && (
+            <div className="flex items-center gap-2">
+              <div className="inline-flex rounded-lg bg-surface-3 p-1 text-xs">
+                <button
+                  type="button"
+                  onClick={() => setScheduleView('yearly')}
+                  className={`px-2.5 py-1 rounded font-medium ${
+                    scheduleView === 'yearly' ? 'bg-surface-1 text-foreground shadow-2xs' : 'text-muted-foreground'
+                  }`}
+                >
+                  Yearly
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setScheduleView('monthly')}
+                  className={`px-2.5 py-1 rounded font-medium ${
+                    scheduleView === 'monthly' ? 'bg-surface-1 text-foreground shadow-2xs' : 'text-muted-foreground'
+                  }`}
+                >
+                  Monthly
+                </button>
+              </div>
+
+              <button
+                type="button"
+                onClick={copyScheduleCsv}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-3 hover:bg-surface-2 text-xs font-medium text-foreground transition-colors border border-border"
+              >
+                {copiedSchedule ? <Check className="w-3.5 h-3.5 text-lime" /> : <Copy className="w-3.5 h-3.5" />}
+                <span>{copiedSchedule ? 'Copied CSV' : 'Export CSV'}</span>
+              </button>
+            </div>
+          )}
+        </div>
+
+        {showSchedule && (
+          <div className="overflow-x-auto max-h-96">
+            <table className="w-full text-xs text-left">
+              <thead className="bg-surface-2 text-muted-foreground uppercase font-mono sticky top-0 border-b border-border">
+                <tr>
+                  <th className="px-4 py-2.5">{scheduleView === 'yearly' ? 'Year' : 'Month'}</th>
+                  <th className="px-4 py-2.5">Start Balance</th>
+                  <th className="px-4 py-2.5">Payment</th>
+                  <th className="px-4 py-2.5">Principal</th>
+                  <th className="px-4 py-2.5">Interest</th>
+                  <th className="px-4 py-2.5">Remaining Balance</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border/60 font-mono">
+                {scheduleView === 'yearly'
+                  ? calculations.yearlyRecords.map((r) => (
+                      <tr key={r.year} className="hover:bg-surface-2/40 transition-colors">
+                        <td className="px-4 py-2.5 font-semibold text-foreground">Year {r.year}</td>
+                        <td className="px-4 py-2.5 text-muted-foreground">${r.startBalance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                        <td className="px-4 py-2.5 text-foreground">${r.totalPayment.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                        <td className="px-4 py-2.5 text-emerald-500">${r.totalPrincipal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                        <td className="px-4 py-2.5 text-amber-500">${r.totalInterest.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                        <td className="px-4 py-2.5 font-semibold text-foreground">${r.endBalance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                      </tr>
+                    ))
+                  : calculations.monthlyRecords.map((r) => (
+                      <tr key={r.month} className="hover:bg-surface-2/40 transition-colors">
+                        <td className="px-4 py-2 text-muted-foreground font-mono">Mo {r.month}</td>
+                        <td className="px-4 py-2 text-muted-foreground">${r.startBalance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                        <td className="px-4 py-2 text-foreground">${(r.scheduledPayment + r.extraPayment).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                        <td className="px-4 py-2 text-emerald-500">${r.principalPaid.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                        <td className="px-4 py-2 text-amber-500">${r.interestPaid.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                        <td className="px-4 py-2 font-semibold text-foreground">${r.endBalance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                      </tr>
+                    ))}
+              </tbody>
+            </table>
+          </div>
+        )}
       </div>
     </div>
   )

@@ -1,9 +1,10 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useState, useMemo } from 'react'
 import {
   DollarSign, Users, Fuel, Home, ShoppingCart, Dog, CheckSquare,
-  Sparkles, Plus, Trash2, Copy, Check, Utensils, Zap, Paintbrush, Box
+  Sparkles, Plus, Trash2, Copy, Check, Utensils, Zap, Paintbrush, Box,
+  Truck, Package, MapPin, Calendar, ArrowRight, Clock, ShieldAlert, Layers
 } from 'lucide-react'
 import { ToolItem } from '@/lib/tools/types'
 
@@ -50,8 +51,11 @@ export function EverydayEngine({ tool }: { tool: ToolItem }) {
         <PetAgeTool mode={subType} onCopy={copyToClipboard} copied={copied} />
       )}
 
-      {/* Budgets & Checklists: Travel, Wedding, Moving, Packing */}
-      {(subType === 'travel-budget' || subType === 'packing-checklist' || subType === 'moving-cost' || subType === 'wedding-budget' || subType === 'event-budget' || subType === 'gift-budget' || subType === 'household-budget' || subType === 'chore-schedule' || subType === 'electricity-cost' || subType === 'water-bill') && (
+      {/* Moving Cost Calculator */}
+      {subType === 'moving-cost' && <MovingCostTool onCopy={copyToClipboard} copied={copied} />}
+
+      {/* Budgets & Checklists: Travel, Wedding, Packing */}
+      {(subType === 'travel-budget' || subType === 'packing-checklist' || subType === 'wedding-budget' || subType === 'event-budget' || subType === 'gift-budget' || subType === 'household-budget' || subType === 'chore-schedule' || subType === 'electricity-cost' || subType === 'water-bill') && (
         <LifestylePlanningTool mode={subType} onCopy={copyToClipboard} copied={copied} />
       )}
     </div>
@@ -503,6 +507,440 @@ function LifestylePlanningTool({ mode, onCopy, copied }: { mode: string; onCopy:
             <span className="text-sm font-medium">{item.text}</span>
           </div>
         ))}
+      </div>
+    </div>
+  )
+}
+
+/* ---------------- Moving Cost Calculator ---------------- */
+type HomeSizeType = 'studio' | '1bed' | '2bed' | '3bed' | '4bed'
+type MoveServiceType = 'full' | 'container' | 'diy'
+type PackingTierType = 'none' | 'partial' | 'full'
+type MoveTimingType = 'off-peak' | 'peak'
+
+const HOME_SIZE_META: Record<HomeSizeType, { label: string; sqft: string; weightLbs: number; movers: number; localHours: number; truckSize: string }> = {
+  studio: { label: 'Studio Apartment', sqft: '400 - 600 sq ft', weightLbs: 2000, movers: 2, localHours: 3.5, truckSize: '12 - 16 ft' },
+  '1bed': { label: '1 Bedroom Home', sqft: '700 - 900 sq ft', weightLbs: 3200, movers: 2, localHours: 4.5, truckSize: '16 ft' },
+  '2bed': { label: '2 Bedroom Home', sqft: '1,000 - 1,400 sq ft', weightLbs: 5000, movers: 3, localHours: 6.5, truckSize: '20 - 22 ft' },
+  '3bed': { label: '3 Bedroom House', sqft: '1,500 - 2,200 sq ft', weightLbs: 8500, movers: 4, localHours: 8.5, truckSize: '26 ft' },
+  '4bed': { label: '4+ Bedroom House', sqft: '2,400+ sq ft', weightLbs: 12500, movers: 5, localHours: 11.0, truckSize: '26 ft + Trailer' }
+}
+
+function MovingCostTool({ onCopy, copied }: { onCopy: (t: string) => void; copied: boolean }) {
+  const [distance, setDistance] = useState<number>(35)
+  const [homeSize, setHomeSize] = useState<HomeSizeType>('2bed')
+  const [serviceType, setServiceType] = useState<MoveServiceType>('full')
+  const [packingTier, setPackingTier] = useState<PackingTierType>('none')
+  const [stairsFlights, setStairsFlights] = useState<number>(1)
+  const [moveTiming, setMoveTiming] = useState<MoveTimingType>('off-peak')
+  const [copiedSummary, setCopiedSummary] = useState<boolean>(false)
+
+  const isLocal = distance <= 50
+
+  const estimate = useMemo(() => {
+    const meta = HOME_SIZE_META[homeSize]
+    const miles = Math.max(1, distance)
+
+    let baseLaborOrRental = 0
+    let travelAndFuel = 0
+    let packingCost = 0
+    let accessSurcharges = 0
+
+    if (serviceType === 'full') {
+      if (isLocal) {
+        // Local: Hourly rate ($55/hr per mover + $60/hr vehicle)
+        const hourlyRate = meta.movers * 55 + 60
+        baseLaborOrRental = hourlyRate * meta.localHours
+        travelAndFuel = 120 // standard dispatch & truck travel fee
+      } else {
+        // Long Distance: Weight & Distance line-haul formula
+        // Baseline: ~$0.75 per lb per 1,000 miles + baseline dispatch
+        const ratePerLbMile = 0.00072
+        baseLaborOrRental = 1400 + meta.weightLbs * miles * ratePerLbMile
+        // Fuel surcharge (~12% of line-haul for long distance)
+        travelAndFuel = baseLaborOrRental * 0.12
+      }
+
+      // Packing services
+      if (packingTier === 'partial') {
+        packingCost = 250 + meta.weightLbs * 0.04
+      } else if (packingTier === 'full') {
+        packingCost = 500 + meta.weightLbs * 0.08
+      }
+
+      // Stairs fee: ~$75 per flight above ground floor
+      accessSurcharges = stairsFlights * 75
+    } else if (serviceType === 'container') {
+      // Pod / Container move
+      const containersNeeded = homeSize === '4bed' ? 3 : homeSize === '3bed' ? 2 : 1
+      const dropAndPickupFee = containersNeeded * 350
+      const monthlyRental = containersNeeded * 180
+
+      baseLaborOrRental = dropAndPickupFee + monthlyRental
+      // Freight transport per mile
+      travelAndFuel = isLocal ? 90 : miles * 1.85 * containersNeeded
+
+      if (packingTier === 'partial') packingCost = 150 + containersNeeded * 80
+      if (packingTier === 'full') packingCost = 350 + containersNeeded * 180
+
+      accessSurcharges = stairsFlights > 0 ? 50 : 0
+    } else {
+      // DIY Rental Truck (U-Haul, Penske, Budget)
+      let dailyRate = 49.95
+      if (homeSize === '2bed') dailyRate = 79.95
+      if (homeSize === '3bed' || homeSize === '4bed') dailyRate = 119.95
+
+      const drivingDays = isLocal ? 1 : Math.max(1, Math.ceil(miles / 450))
+      baseLaborOrRental = dailyRate * drivingDays
+
+      if (isLocal) {
+        // Local rental mileage rate (~$1.19/mile) + gas (~9 MPG @ $3.80/gal)
+        const mileageFee = miles * 1.19
+        const fuel = (miles / 9) * 3.80
+        travelAndFuel = mileageFee + fuel
+      } else {
+        // Long distance truck rentals include mileage allowance; pay fuel only + one-way drop fee
+        const oneWayDropFee = 350 + miles * 0.85
+        const fuel = (miles / 8.5) * 3.80
+        travelAndFuel = oneWayDropFee + fuel
+      }
+
+      // Supplies (boxes, tape, pads)
+      if (packingTier === 'none') {
+        packingCost = 80 // basic DIY box kit
+      } else if (packingTier === 'partial') {
+        packingCost = 220
+      } else {
+        packingCost = 450
+      }
+
+      // Damage protection & equipment rental (hand truck, furniture pads)
+      accessSurcharges = 45 + (stairsFlights > 0 ? 30 : 0)
+    }
+
+    // Peak Season / Month-end Multiplier (+15%)
+    const timingMultiplier = moveTiming === 'peak' ? 1.15 : 1.0
+    const rawTotal = (baseLaborOrRental + travelAndFuel + packingCost + accessSurcharges) * timingMultiplier
+
+    // Realistic range bracket (+- 12%)
+    const lowEstimate = Math.round(rawTotal * 0.88 / 10) * 10
+    const highEstimate = Math.round(rawTotal * 1.12 / 10) * 10
+    const medianEstimate = Math.round(rawTotal / 10) * 10
+
+    return {
+      meta,
+      miles,
+      isLocal,
+      baseLaborOrRental: Math.round(baseLaborOrRental),
+      travelAndFuel: Math.round(travelAndFuel),
+      packingCost: Math.round(packingCost),
+      accessSurcharges: Math.round(accessSurcharges),
+      lowEstimate,
+      highEstimate,
+      medianEstimate
+    }
+  }, [distance, homeSize, serviceType, packingTier, stairsFlights, moveTiming, isLocal])
+
+  const copySummaryText = () => {
+    const text = `Moving Cost Estimate:
+- Distance: ${distance} miles (${isLocal ? 'Local Move' : 'Long-Distance Move'})
+- Home Size: ${HOME_SIZE_META[homeSize].label} (~${HOME_SIZE_META[homeSize].weightLbs.toLocaleString()} lbs)
+- Moving Method: ${serviceType === 'full' ? 'Full-Service Professional Movers' : serviceType === 'container' ? 'Moving Container (Pod)' : 'DIY Rental Truck'}
+- Packing Service: ${packingTier === 'none' ? 'Self-Packed' : packingTier === 'partial' ? 'Partial Packing' : 'Full Packing Service'}
+- Estimated Price Range: $${estimate.lowEstimate.toLocaleString()} - $${estimate.highEstimate.toLocaleString()} (Average: $${estimate.medianEstimate.toLocaleString()})
+- Recommended Crew: ${HOME_SIZE_META[homeSize].movers} Movers (${isLocal ? `~${HOME_SIZE_META[homeSize].localHours} hours` : 'Long-haul team'})
+Generated via TTech Moving Cost Calculator: https://www.ttech.bond/tools/moving-cost-calculator`
+
+    navigator.clipboard.writeText(text)
+    setCopiedSummary(true)
+    setTimeout(() => setCopiedSummary(false), 2000)
+  }
+
+  return (
+    <div className="space-y-6">
+      {/* Service Type Selection */}
+      <div className="flex flex-wrap gap-2 p-1.5 bg-surface-2 border border-border rounded-xl">
+        <button
+          type="button"
+          onClick={() => setServiceType('full')}
+          className={`flex-1 min-w-[140px] px-3.5 py-2.5 rounded-lg text-xs font-medium flex items-center justify-center gap-2 transition-all ${
+            serviceType === 'full'
+              ? 'bg-surface-1 text-foreground shadow-2xs border border-border'
+              : 'text-muted-foreground hover:text-foreground'
+          }`}
+        >
+          <Truck className="w-4 h-4 text-primary" />
+          <span>Full-Service Movers</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setServiceType('container')}
+          className={`flex-1 min-w-[140px] px-3.5 py-2.5 rounded-lg text-xs font-medium flex items-center justify-center gap-2 transition-all ${
+            serviceType === 'container'
+              ? 'bg-surface-1 text-foreground shadow-2xs border border-border'
+              : 'text-muted-foreground hover:text-foreground'
+          }`}
+        >
+          <Package className="w-4 h-4 text-amber-500" />
+          <span>Moving Container (Pod)</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setServiceType('diy')}
+          className={`flex-1 min-w-[140px] px-3.5 py-2.5 rounded-lg text-xs font-medium flex items-center justify-center gap-2 transition-all ${
+            serviceType === 'diy'
+              ? 'bg-surface-1 text-foreground shadow-2xs border border-border'
+              : 'text-muted-foreground hover:text-foreground'
+          }`}
+        >
+          <Fuel className="w-4 h-4 text-emerald-500" />
+          <span>DIY Rental Truck</span>
+        </button>
+      </div>
+
+      {/* Input Parameters Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {/* Distance in Miles */}
+        <div className="space-y-1.5">
+          <div className="flex justify-between items-center text-xs">
+            <label className="font-medium text-foreground">Move Distance (Miles)</label>
+            <span className="text-muted-foreground font-mono">{distance} mi ({isLocal ? 'Local' : 'Long-haul'})</span>
+          </div>
+          <input
+            type="number"
+            min="1"
+            max="3500"
+            value={distance}
+            onChange={(e) => setDistance(Number(e.target.value))}
+            className="w-full bg-surface-2 border border-border rounded-lg px-3 py-2 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary/50"
+          />
+          <div className="flex gap-1.5 pt-1">
+            <button
+              type="button"
+              onClick={() => setDistance(25)}
+              className={`px-2 py-1 rounded text-[11px] font-mono border ${
+                distance === 25 ? 'bg-surface-3 text-foreground border-border' : 'text-muted-foreground border-transparent hover:border-border'
+              }`}
+            >
+              25 mi (Local)
+            </button>
+            <button
+              type="button"
+              onClick={() => setDistance(350)}
+              className={`px-2 py-1 rounded text-[11px] font-mono border ${
+                distance === 350 ? 'bg-surface-3 text-foreground border-border' : 'text-muted-foreground border-transparent hover:border-border'
+              }`}
+            >
+              350 mi
+            </button>
+            <button
+              type="button"
+              onClick={() => setDistance(1200)}
+              className={`px-2 py-1 rounded text-[11px] font-mono border ${
+                distance === 1200 ? 'bg-surface-3 text-foreground border-border' : 'text-muted-foreground border-transparent hover:border-border'
+              }`}
+            >
+              1,200 mi
+            </button>
+          </div>
+        </div>
+
+        {/* Home Size */}
+        <div className="space-y-1.5">
+          <label className="block text-xs font-medium text-foreground">
+            Home Size / Belongings
+          </label>
+          <select
+            value={homeSize}
+            onChange={(e) => setHomeSize(e.target.value as HomeSizeType)}
+            className="w-full bg-surface-2 border border-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
+          >
+            <option value="studio">Studio Apartment (~2,000 lbs)</option>
+            <option value="1bed">1 Bedroom Home (~3,200 lbs)</option>
+            <option value="2bed">2 Bedroom Home (~5,000 lbs)</option>
+            <option value="3bed">3 Bedroom House (~8,500 lbs)</option>
+            <option value="4bed">4+ Bedroom House (~12,500 lbs)</option>
+          </select>
+          <span className="text-[11px] text-muted-foreground block">
+            Approx. {HOME_SIZE_META[homeSize].sqft}
+          </span>
+        </div>
+
+        {/* Packing Service Tier */}
+        <div className="space-y-1.5">
+          <label className="block text-xs font-medium text-foreground">
+            Packing Assistance
+          </label>
+          <select
+            value={packingTier}
+            onChange={(e) => setPackingTier(e.target.value as PackingTierType)}
+            className="w-full bg-surface-2 border border-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
+          >
+            <option value="none">Self-Packed (You supply &amp; pack boxes)</option>
+            <option value="partial">Partial Packing (Fragiles &amp; Kitchen)</option>
+            <option value="full">Full Professional Packing Service</option>
+          </select>
+          <span className="text-[11px] text-muted-foreground block">
+            {packingTier === 'full' ? 'Includes all boxes, bubble wrap & labor' : 'Customer pre-packs non-fragiles'}
+          </span>
+        </div>
+
+        {/* Stairs & Seasonality */}
+        <div className="space-y-1.5">
+          <label className="block text-xs font-medium text-foreground">
+            Stairs &amp; Timing
+          </label>
+          <div className="grid grid-cols-2 gap-2">
+            <select
+              value={stairsFlights}
+              onChange={(e) => setStairsFlights(Number(e.target.value))}
+              className="bg-surface-2 border border-border rounded-lg px-2.5 py-2 text-xs focus:outline-none"
+            >
+              <option value="0">Elevator / Ground</option>
+              <option value="1">1 Flight Stairs</option>
+              <option value="2">2 Flights Stairs</option>
+              <option value="3">3+ Flights Stairs</option>
+            </select>
+            <select
+              value={moveTiming}
+              onChange={(e) => setMoveTiming(e.target.value as MoveTimingType)}
+              className="bg-surface-2 border border-border rounded-lg px-2.5 py-2 text-xs focus:outline-none"
+            >
+              <option value="off-peak">Mid-Month / Winter</option>
+              <option value="peak">Peak / Summer / End-Mo</option>
+            </select>
+          </div>
+          <span className="text-[11px] text-muted-foreground block">
+            {moveTiming === 'peak' ? 'Peak season carries ~15% market premium' : 'Standard off-peak rates applied'}
+          </span>
+        </div>
+      </div>
+
+      {/* Primary Estimate Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="p-5 bg-surface-2 border border-border rounded-xl space-y-1 sm:col-span-2">
+          <div className="flex justify-between items-center">
+            <span className="text-xs uppercase font-mono tracking-wider text-muted-foreground">
+              Estimated Total Cost Bracket
+            </span>
+            <span className="text-xs font-medium text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
+              2026 Market Rates
+            </span>
+          </div>
+          <div className="text-3xl sm:text-4xl font-extrabold font-mono text-primary pt-1">
+            ${estimate.lowEstimate.toLocaleString()} - ${estimate.highEstimate.toLocaleString()}
+          </div>
+          <div className="text-xs text-muted-foreground pt-1 flex items-center gap-2">
+            <span>Market Median: <strong className="text-foreground">${estimate.medianEstimate.toLocaleString()}</strong></span>
+            <span>&bull;</span>
+            <span>{isLocal ? 'Local Move (under 50 mi)' : `Long Distance (${distance} mi)`}</span>
+          </div>
+        </div>
+
+        <div className="p-5 bg-surface-2 border border-border rounded-xl space-y-1">
+          <span className="text-xs uppercase font-mono tracking-wider text-muted-foreground block">
+            Crew &amp; Equipment
+          </span>
+          <div className="text-xl font-bold font-mono text-foreground pt-1">
+            {estimate.meta.movers} Movers &bull; {estimate.meta.truckSize}
+          </div>
+          <span className="text-xs text-muted-foreground block pt-1">
+            {isLocal
+              ? `Estimated Duration: ~${estimate.meta.localHours} Hours`
+              : `Freight weight: ~${estimate.meta.weightLbs.toLocaleString()} lbs`}
+          </span>
+        </div>
+      </div>
+
+      {/* Itemized Cost Breakdown Table */}
+      <div className="border border-border rounded-xl overflow-hidden bg-surface-1">
+        <div className="p-4 bg-surface-2/60 border-b border-border flex justify-between items-center">
+          <span className="text-sm font-semibold text-foreground">Itemized Cost Breakdown</span>
+          <button
+            type="button"
+            onClick={copySummaryText}
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-surface-3 hover:bg-surface-2 text-xs font-medium text-foreground transition-colors border border-border"
+          >
+            {copiedSummary ? <Check className="w-3.5 h-3.5 text-lime" /> : <Copy className="w-3.5 h-3.5" />}
+            <span>{copiedSummary ? 'Copied Estimate' : 'Copy Summary'}</span>
+          </button>
+        </div>
+
+        <div className="divide-y divide-border/60 text-xs">
+          <div className="p-3.5 flex justify-between items-center">
+            <div className="space-y-0.5">
+              <span className="font-medium text-foreground block">Base Transportation &amp; Labor</span>
+              <span className="text-muted-foreground text-[11px]">
+                {serviceType === 'full'
+                  ? `${isLocal ? `${estimate.meta.movers} professional movers for ~${estimate.meta.localHours} hrs` : `Line-haul freight for ~${estimate.meta.weightLbs.toLocaleString()} lbs`}`
+                  : serviceType === 'container'
+                  ? 'Pod delivery, drop-off, and monthly container rental'
+                  : 'Daily truck rental and equipment insurance'}
+              </span>
+            </div>
+            <span className="font-mono font-semibold text-foreground">${estimate.baseLaborOrRental.toLocaleString()}</span>
+          </div>
+
+          <div className="p-3.5 flex justify-between items-center">
+            <div className="space-y-0.5">
+              <span className="font-medium text-foreground block">Travel, Fuel &amp; Mileage</span>
+              <span className="text-muted-foreground text-[11px]">
+                {isLocal ? 'Truck dispatch, travel time, and transit' : `${distance} highway miles fuel and toll allowance`}
+              </span>
+            </div>
+            <span className="font-mono font-semibold text-foreground">${estimate.travelAndFuel.toLocaleString()}</span>
+          </div>
+
+          <div className="p-3.5 flex justify-between items-center">
+            <div className="space-y-0.5">
+              <span className="font-medium text-foreground block">Packing Supplies &amp; Services</span>
+              <span className="text-muted-foreground text-[11px]">
+                {packingTier === 'none' ? 'Self-packed boxes & supplies' : packingTier === 'partial' ? 'Kitchen & fragile glassware packing' : 'Complete white-glove packing & unpacking'}
+              </span>
+            </div>
+            <span className="font-mono font-semibold text-foreground">${estimate.packingCost.toLocaleString()}</span>
+          </div>
+
+          {(estimate.accessSurcharges > 0 || moveTiming === 'peak') && (
+            <div className="p-3.5 flex justify-between items-center">
+              <div className="space-y-0.5">
+                <span className="font-medium text-foreground block">Access &amp; Timing Surcharges</span>
+                <span className="text-muted-foreground text-[11px]">
+                  {stairsFlights > 0 ? `${stairsFlights} flight(s) of stairs` : ''}
+                  {stairsFlights > 0 && moveTiming === 'peak' ? ' + ' : ''}
+                  {moveTiming === 'peak' ? 'Peak season timing premium' : ''}
+                </span>
+              </div>
+              <span className="font-mono font-semibold text-foreground">${estimate.accessSurcharges.toLocaleString()}</span>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Actionable Moving Tips Box */}
+      <div className="p-4 bg-surface-2/40 border border-border rounded-xl space-y-2">
+        <span className="text-xs font-semibold text-foreground flex items-center gap-1.5">
+          <Sparkles className="w-3.5 h-3.5 text-lime" />
+          <span>Money-Saving Recommendations for Your Move</span>
+        </span>
+        <ul className="text-xs text-muted-foreground space-y-1.5 list-disc list-inside">
+          {moveTiming === 'peak' && (
+            <li>
+              <strong>Move mid-month or mid-week:</strong> Moving companies charge peak rates for the first and last weekend of each month. Rescheduling to a Tuesday or Wednesday can reduce costs by 10% to 15%.
+            </li>
+          )}
+          {packingTier !== 'none' && (
+            <li>
+              <strong>Pre-pack soft goods yourself:</strong> Packing clothes, pillows, and blankets into contractor bags yourself rather than paying hourly packers can save $200-$400 in labor.
+            </li>
+          )}
+          <li>
+            <strong>Purge heavy furniture before moving:</strong> On long-distance moves, every 1,000 lbs adds approximately $250 to your total freight fee. Sell or donate heavy appliances before transit.
+          </li>
+          <li>
+            <strong>Get at least 3 written estimates:</strong> For interstate moves, Federal regulations require binding or non-binding estimates based on a physical or virtual survey.
+          </li>
+        </ul>
       </div>
     </div>
   )
