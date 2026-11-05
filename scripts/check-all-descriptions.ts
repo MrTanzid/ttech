@@ -77,7 +77,7 @@ BLOG_POSTS.forEach(b => {
 
 // 4. Static Pages
 record('static', 'homepage (layout.tsx)', 'Calculate, convert, and format with 433 free online tools. Fast, private utilities for developers and students running 100% locally in your browser.')
-record('static', 'tools/page.tsx', 'Explore 433 free online tools: fast calculators, document converters, PDF utilities, and developer tools running 100% private in your browser.')
+record('static', 'tools/page.tsx', 'Explore 433 free online tools: calculators, document converters, PDF utilities, and developer tools with 100% in-browser privacy.')
 record('static', 'categories/page.tsx', 'Browse 15 categories of 433 free online tools: calculators, date & time, PDF, image, and developer utilities running 100% private in your browser.')
 record('static', 'about/page.tsx', 'Learn about TTech, a fast online toolkit helping you complete everyday calculations, file conversions, and developer tasks safely in your browser.')
 record('static', 'contact/layout.tsx', 'Get in touch with the TTech team. Report issues, suggest new developer or calculator tools, or reach out for inquiries.')

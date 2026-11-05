@@ -20,7 +20,7 @@ import {
 
 export const metadata: Metadata = {
   title: 'All 433 Free Online Tools (Calculators & PDF) | TTech',
-  description: 'Explore 433 free online tools: fast calculators, document converters, PDF utilities, and developer tools running 100% private in your browser.',
+  description: 'Explore 433 free online tools: calculators, document converters, PDF utilities, and developer tools with 100% in-browser privacy.',
   keywords: [
     'all online tools',
     'free online tools',
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'All 433 Free Online Tools (Calculators & PDF) | TTech',
-    description: 'Explore our complete suite of 433 free client-side online tools for calculations, conversions, PDF editing, and development.',
+    description: 'Explore 433 free online tools: calculators, document converters, PDF utilities, and developer tools with 100% in-browser privacy.',
     url: 'https://www.ttech.bond/tools',
     siteName: 'TTech',
     type: 'website'
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'All 433 Free Online Tools | TTech',
-    description: 'Explore 433 free client-side online tools for calculations, conversions, PDF editing, and development.'
+    description: 'Explore 433 free online tools: calculators, document converters, PDF utilities, and developer tools with 100% in-browser privacy.'
   }
 }
 
@@ -52,7 +52,7 @@ export default function AllToolsPage() {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     'name': 'All 433 Free Online Tools - TTech',
-    'description': 'Directory of 433 free client-side online tools across 15 categories.',
+    'description': 'Explore 433 free online tools: calculators, document converters, PDF utilities, and developer tools with 100% in-browser privacy.',
     'url': 'https://www.ttech.bond/tools'
   }
 
