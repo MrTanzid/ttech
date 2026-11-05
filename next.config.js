@@ -6,6 +6,17 @@ const nextConfig = {
   compress: true,
   async redirects() {
     return [
+      {
+        source: '/:path*',
+        has: [
+          {
+            type: 'host',
+            value: 'ttech.bond',
+          },
+        ],
+        destination: 'https://www.ttech.bond/:path*',
+        permanent: true,
+      },
       { source: '/tools/merge-pdf', destination: '/tools/pdf-merger', permanent: true },
       { source: '/tools/split-pdf', destination: '/tools/pdf-splitter', permanent: true },
       { source: '/tools/remove-pages', destination: '/tools/remove-pdf-pages', permanent: true },
@@ -35,6 +46,15 @@ const nextConfig = {
   },
   async headers() {
     return [
+      {
+        source: '/(icon.*|apple-icon.*)',
+        headers: [
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex, nofollow',
+          },
+        ],
+      },
       {
         source: '/ads.txt',
         headers: [

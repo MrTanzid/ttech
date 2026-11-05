@@ -127,6 +127,278 @@ export function getToolSEOData(tool: ToolItem): ToolSEOData {
     }
   }
 
+  // 0D. DEDICATED TOOL: PDF TO JPG CONVERTER
+  if (slug === 'pdf-to-jpg-converter') {
+    return {
+      formulaTitle: 'PDF Vector-to-Raster Pixel Dimensions Formula',
+      formula: 'Pixel Width = (Page Points Width / 72) * Target DPI | Pixel Height = (Page Points Height / 72) * Target DPI | Scale Factor = Target DPI / 72 (Default: 150 DPI for Web, 300 DPI for Print)',
+      methodology: 'PDF documents define pages in PostScript vector points where 72 points equal 1 inch. To convert a PDF page into a JPEG image, each vector path, embedded font glyph, and bitmap asset is rendered onto an HTML5 canvas element at your chosen resolution. The canvas is then compressed into a standard 24-bit sRGB JPEG file. All page rendering executes entirely in your browser memory via PDF.js, ensuring your documents are never uploaded to any remote server.',
+      example: {
+        title: 'Multi-Page Document to Web-Ready JPEG Conversion Example',
+        input: '3-Page Letter Size PDF (8.5 x 11 inches, 612 x 792 points) converted at 150 DPI and 85% JPEG quality',
+        output: '3 individual JPEG images (1275 x 1650 pixels each) at approximately 245 KB per page with sharp, legible text',
+        explanation: 'At 150 DPI, standard 8.5 x 11 inch pages scale by 2.083x from 612x792 points to 1275x1650 pixels. This delivers crisp text for presentations, email attachments, and web publishing while keeping file sizes lightweight.'
+      },
+      faqs: [
+        {
+          question: 'What DPI resolution should I choose when converting PDF to JPG?',
+          answer: 'For digital viewing, email attachments, and web pages, 150 DPI provides an ideal balance of sharp text readability and compact file size. For high-resolution printing or legal archiving, select 300 DPI to maintain maximum detail.'
+        },
+        {
+          question: 'Does converting a PDF to JPG degrade image or text quality?',
+          answer: 'Because PDF is a vector format and JPG is a raster format, converting to JPG fixes the text into pixels. At 150 DPI or 300 DPI with 85% to 92% quality, the visual output looks identical to the original PDF on screens and standard printers.'
+        },
+        {
+          question: 'Are my confidential PDF files uploaded to your servers?',
+          answer: 'No. All file extraction, page rendering, and JPEG conversion happen directly inside your browser memory using WebAssembly and HTML5 Canvas. Your documents never leave your computer or phone.'
+        },
+        {
+          question: 'Can I convert password-protected or multi-page PDFs?',
+          answer: 'Yes. You can convert multi-page documents and download all pages individually or bundled together as a single ZIP archive. For password-protected PDFs, simply enter the password when prompted in your browser.'
+        }
+      ],
+      standardsNote: 'Complies with ISO 32000-1 document management specifications and ISO/IEC 10918-1 JPEG baseline encoding standards.'
+    }
+  }
+
+  // 0E. DEDICATED TOOL: FACEBOOK COVER PHOTO RESIZER
+  if (slug === 'facebook-cover-photo-resizer') {
+    return {
+      formulaTitle: 'Facebook Responsive Display & Safe Zone Geometry Formula',
+      formula: 'Master Canvas = 820 x 360 px | Desktop Viewport = 820 x 312 px (Vertical Crop: Top & Bottom 24 px) | Mobile Viewport = 640 x 360 px (Horizontal Crop: Left & Right 90 px) | Safe Zone = Central 640 x 312 px',
+      methodology: 'Facebook applies different aspect ratios across devices. Desktop computers display cover photos at 820 x 312 pixels (wide 16:6 aspect ratio), while the mobile app displays them at 640 x 360 pixels (taller 16:9 aspect ratio). Creating an 820 x 360 pixel master canvas and confining all text, logos, and critical subject matter to the central 640 x 312 pixel safe zone ensures nothing gets cropped on desktop or mobile screens.',
+      example: {
+        title: 'Business Page Cover Photo Resizing Example',
+        input: '1920 x 1080 px high-resolution photography banner with centered business logo, slogan, and call to action',
+        output: 'Optimized 820 x 360 px sRGB JPEG image (88 KB) with all contact details within the 640 x 312 px safe zone',
+        explanation: 'Desktop browsers crop 24 pixels from the top and bottom, while mobile devices crop 90 pixels from the left and right. Because all critical elements sit within the safe area, the banner looks professional and complete on all screens.'
+      },
+      faqs: [
+        {
+          question: 'What is the official Facebook cover photo size in 2026?',
+          answer: 'The recommended master upload dimension is 820 pixels wide by 360 pixels tall. This accounts for both desktop display (820 x 312 px) and mobile smartphone display (640 x 360 px) without stretching or distortion.'
+        },
+        {
+          question: 'How do I stop my Facebook cover photo from looking blurry?',
+          answer: 'Facebook applies heavy image compression to files over 100 KB. Save your cover image as an sRGB JPEG under 100 KB, or use PNG format for graphic designs with flat colors and logos to bypass heavy compression artifacts.'
+        },
+        {
+          question: 'Why does my cover photo look great on computer but cut off on phone?',
+          answer: 'Smartphones show a taller, narrower viewport than desktop monitors. If text or faces are placed near the far left or right edges of an 820-pixel banner, the mobile app crops 90 pixels from each side. Keep all critical elements within the center 640 pixels.'
+        },
+        {
+          question: 'Where should I position text so the profile picture does not block it?',
+          answer: 'On personal profiles, the round profile picture overlays the bottom-left or center-bottom of the cover image on mobile devices. Keep all essential headlines, contact numbers, and calls to action positioned in the upper-right or central-upper safe zone.'
+        }
+      ],
+      standardsNote: 'Aligned with Meta Facebook Business Help Center display guidelines and W3C sRGB color space recommendations.'
+    }
+  }
+
+  // 0F. DEDICATED TOOL: RGB TO HEX CONVERTER
+  if (slug === 'rgb-to-hex-converter') {
+    return {
+      formulaTitle: 'sRGB 8-Bit Channel to Base-16 Hexadecimal Mapping Formula',
+      formula: 'HEX = # + Hex(R) + Hex(G) + Hex(B) | where Hex(V) = padStart(Math.round(clamp(V, 0, 255)).toString(16).toUpperCase(), 2, 0)',
+      methodology: 'Digital displays generate colors by mixing Red, Green, and Blue light channels, with each channel defined as an 8-bit integer from 0 to 255. A hexadecimal color code expresses these three values as a 6-digit base-16 number preceded by a hash symbol. Each pair of hex digits represents 256 possible shades (16 squared), enabling 16,777,216 distinct color combinations in the standard sRGB gamut.',
+      example: {
+        title: 'Brand Color RGB to Hex Conversion Example',
+        input: 'RGB: Red = 163, Green = 230, Blue = 53 (TTech Brand Accent Color)',
+        output: 'HEX Code: #A3E635 | HSL: (83 deg, 81%, 55%) | CMYK: (29%, 0%, 77%, 10%)',
+        explanation: 'Red 163 divided by 16 equals 10 remainder 3 (Hex A3). Green 230 divided by 16 equals 14 remainder 6 (Hex E6). Blue 53 divided by 16 equals 3 remainder 5 (Hex 35). Concatenating these three pairs yields #A3E635.'
+      },
+      faqs: [
+        {
+          question: 'How do you convert RGB numbers to a HEX color code manually?',
+          answer: 'Divide each color channel (0 to 255) by 16. The whole quotient gives the first digit (with 10-15 represented as A through F) and the remainder gives the second digit. For example, RGB(255, 0, 128) becomes 255 = FF, 0 = 00, 128 = 80, producing #FF0080.'
+        },
+        {
+          question: 'What is the difference between RGB and HEX in CSS?',
+          answer: 'RGB and HEX produce identical colors in web browsers. HEX is more compact (6 characters like #ffffff) and traditional in stylesheets, while rgb() and modern color-mix() functions offer easier dynamic manipulation with alpha transparency.'
+        },
+        {
+          question: 'Can HEX color codes include an alpha transparency channel?',
+          answer: 'Yes. An 8-digit hex code adds two characters at the end for opacity from 00 (0% transparent) to FF (100% opaque). For example, #A3E63580 renders the lime color at exactly 50% opacity.'
+        },
+        {
+          question: 'What happens if an RGB input is higher than 255 or lower than 0?',
+          answer: 'In standard 8-bit sRGB color, values are clamped between 0 and 255. Any number below 0 is treated as 0 (black/no light), and any value above 255 is clamped to 255 (maximum channel intensity).'
+        }
+      ],
+      standardsNote: 'Follows W3C CSS Color Module Level 4 specifications and IEC 61966-2-1 sRGB color space standards.'
+    }
+  }
+
+  // 0G. DEDICATED TOOL: WALLPAPER CALCULATOR
+  if (slug === 'wallpaper-calculator') {
+    return {
+      formulaTitle: 'Wallpaper Roll Yield & Pattern Repeat Waste Formula',
+      formula: 'Usable Strips per Roll = Floor(Roll Length / (Ceiling Height + Pattern Repeat)) | Total Strips Needed = Ceil(Total Wall Width / Roll Width) | Rolls Required = Ceil(Total Strips Needed / Usable Strips per Roll) + 10% to 15% Waste Buffer',
+      methodology: 'Calculating wallpaper requires more than simple square footage because vertical pattern repeats and drop matches create offcut waste at every strip. Each wall requires a discrete number of full-length strips. The usable strips yielded from a roll depend directly on ceiling height plus the vertical pattern repeat interval. Always add a 10% to 15% waste allowance for door/window cutouts, corner trimming, and pattern alignment.',
+      example: {
+        title: 'Accent Wall with Pattern Repeat Calculation Example',
+        input: 'Wall Dimensions: 14 ft wide by 9 ft high (126 sq ft) | Roll Dimensions: Standard American Double Roll (27 in wide by 27 ft long) | Pattern Repeat: 21 inches',
+        output: 'Total Strips: 7 vertical strips | Usable Strips per Roll: 2 strips | Rolls Required: 4 Single Rolls (2 Double Rolls) with 14% safety allowance',
+        explanation: 'At 27 inches wide, 14 feet of wall requires 7 strips. With a 9-foot ceiling plus a 1.75-foot (21-inch) pattern repeat, each strip consumes up to 10.75 feet of paper. A 27-foot roll yields only 2 full strips. 7 strips divided by 2 strips per roll equals 3.5 rolls, rounding up to 4 single rolls (2 double rolls).'
+      },
+      faqs: [
+        {
+          question: 'What is a pattern repeat and how does it affect wallpaper calculations?',
+          answer: 'A pattern repeat is the vertical distance between identical design motifs (commonly 12 to 25 inches). When installing adjacent strips, you must slide the roll up or down to align the pattern, which creates scrap waste and reduces the usable strips per roll.'
+        },
+        {
+          question: 'What is the difference between a single roll and a double roll?',
+          answer: 'In the United States, wallpaper prices are often quoted in single rolls, but rolls are almost always packaged and shipped as continuous double rolls (typically 27 feet or 33 feet long) to minimize scrap waste during installation.'
+        },
+        {
+          question: 'Should I subtract windows and doors from my wallpaper calculation?',
+          answer: 'For standard single windows or doors, professional installers recommend NOT subtracting them. The paper saved around a window is usually lost to pattern matching above and below the opening, so keeping them in the calculation provides a safe buffer.'
+        },
+        {
+          question: 'How much extra wallpaper should I order for waste?',
+          answer: 'Order 10% extra for solid colors or small random textures. Order 15% to 20% extra for large pattern repeats (over 18 inches) or half-drop match patterns to ensure you have matching dye lots for future repairs.'
+        }
+      ],
+      standardsNote: 'Calculated in accordance with Wallcovering Installers Association (WIA) estimating standards and ASTM F793 wallcovering specifications.'
+    }
+  }
+
+  // 0H. DEDICATED TOOL: HASH GENERATOR
+  if (slug === 'hash-generator') {
+    return {
+      formulaTitle: 'Cryptographic Hash Function & Block Schedule Formula',
+      formula: 'Digest = H(M) = H_N(H_{N-1}(... H_0(IV, M_1)..., M_N)) | SHA-256: 512-bit message blocks, 64 logical rounds of bitwise rotations and XOR operations, producing a 256-bit (64-character hex) digest',
+      methodology: 'A cryptographic hash function transforms arbitrary-length input data into a fixed-length hexadecimal digest. Modern cryptographic hashes satisfy three mathematical requirements: preimage resistance (one-way property), second preimage resistance (tamper evidence), and collision resistance (no two distinct inputs produce identical digests). All hashing in this tool executes directly inside your browser using the native W3C Web Cryptography API (crypto.subtle.digest).',
+      example: {
+        title: 'Data Integrity Verification with SHA-256 Example',
+        input: 'Plaintext Message: "TTech Secure Client-Side Tools 2026"',
+        output: 'SHA-256: 9b2d89758362ea7008638b939c0f5f7f2b189da3b2c288924ce17926715f5309 | MD5, SHA-1, SHA-384, SHA-512 calculated in parallel',
+        explanation: 'The byte array passes through the cryptographic schedule. If even a single character or punctuation mark is changed in the input, the avalanche effect flips approximately 50% of all output bits, producing a completely different checksum.'
+      },
+      faqs: [
+        {
+          question: 'Can a cryptographic hash like SHA-256 be decrypted or reversed?',
+          answer: 'No. Cryptographic hashes are one-way mathematical functions, not encryption algorithms. They discard input length data during compression rounds. The only way to find the input of an unknown hash is through brute-force guessing or precomputed rainbow tables.'
+        },
+        {
+          question: 'What is the avalanche effect in hash algorithms?',
+          answer: 'The avalanche effect is a vital cryptographic property where a minor change in the input (such as toggling a single binary bit) causes an unpredictable, drastic change in the output digest, making patterns impossible to predict.'
+        },
+        {
+          question: 'Why is MD5 considered insecure for passwords but fine for checksums?',
+          answer: 'MD5 is vulnerable to collision attacks where specialized software can craft two different files that produce the exact same MD5 digest. For non-cryptographic file download verification, MD5 remains common, but SHA-256 is recommended for all security uses.'
+        },
+        {
+          question: 'Is my input text or file sent to an external server?',
+          answer: 'No. All hash digests are computed locally in your browser memory using the native Web Crypto API. Your passwords, tokens, and files never leave your device.'
+        }
+      ],
+      standardsNote: 'Conforms to NIST FIPS PUB 180-4 Secure Hash Standard (SHS), RFC 1321 (MD5), and W3C Web Cryptography API specifications.'
+    }
+  }
+
+  // 0I. DEDICATED TOOL: GIFT BUDGET CALCULATOR
+  if (slug === 'gift-budget-calculator') {
+    return {
+      formulaTitle: 'Tiered Gift Budget & Incidental Cost Reserve Formula',
+      formula: 'Total Budget = Spendable Gift Pool + Incidental Reserve (15% for Sales Tax, Shipping, Gift Wrap, and Cards) | Tier Allocation: Immediate Family (50%), Extended Family & Friends (30%), Coworkers & Service Providers (20%)',
+      methodology: 'Disciplined holiday and special-event budgeting requires separating the spendable gift pool from hidden incidental costs. Sales tax, postal shipping, gift wrapping supplies, ribbons, and greeting cards routinely add 12% to 18% on top of retail purchase prices. By locking in a 15% incidental buffer upfront and allocating the remaining funds across recipient tiers, you prevent credit card debt and holiday spending shock.',
+      example: {
+        title: 'Holiday Gift Budget with 12 Recipients Example',
+        input: 'Total Planned Holiday Budget: $1,000 for 12 recipients across 3 priority tiers',
+        output: 'Incidental Reserve (15%): $150 | Net Spendable Gift Pool: $850 | Immediate Family (4 people at $106.25 each = $425) | Friends & Extended Family (4 people at $63.75 each = $255) | Coworkers & Service (4 people at $42.50 each = $170)',
+        explanation: 'Reserving $150 for taxes, gift wrap, and shipping ensures that spending your exact per-person gift allocations keeps total out-of-pocket costs strictly at or below your $1,000 ceiling.'
+      },
+      faqs: [
+        {
+          question: 'How much should you reserve for gift wrapping, taxes, and shipping?',
+          answer: 'Financial planners recommend reserving 15% of your total gift budget for incidentals. For a $1,000 holiday budget, set aside $150 for sales taxes, shipping fees, holiday greeting cards, gift boxes, and wrapping paper.'
+        },
+        {
+          question: 'What is the 4-gift or 5-gift rule for kids?',
+          answer: 'The 4-gift rule limits gifts to: something they want, something they need, something to wear, and something to read. The 5-gift rule adds a fifth category: something to do (like event tickets or museum passes).'
+        },
+        {
+          question: 'How do I budget for coworkers and service providers?',
+          answer: 'Allocate 15% to 20% of your total budget for coworkers, teachers, postal carriers, and building staff. Typical price guidelines are $10 to $20 for coworkers and $20 to $50 or a handwritten card for teachers and personal service providers.'
+        },
+        {
+          question: 'What is the best way to prevent holiday budget overspending?',
+          answer: 'Create a fixed recipient list with set dollar caps before you begin shopping, track purchases as they happen, buy early to avoid expedited shipping charges, and stick to the 15% incidental reserve.'
+        }
+      ],
+      standardsNote: 'Based on National Retail Federation (NRF) annual consumer benchmarks and Consumer Financial Protection Bureau (CFPB) household budgeting guidelines.'
+    }
+  }
+
+  // 0J. DEDICATED TOOL: DNS LOOKUP TOOL
+  if (slug === 'dns-lookup-tool') {
+    return {
+      formulaTitle: 'DNS Resolution Chain & Resource Record Set (RRSet) Architecture',
+      formula: 'Resolution Flow: Client Query -> Recursive Resolver (RFC 8484 DoH) -> Root Nameserver (.) -> TLD Nameserver (.bond) -> Authoritative Nameserver -> Resource Record Set (A, AAAA, CNAME, MX, TXT, NS, SOA)',
+      methodology: 'The Domain Name System (DNS) is the global directory service that translates human-readable domain names into machine-routable IP addresses and email routing configurations. This tool queries authoritative nameservers via encrypted DNS-over-HTTPS (DoH) endpoints to retrieve complete Resource Record Sets without ISP filtering or local cache poisoning. It provides immediate verification for domain migrations, SSL verification, and email authentication.',
+      example: {
+        title: 'Full Domain DNS Health & Record Audit Example',
+        input: 'Domain Query: "ttech.bond" requesting standard record types (A, AAAA, MX, TXT, NS, CNAME)',
+        output: 'A Records: 76.76.21.21 (TTL 300) | MX Records: 10 mail.ttech.bond | TXT Records: "v=spf1 include:_spf.google.com ~all" | NS: ns1.digitalocean.com, ns2.digitalocean.com',
+        explanation: 'Queries authoritative DNS servers in real time, confirming that apex web traffic routes properly to host servers and that SPF records authorize email dispatch.'
+      },
+      faqs: [
+        {
+          question: 'What is the difference between an A record and a CNAME record?',
+          answer: 'An A record maps a domain or subdomain directly to an IPv4 address (such as 76.76.21.21). A CNAME (Canonical Name) record maps an alias subdomain to another domain name rather than directly to an IP address.'
+        },
+        {
+          question: 'How long does DNS propagation take after updating records?',
+          answer: 'DNS propagation depends on the Time To Live (TTL) set on your records. With modern cloud DNS providers, TTLs are commonly set to 300 seconds (5 minutes), allowing global propagation to complete within 15 minutes to 2 hours.'
+        },
+        {
+          question: 'What are MX records and what does the priority number mean?',
+          answer: 'MX (Mail Exchange) records specify the mail servers responsible for accepting incoming email for your domain. The priority number indicates preference: sending mail servers try the lowest number first (such as priority 10 before priority 20).'
+        },
+        {
+          question: 'What is DNS-over-HTTPS (DoH) and why is it important?',
+          answer: 'Traditional DNS queries travel over unencrypted UDP on port 53, making them vulnerable to eavesdropping and ISP redirection. DNS-over-HTTPS encrypts queries inside standard HTTPS traffic, protecting your privacy and guaranteeing authentic responses.'
+        }
+      ],
+      standardsNote: 'Compliant with IETF RFC 1034 (DNS Concepts), RFC 1035 (DNS Implementation), RFC 8484 (DNS Queries over HTTPS), and RFC 2782 (DNS Service Records).'
+    }
+  }
+
+  // 0K. DEDICATED TOOL: WORD COUNT FOR SEO
+  if (slug === 'word-count-for-seo') {
+    return {
+      formulaTitle: 'Content Depth, Reading Time & Keyword Density Benchmark Formula',
+      formula: 'Word Count = Total Non-Whitespace Tokens | Reading Time = Ceil(Word Count / 225 WPM) | Keyword Density (%) = (Keyword Count * Words in Phrase / Total Words) * 100 | Benchmark: Guides (1,800 to 2,500 words), Reviews (1,200 to 2,000 words)',
+      methodology: 'Search engines evaluate content depth, topic comprehensiveness, and reading metrics to determine whether an article satisfies user search intent. While word count itself is not a direct algorithmic ranking factor, comprehensive pillar content that thoroughly answers user questions and provides actionable solutions naturally falls between 1,500 and 2,500 words. This tool calculates total word count, character count, estimated reading time, and keyword density against top search engine benchmarks.',
+      example: {
+        title: 'Long-Form Blog Post SEO Content Audit Example',
+        input: '2,150-word educational tutorial on browser privacy and client-side data security',
+        output: 'Word Count: 2,150 Words | Characters: 14,350 (without spaces: 12,200) | Reading Time: 9.6 Minutes | Primary Keyword Density: 1.4% (30 occurrences) | Readability Score: Grade 8.2',
+        explanation: 'Word count falls squarely within the recommended 1,800 to 2,500 word benchmark for competitive informational search queries, with keyword density staying safely under the 2.5% over-optimization threshold.'
+      },
+      faqs: [
+        {
+          question: 'Does Google rank longer articles higher in search results?',
+          answer: 'Google focuses on satisfying search intent and content quality rather than raw word count. However, in-depth articles that cover a topic completely, answer related user questions, and include examples naturally tend to be longer and rank higher for competitive keywords.'
+        },
+        {
+          question: 'What is the recommended word count for a blog post in 2026?',
+          answer: 'Informational guides and pillar posts perform best between 1,800 and 2,500 words. Focused tutorials and how-to guides typically range from 1,000 to 1,500 words. Quick answers, news updates, and definitions should be 400 to 800 words.'
+        },
+        {
+          question: 'What is keyword density and what percentage is safe for SEO?',
+          answer: 'Keyword density is the percentage of times a target keyword appears compared to total words. The safe, natural benchmark is 1.0% to 2.0%. Exceeding 2.5% to 3.0% risks keyword stuffing penalties from search engine algorithms.'
+        },
+        {
+          question: 'How does word count impact AI search overviews and citations?',
+          answer: 'AI search engines like ChatGPT, Perplexity, and Google AI Overviews prefer content structured with clear headings, bullet points, and concise definitions. Long-form articles that organize answers into distinct subheadings provide more quotable passages for AI citations.'
+        }
+      ],
+      standardsNote: 'Aligned with Google Search Quality Evaluator Guidelines (E-E-A-T depth principles) and Flesch-Kincaid grade level readability scoring.'
+    }
+  }
+
   // 1. MORTGAGE & LOAN TOOLS
   if (slug.includes('mortgage') || slug.includes('amortization') || slug.includes('loan')) {
     return {
