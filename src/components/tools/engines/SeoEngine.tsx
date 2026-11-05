@@ -1039,7 +1039,7 @@ function DomainInfoTool({ subType, onCopy, copied }: { subType?: string; onCopy:
                   <div className="text-base font-semibold text-foreground">
                     {formatDate(data.createdDate)}
                   </div>
-                  <span className="text-xs text-emerald-400 mt-1 block flex items-center gap-1">
+                  <span className="text-xs text-emerald-400 mt-1 flex items-center gap-1">
                     <CheckCircle2 className="w-3.5 h-3.5" /> Established Domain
                   </span>
                 </div>
