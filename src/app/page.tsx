@@ -75,7 +75,7 @@ export default function HomePage() {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-3 max-w-sm sm:max-w-none mx-auto">
               <Button asChild size="lg" className="rounded-full px-7 font-semibold glow-lime w-full sm:w-auto">
                 <Link href="/tools">
-                  <span>Open 431 Free Tools</span>
+                  <span>Open 433 Free Tools</span>
                   <ArrowRight className="w-4 h-4 ml-2" />
                 </Link>
               </Button>
@@ -127,7 +127,7 @@ export default function HomePage() {
             href="/tools"
             className="text-xs font-medium text-muted-foreground hover:text-foreground flex items-center gap-1 transition-colors"
           >
-            <span>Browse all 431 tools</span>
+            <span>Browse all 433 tools</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
@@ -378,7 +378,7 @@ export default function HomePage() {
           <div className="p-5 rounded-2xl border border-border/80 bg-[#0a0a0a] space-y-2 shadow-xs">
             <h3 className="font-semibold text-sm sm:text-base text-foreground">Does this work on phones and tablets?</h3>
             <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-              Yes. All 431 tools adapt to iOS, Android, macOS, and Windows screens.
+              Yes. All 433 tools adapt to iOS, Android, macOS, and Windows screens.
             </p>
           </div>
         </div>
@@ -394,12 +394,12 @@ export default function HomePage() {
               Open any tool and start working.
             </h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              431 free tools ready in your browser. No signup, no fees, no delays.
+              433 free tools ready in your browser. No signup, no fees, no delays.
             </p>
             <div className="pt-2">
               <Button asChild size="lg" className="rounded-full px-8 font-semibold glow-lime shadow-sm">
                 <Link href="/tools">
-                  <span>Open 431 Free Tools</span>
+                  <span>Open 433 Free Tools</span>
                   <ArrowRight className="w-4 h-4 ml-2" />
                 </Link>
               </Button>

@@ -23,7 +23,7 @@ export default function AboutPage() {
           About TTech
         </h1>
         <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-          426 free tools for calculations, conversions, and file editing. Built to run inside your browser without accounts, ads, or server uploads.
+          433 free tools for calculations, conversions, and file editing. Built to run inside your browser without accounts, ads, or server uploads.
         </p>
       </div>
 

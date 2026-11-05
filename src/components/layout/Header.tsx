@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
+  Home,
   Wrench,
   Search,
   Menu,
@@ -50,6 +51,7 @@ export default function Header() {
   }, [mobileMenuOpen])
 
   const navLinks = [
+    { name: 'Home', href: '/', icon: Home },
     { name: 'Tools', href: '/tools', icon: Wrench },
     { name: 'Categories', href: '/categories', icon: Layers },
     { name: 'Blog', href: '/blog', icon: BookOpen },

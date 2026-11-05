@@ -1,6 +1,6 @@
 # TTech - Complete Free Online Tools Directory (llms-full.txt)
 
-> Complete index of all 426 canonical utilities available on TTech (https://www.ttech.bond).
+> Complete index of all 433 canonical utilities available on TTech (https://www.ttech.bond).
 
 
 ## Category: Calculator Tools (44 tools)
