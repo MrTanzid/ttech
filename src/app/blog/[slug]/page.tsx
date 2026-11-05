@@ -50,7 +50,8 @@ const BLOG_SEO_TITLES: Record<string, string> = {
   'how-many-kg-per-pound-conversion-guide': 'How Many kg Per Pound? (lbs to kg Guide)',
   'top-10-free-online-tools-for-everyday-calculations-and-conversions': 'Top 10 Free Online Tools for Calculations',
   'essential-text-and-writing-tools-every-student-should-know': 'Essential Text & Writing Tools for Students',
-  'how-to-use-client-side-pdf-tools-to-protect-your-privacy': 'How to Use Client-Side PDF Tools for Document Privacy'
+  'how-to-use-client-side-pdf-tools-to-protect-your-privacy': 'How to Use Client-Side PDF Tools for Document Privacy',
+  'step-by-step-guide-to-creating-custom-qr-codes-for-your-business': 'Custom QR Codes for Your Business: Step-by-Step Guide'
 }
 
 const BLOG_SEO_DESCRIPTIONS: Record<string, string> = {
@@ -83,7 +84,8 @@ const BLOG_SEO_DESCRIPTIONS: Record<string, string> = {
   'how-many-kg-per-pound-conversion-guide': 'Learn exactly how many kilograms are in a pound (0.45359237 kg). Master mental math shortcuts, reference charts, and barbell plate calculations.',
   'top-10-free-online-tools-for-everyday-calculations-and-conversions': 'Discover the top 10 free online tools for everyday calculations and conversions. Calculate discounts, metric units, wages, and interest with privacy.',
   'essential-text-and-writing-tools-every-student-should-know': 'Discover essential text and writing tools for students. Master word counts, APA/MLA title casing, and PDF cleaning with 100% in-browser privacy.',
-  'how-to-use-client-side-pdf-tools-to-protect-your-privacy': 'Learn how to use client-side PDF tools to protect your privacy. Edit, merge, and compress documents in your browser with zero server uploads.'
+  'how-to-use-client-side-pdf-tools-to-protect-your-privacy': 'Learn how to use client-side PDF tools to protect your privacy. Edit, merge, and compress documents in your browser with zero server uploads.',
+  'step-by-step-guide-to-creating-custom-qr-codes-for-your-business': 'Learn how to create custom QR codes for your business. Master logo integration, error correction levels, print sizing math, and free UTM tracking.'
 }
 
 export async function generateStaticParams() {
