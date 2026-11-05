@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/Button'
 
 export const metadata: Metadata = {
   title: 'About TTech - Free Online Tools for Everyday Tasks',
-  description: 'Learn about TTech, a practical online toolkit designed to help people complete everyday digital tasks quickly, safely, and easily without software downloads.',
+  description: 'Learn about TTech, a fast online toolkit helping you complete everyday calculations, file conversions, and developer tasks safely in your browser.',
   alternates: {
     canonical: 'https://www.ttech.bond/about'
   }

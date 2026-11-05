@@ -18,7 +18,7 @@ import {
 
 export const metadata: Metadata = {
   title: '15 Tool Categories (433+ Free Online Tools) | TTech',
-  description: 'Explore 15 categories of 433 free online tools: Calculators, Date & Time, Text, PDF, Images, Developer Tools, and Business. 100% private in-browser utilities.',
+  description: 'Browse 15 categories of 433 free online tools: calculators, date & time, PDF, image, and developer utilities running 100% private in your browser.',
   alternates: {
     canonical: 'https://www.ttech.bond/categories'
   },

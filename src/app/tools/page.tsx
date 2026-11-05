@@ -20,7 +20,7 @@ import {
 
 export const metadata: Metadata = {
   title: 'All 433 Free Online Tools (Calculators & PDF) | TTech',
-  description: 'Explore our complete suite of 433 free client-side online tools. Instant calculations, document converters, PDF tools, and developer utilities with 100% privacy.',
+  description: 'Explore 433 free online tools: fast calculators, document converters, PDF utilities, and developer tools running 100% private in your browser.',
   keywords: [
     'all online tools',
     'free online tools',
