@@ -54,6 +54,7 @@ export interface CategoryItem {
   id: string
   name: string
   shortTitle?: string
+  seoDescription?: string
   slug: string
   description: string
   iconName: string

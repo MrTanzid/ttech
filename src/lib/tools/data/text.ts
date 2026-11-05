@@ -191,7 +191,7 @@ export const TEXT_TOOLS: ToolItem[] = [
     slug: 'text-reverser',
     primaryCategory: 'text-writing',
     categories: ['text-writing'],
-    description: 'Reverse text characters, reverse word order, or invert line order.',
+    description: 'Reverse text characters, mirror word order, or invert line order instantly with clean formatting.',
     longDescription: 'Quickly reverse character order (mirror writing), reverse words in sentences, or invert line sequences.',
     keywords: ['text reverser', 'reverse letters', 'backwards text', 'reverse words'],
     engine: 'text',

@@ -177,7 +177,7 @@ export const IMAGE_TOOLS: ToolItem[] = [
     slug: 'image-flipper',
     primaryCategory: 'image-tools',
     categories: ['image-tools'],
-    description: 'Flip images horizontally (mirror effect) or vertically (upside down).',
+    description: 'Flip images horizontally for mirror effects or vertically upside down with instant canvas preview.',
     longDescription: 'Mirror selfies and photos horizontally or flip them vertically with instant client-side canvas reflection.',
     keywords: ['image flipper', 'flip photo', 'mirror image', 'flip horizontally', 'flip vertically'],
     engine: 'image',

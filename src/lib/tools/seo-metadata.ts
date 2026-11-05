@@ -51,7 +51,7 @@ export function buildToolTitleTag(tool: ToolItem): string {
   return `${primaryName.slice(0, available).trim()}${brand}`
 }
 
-// Front-loaded, active-intent meta description strictly sized between 135 and 156 characters
+// Front-loaded, active-intent meta description strictly sized between 70 and 150 characters
 export function buildToolMetaDescription(tool: ToolItem): string {
   const baseDesc = tool.description.replace(/\.$/, '').trim()
   const lowerName = tool.name.toLowerCase()
@@ -59,41 +59,58 @@ export function buildToolMetaDescription(tool: ToolItem): string {
 
   let actionVerb = 'Use the free online'
   if (lowerName.includes('calculator') || cat === 'calculators') {
-    actionVerb = 'Calculate instantly with the free online'
+    actionVerb = 'Calculate with the free online'
   } else if (lowerName.includes('converter') || cat === 'file-conversion') {
-    actionVerb = 'Convert files instantly with the free online'
+    actionVerb = 'Convert files with the free online'
   } else if (lowerName.includes('generator') || cat === 'generators') {
-    actionVerb = 'Generate custom assets with the free online'
+    actionVerb = 'Generate assets with the free online'
   } else if (lowerName.includes('downloader') || lowerName.includes('thumbnail')) {
-    actionVerb = 'Download media instantly with the free'
+    actionVerb = 'Download media with the free'
   } else if (lowerName.includes('analyzer') || lowerName.includes('counter')) {
-    actionVerb = 'Analyze and calculate instantly with the free'
+    actionVerb = 'Analyze instantly with the free'
   } else if (cat === 'pdf-documents') {
-    actionVerb = 'Process documents securely with the free'
+    actionVerb = 'Process documents with the free'
   }
 
-  const trustSuffix = '100% free, private in-browser tool with zero signup.'
+  const suffixFull = '100% free, private & instant online tool with zero signup.'
+  const suffixMed = '100% free, private in-browser tool with zero signup.'
+  const suffixShort = '100% free, private in-browser tool.'
 
-  // Attempt 1: Full action prompt + base description + trust suffix
-  let desc = `${actionVerb} ${tool.name}. ${baseDesc}. ${trustSuffix}`
-  if (desc.length >= 135 && desc.length <= 156) return desc
+  // Attempt 1: Action + Base + suffixShort (Fits nicely between 110 and 150)
+  let candidate = `${actionVerb} ${tool.name}. ${baseDesc}. ${suffixShort}`
+  if (candidate.length >= 70 && candidate.length <= 150) return candidate
 
-  // Attempt 2: Base description + rich trust statement
-  desc = `${baseDesc}. 100% free, private & instant online tool with zero registration required.`
-  if (desc.length >= 135 && desc.length <= 156) return desc
+  // Attempt 2: Base + suffixMed
+  candidate = `${baseDesc}. ${suffixMed}`
+  if (candidate.length >= 70 && candidate.length <= 150) return candidate
 
-  // Attempt 3: If base description is long, trim cleanly and attach trust suffix
-  if (desc.length > 156) {
-    const available = 156 - (trustSuffix.length + 2)
-    const trimmed =
-      baseDesc.length <= available
-        ? baseDesc
-        : baseDesc.slice(0, available).replace(/[,; ]+\S*$/, '')
-    return `${trimmed}. ${trustSuffix}`
+  // Attempt 3: Base + suffixFull
+  candidate = `${baseDesc}. ${suffixFull}`
+  if (candidate.length >= 70 && candidate.length <= 150) return candidate
+
+  // Attempt 4: Trim base cleanly at word boundary + suffixShort
+  if (baseDesc.length + suffixShort.length + 2 > 150) {
+    const budget = 150 - (suffixShort.length + 2)
+    let trimmed = baseDesc.slice(0, budget)
+    const lastSpace = trimmed.lastIndexOf(' ')
+    if (lastSpace > 35) {
+      trimmed = trimmed.slice(0, lastSpace).replace(/[,;:]+$/, '').trim()
+    }
+    candidate = `${trimmed}. ${suffixShort}`
+    if (candidate.length <= 150 && candidate.length >= 70) return candidate
   }
 
-  // Attempt 4: If base description is short, expand with high-intent keywords
-  return `${baseDesc}. 100% free, private in-browser tool with instant results and no software download required.`
+  // Attempt 5: If candidate is too short (< 70)
+  if (candidate.length < 70) {
+    candidate = `${baseDesc}. Fast, 100% free, private online tool with zero signup.`
+  }
+
+  // Final safety clamp: ensure strictly <= 150 characters
+  if (candidate.length > 150) {
+    candidate = candidate.slice(0, 149).replace(/[,; ]+\S*$/, '') + '.'
+  }
+
+  return candidate
 }
 
 // Active search keywords generator

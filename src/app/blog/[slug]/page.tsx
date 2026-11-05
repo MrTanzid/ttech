@@ -52,6 +52,38 @@ const BLOG_SEO_TITLES: Record<string, string> = {
   'essential-text-and-writing-tools-every-student-should-know': 'Essential Text & Writing Tools for Students'
 }
 
+const BLOG_SEO_DESCRIPTIONS: Record<string, string> = {
+  'how-to-calculate-percentage-increase-decrease-formula-examples': 'Learn the formula to calculate percentage increase and decrease between two numbers. Includes financial examples, negative values, and Excel syntax.',
+  'how-to-compress-pdf-without-losing-quality-free-guide': 'Learn how to compress PDF files without losing text clarity or image quality. Downsample scan DPI, strip unneeded font metadata, and protect privacy.',
+  'understanding-whois-domain-lookup-expiration-seo-guide': 'Master domain WHOIS lookup data. Learn how to read ICANN EPP status codes, track expiration timelines, detect privacy shields, and audit domain age.',
+  'how-to-format-validate-json-clean-data-guide': 'Master JSON formatting and schema validation. Learn to fix syntax errors, remove illegal characters, and format minified data safely in your browser.',
+  'how-to-generate-secure-passwords-entropy-guide': 'Explore the mathematics of password security and entropy. Learn why character length beats symbol substitution and how to prevent brute-force attacks.',
+  'compound-interest-formula-vs-simple-interest-guide': 'Understand compound interest growth vs simple interest. Master compounding formulas, frequency differences, and long-term investment projections.',
+  'how-to-calculate-mortgage-payments-amortization-formula-guide': 'Learn how to calculate monthly fixed-rate mortgage payments. Understand amortization curves, PITI escrow, and how extra principal slashes interest.',
+  'webp-vs-png-vs-jpg-image-format-comparison-guide': 'Compare WebP, PNG, JPG, and AVIF image formats. Learn which format to choose for photos, transparent graphics, and Google PageSpeed Core Web Vitals.',
+  'how-to-calculate-weighted-gpa-high-school-college-guide': 'Learn the formulas for calculating unweighted and weighted GPA. Includes worked examples for AP/IB courses, 4.0 vs 5.0 scales, and credit weighting.',
+  'how-to-calculate-business-days-turnaround-time-guide': 'Understand the difference between calendar days and business days. Learn how to calculate contract SLAs, exclude holidays, and write Excel formulas.',
+  'base64-encoding-explained-binary-to-text-guide': 'Understand Base64 encoding: how 8-bit binary octets convert to 6-bit ASCII characters, why Base64 adds 33% overhead, and how URL-safe Base64 works.',
+  'how-to-calculate-sales-tax-tip-split-bills-guide': 'Master sales tax and tipping calculations. Learn the mathematical formula to find pre-tax prices from totals and how to split restaurant bills fairly.',
+  'how-to-calculate-hourly-to-salary-formulas-overtime-pto': 'Convert hourly pay rates to annual salaries with exact mathematical formulas. Includes 2,080-hour baselines, overtime at 1.5x, and biweekly schedules.',
+  'how-to-calculate-bmi-formula-metric-imperial-thresholds': 'Learn the formulas for calculating Body Mass Index (BMI) in metric and US imperial units. Includes CDC/WHO adult categories and health guidelines.',
+  'profit-margin-vs-markup-formulas-difference-calculator': 'Understand profit margin vs markup. Learn the exact formulas to convert markup to margin, price inventory profitably, and avoid underpricing errors.',
+  'qr-code-error-correction-levels-explained-sizing-guide': 'Understand QR code error correction levels (L, M, Q, H) and data recovery. Includes technical redundancy thresholds, logo rules, and optical sizing.',
+  'how-to-permanently-redact-pdf-free-sanitize-sensitive-info': 'Learn why black boxes fail to redact PDFs and how true byte-level sanitization works. Remove sensitive data permanently directly in your browser.',
+  'how-to-convert-pdf-to-markdown-for-llms-chatgpt-guide': 'Learn how to convert PDF documents into clean Markdown for ChatGPT and Claude. Save LLM context window space and preserve accurate table syntax.',
+  'how-to-delete-and-remove-pages-from-pdf-free-guide': 'Delete unwanted pages from PDF files without Adobe Acrobat or email signups. Learn how page removal works instantly and privately in your browser.',
+  'how-to-repair-corrupted-damaged-pdf-files-free-guide': 'Fix damaged PDF files that fail to open in Adobe Reader. Learn what causes stream corruption, broken cross-reference tables, and how to recover pages.',
+  'how-to-electronically-sign-pdf-free-without-adobe-guide': 'Sign PDF contracts and agreements with legally valid electronic signatures. Fast, 100% free, and private in-browser signing without Adobe software.',
+  'how-to-convert-powerpoint-pptx-to-pdf-without-office-free-guide': 'Convert PowerPoint presentations (.pptx and .ppt) to fixed-layout PDF slide decks without Microsoft Office or uploading files to remote servers.',
+  'how-to-convert-word-docx-to-pdf-formatting-privacy-guide': 'Convert Word documents (.docx and .doc) to PDF files while preserving formatting, typography, and keeping legal contracts private on your device.',
+  'how-long-will-my-money-last-calculator': 'Calculate how long your retirement savings will last. Learn how safe withdrawal rates, inflation, and sequence risk affect nest egg longevity.',
+  'kilograms-how-many-grams-conversion-guide': 'Learn exactly how many grams are in a kilogram (1 kg = 1,000 g). Master the 3-decimal shift rule, conversion charts, and practical metric math.',
+  '70-kg-in-pounds-lbs-conversion-guide': 'Convert 70 kg to pounds (154.32 lbs) with exact formulas, ounces breakdowns, 3-second mental math tricks, and healthy adult BMI reference charts.',
+  'how-many-kg-per-pound-conversion-guide': 'Learn exactly how many kilograms are in a pound (0.45359237 kg). Master mental math shortcuts, reference charts, and barbell plate calculations.',
+  'top-10-free-online-tools-for-everyday-calculations-and-conversions': 'Discover the top 10 free online tools for everyday calculations and conversions. Calculate discounts, metric units, wages, and interest with privacy.',
+  'essential-text-and-writing-tools-every-student-should-know': 'Discover essential text and writing tools for students. Master word counts, APA/MLA title casing, and PDF cleaning with 100% in-browser privacy.'
+}
+
 export async function generateStaticParams() {
   return getAllPosts().map(p => ({
     slug: p.slug
@@ -70,8 +102,8 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   const baseTitle = BLOG_SEO_TITLES[post.slug] || (post.title.length > 48 ? post.title.slice(0, 48).trim() : post.title)
   const titleTag = `${baseTitle} | TTech`
 
-  // Ensure description is under 158 chars with actionable punch
-  const cleanExcerpt = post.excerpt.length > 158 ? `${post.excerpt.slice(0, 154).trim()}...` : post.excerpt
+  // Ensure description is strictly between 70 and 150 chars with actionable punch
+  const cleanExcerpt = BLOG_SEO_DESCRIPTIONS[post.slug] || (post.excerpt.length <= 150 && post.excerpt.length >= 70 ? post.excerpt : `${post.excerpt.slice(0, 145).replace(/[,; ]+\S*$/, '')}.`)
 
   return {
     title: titleTag,
@@ -82,7 +114,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
     },
     openGraph: {
       title: `${post.title} | TTech`,
-      description: post.excerpt,
+      description: cleanExcerpt,
       url: canonicalUrl,
       siteName: 'TTech',
       type: 'article',
@@ -94,7 +126,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
     twitter: {
       card: 'summary_large_image',
       title: `${post.title} | TTech`,
-      description: post.excerpt
+      description: cleanExcerpt
     }
   }
 }

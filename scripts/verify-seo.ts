@@ -55,8 +55,12 @@ for (const tool of ALL_TOOLS) {
     console.error(`[ERROR] Empty meta description for tool: ${tool.slug}`)
     errors++
   }
-  if (desc.length > 156) {
-    console.error(`[ERROR] Meta description exceeds 156 chars (${desc.length} chars): "${desc}" [${tool.slug}]`)
+  if (desc.length > 150) {
+    console.error(`[ERROR] Meta description exceeds 150 chars (${desc.length} chars): "${desc}" [${tool.slug}]`)
+    errors++
+  }
+  if (desc.length < 70) {
+    console.error(`[ERROR] Meta description under 70 chars (${desc.length} chars): "${desc}" [${tool.slug}]`)
     errors++
   }
   if (metaDescriptionsMap.has(desc)) {
@@ -103,7 +107,7 @@ for (const tool of ALL_TOOLS) {
 console.log('----------------------------------------------------')
 console.log(`Verification Complete: ${ALL_TOOLS.length} tools checked.`)
 console.log(`Max Title Length: ${maxTitleLen}/58 chars ("${longestTitle}")`)
-console.log(`Max Meta Description Length: ${maxDescLen}/156 chars`)
+console.log(`Max Meta Description Length: ${maxDescLen}/150 chars`)
 console.log(`Total Errors: ${errors}`)
 console.log(`Total Warnings: ${warnings}`)
 console.log('Category Distribution:', categoryCoverage)

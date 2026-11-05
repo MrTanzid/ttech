@@ -5,7 +5,7 @@ import { ShieldCheck, Lock, Terminal, Server, KeyRound, CheckCircle2 } from 'luc
 
 export const metadata: Metadata = {
   title: 'Security & Privacy Architecture - TTech',
-  description: 'Learn about TTech security architecture: client-side memory execution, Web Crypto API standards, zero document persistence, and responsible disclosure.',
+  description: 'Learn about TTech security architecture: client-side memory execution, Web Crypto API standards, zero persistence, and responsible disclosure.',
   alternates: {
     canonical: 'https://www.ttech.bond/security'
   },

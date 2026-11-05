@@ -93,7 +93,7 @@ export const DEVELOPER_TOOLS: ToolItem[] = [
     slug: 'html-formatter',
     primaryCategory: 'developer-tools',
     categories: ['developer-tools'],
-    description: 'Format, beautify, and indent HTML markup and web templates.',
+    description: 'Format, beautify, and indent HTML markup and web templates with clean tag nesting.',
     longDescription: 'Beautify HTML source code with clean nesting of DOM elements, proper attribute spacing, and closing tag alignment.',
     keywords: ['html formatter', 'beautify html', 'pretty print html', 'format html'],
     engine: 'developer',

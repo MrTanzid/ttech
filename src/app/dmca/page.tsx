@@ -5,7 +5,7 @@ import { Shield, AlertCircle, FileCheck, Mail } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'DMCA & Copyright Policy - TTech',
-  description: 'Digital Millennium Copyright Act (DMCA) notice and takedown procedure for TTech. Instructions for submitting copyright notices and counter-notifications.',
+  description: 'Digital Millennium Copyright Act (DMCA) notice and takedown procedures for TTech. Instructions for submitting copyright infringement notices.',
   alternates: {
     canonical: 'https://www.ttech.bond/dmca'
   },

@@ -30,8 +30,7 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
   const shortName = category.shortTitle || category.name
   const candidateTitle = `${shortName} (${toolCount} Free Tools) | TTech`
   const titleTag = candidateTitle.length <= 60 ? candidateTitle : `${shortName} | TTech`
-  const metaDesc = `Free online ${category.name.toLowerCase()} tools. ${category.description.endsWith('.') ? category.description.slice(0, -1) : category.description}. Fast, private & instant with no signup.`
-  const cleanDesc = metaDesc.length > 158 ? `${category.description.slice(0, 110).trim()}... 100% free & private online tools.` : metaDesc
+  const cleanDesc = category.seoDescription || category.description
 
   return {
     title: titleTag,
