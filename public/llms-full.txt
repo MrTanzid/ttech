@@ -282,7 +282,7 @@ Category URL: https://www.ttech.bond/category/date-time
 
 ### [Date Calculator](https://www.ttech.bond/tools/date-calculator)
 - URL: https://www.ttech.bond/tools/date-calculator
-- Description: Add or subtract days, weeks, months, or years from any starting date.
+- Description: Add or subtract days, weeks, months, or years from any starting date with instant calendar results.
 - Engine: datetime
 - Keywords: date calculator, add days to date, subtract days, future date, date math
 
@@ -312,7 +312,7 @@ Category URL: https://www.ttech.bond/category/date-time
 
 ### [Time Calculator](https://www.ttech.bond/tools/time-calculator)
 - URL: https://www.ttech.bond/tools/time-calculator
-- Description: Add and subtract hours, minutes, and seconds from a starting time.
+- Description: Add and subtract hours, minutes, and seconds from any starting time with exact clock calculations.
 - Engine: datetime
 - Keywords: time calculator, add time, subtract time, hours and minutes
 
@@ -484,7 +484,7 @@ Category URL: https://www.ttech.bond/category/text-writing
 
 ### [Text Reverser](https://www.ttech.bond/tools/text-reverser)
 - URL: https://www.ttech.bond/tools/text-reverser
-- Description: Reverse text characters, reverse word order, or invert line order.
+- Description: Reverse text characters, mirror word order, or invert line order instantly with clean formatting.
 - Engine: text
 - Keywords: text reverser, reverse letters, backwards text, reverse words
 
@@ -698,7 +698,7 @@ Category URL: https://www.ttech.bond/category/pdf-documents
 
 ### [PNG to PDF Converter](https://www.ttech.bond/tools/png-to-pdf-converter)
 - URL: https://www.ttech.bond/tools/png-to-pdf-converter
-- Description: Turn PNG images and screenshots into clean, printable PDF documents.
+- Description: Turn PNG images and screenshots into clean, printable PDF documents with custom page margins.
 - Engine: pdf
 - Keywords: png to pdf, combine png, screenshot to pdf
 
@@ -758,7 +758,7 @@ Category URL: https://www.ttech.bond/category/pdf-documents
 
 ### [PDF to Word Converter](https://www.ttech.bond/tools/pdf-to-word-converter)
 - URL: https://www.ttech.bond/tools/pdf-to-word-converter
-- Description: Convert PDF documents into editable Word (.docx) document format.
+- Description: Convert PDF documents into editable Word (.docx) document format while preserving text layouts.
 - Engine: pdf
 - Keywords: pdf to word, pdf to docx, editable pdf to word
 
@@ -782,7 +782,7 @@ Category URL: https://www.ttech.bond/category/pdf-documents
 
 ### [PDF Password Protector](https://www.ttech.bond/tools/pdf-password-protector)
 - URL: https://www.ttech.bond/tools/pdf-password-protector
-- Description: Protect confidential PDF files with strong password encryption.
+- Description: Protect confidential PDF files with strong password encryption and AES privacy controls.
 - Engine: pdf
 - Keywords: protect pdf, encrypt pdf, password protect pdf, secure pdf
 
@@ -920,7 +920,7 @@ Category URL: https://www.ttech.bond/category/pdf-documents
 
 ### [EPUB to PDF Converter](https://www.ttech.bond/tools/epub-to-pdf-converter)
 - URL: https://www.ttech.bond/tools/epub-to-pdf-converter
-- Description: Convert EPUB e-book chapters and text into a readable PDF document.
+- Description: Convert EPUB e-book chapters and text into a clean, printable PDF document format.
 - Engine: file
 - Keywords: epub to pdf, ebook to pdf, convert epub, read epub as pdf
 
@@ -948,7 +948,7 @@ Category URL: https://www.ttech.bond/category/image-tools
 
 ### [PNG to PDF Converter](https://www.ttech.bond/tools/png-to-pdf-converter)
 - URL: https://www.ttech.bond/tools/png-to-pdf-converter
-- Description: Turn PNG images and screenshots into clean, printable PDF documents.
+- Description: Turn PNG images and screenshots into clean, printable PDF documents with custom page margins.
 - Engine: pdf
 - Keywords: png to pdf, combine png, screenshot to pdf
 
@@ -1038,7 +1038,7 @@ Category URL: https://www.ttech.bond/category/image-tools
 
 ### [Image Flipper](https://www.ttech.bond/tools/image-flipper)
 - URL: https://www.ttech.bond/tools/image-flipper
-- Description: Flip images horizontally (mirror effect) or vertically (upside down).
+- Description: Flip images horizontally for mirror effects or vertically upside down with instant canvas preview.
 - Engine: image
 - Keywords: image flipper, flip photo, mirror image, flip horizontally, flip vertically
 
@@ -1264,7 +1264,7 @@ Category URL: https://www.ttech.bond/category/file-conversion
 
 ### [PNG to PDF Converter](https://www.ttech.bond/tools/png-to-pdf-converter)
 - URL: https://www.ttech.bond/tools/png-to-pdf-converter
-- Description: Turn PNG images and screenshots into clean, printable PDF documents.
+- Description: Turn PNG images and screenshots into clean, printable PDF documents with custom page margins.
 - Engine: pdf
 - Keywords: png to pdf, combine png, screenshot to pdf
 
@@ -1372,7 +1372,7 @@ Category URL: https://www.ttech.bond/category/file-conversion
 
 ### [JSON to XML Converter](https://www.ttech.bond/tools/json-to-xml-converter)
 - URL: https://www.ttech.bond/tools/json-to-xml-converter
-- Description: Convert JSON data into valid XML tags and markup structure.
+- Description: Convert JSON data into valid XML tags and markup structure with custom root nodes.
 - Engine: file
 - Keywords: json to xml, convert json, json to xml markup
 
@@ -1402,7 +1402,7 @@ Category URL: https://www.ttech.bond/category/file-conversion
 
 ### [EPUB to PDF Converter](https://www.ttech.bond/tools/epub-to-pdf-converter)
 - URL: https://www.ttech.bond/tools/epub-to-pdf-converter
-- Description: Convert EPUB e-book chapters and text into a readable PDF document.
+- Description: Convert EPUB e-book chapters and text into a clean, printable PDF document format.
 - Engine: file
 - Keywords: epub to pdf, ebook to pdf, convert epub, read epub as pdf
 
@@ -1610,7 +1610,7 @@ Category URL: https://www.ttech.bond/category/developer-tools
 
 ### [JSON to XML Converter](https://www.ttech.bond/tools/json-to-xml-converter)
 - URL: https://www.ttech.bond/tools/json-to-xml-converter
-- Description: Convert JSON data into valid XML tags and markup structure.
+- Description: Convert JSON data into valid XML tags and markup structure with custom root nodes.
 - Engine: file
 - Keywords: json to xml, convert json, json to xml markup
 
@@ -1694,7 +1694,7 @@ Category URL: https://www.ttech.bond/category/developer-tools
 
 ### [HTML Formatter](https://www.ttech.bond/tools/html-formatter)
 - URL: https://www.ttech.bond/tools/html-formatter
-- Description: Format, beautify, and indent HTML markup and web templates.
+- Description: Format, beautify, and indent HTML markup and web templates with clean tag nesting.
 - Engine: developer
 - Keywords: html formatter, beautify html, pretty print html, format html
 
@@ -3036,7 +3036,7 @@ Category URL: https://www.ttech.bond/category/business-work
 
 ### [PDF to Word Converter](https://www.ttech.bond/tools/pdf-to-word-converter)
 - URL: https://www.ttech.bond/tools/pdf-to-word-converter
-- Description: Convert PDF documents into editable Word (.docx) document format.
+- Description: Convert PDF documents into editable Word (.docx) document format while preserving text layouts.
 - Engine: pdf
 - Keywords: pdf to word, pdf to docx, editable pdf to word
 
@@ -4354,7 +4354,7 @@ Category URL: https://www.ttech.bond/category/privacy-security
 
 ### [PDF Password Protector](https://www.ttech.bond/tools/pdf-password-protector)
 - URL: https://www.ttech.bond/tools/pdf-password-protector
-- Description: Protect confidential PDF files with strong password encryption.
+- Description: Protect confidential PDF files with strong password encryption and AES privacy controls.
 - Engine: pdf
 - Keywords: protect pdf, encrypt pdf, password protect pdf, secure pdf
 
