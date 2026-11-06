@@ -291,10 +291,10 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
             </div>
 
             {/* Quick Summary / Key Takeaways Box */}
-            <div className="p-6 bg-[#0a0a0a] border border-border/80 rounded-2xl space-y-3 shadow-xs">
-              <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
-                <Lightbulb className="w-4 h-4 text-lime" />
-                <span>Key Questions Answered in this Guide</span>
+            <div className="p-5 sm:p-6 bg-surface-1 border border-border rounded-xl space-y-3">
+              <div className="flex items-center gap-2 text-sm font-medium text-foreground">
+                <HelpCircle className="w-4 h-4 text-muted-foreground" />
+                <span>Key questions answered in this guide</span>
               </div>
               <ul className="space-y-2 text-xs sm:text-sm text-muted-foreground list-disc pl-5">
                 {post.searchQuestionsAnswered.map((q, idx) => (
@@ -380,11 +380,11 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
 
             {/* Google People Also Ask / FAQ Section */}
             {post.faqs.length > 0 && (
-              <section className="pt-8 border-t border-border space-y-6">
+              <section className="pt-8 border-t border-border space-y-4">
                 <div className="space-y-1">
-                  <h2 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-2">
-                    <HelpCircle className="w-4 h-4 text-lime" />
-                    Frequently Asked Questions
+                  <h2 className="text-lg sm:text-xl font-semibold text-foreground flex items-center gap-2">
+                    <HelpCircle className="w-4 h-4 text-muted-foreground" />
+                    Frequently asked questions
                   </h2>
                   <p className="text-xs sm:text-sm text-muted-foreground">
                     Direct answers to the most common questions people ask online about this topic.
@@ -393,8 +393,8 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
 
                 <div className="space-y-3">
                   {post.faqs.map((faq, idx) => (
-                    <div key={idx} className="p-5 bg-[#0a0a0a] border border-border/80 rounded-2xl space-y-2">
-                      <h3 className="font-semibold text-sm sm:text-base text-foreground">
+                    <div key={idx} className="p-4 sm:p-5 bg-surface-1 border border-border rounded-xl space-y-1.5">
+                      <h3 className="font-medium text-xs sm:text-sm text-foreground">
                         {faq.question}
                       </h3>
                       <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
@@ -414,18 +414,18 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
             />
 
             {/* Back to Blog & All Tools */}
-            <div className="pt-6 border-t border-border flex flex-wrap items-center justify-between gap-4">
+            <div className="pt-6 border-t border-border flex flex-wrap items-center justify-between gap-4 font-mono text-xs">
               <Link
                 href="/blog"
-                className="text-xs font-medium text-muted-foreground hover:text-[#a7f432] inline-flex items-center gap-1.5 transition-colors"
+                className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 transition-colors"
               >
                 <ArrowLeft className="w-3.5 h-3.5" /> Back to all guides
               </Link>
               <Link
                 href="/tools"
-                className="text-xs font-medium text-muted-foreground hover:text-[#a7f432] inline-flex items-center gap-1.5 transition-colors"
+                className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 transition-colors"
               >
-                <span>Browse all 433 online tools</span>
+                <span>Browse 433 tools</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
@@ -437,21 +437,21 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
 
             {/* Related Interactive Tools Box */}
             {relatedTools.length > 0 && (
-              <div className="p-5 bg-[#0a0a0a] border border-border/80 rounded-2xl space-y-3 shadow-sm">
-                <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5 font-mono">
-                  <Wrench className="w-3.5 h-3.5 text-lime" />
-                  <span>Try Related Tools</span>
+              <div className="p-5 bg-surface-1 border border-border rounded-xl space-y-3">
+                <div className="text-xs font-mono font-medium text-foreground flex items-center gap-1.5">
+                  <Wrench className="w-3.5 h-3.5 text-muted-foreground" />
+                  <span>Related tools</span>
                 </div>
                 <div className="space-y-2">
                   {relatedTools.map((t: any) => (
                     <Link
                       key={t.id}
                       href={`/tools/${t.slug}`}
-                      className="block p-3 rounded-xl bg-surface-2 hover:bg-[#0f1f16]/30 border border-border/80 hover:border-[#a7f432]/40 text-xs group transition-all duration-200"
+                      className="block p-3 rounded-lg bg-surface-2 hover:bg-surface-3 border border-border text-xs group transition-colors"
                     >
                       <div className="font-medium text-foreground group-hover:text-white transition-colors truncate flex items-center justify-between">
                         <span>{t.name}</span>
-                        <span className="text-muted-foreground group-hover:text-[#a7f432] transition-colors">↗</span>
+                        <span className="text-muted-foreground group-hover:text-foreground transition-colors">↗</span>
                       </div>
                       <p className="text-[11px] text-muted-foreground truncate mt-0.5">
                         {t.description}

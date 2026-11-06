@@ -54,29 +54,28 @@ export default function ContactPage() {
       <Breadcrumbs items={[{ label: 'Contact' }]} />
 
       {/* Header */}
-      <div className="space-y-4">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-2 border border-border text-foreground text-xs font-mono font-medium shadow-2xs">
-          <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
+      <div className="space-y-3">
+        <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-surface-2 border border-border text-foreground text-xs font-mono">
           <Mail className="w-3.5 h-3.5 text-lime" />
-          <span>Engineering &amp; Editorial Support</span>
+          <span>Support &amp; feedback</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground tracking-tight">
-          Get in Touch with TTech
+        <h1 className="text-2xl sm:text-3xl font-semibold text-foreground tracking-tight">
+          Get in touch with TTech
         </h1>
-        <p className="text-base sm:text-lg text-muted-foreground max-w-3xl leading-relaxed">
-          Have feedback on a tool, spotted a calculation discrepancy, or want to suggest a new utility? Our engineering team reviews inquiries, community suggestions, and formula audit submissions regularly.
+        <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl leading-relaxed">
+          Have feedback on a tool, spotted a calculation discrepancy, or want to suggest a new utility? Our team reviews inquiries, community suggestions, and formula audits regularly.
         </p>
       </div>
 
       {/* Direct Contact Channels Grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="p-5 rounded-2xl bg-surface-2/60 border border-border/80 space-y-2 shadow-xs">
-          <div className="w-9 h-9 rounded-xl bg-surface-1 border border-border flex items-center justify-center text-lime">
+        <div className="p-5 rounded-xl bg-surface-1 border border-border space-y-2">
+          <div className="w-8 h-8 rounded-lg bg-surface-2 border border-border flex items-center justify-center text-foreground">
             <Mail className="w-4 h-4" />
           </div>
-          <h2 className="text-sm font-semibold text-foreground">General Inquiries</h2>
+          <h2 className="text-sm font-medium text-foreground">General inquiries</h2>
           <p className="text-xs text-muted-foreground leading-relaxed">
-            General questions, partnership opportunities, and platform feedback.
+            Questions, partnership proposals, and general platform feedback.
           </p>
           <a
             href="mailto:support@ttech.bond"
@@ -86,11 +85,11 @@ export default function ContactPage() {
           </a>
         </div>
 
-        <div className="p-5 rounded-2xl bg-surface-2/60 border border-border/80 space-y-2 shadow-xs">
-          <div className="w-9 h-9 rounded-xl bg-surface-1 border border-border flex items-center justify-center text-lime">
+        <div className="p-5 rounded-xl bg-surface-1 border border-border space-y-2">
+          <div className="w-8 h-8 rounded-lg bg-surface-2 border border-border flex items-center justify-center text-foreground">
             <Bug className="w-4 h-4" />
           </div>
-          <h2 className="text-sm font-semibold text-foreground">Formula &amp; Bug Reports</h2>
+          <h2 className="text-sm font-medium text-foreground">Formula &amp; bug reports</h2>
           <p className="text-xs text-muted-foreground leading-relaxed">
             Mathematical verifications, broken converters, or rendering glitches.
           </p>
@@ -102,11 +101,11 @@ export default function ContactPage() {
           </a>
         </div>
 
-        <div className="p-5 rounded-2xl bg-surface-2/60 border border-border/80 space-y-2 shadow-xs">
-          <div className="w-9 h-9 rounded-xl bg-surface-1 border border-border flex items-center justify-center text-lime">
+        <div className="p-5 rounded-xl bg-surface-1 border border-border space-y-2">
+          <div className="w-8 h-8 rounded-lg bg-surface-2 border border-border flex items-center justify-center text-foreground">
             <ShieldAlert className="w-4 h-4" />
           </div>
-          <h2 className="text-sm font-semibold text-foreground">Security Vulnerabilities</h2>
+          <h2 className="text-sm font-medium text-foreground">Security disclosures</h2>
           <p className="text-xs text-muted-foreground leading-relaxed">
             Responsible disclosure of potential vulnerabilities and cryptography audits.
           </p>
@@ -121,29 +120,29 @@ export default function ContactPage() {
 
       {/* Main Interactive Form Card */}
       <section className="space-y-4">
-        <h2 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">
-          Send Us a Direct Message
+        <h2 className="text-lg sm:text-xl font-semibold text-foreground tracking-tight">
+          Send a direct message
         </h2>
 
         {submitted ? (
-          <div className="p-10 rounded-2xl bg-card border border-border text-center space-y-4 shadow-xs">
-            <CheckCircle2 className="w-12 h-12 text-lime mx-auto" />
-            <h3 className="text-2xl font-bold text-foreground">Message Dispatched Successfully</h3>
-            <p className="text-sm text-muted-foreground max-w-md mx-auto leading-relaxed">
-              Thank you for contributing to TTech. Your message has been routed to our maintenance team. We prioritize formula defects and security findings within 24 to 48 business hours.
+          <div className="p-8 sm:p-10 rounded-xl bg-surface-1 border border-border text-center space-y-3">
+            <CheckCircle2 className="w-10 h-10 text-lime mx-auto" />
+            <h3 className="text-xl font-semibold text-foreground">Message dispatched successfully</h3>
+            <p className="text-xs sm:text-sm text-muted-foreground max-w-md mx-auto leading-relaxed">
+              Thank you for reaching out. We review formula defects and security findings within 24 to 48 business hours.
             </p>
             <div className="pt-2">
               <Button
-                variant="outline"
+                variant="secondary"
                 size="sm"
                 onClick={() => { setSubmitted(false); setMessage('') }}
               >
-                Send Another Message
+                Send another message
               </Button>
             </div>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="p-6 sm:p-8 rounded-2xl bg-card border border-border space-y-5 shadow-xs">
+          <form onSubmit={handleSubmit} className="p-6 sm:p-8 rounded-xl bg-surface-1 border border-border space-y-4">
             {errorMessage && (
               <div className="p-3.5 rounded-xl bg-destructive/10 border border-destructive/20 text-destructive text-xs flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0" />

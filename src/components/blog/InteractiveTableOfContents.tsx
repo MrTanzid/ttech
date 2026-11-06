@@ -128,13 +128,13 @@ export function InteractiveTableOfContents({
 
   // Desktop Sticky Sidebar Variant
   return (
-    <div className={`p-5 bg-[#0a0a0a] border border-border/80 rounded-2xl space-y-3 sticky top-24 shadow-sm ${className}`}>
-      <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-muted-foreground font-mono">
+    <div className={`p-5 bg-surface-1 border border-border rounded-xl space-y-3 sticky top-24 ${className}`}>
+      <div className="flex items-center justify-between text-xs font-mono font-medium text-foreground">
         <div className="flex items-center gap-1.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
-          <span>Table of Contents</span>
+          <span className="w-1.5 h-1.5 rounded-full bg-lime shrink-0" />
+          <span>Table of contents</span>
         </div>
-        <span className="text-[11px] font-mono text-muted-foreground">
+        <span className="text-[11px] font-mono tabular-nums text-muted-foreground">
           {currentStep}/{items.length}
         </span>
       </div>
@@ -147,7 +147,7 @@ export function InteractiveTableOfContents({
               key={item.id}
               href={`#${item.id}`}
               onClick={(e) => handleScrollTo(e, item.id)}
-              className={`group flex items-center justify-between py-1.5 px-2.5 rounded-lg transition-all duration-200 text-xs ${
+              className={`group flex items-center justify-between py-1.5 px-2.5 rounded-md transition-colors duration-150 text-xs ${
                 isActive
                   ? 'text-[#a7f432] bg-[#0f1f16]/60 font-medium border-l-2 border-[#a7f432] shadow-[0_0_12px_rgba(167,244,50,0.08)]'
                   : 'text-muted-foreground hover:text-foreground hover:bg-secondary/30'

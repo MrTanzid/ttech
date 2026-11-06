@@ -32,7 +32,7 @@ export function Logo({
     <div className={`inline-flex items-center gap-2.5 select-none ${className}`}>
       {/* Engineered High-Precision Geometric 'T' Mark */}
       <div
-        className={`${markSize} relative rounded-xl bg-surface-2 text-foreground border border-border/80 flex items-center justify-center shadow-xs shrink-0 overflow-hidden group-hover:scale-105 group-hover:border-zinc-500 transition-all`}
+        className={`${markSize} relative rounded-lg bg-surface-2 text-foreground border border-white/[0.08] flex items-center justify-center shrink-0 overflow-hidden group-hover:border-white/20 transition-colors duration-150`}
       >
         <svg
           viewBox="0 0 32 32"
@@ -57,8 +57,8 @@ export function Logo({
             y="14"
             width="3"
             height="3"
-            rx="1"
-            fill="#A7F432"
+            rx="0.75"
+            fill="#a3e635"
           />
         </svg>
       </div>
@@ -66,13 +66,13 @@ export function Logo({
       {showText && (
         <div className="flex flex-col">
           <div className="flex items-center gap-1.5 leading-none">
-            <span className={`${textClass} font-bold font-mono tracking-tight text-foreground`}>
+            <span className={`${textClass} font-semibold font-mono tracking-tight text-foreground`}>
               TTech
             </span>
           </div>
           {showBadge && (
-            <span className="text-[10px] tracking-wider uppercase font-mono font-medium text-muted-foreground hidden sm:inline mt-0.5">
-              Online Tools
+            <span className="text-[11px] font-mono text-muted-foreground hidden sm:inline mt-0.5">
+              Tools repository
             </span>
           )}
         </div>
