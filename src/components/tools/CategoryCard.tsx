@@ -50,14 +50,14 @@ export function CategoryCard({ category }: CategoryCardProps) {
   return (
     <Link
       href={`/category/${category.slug}`}
-      className="group relative flex flex-col justify-between p-6 rounded-2xl border border-border/80 bg-[#0a0a0a] hover:bg-[#0f1f16]/30 hover:border-[#a7f432]/40 hover:-translate-y-1 hover:shadow-[0_8px_30px_rgba(167,244,50,0.06)] transition-all duration-300 ease-out active:scale-[0.985]"
+      className="group relative flex flex-col justify-between p-6 rounded-2xl border border-white/[0.08] hover:border-[#a7f432]/40 bg-[#0a0a0a] hover:bg-[#0d140e] hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(0,0,0,0.5),0_0_24px_rgba(167,244,50,0.07)] transition-all duration-250 ease-out active:scale-[0.985]"
     >
       <div>
         <div className="flex items-center justify-between mb-4">
-          <div className="w-10 h-10 rounded-xl bg-surface-2 border border-border/80 flex items-center justify-center text-foreground group-hover:bg-primary group-hover:text-primary-foreground group-hover:border-lime/40 group-hover:scale-105 transition-all duration-300 ease-out">
+          <div className="w-10 h-10 rounded-xl bg-surface-2 border border-border/80 flex items-center justify-center text-foreground group-hover:bg-[#a7f432] group-hover:text-black group-hover:border-[#a7f432] group-hover:scale-105 transition-all duration-250 ease-out">
             <Icon className="w-5 h-5" />
           </div>
-          <span className="text-xs font-mono font-medium px-2 py-0.5 rounded-md bg-secondary text-muted-foreground border border-border/60 group-hover:border-[#a7f432]/30 group-hover:text-foreground transition-colors duration-200">
+          <span className="text-xs font-mono font-medium px-2 py-0.5 rounded-md bg-surface-2 text-muted-foreground border border-border/60 group-hover:border-[#a7f432]/30 group-hover:text-foreground transition-colors duration-200">
             {toolCount} tools
           </span>
         </div>

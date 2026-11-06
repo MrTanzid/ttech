@@ -165,7 +165,7 @@ export function ToolDispatcher({ tool }: { tool: ToolItem }) {
           </section>
 
           {/* Formula & Calculation Logic */}
-          <section className="bg-[#0a0a0a] border border-border/80 rounded-2xl p-4 sm:p-6 space-y-2.5 sm:space-y-3 shadow-xs">
+          <section className="bg-[#0a0a0a] border border-border/80 rounded-2xl p-4 sm:p-6 space-y-3 shadow-xs">
             <div className="flex items-center gap-2 text-foreground font-semibold text-sm sm:text-base">
               <Calculator className="w-4 h-4 text-lime" />
               <h2>{seoData.formulaTitle}</h2>
@@ -178,41 +178,64 @@ export function ToolDispatcher({ tool }: { tool: ToolItem }) {
             </p>
           </section>
 
+          {/* Worked Real-World Example */}
+          {seoData.example && (
+            <section className="bg-[#0a0a0a] border border-border/80 rounded-2xl p-4 sm:p-6 space-y-3.5 shadow-xs">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-foreground font-semibold text-sm sm:text-base">
+                  <CheckCircle2 className="w-4 h-4 text-lime" />
+                  <h2>Worked Example: {seoData.example.title}</h2>
+                </div>
+                <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground px-2 py-0.5 rounded bg-surface-2 border border-border/60">
+                  Verified Math
+                </span>
+              </div>
+              <div className="space-y-3 pt-1">
+                <div className="p-3 rounded-xl bg-surface-2/60 border border-border/70 space-y-1">
+                  <div className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground font-medium">Input Scenario</div>
+                  <p className="text-xs sm:text-sm text-foreground font-mono leading-relaxed">{seoData.example.input}</p>
+                </div>
+                <div className="p-3 rounded-xl bg-[#0f1f16]/30 border border-[#a7f432]/30 space-y-1">
+                  <div className="text-[11px] font-mono uppercase tracking-wider text-[#a7f432] font-semibold">Calculated Output</div>
+                  <p className="text-xs sm:text-sm text-foreground font-mono font-medium leading-relaxed">{seoData.example.output}</p>
+                </div>
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed pt-0.5">
+                  {seoData.example.explanation}
+                </p>
+              </div>
+            </section>
+          )}
+
           {/* Frequently Asked Questions */}
-          <section className="bg-[#0a0a0a] border border-border/80 rounded-2xl p-4 sm:p-6 space-y-3 sm:space-y-4 shadow-xs">
+          <section className="bg-[#0a0a0a] border border-border/80 rounded-2xl p-4 sm:p-6 space-y-4 shadow-xs">
             <div className="flex items-center gap-2 text-foreground font-semibold text-base">
               <HelpCircle className="w-4 h-4 text-lime" />
               <h2>Frequently Asked Questions</h2>
             </div>
-            <div className="space-y-4">
-              <div className="space-y-1">
-                <h3 className="font-semibold text-xs sm:text-sm text-foreground">
-                  Is this tool completely free to use?
-                </h3>
-                <p className="text-xs text-muted-foreground leading-relaxed">
-                  Yes, {tool.name} is 100% free with no usage limits, credit card requirements, or registrations.
-                </p>
-              </div>
-
-              <div className="space-y-1">
-                <h3 className="font-semibold text-xs sm:text-sm text-foreground">
-                  Are my files or inputs uploaded to a server?
-                </h3>
-                <p className="text-xs text-muted-foreground leading-relaxed">
-                  No. All computations and file parsing occur locally inside your client browser. Your sensitive files and personal data never leave your device.
-                </p>
-              </div>
-
-              <div className="space-y-1">
-                <h3 className="font-semibold text-xs sm:text-sm text-foreground">
-                  What devices and browsers are supported?
-                </h3>
-                <p className="text-xs text-muted-foreground leading-relaxed">
-                  All modern web browsers including Chrome, Safari, Firefox, Edge, and mobile browsers on iOS and Android are fully supported.
-                </p>
-              </div>
+            <div className="space-y-4 divide-y divide-border/60 pt-1">
+              {seoData.faqs.map((faq, idx) => (
+                <div key={idx} className={idx === 0 ? 'space-y-1' : 'pt-3 space-y-1'}>
+                  <h3 className="font-semibold text-xs sm:text-sm text-foreground">
+                    {faq.question}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                    {faq.answer}
+                  </p>
+                </div>
+              ))}
             </div>
           </section>
+
+          {/* Standards & Compliance Note */}
+          {seoData.standardsNote && (
+            <div className="p-3.5 rounded-xl bg-surface-2/60 border border-border/80 flex items-start gap-2.5 text-xs text-muted-foreground">
+              <ShieldCheck className="w-4 h-4 text-lime shrink-0 mt-0.5" />
+              <div className="space-y-0.5">
+                <span className="font-medium text-foreground">Official Standards Reference: </span>
+                <span>{seoData.standardsNote}</span>
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Right Column: Key Features, Practical Guide, Categories */}

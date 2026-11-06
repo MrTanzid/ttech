@@ -11,7 +11,7 @@ import {
   Menu,
   X,
   Layers,
-  Sparkles,
+  Info,
   BookOpen
 } from 'lucide-react'
 import Logo from '@/components/brand/Logo'
@@ -55,7 +55,7 @@ export default function Header() {
     { name: 'Tools', href: '/tools', icon: Wrench },
     { name: 'Categories', href: '/categories', icon: Layers },
     { name: 'Blog', href: '/blog', icon: BookOpen },
-    { name: 'About', href: '/about', icon: Sparkles }
+    { name: 'About', href: '/about', icon: Info }
   ]
 
   return (
@@ -89,12 +89,27 @@ export default function Header() {
                 )
               })}
 
+              {/* Desktop Command Palette Search Button */}
+              <button
+                type="button"
+                onClick={() => setSearchOpen(true)}
+                className="ml-1.5 flex items-center gap-2.5 px-3 py-1.5 rounded-lg bg-surface-2/90 hover:bg-surface-3 border border-border/80 hover:border-zinc-500 text-xs text-muted-foreground hover:text-foreground transition-all shadow-2xs group"
+                aria-label="Open search modal (Cmd+K)"
+              >
+                <Search className="w-3.5 h-3.5 text-muted-foreground group-hover:text-[#a7f432] transition-colors" />
+                <span className="hidden lg:inline">Search tools...</span>
+                <span className="lg:hidden">Search</span>
+                <kbd className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-surface-1 border border-border text-[10px] font-mono text-muted-foreground group-hover:text-foreground">
+                  ⌘K
+                </kbd>
+              </button>
+
               {/* TLink Ecosystem Pill */}
               <a
                 href="https://tlink.bond"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="ml-2 px-2.5 py-1 rounded-lg text-xs font-mono font-medium text-foreground bg-surface-2 hover:bg-surface-3 border border-border/80 hover:border-lime/60 flex items-center gap-1.5 transition-all group shadow-2xs"
+                className="ml-1 px-2.5 py-1 rounded-lg text-xs font-mono font-medium text-foreground bg-surface-2 hover:bg-surface-3 border border-border/80 hover:border-lime/60 flex items-center gap-1.5 transition-all group shadow-2xs"
                 title="TLink - Fast, Free URL Shortener & Link Management"
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
