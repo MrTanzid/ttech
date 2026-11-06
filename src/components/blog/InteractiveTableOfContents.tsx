@@ -107,7 +107,7 @@ export function InteractiveTableOfContents({
                   key={item.id}
                   href={`#${item.id}`}
                   onClick={(e) => handleScrollTo(e, item.id)}
-                  className={`block py-1.5 px-2 rounded-lg transition-all duration-200 text-xs flex items-center justify-between ${
+                  className={`py-1.5 px-2 rounded-lg transition-all duration-200 text-xs flex items-center justify-between ${
                     isActive
                       ? 'text-[#a7f432] bg-[#0f1f16]/60 font-semibold border-l-2 border-[#a7f432]'
                       : 'text-muted-foreground hover:text-foreground hover:bg-secondary/40'
