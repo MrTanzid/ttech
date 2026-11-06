@@ -87,14 +87,14 @@ export function SharePageButtons({
           type="button"
           onClick={handleCopyLink}
           aria-label={copied ? 'Link copied' : 'Copy page link'}
-          className={`px-2.5 py-1.5 rounded-lg border text-xs font-mono flex items-center gap-1.5 transition-colors duration-150 ${
+          className={`px-2.5 py-1.5 rounded-lg border text-xs font-mono flex items-center gap-1.5 transition-all duration-200 ${
             copied
-              ? 'bg-surface-2 border-primary/60 text-primary'
-              : 'bg-surface-2 hover:bg-surface-3 border-border text-muted-foreground hover:text-foreground'
+              ? 'bg-[#0f1f16] border-[#a7f432]/60 text-[#a7f432]'
+              : 'bg-secondary/60 hover:bg-secondary border-border/80 hover:border-[#a7f432]/40 text-muted-foreground hover:text-foreground'
           }`}
           title="Copy link to clipboard"
         >
-          {copied ? <Check className="w-3.5 h-3.5 text-lime" /> : <Copy className="w-3.5 h-3.5" />}
+          {copied ? <Check className="w-3.5 h-3.5 text-[#a7f432]" /> : <Copy className="w-3.5 h-3.5" />}
           <span>{copied ? 'Copied' : 'Share'}</span>
         </button>
 
@@ -107,7 +107,7 @@ export function SharePageButtons({
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Share on ${item.name}`}
-              className={`p-1.5 rounded-lg border border-border bg-surface-2 text-muted-foreground hover:text-foreground transition-colors duration-150 ${item.hoverColor}`}
+              className={`p-1.5 rounded-lg border border-border/80 bg-secondary/40 text-muted-foreground transition-all duration-200 ${item.hoverColor}`}
               title={`Share on ${item.name}`}
             >
               <Icon className="w-3.5 h-3.5" />
@@ -119,17 +119,17 @@ export function SharePageButtons({
   }
 
   return (
-    <div className={`p-4 sm:p-5 rounded-xl bg-surface-1 border border-border space-y-3 ${className}`}>
+    <div className={`p-4 sm:p-5 rounded-2xl bg-[#0a0a0a] border border-border/80 space-y-3 shadow-xs ${className}`}>
       <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground font-mono">
+        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground font-mono">
           <Share2 className="w-3.5 h-3.5 text-lime" />
-          <span>Share this guide</span>
+          <span>Share this Guide</span>
         </div>
         {typeof navigator !== 'undefined' && typeof navigator.share === 'function' && (
           <button
             type="button"
             onClick={handleNativeShare}
-            className="text-xs text-muted-foreground hover:text-foreground font-mono transition-colors"
+            className="text-xs text-muted-foreground hover:text-[#a7f432] font-mono transition-colors"
           >
             More options &rarr;
           </button>
@@ -140,22 +140,22 @@ export function SharePageButtons({
         <button
           type="button"
           onClick={handleCopyLink}
-          className={`px-3 py-1.5 rounded-lg border text-xs font-medium font-mono flex items-center gap-1.5 transition-colors duration-150 ${
+          className={`px-3 py-2 rounded-xl border text-xs font-medium font-mono flex items-center gap-1.5 transition-all duration-200 active:scale-95 ${
             copied
-              ? 'bg-surface-2 border-primary/60 text-primary'
-              : 'bg-surface-2 hover:bg-surface-3 border-border text-foreground'
+              ? 'bg-[#0f1f16] border-[#a7f432]/60 text-[#a7f432] shadow-[0_0_12px_rgba(167,244,50,0.15)]'
+              : 'bg-secondary/60 hover:bg-secondary border-border hover:border-[#a7f432]/40 text-foreground'
           }`}
           aria-label="Copy page link to clipboard"
         >
           {copied ? (
             <>
-              <Check className="w-3.5 h-3.5 text-lime" />
-              <span>Link copied</span>
+              <Check className="w-4 h-4 text-[#a7f432]" />
+              <span>Link Copied!</span>
             </>
           ) : (
             <>
-              <Copy className="w-3.5 h-3.5 text-muted-foreground" />
-              <span>Copy link</span>
+              <Copy className="w-4 h-4 text-muted-foreground" />
+              <span>Copy Link</span>
             </>
           )}
         </button>
@@ -168,7 +168,7 @@ export function SharePageButtons({
               href={item.href}
               target="_blank"
               rel="noopener noreferrer"
-              className={`px-3 py-1.5 rounded-lg border border-border bg-surface-2 text-xs font-medium flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors duration-150 ${item.hoverColor}`}
+              className={`px-3 py-2 rounded-xl border border-border bg-secondary/40 text-xs font-medium flex items-center gap-1.5 text-muted-foreground transition-all duration-200 active:scale-95 ${item.hoverColor}`}
               aria-label={`Share on ${item.name}`}
             >
               <Icon className="w-3.5 h-3.5" />

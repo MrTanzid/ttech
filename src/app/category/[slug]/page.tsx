@@ -133,33 +133,38 @@ export default function CategoryPage({ params }: CategoryPageProps) {
       />
 
       {/* Category Hero */}
-      <div className="p-6 sm:p-8 rounded-xl bg-surface-1 border border-border space-y-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-mono px-2.5 py-0.5 rounded bg-surface-2 text-foreground border border-border flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-lime shrink-0" />
-            <span>{tools.length} tools available</span>
-          </span>
-          <span className="text-xs font-mono px-2 py-0.5 rounded bg-surface-2 text-muted-foreground border border-border">
-            In-browser processing
-          </span>
+      <div className="relative overflow-hidden p-8 sm:p-10 rounded-2xl bg-card border border-border space-y-4 shadow-xs">
+        <div className="absolute inset-0 bg-grid-subtle opacity-70 pointer-events-none [mask-image:radial-gradient(ellipse_70%_60%_at_50%_20%,#000_60%,transparent_100%)]" />
+        <div className="absolute top-0 right-0 w-80 h-80 bg-jade/10 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="relative z-10 space-y-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-mono font-medium px-2.5 py-1 rounded-md bg-secondary text-foreground border border-border flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
+              <span>{tools.length} Tools Available</span>
+            </span>
+            <span className="text-xs font-mono font-medium px-2 py-0.5 rounded-md bg-secondary text-muted-foreground border border-border/60">
+              100% Free &amp; Client-Side
+            </span>
+          </div>
+
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground tracking-tight">
+            {category.name}
+          </h1>
+
+          <p className="text-sm sm:text-base text-muted-foreground max-w-3xl leading-relaxed">
+            {category.description}
+          </p>
         </div>
-
-        <h1 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-foreground tracking-tight">
-          {category.name}
-        </h1>
-
-        <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl leading-relaxed">
-          {category.description}
-        </p>
       </div>
 
       {/* Tool Cards Grid */}
-      <section className="space-y-4">
+      <section className="space-y-6">
         <div className="flex items-center justify-between border-b border-border pb-3">
-          <h2 className="text-base sm:text-lg font-semibold text-foreground">
+          <h2 className="text-lg font-bold text-foreground">
             Tools in {category.name} ({tools.length})
           </h2>
-          <span className="text-xs font-mono text-muted-foreground">Alphabetical &amp; popular</span>
+          <span className="text-xs font-mono text-muted-foreground">Alphabetical &amp; Popular</span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
@@ -170,23 +175,23 @@ export default function CategoryPage({ params }: CategoryPageProps) {
       </section>
 
       {/* Category FAQs */}
-      <section className="bg-surface-1 border border-border rounded-xl p-5 sm:p-6 space-y-4">
+      <section className="bg-[#0a0a0a] border border-border/80 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xs">
         <div className="flex items-center gap-2">
-          <HelpCircle className="w-4 h-4 text-muted-foreground" />
-          <h2 className="text-base font-medium text-foreground">
-            About {category.name}
+          <HelpCircle className="w-4 h-4 text-lime" />
+          <h2 className="text-base font-bold text-foreground">
+            About {category.name} on TTech
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-          <div className="space-y-1">
-            <h3 className="font-medium text-xs sm:text-sm text-foreground">Are these tools private and secure?</h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+          <div className="space-y-1.5">
+            <h3 className="font-semibold text-xs sm:text-sm text-foreground">Are these tools private and secure?</h3>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              Yes. All {category.name.toLowerCase()} execute calculations and processing within your local web browser, protecting your privacy and confidential data.
+              Yes. All {category.name.toLowerCase()} are engineered to execute calculations and processing within your local web browser, protecting your privacy and confidential data.
             </p>
           </div>
-          <div className="space-y-1">
-            <h3 className="font-medium text-xs sm:text-sm text-foreground">Can I use these tools on mobile devices?</h3>
+          <div className="space-y-1.5">
+            <h3 className="font-semibold text-xs sm:text-sm text-foreground">Can I use these tools on mobile devices?</h3>
             <p className="text-xs text-muted-foreground leading-relaxed">
               Every tool is responsive and optimized for mobile screens, tablets, laptops, and desktop computers.
             </p>
