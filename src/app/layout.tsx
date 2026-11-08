@@ -157,11 +157,11 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(rootJsonLd) }}
         />
       </head>
-      <body className={`${inter.className} font-sans min-h-screen flex flex-col bg-background text-foreground antialiased selection:bg-lime selection:text-black transition-colors overflow-x-hidden`}>
+      <body className={`${inter.className} font-sans min-h-screen flex flex-col bg-background text-foreground antialiased selection:bg-lime selection:text-black transition-colors`}>
         <ThemeProvider>
           <GoogleAnalytics />
           <Header />
-          <main className="flex-1 w-full max-w-full overflow-x-hidden">{children}</main>
+          <main className="flex-1 w-full max-w-full">{children}</main>
           <Footer />
           <ScrollToTopButton />
         </ThemeProvider>

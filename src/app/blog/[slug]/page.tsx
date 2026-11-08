@@ -294,7 +294,7 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
         </header>
 
         {/* Main Content Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 items-start">
           {/* Article Body */}
           <div className="lg:col-span-3 space-y-8">
             {/* Mobile Collapsible Table of Contents */}
@@ -444,7 +444,7 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
           </div>
 
           {/* Right Sidebar: Sticky Table of Contents & Related Interactive Tools */}
-          <aside className="space-y-6 lg:sticky lg:top-20 lg:self-start lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto no-scrollbar">
+          <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto no-scrollbar">
             <InteractiveTableOfContents items={post.tableOfContents} />
 
             {/* Related Interactive Tools Box */}
