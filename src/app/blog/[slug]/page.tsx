@@ -367,7 +367,7 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
                     </ul>
                   )}
 
-                  {/* Interactive Table with Search, Column Sorting, and CSV Export */}
+                  {/* Standard Editorial Content Table */}
                   {section.table && (
                     <InteractiveBlogTable
                       headers={section.table.headers}
