@@ -60,7 +60,7 @@ export default function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full border-b border-white/[0.08] bg-[#07080a]/80 backdrop-blur-md transition-colors">
+      <header className="sticky top-0 z-40 w-full border-b border-border bg-background/80 backdrop-blur-md transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           {/* Brand Logo */}
           <Link href="/" aria-label="TTech Home" className="flex items-center group">
@@ -77,28 +77,29 @@ export default function Header() {
                   <Link
                     key={link.href}
                     href={link.href}
-                    className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 flex items-center gap-1.5 ${active
-                        ? 'text-white bg-white/[0.08] border border-white/10 font-medium'
-                        : 'text-zinc-400 hover:text-white hover:bg-white/[0.04] border border-transparent'
-                      }`}
+                    className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 flex items-center gap-1.5 ${
+                      active
+                        ? 'text-[#a7f432] bg-[#a7f432]/10 border border-[#a7f432]/30 font-semibold shadow-[0_0_14px_rgba(167,244,50,0.12)]'
+                        : 'text-zinc-400 hover:text-white hover:bg-surface-2 border border-transparent'
+                    }`}
                   >
-                    <Icon className={`w-4 h-4 transition-colors ${active ? 'text-white' : 'text-zinc-400'}`} />
+                    <Icon className={`w-4 h-4 transition-colors ${active ? 'text-[#a7f432]' : 'text-zinc-400'}`} />
                     <span>{link.name}</span>
                   </Link>
                 )
               })}
 
-              {/* Desktop Command Palette Search Button (Raycast Launcher Style) */}
+              {/* Desktop Command Palette Search Button */}
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}
-                className="ml-1.5 flex items-center gap-2.5 px-3 py-1.5 rounded-lg bg-[#14161d] hover:bg-[#1b1e27] border border-white/10 hover:border-white/20 text-xs text-zinc-400 hover:text-white transition-all shadow-xs group"
+                className="ml-1.5 flex items-center gap-2.5 px-3 py-1.5 rounded-lg bg-surface-2/90 hover:bg-surface-3 border border-border/80 hover:border-zinc-500 text-xs text-muted-foreground hover:text-foreground transition-all shadow-2xs group"
                 aria-label="Open search modal (Cmd+K)"
               >
-                <Search className="w-3.5 h-3.5 text-zinc-500 group-hover:text-white transition-colors" />
+                <Search className="w-3.5 h-3.5 text-muted-foreground group-hover:text-[#a7f432] transition-colors" />
                 <span className="hidden lg:inline">Search tools...</span>
                 <span className="lg:hidden">Search</span>
-                <kbd className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-[#0d0e12] border border-white/10 text-[10px] font-mono text-zinc-400 group-hover:text-zinc-200">
+                <kbd className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-surface-1 border border-border text-[10px] font-mono text-muted-foreground group-hover:text-foreground">
                   ⌘K
                 </kbd>
               </button>
@@ -108,12 +109,12 @@ export default function Header() {
                 href="https://tlink.bond"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="ml-1 px-2.5 py-1 rounded-lg text-xs font-mono font-medium text-zinc-300 bg-[#14161d] hover:bg-[#1b1e27] border border-white/10 hover:border-white/20 flex items-center gap-1.5 transition-all group shadow-xs"
+                className="ml-1 px-2.5 py-1 rounded-lg text-xs font-mono font-medium text-foreground bg-surface-2 hover:bg-surface-3 border border-border/80 hover:border-lime/60 flex items-center gap-1.5 transition-all group shadow-2xs"
                 title="TLink - Fast, Free URL Shortener & Link Management"
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-[#a7f432] animate-pulse" />
+                <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
                 <span>TLink Shortener</span>
-                <span className="text-[10px] text-zinc-500 group-hover:text-zinc-300 transition-colors">↗</span>
+                <span className="text-[10px] text-muted-foreground group-hover:text-foreground transition-colors">↗</span>
               </a>
             </nav>
           </div>
@@ -187,10 +188,11 @@ export default function Header() {
                         key={link.href}
                         href={link.href}
                         onClick={() => setMobileMenuOpen(false)}
-                        className={`flex items-center gap-3 px-3.5 py-3.5 rounded-xl text-sm font-medium transition-all duration-200 active:scale-[0.985] ${active
+                        className={`flex items-center gap-3 px-3.5 py-3.5 rounded-xl text-sm font-medium transition-all duration-200 active:scale-[0.985] ${
+                          active
                             ? 'text-[#a7f432] bg-[#a7f432]/10 font-semibold border-l-2 border-[#a7f432] pl-4 shadow-[0_0_15px_rgba(167,244,50,0.08)]'
                             : 'text-zinc-400 hover:text-white hover:bg-surface-2'
-                          }`}
+                        }`}
                       >
                         <Icon className={`w-4 h-4 shrink-0 transition-colors ${active ? 'text-[#a7f432]' : 'text-zinc-400'}`} />
                         <span>{link.name}</span>

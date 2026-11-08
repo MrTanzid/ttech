@@ -11,34 +11,34 @@ export function ToolCard({ tool }: ToolCardProps) {
   return (
     <Link
       href={`/tools/${tool.slug}`}
-      className="group relative flex flex-col justify-between p-5 rounded-xl border border-white/[0.08] hover:border-white/20 bg-[#0d0e12] hover:bg-[#13151b] hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(0,0,0,0.5)] transition-all duration-200 ease-out active:scale-[0.985]"
+      className="group relative flex flex-col justify-between p-5 rounded-2xl border border-white/[0.08] hover:border-[#a7f432]/40 bg-[#0a0a0a] hover:bg-[#0d140e] hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(0,0,0,0.5),0_0_24px_rgba(167,244,50,0.07)] transition-all duration-250 ease-out active:scale-[0.985]"
     >
       <div>
         <div className="flex items-center justify-between gap-2 mb-3">
-          <span className="text-[10px] font-mono uppercase font-medium tracking-wider text-zinc-400 px-2 py-0.5 rounded-md bg-[#14161d] border border-white/10">
+          <span className="text-[10px] font-mono uppercase font-medium tracking-wider text-muted-foreground px-2 py-0.5 rounded-md bg-surface-2 border border-border/60">
             {tool.primaryCategory}
           </span>
           {tool.isFeatured && (
-            <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-medium text-zinc-300 bg-[#14161d] px-2 py-0.5 rounded-md border border-white/10">
+            <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-medium text-foreground bg-surface-2 px-2 py-0.5 rounded-md border border-border/80">
               <span className="w-1.5 h-1.5 rounded-full bg-[#a7f432]" />
               <span>Popular</span>
             </span>
           )}
         </div>
 
-        <h3 className="font-semibold text-sm sm:text-base text-zinc-100 group-hover:text-white transition-colors duration-200 flex items-center justify-between">
-          <span className="truncate pr-2">{tool.name}</span>
-          <ArrowUpRight className="w-3.5 h-3.5 text-zinc-500 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200 shrink-0" />
+        <h3 className="font-semibold text-sm sm:text-base text-foreground transition-colors flex items-center justify-between">
+          <span className="group-hover:text-white transition-colors duration-200">{tool.name}</span>
+          <ArrowUpRight className="w-3.5 h-3.5 text-muted-foreground group-hover:text-[#a7f432] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-250 ease-out shrink-0 ml-1" />
         </h3>
 
-        <p className="text-xs leading-relaxed text-zinc-400 mt-2 line-clamp-2">
+        <p className="text-xs leading-relaxed text-muted-foreground mt-2 line-clamp-2">
           {tool.description}
         </p>
       </div>
 
-      <div className="mt-4 pt-3 border-t border-white/[0.06] flex items-center justify-between text-[11px] text-zinc-500">
-        <span className="capitalize font-mono text-[10px] tracking-wider text-zinc-400">{tool.engine} engine</span>
-        <span className="font-mono text-xs font-medium text-zinc-400 group-hover:text-white group-hover:translate-x-0.5 transition-all duration-200">
+      <div className="mt-4 pt-3 border-t border-border/50 flex items-center justify-between text-[11px] text-muted-foreground">
+        <span className="capitalize font-mono text-[10px] tracking-wider text-muted-foreground/80">{tool.engine} engine</span>
+        <span className="font-mono text-xs font-medium text-muted-foreground group-hover:text-[#a7f432] group-hover:translate-x-0.5 transition-all duration-200">
           Open tool &rarr;
         </span>
       </div>

@@ -3,35 +3,33 @@
 @tailwind utilities;
 
 :root {
-  --background: #07080a;
-  --foreground: #f4f4f6;
-  --surface-1: #0d0e12;
-  --surface-2: #14161d;
-  --surface-3: #1b1e27;
-  --border: rgba(255, 255, 255, 0.08);
-  --muted-foreground: #9c9c9d;
-  --primary: #ffffff;
+  --background: #000000;
+  --foreground: #ffffff;
+  --surface-1: #0a0a0a;
+  --surface-2: #121212;
+  --surface-3: #1a1a1a;
+  --border: #222222;
+  --muted-foreground: #a1a1a1;
+  --primary: #a7f432;
   --primary-foreground: #000000;
-  --ring: rgba(255, 255, 255, 0.25);
-  --accent: #14161d;
+  --ring: #a7f432;
+  --accent: #121212;
   --accent-foreground: #ffffff;
-  --lime: #a7f432;
 }
 
 .dark {
-  --background: #07080a;
-  --foreground: #f4f4f6;
-  --surface-1: #0d0e12;
-  --surface-2: #14161d;
-  --surface-3: #1b1e27;
-  --border: rgba(255, 255, 255, 0.08);
-  --muted-foreground: #9c9c9d;
-  --primary: #ffffff;
+  --background: #000000;
+  --foreground: #ffffff;
+  --surface-1: #0a0a0a;
+  --surface-2: #121212;
+  --surface-3: #1a1a1a;
+  --border: #222222;
+  --muted-foreground: #a1a1a1;
+  --primary: #a7f432;
   --primary-foreground: #000000;
-  --ring: rgba(255, 255, 255, 0.25);
-  --accent: #14161d;
+  --ring: #a7f432;
+  --accent: #121212;
   --accent-foreground: #ffffff;
-  --lime: #a7f432;
 }
 
 html {
@@ -111,15 +109,15 @@ a[role="button"],
 /* High-Contrast Interactive Controls for Tools & Engines */
 .bg-brand-600,
 .dark .bg-brand-600 {
-  background-color: var(--lime) !important;
-  color: #000000 !important;
+  background-color: var(--primary) !important;
+  color: var(--primary-foreground) !important;
   font-weight: 600 !important;
 }
 
 .bg-brand-600:hover,
 .dark .bg-brand-600:hover {
   opacity: 0.95 !important;
-  box-shadow: 0 0 16px -2px rgba(167, 244, 50, 0.3) !important;
+  box-shadow: 0 0 22px -2px rgba(167, 244, 50, 0.35) !important;
 }
 
 .text-brand-600,
@@ -128,14 +126,14 @@ a[role="button"],
 .dark .text-brand-600,
 .dark .text-brand-500,
 .dark .text-brand-400 {
-  color: var(--lime) !important;
+  color: var(--primary) !important;
 }
 
 .border-brand-600,
 .border-brand-500,
 .dark .border-brand-600,
 .dark .border-brand-500 {
-  border-color: var(--lime) !important;
+  border-color: var(--primary) !important;
 }
 
 /* Deep dark layout enforcement for legacy utility classes in engines */
@@ -212,24 +210,9 @@ input:focus, select:focus, textarea:focus {
   background-image: radial-gradient(circle, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
 }
 
-/* Atmospheric luxury spotlight glow (Raycast neutral top illumination) */
+/* Atmospheric luxury spotlight glow (soft jade ambient light from top) */
 .ambient-glow {
-  background: radial-gradient(ellipse 65% 45% at 50% -10%, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 45%, transparent 75%);
-}
-
-.keycap {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 11px;
-  font-weight: 500;
-  color: #a1a3a8;
-  background-color: #14161d;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 6px;
-  box-shadow: 0 1px 0 1px rgba(0, 0, 0, 0.4);
-  padding: 2px 6px;
+  background: radial-gradient(ellipse 70% 50% at 50% -10%, rgba(59, 143, 123, 0.16) 0%, rgba(167, 244, 50, 0.04) 45%, transparent 75%);
 }
 
 .glow-lime {
