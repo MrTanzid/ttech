@@ -61,17 +61,17 @@ export default function RecentToolsSection() {
           <Link
             key={tool.slug}
             href={`/tools/${tool.slug}`}
-            className="flex items-center justify-between p-3 rounded-xl border border-border/80 bg-[#0a0a0a] hover:bg-[#0f1f16]/30 hover:border-[#a7f432]/40 hover:shadow-[0_4px_20px_rgba(167,244,50,0.06)] hover:-translate-y-0.5 transition-all duration-200 group active:scale-[0.985]"
+            className="flex items-center justify-between p-3 rounded-lg border border-white/[0.08] hover:border-white/20 bg-[#0d0e12] hover:bg-[#13151b] hover:shadow-xs hover:-translate-y-0.5 transition-all duration-200 group active:scale-[0.985]"
           >
             <div className="min-w-0 pr-2">
-              <p className="text-xs font-medium text-foreground group-hover:text-white transition-colors truncate">
+              <p className="text-xs font-medium text-zinc-200 group-hover:text-white transition-colors truncate">
                 {tool.name}
               </p>
-              <p className="text-[10px] text-muted-foreground truncate uppercase font-mono mt-0.5">
+              <p className="text-[10px] text-zinc-500 truncate uppercase font-mono mt-0.5">
                 {tool.primaryCategory}
               </p>
             </div>
-            <ArrowRight className="w-3.5 h-3.5 text-muted-foreground group-hover:translate-x-0.5 group-hover:text-[#a7f432] transition-all duration-200 shrink-0" />
+            <ArrowRight className="w-3.5 h-3.5 text-zinc-500 group-hover:translate-x-0.5 group-hover:text-white transition-all duration-200 shrink-0" />
           </Link>
         ))}
       </div>

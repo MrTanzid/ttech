@@ -31,15 +31,15 @@ export default function HomePage() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-6">
           <FadeIn>
             {/* Eyebrow badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-surface-2 text-foreground border border-border shadow-2xs">
-              <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-[#14161d] text-zinc-300 border border-white/10 shadow-xs">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#a7f432] animate-pulse" />
               <span>433 Free Online Tools</span>
             </div>
           </FadeIn>
 
           {/* Main Hero Headline */}
           <FadeIn delay={0.08}>
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-foreground leading-[1.1]">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-semibold tracking-[-0.03em] text-white leading-[1.08]">
               Calculate, convert, and format <br className="hidden sm:inline" />
               without leaving your browser.
             </h1>
@@ -47,39 +47,39 @@ export default function HomePage() {
 
           {/* Supporting Description */}
           <FadeIn delay={0.16}>
-            <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+            <p className="text-base sm:text-lg text-zinc-400 max-w-2xl mx-auto leading-relaxed">
               Fast, private digital tools running entirely on your computer. Your files and data never touch our servers, and you never have to sign up.
             </p>
           </FadeIn>
 
-          {/* Quick Search Trigger */}
+          {/* Quick Search Trigger - Raycast Launcher Style */}
           <FadeIn delay={0.24}>
-            <div className="max-w-xl mx-auto pt-2">
+            <div className="max-w-2xl mx-auto pt-2">
               <Link
                 href="/tools"
-                className="group flex items-center justify-between w-full bg-surface-1 border border-border hover:border-zinc-500 rounded-xl px-4 py-3 shadow-2xs hover:shadow-subtle transition-all text-left"
+                className="group flex items-center justify-between w-full bg-[#0d0e12] border border-white/10 hover:border-white/25 rounded-xl px-4 py-3.5 shadow-[0_8px_24px_rgba(0,0,0,0.5)] hover:bg-[#12141a] transition-all text-left"
               >
-                <div className="flex items-center gap-3 text-muted-foreground group-hover:text-foreground transition-colors min-w-0">
-                  <Search className="w-4 h-4 text-muted-foreground group-hover:text-foreground shrink-0 transition-colors" />
+                <div className="flex items-center gap-3 text-zinc-400 group-hover:text-zinc-200 transition-colors min-w-0">
+                  <Search className="w-4 h-4 text-zinc-500 group-hover:text-white shrink-0 transition-colors" />
                   <span className="text-sm truncate">Search 433 calculators, converters, PDF tools...</span>
                 </div>
-                <div className="hidden sm:flex items-center gap-1.5 bg-surface-2 border border-border px-2.5 py-1 rounded-md text-xs font-mono text-muted-foreground shrink-0">
+                <div className="hidden sm:flex items-center gap-1.5 bg-[#14161d] border border-white/10 px-2 py-1 rounded-md text-xs font-mono text-zinc-300 shrink-0 shadow-[0_1px_0_1px_rgba(0,0,0,0.4)]">
                   <span>Ctrl + K</span>
                 </div>
               </Link>
             </div>
           </FadeIn>
 
-          {/* CTA Buttons */}
+          {/* CTA Buttons - Raycast Pill Style */}
           <FadeIn delay={0.32}>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-3 max-w-sm sm:max-w-none mx-auto">
-              <Button asChild size="lg" className="rounded-full px-7 font-semibold glow-lime w-full sm:w-auto">
+              <Button asChild size="lg" className="rounded-full px-7 font-semibold bg-white text-black hover:bg-zinc-200 shadow-sm w-full sm:w-auto active:scale-[0.985]">
                 <Link href="/tools">
                   <span>Open 433 Free Tools</span>
                   <ArrowRight className="w-4 h-4 ml-2" />
                 </Link>
               </Button>
-              <Button asChild variant="outline" size="lg" className="rounded-full px-7 w-full sm:w-auto hover:border-zinc-500">
+              <Button asChild variant="outline" size="lg" className="rounded-full px-7 w-full sm:w-auto border-white/15 bg-white/[0.03] hover:bg-white/[0.08] text-white active:scale-[0.985]">
                 <a href="#categories">
                   Browse 15 Categories
                 </a>
@@ -89,18 +89,18 @@ export default function HomePage() {
 
           {/* Feature Highlights Pills */}
           <FadeIn delay={0.4}>
-            <div className="pt-8 flex flex-wrap items-center justify-center gap-6 sm:gap-8 text-xs text-muted-foreground font-mono">
+            <div className="pt-8 flex flex-wrap items-center justify-center gap-6 sm:gap-8 text-xs text-zinc-400 font-mono">
               <span className="flex items-center gap-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-lime" /> 100% Free
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#a7f432]" /> 100% Free
               </span>
               <span className="flex items-center gap-2">
-                <Shield className="w-3.5 h-3.5 text-lime" /> Client-Side Privacy
+                <Shield className="w-3.5 h-3.5 text-[#a7f432]" /> Client-Side Privacy
               </span>
               <span className="flex items-center gap-2">
-                <Zap className="w-3.5 h-3.5 text-lime" /> In-Browser Execution
+                <Zap className="w-3.5 h-3.5 text-[#a7f432]" /> In-Browser Execution
               </span>
               <span className="flex items-center gap-2">
-                <Laptop className="w-3.5 h-3.5 text-lime" /> No Account Required
+                <Laptop className="w-3.5 h-3.5 text-[#a7f432]" /> No Account Required
               </span>
             </div>
           </FadeIn>
@@ -197,32 +197,32 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-6 rounded-2xl border border-border/80 bg-[#0a0a0a] space-y-3 shadow-xs">
-              <div className="w-10 h-10 rounded-xl bg-surface-2 border border-border/80 flex items-center justify-center text-lime">
-                <Lock className="w-5 h-5" />
+            <div className="p-6 rounded-xl border border-white/[0.08] bg-[#0d0e12] space-y-3 shadow-xs">
+              <div className="w-10 h-10 rounded-lg bg-[#14161d] border border-white/10 flex items-center justify-center text-zinc-200">
+                <Lock className="w-5 h-5 text-[#a7f432]" />
               </div>
-              <h3 className="font-semibold text-base text-foreground">Your data stays on your machine</h3>
-              <p className="text-xs text-muted-foreground leading-relaxed">
+              <h3 className="font-semibold text-base text-zinc-100">Your data stays on your machine</h3>
+              <p className="text-xs text-zinc-400 leading-relaxed">
                 PDFs, images, spreadsheets, and passwords run inside your browser sandbox. We never see, transmit, or store your inputs.
               </p>
             </div>
 
-            <div className="p-6 rounded-2xl border border-border/80 bg-[#0a0a0a] space-y-3 shadow-xs">
-              <div className="w-10 h-10 rounded-xl bg-surface-2 border border-border/80 flex items-center justify-center text-lime">
-                <Zap className="w-5 h-5" />
+            <div className="p-6 rounded-xl border border-white/[0.08] bg-[#0d0e12] space-y-3 shadow-xs">
+              <div className="w-10 h-10 rounded-lg bg-[#14161d] border border-white/10 flex items-center justify-center text-zinc-200">
+                <Zap className="w-5 h-5 text-[#a7f432]" />
               </div>
-              <h3 className="font-semibold text-base text-foreground">Zero upload delay</h3>
-              <p className="text-xs text-muted-foreground leading-relaxed">
+              <h3 className="font-semibold text-base text-zinc-100">Zero upload delay</h3>
+              <p className="text-xs text-zinc-400 leading-relaxed">
                 Calculations and conversions start instantly. No upload queues, no server lag, and no file size timeouts.
               </p>
             </div>
 
-            <div className="p-6 rounded-2xl border border-border/80 bg-[#0a0a0a] space-y-3 shadow-xs">
-              <div className="w-10 h-10 rounded-xl bg-surface-2 border border-border/80 flex items-center justify-center text-lime">
-                <Terminal className="w-5 h-5" />
+            <div className="p-6 rounded-xl border border-white/[0.08] bg-[#0d0e12] space-y-3 shadow-xs">
+              <div className="w-10 h-10 rounded-lg bg-[#14161d] border border-white/10 flex items-center justify-center text-zinc-200">
+                <Terminal className="w-5 h-5 text-[#a7f432]" />
               </div>
-              <h3 className="font-semibold text-base text-foreground">Standard US calculation formulas</h3>
-              <p className="text-xs text-muted-foreground leading-relaxed">
+              <h3 className="font-semibold text-base text-zinc-100">Standard US calculation formulas</h3>
+              <p className="text-xs text-zinc-400 leading-relaxed">
                 Financial, tax, and measurement tools follow IRS tax brackets, standard mortgage formulas, and US customary units.
               </p>
             </div>
@@ -232,27 +232,24 @@ export default function HomePage() {
 
       {/* Ecosystem Showcase: TLink URL Shortener */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl border border-border/80 bg-[#0a0a0a] p-8 sm:p-12 shadow-elevated">
-          {/* Subtle ambient lighting accent from corner */}
-          <div className="absolute top-0 right-0 w-80 h-80 bg-jade/10 rounded-full blur-3xl pointer-events-none" />
-
+        <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0d0e12] p-8 sm:p-12 shadow-lg">
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8 space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-surface-2 text-foreground border border-border">
-                <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-[#14161d] text-zinc-300 border border-white/10">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#a7f432] animate-pulse" />
                 <span>Featured Ecosystem Platform</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-foreground">
-                Need to shorten, customize &amp; track links? Meet <span className="text-lime">TLink</span>.
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-[-0.02em] text-white">
+                Need to shorten, customize &amp; track links? Meet <span className="text-[#a7f432]">TLink</span>.
               </h2>
-              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-2xl">
+              <p className="text-sm sm:text-base text-zinc-400 leading-relaxed max-w-2xl">
                 TLink is our fast, privacy-first URL shortener built for creators, marketers, and developers. Create custom branded links, generate vector QR codes, and track real-time analytics with zero wait-screen redirects.
               </p>
-              <div className="pt-2 flex flex-wrap items-center gap-4 text-xs font-mono text-muted-foreground">
-                <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-lime" /> Custom Branded Slugs</span>
-                <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-lime" /> Built-in QR Codes</span>
-                <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-lime" /> Real-time Analytics</span>
-                <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-lime" /> Zero Delay Redirects</span>
+              <div className="pt-2 flex flex-wrap items-center gap-4 text-xs font-mono text-zinc-400">
+                <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-[#a7f432]" /> Custom Branded Slugs</span>
+                <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-[#a7f432]" /> Built-in QR Codes</span>
+                <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-[#a7f432]" /> Real-time Analytics</span>
+                <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-[#a7f432]" /> Zero Delay Redirects</span>
               </div>
             </div>
 
@@ -261,12 +258,12 @@ export default function HomePage() {
                 href="https://tlink.bond"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold bg-primary text-primary-foreground hover:bg-[#b8ff3e] hover:shadow-[0_0_20px_rgba(167,244,50,0.3)] shadow-xs transition-all duration-200 text-sm group active:scale-[0.985]"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-semibold bg-white text-black hover:bg-zinc-200 shadow-sm transition-all duration-200 text-sm group active:scale-[0.985]"
               >
                 <span>Launch TLink Shortener</span>
                 <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </a>
-              <span className="text-xs text-muted-foreground font-mono">100% Free at tlink.bond &bull; No sign-up required</span>
+              <span className="text-xs text-zinc-500 font-mono">100% Free at tlink.bond &bull; No sign-up required</span>
             </div>
           </div>
         </div>
@@ -276,20 +273,20 @@ export default function HomePage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-muted-foreground">
-              <BookOpen className="w-3.5 h-3.5 text-lime" />
+            <div className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-zinc-400">
+              <BookOpen className="w-3.5 h-3.5 text-[#a7f432]" />
               <span>Step-by-Step Guides</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-white">
               Practical Guides and Formulas
             </h2>
-            <p className="text-xs sm:text-sm text-muted-foreground">
+            <p className="text-xs sm:text-sm text-zinc-400">
               Exact math, document guidelines, and developer references to verify your numbers.
             </p>
           </div>
           <Link
             href="/blog"
-            className="text-xs font-medium text-muted-foreground hover:text-[#a7f432] flex items-center gap-1 transition-colors"
+            className="text-xs font-medium text-zinc-400 hover:text-white flex items-center gap-1 transition-colors"
           >
             <span>Read all 21 guides</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -300,37 +297,37 @@ export default function HomePage() {
           {featuredPosts.map((post) => (
             <article
               key={post.id}
-              className="p-6 rounded-2xl border border-border/80 bg-[#0a0a0a] flex flex-col justify-between hover:bg-[#0f1f16]/30 hover:border-[#a7f432]/40 hover:-translate-y-1 hover:shadow-[0_8px_30px_rgba(167,244,50,0.06)] transition-all duration-300 ease-out active:scale-[0.985] group"
+              className="p-6 rounded-xl border border-white/[0.08] hover:border-white/20 bg-[#0d0e12] hover:bg-[#13151b] flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(0,0,0,0.5)] transition-all duration-200 ease-out active:scale-[0.985] group"
             >
               <div className="space-y-3">
-                <div className="flex items-center justify-between text-xs text-muted-foreground">
-                  <span className="px-2 py-0.5 rounded-md bg-secondary border border-border/60 text-muted-foreground font-mono text-[11px] group-hover:border-[#a7f432]/30 group-hover:text-foreground transition-colors">
+                <div className="flex items-center justify-between text-xs text-zinc-400">
+                  <span className="px-2 py-0.5 rounded-md bg-[#14161d] border border-white/10 text-zinc-400 font-mono text-[11px] group-hover:border-white/20 group-hover:text-zinc-200 transition-colors">
                     {post.category}
                   </span>
                   <span className="flex items-center gap-1 font-mono text-[11px]">
                     <Clock className="w-3 h-3" /> {post.readingTime}
                   </span>
                 </div>
-                <h3 className="font-semibold text-base text-foreground group-hover:text-white transition-colors leading-snug">
+                <h3 className="font-semibold text-base text-zinc-100 group-hover:text-white transition-colors leading-snug">
                   <Link href={`/blog/${post.slug}`}>
                     {post.title}
                   </Link>
                 </h3>
-                <p className="text-xs text-muted-foreground line-clamp-3 leading-relaxed">
+                <p className="text-xs text-zinc-400 line-clamp-3 leading-relaxed">
                   {post.excerpt}
                 </p>
               </div>
 
-              <div className="pt-4 mt-4 border-t border-border/50 flex items-center justify-between text-xs">
-                <span className="text-muted-foreground font-mono text-[11px]">
+              <div className="pt-4 mt-4 border-t border-white/[0.06] flex items-center justify-between text-xs">
+                <span className="text-zinc-500 font-mono text-[11px]">
                   {new Date(post.publishedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                 </span>
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="font-medium text-muted-foreground group-hover:text-[#a7f432] inline-flex items-center gap-1 transition-colors duration-200"
+                  className="font-medium text-zinc-400 group-hover:text-white inline-flex items-center gap-1 transition-colors duration-200"
                 >
                   <span>Read guide</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-300 ease-out" />
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-200 ease-out" />
                 </Link>
               </div>
             </article>
