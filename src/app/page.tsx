@@ -130,7 +130,7 @@ export default function HomePage() {
         {/* Empty top spacer for optical vertical centering balance */}
         <div className="hidden sm:block h-2" />
 
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-5 sm:space-y-6 my-auto">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-5 sm:space-y-6 my-auto">
           <FadeIn>
             {/* Eyebrow badge */}
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-surface-2 text-foreground border border-border shadow-2xs">
@@ -139,17 +139,21 @@ export default function HomePage() {
             </div>
           </FadeIn>
 
-          {/* Main Hero Headline */}
+          {/* Main Hero Headline with intentional text hierarchy */}
           <FadeIn delay={0.08}>
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-foreground leading-[1.1]">
-              Calculate, convert, and format <br className="hidden sm:inline" />
-              without leaving your browser.
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.12] max-w-4xl mx-auto text-balance">
+              <span className="block text-foreground">
+                Calculate, convert, and format
+              </span>
+              <span className="block text-zinc-400 font-medium text-[0.82em] sm:text-[0.88em] mt-1.5 sm:mt-2">
+                without leaving your browser.
+              </span>
             </h1>
           </FadeIn>
 
           {/* Supporting Description */}
           <FadeIn delay={0.16}>
-            <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+            <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed text-pretty">
               Fast, private digital tools running entirely on your computer. Your files and data never touch our servers, and you never have to sign up.
             </p>
           </FadeIn>
