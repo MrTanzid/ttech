@@ -141,11 +141,11 @@ export default function HomePage() {
                 <span className="text-zinc-400">100% In-Browser</span>
               </div>
 
-              <div className="space-y-2.5 sm:space-y-3">
-                <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-[-0.035em] text-foreground leading-[1.1] max-w-4xl lg:max-w-5xl mx-auto text-balance">
+              <div className="space-y-3 sm:space-y-3.5">
+                <h1 className="text-[2.5rem] sm:text-5xl lg:text-6xl font-black tracking-[-0.04em] text-foreground leading-[1.05] max-w-4xl lg:max-w-5xl mx-auto text-balance">
                   Calculate, convert, and format
                 </h1>
-                <p className="text-base sm:text-2xl font-medium text-zinc-400 tracking-tight leading-snug max-w-2xl lg:max-w-3xl mx-auto text-balance">
+                <p className="text-xl sm:text-2xl font-medium text-zinc-300 tracking-tight leading-snug max-w-2xl lg:max-w-3xl mx-auto text-balance">
                   without leaving your browser.
                 </p>
               </div>
