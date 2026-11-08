@@ -141,16 +141,16 @@ export default function HomePage() {
             </div>
           </FadeIn>
 
-          {/* Main Hero Headline with increased, unmistakable text hierarchy */}
+          {/* Main Hero Headline with bigger, bolder text hierarchy */}
           <FadeIn delay={0.06}>
             <div className="space-y-2 sm:space-y-3">
-              <h1 className="text-[1.85rem] sm:text-5xl lg:text-6xl font-extrabold tracking-[-0.035em] text-foreground leading-[1.1] max-w-4xl mx-auto text-balance">
+              <h1 className="text-[2.15rem] sm:text-5xl lg:text-7xl font-extrabold tracking-[-0.04em] text-foreground leading-[1.08] max-w-4xl mx-auto text-balance">
                 Calculate, convert, and format
               </h1>
-              <p className="text-base sm:text-2xl lg:text-[1.65rem] font-medium text-zinc-400 tracking-tight leading-snug max-w-2xl mx-auto text-balance">
+              <p className="text-lg sm:text-2xl lg:text-[1.75rem] font-medium text-zinc-400 tracking-tight leading-snug max-w-2xl mx-auto text-balance mt-2 sm:mt-3">
                 without leaving your browser.
               </p>
-              <p className="text-xs sm:text-sm text-muted-foreground/80 max-w-md mx-auto leading-relaxed text-pretty pt-0.5">
+              <p className="text-xs sm:text-sm text-muted-foreground/80 max-w-md mx-auto leading-relaxed text-pretty pt-1">
                 Fast, private digital tools running 100% locally on your computer.
               </p>
             </div>
