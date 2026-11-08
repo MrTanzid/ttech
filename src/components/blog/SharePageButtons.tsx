@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { Share2, Copy, Check, MessageCircle, Twitter, Linkedin, Facebook } from 'lucide-react'
 
 interface SharePageButtonsProps {
@@ -19,6 +19,13 @@ export function SharePageButtons({
   compact = false
 }: SharePageButtonsProps) {
   const [copied, setCopied] = useState(false)
+  const [hasNativeShare, setHasNativeShare] = useState(false)
+
+  useEffect(() => {
+    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+      setHasNativeShare(true)
+    }
+  }, [])
 
   const handleCopyLink = async () => {
     try {
@@ -125,7 +132,7 @@ export function SharePageButtons({
           <Share2 className="w-3.5 h-3.5 text-lime" />
           <span>Share this Guide</span>
         </div>
-        {typeof navigator !== 'undefined' && typeof navigator.share === 'function' && (
+        {hasNativeShare && (
           <button
             type="button"
             onClick={handleNativeShare}
