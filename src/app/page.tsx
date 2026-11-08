@@ -3,7 +3,8 @@ import { Metadata } from 'next'
 import Link from 'next/link'
 import {
   Search, ArrowRight, Shield, Zap, Terminal, CheckCircle2,
-  Lock, Laptop, HelpCircle, BookOpen, Clock, ArrowUpRight
+  Lock, Laptop, HelpCircle, BookOpen, Clock, ArrowUpRight,
+  ChevronDown
 } from 'lucide-react'
 import { CATEGORIES } from '@/lib/tools/categories'
 import { getPopularTools, getFeaturedTools } from '@/lib/tools/registry'
@@ -114,19 +115,22 @@ export default function HomePage() {
   }
 
   return (
-    <div className="space-y-16 lg:space-y-24 pb-20">
+    <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }}
       />
-      {/* Hero Section */}
-      <section className="relative overflow-hidden pt-16 pb-20 md:pt-24 md:pb-28 border-b border-border">
+      {/* Full-Screen Hero Section (Exactly fills 100% of screen beneath header) */}
+      <section className="relative overflow-hidden min-h-[calc(100vh-4rem)] min-h-[calc(100dvh-4rem)] flex flex-col justify-between items-center border-b border-border py-6 sm:py-8">
         {/* Faint luxury architectural line pattern */}
         <div className="absolute inset-0 bg-grid-subtle pointer-events-none opacity-90 [mask-image:radial-gradient(ellipse_80%_65%_at_50%_25%,#000_65%,transparent_100%)]" />
         {/* Atmospheric luxury spotlight glow (soft jade ambient light from top) */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[340px] ambient-glow pointer-events-none opacity-80 blur-3xl" />
 
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-6">
+        {/* Empty top spacer for optical vertical centering balance */}
+        <div className="hidden sm:block h-2" />
+
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-5 sm:space-y-6 my-auto">
           <FadeIn>
             {/* Eyebrow badge */}
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-surface-2 text-foreground border border-border shadow-2xs">
@@ -152,7 +156,7 @@ export default function HomePage() {
 
           {/* Quick Search Trigger */}
           <FadeIn delay={0.24}>
-            <div className="max-w-xl mx-auto pt-2">
+            <div className="max-w-xl mx-auto pt-1">
               <Link
                 href="/tools"
                 className="group flex items-center justify-between w-full bg-surface-1 border border-border hover:border-zinc-500 rounded-xl px-4 py-3 shadow-2xs hover:shadow-subtle transition-all text-left"
@@ -170,7 +174,7 @@ export default function HomePage() {
 
           {/* CTA Buttons */}
           <FadeIn delay={0.32}>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-3 max-w-sm sm:max-w-none mx-auto">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2 max-w-sm sm:max-w-none mx-auto">
               <Button asChild size="lg" className="rounded-full px-7 font-semibold glow-lime w-full sm:w-auto">
                 <Link href="/tools">
                   <span>Open 433 Free Tools</span>
@@ -187,7 +191,7 @@ export default function HomePage() {
 
           {/* Feature Highlights Pills */}
           <FadeIn delay={0.4}>
-            <div className="pt-8 flex flex-wrap items-center justify-center gap-6 sm:gap-8 text-xs text-muted-foreground font-mono">
+            <div className="pt-4 sm:pt-6 flex flex-wrap items-center justify-center gap-5 sm:gap-8 text-xs text-muted-foreground font-mono">
               <span className="flex items-center gap-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-lime" /> 100% Free
               </span>
@@ -203,7 +207,22 @@ export default function HomePage() {
             </div>
           </FadeIn>
         </div>
+
+        {/* Subtle scroll down indicator */}
+        <FadeIn delay={0.48} className="relative z-10 pt-2 pb-1">
+          <a
+            href="#tools-content"
+            aria-label="Scroll down to explore all tools and categories"
+            className="inline-flex flex-col items-center gap-1 text-[11px] font-mono text-muted-foreground/70 hover:text-foreground transition-colors group cursor-pointer"
+          >
+            <span className="tracking-widest uppercase text-[9px] text-muted-foreground group-hover:text-foreground">Explore tools</span>
+            <ChevronDown className="w-3.5 h-3.5 text-lime animate-bounce" />
+          </a>
+        </FadeIn>
       </section>
+
+      {/* Main Content Sections (Revealed upon scroll) */}
+      <div id="tools-content" className="space-y-16 lg:space-y-24 pt-12 pb-20 scroll-mt-20">
 
       {/* Recently Used Tools (Stored locally in user browser) */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -505,6 +524,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-    </div>
+      </div>
+    </>
   )
 }
