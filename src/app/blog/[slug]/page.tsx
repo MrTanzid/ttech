@@ -53,7 +53,8 @@ const BLOG_SEO_TITLES: Record<string, string> = {
   'how-to-use-client-side-pdf-tools-to-protect-your-privacy': 'How to Use Client-Side PDF Tools for Document Privacy',
   'step-by-step-guide-to-creating-custom-qr-codes-for-your-business': 'Custom QR Codes for Your Business: Step-by-Step Guide',
   'understanding-mortgage-calculations-complete-beginners-guide': 'Understanding Mortgage Calculations: Beginner\'s Guide',
-  'how-to-convert-webp-to-jpg-privacy-guide': 'WebP to JPG Converter Guide (Free & Private)'
+  'how-to-convert-webp-to-jpg-privacy-guide': 'WebP to JPG Converter Guide (Free & Private)',
+  'ratio-calculator-proportions-aspect-scaling-guide': 'Ratio Calculator: Solve Proportions and Scale'
 }
 
 const BLOG_SEO_DESCRIPTIONS: Record<string, string> = {
@@ -89,7 +90,8 @@ const BLOG_SEO_DESCRIPTIONS: Record<string, string> = {
   'how-to-use-client-side-pdf-tools-to-protect-your-privacy': 'Learn how to use client-side PDF tools to protect your privacy. Edit, merge, and compress documents in your browser with zero server uploads.',
   'step-by-step-guide-to-creating-custom-qr-codes-for-your-business': 'Learn how to create custom QR codes for your business. Master logo integration, error correction levels, print sizing math, and free UTM tracking.',
   'understanding-mortgage-calculations-complete-beginners-guide': 'Learn how mortgage calculations work with this beginner guide. Master PITI payments, amortization schedules, DTI ratios, and total interest savings.',
-  'how-to-convert-webp-to-jpg-privacy-guide': 'Convert WebP to JPG with 100% in-browser privacy. Fix unsupported file errors, prevent black background glitches, and batch convert without lag.'
+  'how-to-convert-webp-to-jpg-privacy-guide': 'Convert WebP to JPG with 100% in-browser privacy. Fix unsupported file errors, prevent black background glitches, and batch convert without lag.',
+  'ratio-calculator-proportions-aspect-scaling-guide': 'Learn how to use a ratio calculator to simplify ratios, solve for missing proportion values, and calculate aspect ratios with step-by-step formulas.'
 }
 
 export async function generateStaticParams() {
