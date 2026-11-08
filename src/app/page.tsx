@@ -130,38 +130,34 @@ export default function HomePage() {
         {/* Empty top spacer for optical vertical centering balance */}
         <div className="hidden sm:block h-2" />
 
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-4 sm:space-y-5 my-auto w-full">
-          {/* Eyebrow badge */}
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 w-full my-auto py-6 sm:py-10 space-y-7 sm:space-y-10">
+          {/* Eyebrow badge + Headline Group (Island 1) */}
           <FadeIn>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-surface-2/80 text-foreground border border-border/80 backdrop-blur-md shadow-2xs">
-              <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
-              <span>433 Free Online Tools</span>
-              <span className="text-zinc-600">•</span>
-              <span className="text-zinc-400">100% In-Browser</span>
+            <div className="space-y-4 sm:space-y-5">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono font-medium bg-surface-2/80 text-foreground border border-border/80 backdrop-blur-md shadow-2xs">
+                <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
+                <span>433 Free Online Tools</span>
+                <span className="text-zinc-600">•</span>
+                <span className="text-zinc-400">100% In-Browser</span>
+              </div>
+
+              <div className="space-y-2.5 sm:space-y-3">
+                <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-[-0.035em] text-foreground leading-[1.1] max-w-4xl mx-auto text-balance">
+                  Calculate, convert, and format
+                </h1>
+                <p className="text-base sm:text-2xl font-medium text-zinc-400 tracking-tight leading-snug max-w-2xl mx-auto text-balance">
+                  without leaving your browser.
+                </p>
+              </div>
             </div>
           </FadeIn>
 
-          {/* Main Hero Headline with bigger, bolder text hierarchy */}
-          <FadeIn delay={0.06}>
-            <div className="space-y-2 sm:space-y-3">
-              <h1 className="text-[2.15rem] sm:text-5xl lg:text-7xl font-extrabold tracking-[-0.04em] text-foreground leading-[1.08] max-w-4xl mx-auto text-balance">
-                Calculate, convert, and format
-              </h1>
-              <p className="text-lg sm:text-2xl lg:text-[1.75rem] font-medium text-zinc-400 tracking-tight leading-snug max-w-2xl mx-auto text-balance mt-2 sm:mt-3">
-                without leaving your browser.
-              </p>
-              <p className="text-xs sm:text-sm text-muted-foreground/80 max-w-md mx-auto leading-relaxed text-pretty pt-1">
-                Fast, private digital tools running 100% locally on your computer.
-              </p>
-            </div>
-          </FadeIn>
-
-          {/* Quick Search Trigger */}
-          <FadeIn delay={0.18}>
+          {/* Quick Search Trigger (Island 2) */}
+          <FadeIn delay={0.1}>
             <div className="max-w-xl mx-auto">
               <Link
                 href="/tools"
-                className="group flex items-center justify-between w-full bg-surface-1/90 border border-border hover:border-zinc-500 rounded-xl px-4 py-2.5 sm:py-3 shadow-2xs hover:shadow-subtle transition-all text-left backdrop-blur-sm"
+                className="group flex items-center justify-between w-full bg-surface-1/90 border border-border hover:border-zinc-500 rounded-xl px-4 py-3 shadow-2xs hover:shadow-subtle transition-all text-left backdrop-blur-sm"
               >
                 <div className="flex items-center gap-3 text-muted-foreground group-hover:text-foreground transition-colors min-w-0">
                   <Search className="w-4 h-4 text-muted-foreground group-hover:text-foreground shrink-0 transition-colors" />
@@ -174,21 +170,21 @@ export default function HomePage() {
             </div>
           </FadeIn>
 
-          {/* Visual Interactive Quick-Launch Tool Dock (Tangible UI Design) */}
-          <FadeIn delay={0.24}>
-            <div className="max-w-2xl mx-auto pt-1 sm:pt-2">
-              <div className="flex items-center justify-between text-[11px] font-mono text-muted-foreground mb-2 px-1">
+          {/* Visual Interactive Quick-Launch Tool Dock (Island 3: Spacious & Tactile) */}
+          <FadeIn delay={0.18}>
+            <div className="max-w-2xl mx-auto">
+              <div className="flex items-center justify-between text-[11px] font-mono text-muted-foreground mb-3 px-1">
                 <span className="flex items-center gap-1.5 text-zinc-400 font-medium uppercase tracking-wider text-[10px]">
                   <Sparkles className="w-3 h-3 text-lime" /> Quick Launch
                 </span>
                 <span className="text-[10px] text-zinc-500 hidden sm:inline">Instant client-side execution</span>
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
                 <Link
                   href="/tools/webp-to-jpg-converter"
-                  className="group p-2.5 sm:p-3 rounded-xl bg-surface-1/90 border border-border/80 hover:border-lime/40 hover:bg-[#0f1f16]/30 transition-all text-left flex flex-col justify-between shadow-2xs active:scale-[0.97]"
+                  className="group p-3 sm:p-3.5 rounded-xl bg-surface-1/90 border border-border/80 hover:border-lime/40 hover:bg-[#0f1f16]/30 transition-all text-left flex flex-col justify-between shadow-2xs active:scale-[0.97]"
                 >
-                  <div className="flex items-center justify-between gap-1 mb-2">
+                  <div className="flex items-center justify-between gap-1 mb-2.5">
                     <div className="w-7 h-7 rounded-lg bg-surface-2 border border-border/60 flex items-center justify-center text-lime group-hover:scale-105 transition-transform">
                       <ImageIcon className="w-3.5 h-3.5" />
                     </div>
@@ -208,9 +204,9 @@ export default function HomePage() {
 
                 <Link
                   href="/tools/percentage-calculator"
-                  className="group p-2.5 sm:p-3 rounded-xl bg-surface-1/90 border border-border/80 hover:border-lime/40 hover:bg-[#0f1f16]/30 transition-all text-left flex flex-col justify-between shadow-2xs active:scale-[0.97]"
+                  className="group p-3 sm:p-3.5 rounded-xl bg-surface-1/90 border border-border/80 hover:border-lime/40 hover:bg-[#0f1f16]/30 transition-all text-left flex flex-col justify-between shadow-2xs active:scale-[0.97]"
                 >
-                  <div className="flex items-center justify-between gap-1 mb-2">
+                  <div className="flex items-center justify-between gap-1 mb-2.5">
                     <div className="w-7 h-7 rounded-lg bg-surface-2 border border-border/60 flex items-center justify-center text-lime group-hover:scale-105 transition-transform">
                       <Calculator className="w-3.5 h-3.5" />
                     </div>
@@ -230,9 +226,9 @@ export default function HomePage() {
 
                 <Link
                   href="/tools/compress-pdf"
-                  className="group p-2.5 sm:p-3 rounded-xl bg-surface-1/90 border border-border/80 hover:border-lime/40 hover:bg-[#0f1f16]/30 transition-all text-left flex flex-col justify-between shadow-2xs active:scale-[0.97]"
+                  className="group p-3 sm:p-3.5 rounded-xl bg-surface-1/90 border border-border/80 hover:border-lime/40 hover:bg-[#0f1f16]/30 transition-all text-left flex flex-col justify-between shadow-2xs active:scale-[0.97]"
                 >
-                  <div className="flex items-center justify-between gap-1 mb-2">
+                  <div className="flex items-center justify-between gap-1 mb-2.5">
                     <div className="w-7 h-7 rounded-lg bg-surface-2 border border-border/60 flex items-center justify-center text-lime group-hover:scale-105 transition-transform">
                       <FileText className="w-3.5 h-3.5" />
                     </div>
@@ -252,9 +248,9 @@ export default function HomePage() {
 
                 <Link
                   href="/tools/password-generator"
-                  className="group p-2.5 sm:p-3 rounded-xl bg-surface-1/90 border border-border/80 hover:border-lime/40 hover:bg-[#0f1f16]/30 transition-all text-left flex flex-col justify-between shadow-2xs active:scale-[0.97]"
+                  className="group p-3 sm:p-3.5 rounded-xl bg-surface-1/90 border border-border/80 hover:border-lime/40 hover:bg-[#0f1f16]/30 transition-all text-left flex flex-col justify-between shadow-2xs active:scale-[0.97]"
                 >
-                  <div className="flex items-center justify-between gap-1 mb-2">
+                  <div className="flex items-center justify-between gap-1 mb-2.5">
                     <div className="w-7 h-7 rounded-lg bg-surface-2 border border-border/60 flex items-center justify-center text-lime group-hover:scale-105 transition-transform">
                       <Key className="w-3.5 h-3.5" />
                     </div>
@@ -275,38 +271,37 @@ export default function HomePage() {
             </div>
           </FadeIn>
 
-          {/* Action Row */}
-          <FadeIn delay={0.3}>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3 pt-1 max-w-sm sm:max-w-none mx-auto">
-              <Button asChild size="default" className="rounded-full px-6 font-semibold glow-lime w-full sm:w-auto">
-                <Link href="/tools">
-                  <span>Explore All 433 Tools</span>
-                  <ArrowRight className="w-4 h-4 ml-1.5" />
-                </Link>
-              </Button>
-              <Button asChild variant="outline" size="default" className="rounded-full px-5 text-xs w-full sm:w-auto hover:border-zinc-500 bg-surface-1/60">
-                <a href="#categories">
-                  Browse 15 Categories
-                </a>
-              </Button>
-            </div>
-          </FadeIn>
+          {/* Action Row & Architectural Trust Badge (Island 4) */}
+          <FadeIn delay={0.26}>
+            <div className="space-y-4 pt-1">
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-sm sm:max-w-none mx-auto">
+                <Button asChild size="default" className="rounded-full px-6 font-semibold glow-lime w-full sm:w-auto">
+                  <Link href="/tools">
+                    <span>Explore All 433 Tools</span>
+                    <ArrowRight className="w-4 h-4 ml-1.5" />
+                  </Link>
+                </Button>
+                <Button asChild variant="outline" size="default" className="rounded-full px-5 text-xs w-full sm:w-auto hover:border-zinc-500 bg-surface-1/60">
+                  <a href="#categories">
+                    Browse 15 Categories
+                  </a>
+                </Button>
+              </div>
 
-          {/* Architectural Trust Badge */}
-          <FadeIn delay={0.36}>
-            <div className="pt-1 sm:pt-2 flex items-center justify-center">
-              <div className="inline-flex items-center gap-3 sm:gap-6 px-3.5 py-1.5 rounded-full bg-surface-2/60 border border-border/80 text-[11px] font-mono text-muted-foreground backdrop-blur-sm">
-                <span className="flex items-center gap-1.5 text-zinc-300">
-                  <Shield className="w-3 h-3 text-lime" /> Zero Server Uploads
-                </span>
-                <span className="text-zinc-600">•</span>
-                <span className="flex items-center gap-1.5 text-zinc-300">
-                  <Zap className="w-3 h-3 text-lime" /> 100% In-Browser
-                </span>
-                <span className="hidden sm:inline text-zinc-600">•</span>
-                <span className="hidden sm:flex items-center gap-1.5 text-zinc-300">
-                  <CheckCircle2 className="w-3 h-3 text-lime" /> No Account Required
-                </span>
+              <div className="pt-2 flex items-center justify-center">
+                <div className="inline-flex items-center gap-3 sm:gap-6 px-4 py-1.5 rounded-full bg-surface-2/60 border border-border/80 text-[11px] font-mono text-muted-foreground backdrop-blur-sm">
+                  <span className="flex items-center gap-1.5 text-zinc-300">
+                    <Shield className="w-3 h-3 text-lime" /> Zero Server Uploads
+                  </span>
+                  <span className="text-zinc-600">•</span>
+                  <span className="flex items-center gap-1.5 text-zinc-300">
+                    <Zap className="w-3 h-3 text-lime" /> 100% In-Browser
+                  </span>
+                  <span className="hidden sm:inline text-zinc-600">•</span>
+                  <span className="hidden sm:flex items-center gap-1.5 text-zinc-300">
+                    <CheckCircle2 className="w-3 h-3 text-lime" /> No Account Required
+                  </span>
+                </div>
               </div>
             </div>
           </FadeIn>
