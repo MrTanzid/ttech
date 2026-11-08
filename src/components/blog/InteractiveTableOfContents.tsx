@@ -126,9 +126,9 @@ export function InteractiveTableOfContents({
     )
   }
 
-  // Desktop Sticky Sidebar Variant
+  // Desktop Sidebar Card Variant
   return (
-    <div className={`p-5 bg-[#0a0a0a] border border-border/80 rounded-2xl space-y-3 sticky top-24 shadow-sm ${className}`}>
+    <div className={`p-5 bg-[#0a0a0a] border border-border/80 rounded-2xl space-y-3 shadow-sm ${className}`}>
       <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-muted-foreground font-mono">
         <div className="flex items-center gap-1.5">
           <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />

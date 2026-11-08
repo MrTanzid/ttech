@@ -443,8 +443,8 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
             </div>
           </div>
 
-          {/* Right Sidebar: Table of Contents & Related Interactive Tools */}
-          <aside className="space-y-6">
+          {/* Right Sidebar: Sticky Table of Contents & Related Interactive Tools */}
+          <aside className="space-y-6 lg:sticky lg:top-20 lg:self-start lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto no-scrollbar">
             <InteractiveTableOfContents items={post.tableOfContents} />
 
             {/* Related Interactive Tools Box */}
