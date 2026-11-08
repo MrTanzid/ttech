@@ -133,19 +133,19 @@ export default function HomePage() {
         <div className="max-w-5xl lg:max-w-6xl xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 w-full my-auto py-6 sm:py-10 space-y-7 sm:space-y-10">
           {/* Eyebrow badge + Headline Group (Island 1) */}
           <FadeIn>
-            <div className="space-y-4 sm:space-y-5">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono font-medium bg-surface-2/80 text-foreground border border-border/80 backdrop-blur-md shadow-2xs">
-                <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
+            <div className="space-y-3.5 sm:space-y-5">
+              <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1 rounded-full text-[11px] sm:text-xs font-mono font-medium bg-surface-2/80 text-foreground border border-border/80 backdrop-blur-md shadow-2xs whitespace-nowrap">
+                <span className="w-1.5 h-1.5 rounded-full bg-lime shrink-0 animate-pulse" />
                 <span>433 Free Online Tools</span>
-                <span className="text-zinc-600">•</span>
-                <span className="text-zinc-400">100% In-Browser</span>
+                <span className="text-zinc-600 hidden sm:inline">•</span>
+                <span className="text-zinc-400 hidden sm:inline">100% In-Browser</span>
               </div>
 
-              <div className="space-y-3 sm:space-y-3.5">
-                <h1 className="text-[2.5rem] sm:text-5xl lg:text-6xl font-black tracking-[-0.04em] text-foreground leading-[1.05] max-w-4xl lg:max-w-5xl mx-auto text-balance">
+              <div className="space-y-2 sm:space-y-3">
+                <h1 className="text-[1.85rem] sm:text-5xl lg:text-6xl font-extrabold tracking-[-0.035em] text-foreground leading-[1.12] max-w-4xl lg:max-w-5xl mx-auto text-balance">
                   Calculate, convert, and format
                 </h1>
-                <p className="text-xl sm:text-2xl font-medium text-zinc-300 tracking-tight leading-snug max-w-2xl lg:max-w-3xl mx-auto text-balance">
+                <p className="text-base sm:text-xl lg:text-2xl font-medium text-zinc-400 tracking-tight leading-snug max-w-2xl lg:max-w-3xl mx-auto text-balance">
                   without leaving your browser.
                 </p>
               </div>
