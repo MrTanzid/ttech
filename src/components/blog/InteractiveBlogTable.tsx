@@ -128,8 +128,8 @@ export function InteractiveBlogTable({ headers, rows, caption }: InteractiveBlog
         </div>
       </div>
 
-      {/* Table Container */}
-      <div className="overflow-x-auto border border-border/90 rounded-xl bg-[#0a0a0a] shadow-xs">
+      {/* Table Container with smooth vertical scroll chaining */}
+      <div className="overflow-x-auto overscroll-x-auto overscroll-y-auto touch-pan-y touch-pan-x border border-border/90 rounded-xl bg-[#0a0a0a] shadow-xs">
         <table className="w-full text-xs sm:text-sm text-left border-collapse">
           <thead className="bg-secondary/80 text-foreground font-semibold border-b border-border/90">
             <tr>

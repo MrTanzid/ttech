@@ -378,7 +378,7 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
                   {/* Code snippet */}
                   {section.codeSnippet && (
                     <div className="space-y-1">
-                      <div className="p-4 bg-secondary border border-border rounded-xl font-mono text-xs overflow-x-auto text-foreground">
+                      <div className="p-4 bg-secondary border border-border rounded-xl font-mono text-xs overflow-x-auto overscroll-x-auto overscroll-y-auto touch-pan-y touch-pan-x text-foreground">
                         <code>{section.codeSnippet.code}</code>
                       </div>
                       {section.codeSnippet.caption && (
