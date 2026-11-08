@@ -15,6 +15,7 @@ import {
 } from 'lucide-react'
 import { ToolItem } from '@/lib/tools/types'
 import { formatUSD, formatNumber } from '@/lib/utils'
+import { useToolUrlState } from '@/lib/hooks/useToolUrlState'
 
 interface EngineProps {
   tool: ToolItem
@@ -83,9 +84,15 @@ export default function CalculatorEngine({ tool }: EngineProps) {
    1. PERCENTAGE CALCULATOR
 ========================================================================= */
 function PercentageCalculator({ onCopy, copied }: { onCopy: (s: string) => void; copied: boolean }) {
-  const [mode, setMode] = useState<'percentOf' | 'isWhatPercent' | 'percentChange'>('percentOf')
-  const [val1, setVal1] = useState('15')
-  const [val2, setVal2] = useState('80')
+  const { values, setParam } = useToolUrlState({
+    mode: 'percentOf',
+    val1: '15',
+    val2: '80'
+  })
+
+  const mode = (values.mode as 'percentOf' | 'isWhatPercent' | 'percentChange') || 'percentOf'
+  const val1 = values.val1
+  const val2 = values.val2
 
   const result = useMemo(() => {
     const num1 = parseFloat(val1)
@@ -121,7 +128,7 @@ function PercentageCalculator({ onCopy, copied }: { onCopy: (s: string) => void;
       {/* Mode Selector */}
       <div className="flex flex-wrap gap-2 mb-6">
         <button
-          onClick={() => setMode('percentOf')}
+          onClick={() => setParam('mode', 'percentOf')}
           className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
             mode === 'percentOf'
               ? 'bg-brand-600 text-white shadow-md shadow-brand-500/20'
@@ -131,7 +138,7 @@ function PercentageCalculator({ onCopy, copied }: { onCopy: (s: string) => void;
           What is X% of Y?
         </button>
         <button
-          onClick={() => setMode('isWhatPercent')}
+          onClick={() => setParam('mode', 'isWhatPercent')}
           className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
             mode === 'isWhatPercent'
               ? 'bg-brand-600 text-white shadow-md shadow-brand-500/20'
@@ -141,7 +148,7 @@ function PercentageCalculator({ onCopy, copied }: { onCopy: (s: string) => void;
           X is what % of Y?
         </button>
         <button
-          onClick={() => setMode('percentChange')}
+          onClick={() => setParam('mode', 'percentChange')}
           className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
             mode === 'percentChange'
               ? 'bg-brand-600 text-white shadow-md shadow-brand-500/20'
@@ -161,7 +168,7 @@ function PercentageCalculator({ onCopy, copied }: { onCopy: (s: string) => void;
           <input
             type="number"
             value={val1}
-            onChange={e => setVal1(e.target.value)}
+            onChange={e => setParam('val1', e.target.value)}
             className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-dark-surface text-slate-900 dark:text-white font-mono text-base focus:outline-none focus:border-brand-500"
           />
         </div>
@@ -172,7 +179,7 @@ function PercentageCalculator({ onCopy, copied }: { onCopy: (s: string) => void;
           <input
             type="number"
             value={val2}
-            onChange={e => setVal2(e.target.value)}
+            onChange={e => setParam('val2', e.target.value)}
             className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-dark-surface text-slate-900 dark:text-white font-mono text-base focus:outline-none focus:border-brand-500"
           />
         </div>
@@ -316,13 +323,23 @@ function AverageCalculator({ onCopy, copied }: { onCopy: (s: string) => void; co
    3. MORTGAGE CALCULATOR (US PITI Standard)
 ========================================================================= */
 function MortgageCalculator({ onCopy, copied }: { onCopy: (s: string) => void; copied: boolean }) {
-  const [homePrice, setHomePrice] = useState('400000')
-  const [downPayment, setDownPayment] = useState('80000')
-  const [interestRate, setInterestRate] = useState('6.5')
-  const [loanTermYears, setLoanTermYears] = useState('30')
-  const [annualPropertyTax, setAnnualPropertyTax] = useState('4800')
-  const [annualInsurance, setAnnualInsurance] = useState('1400')
-  const [monthlyHoa, setMonthlyHoa] = useState('0')
+  const { values, setParam } = useToolUrlState({
+    homePrice: '400000',
+    downPayment: '80000',
+    interestRate: '6.5',
+    loanTermYears: '30',
+    annualPropertyTax: '4800',
+    annualInsurance: '1400',
+    monthlyHoa: '0'
+  })
+
+  const homePrice = values.homePrice
+  const downPayment = values.downPayment
+  const interestRate = values.interestRate
+  const loanTermYears = values.loanTermYears
+  const annualPropertyTax = values.annualPropertyTax
+  const annualInsurance = values.annualInsurance
+  const monthlyHoa = values.monthlyHoa
 
   const calculation = useMemo(() => {
     const price = parseFloat(homePrice) || 0
@@ -370,7 +387,7 @@ function MortgageCalculator({ onCopy, copied }: { onCopy: (s: string) => void; c
               <input
                 type="number"
                 value={homePrice}
-                onChange={e => setHomePrice(e.target.value)}
+                onChange={e => setParam('homePrice', e.target.value)}
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-dark-surface text-slate-900 dark:text-white font-mono text-sm focus:outline-none focus:border-brand-500"
               />
             </div>
@@ -381,7 +398,7 @@ function MortgageCalculator({ onCopy, copied }: { onCopy: (s: string) => void; c
               <input
                 type="number"
                 value={downPayment}
-                onChange={e => setDownPayment(e.target.value)}
+                onChange={e => setParam('downPayment', e.target.value)}
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-dark-surface text-slate-900 dark:text-white font-mono text-sm focus:outline-none focus:border-brand-500"
               />
             </div>
@@ -396,7 +413,7 @@ function MortgageCalculator({ onCopy, copied }: { onCopy: (s: string) => void; c
                 type="number"
                 step="0.05"
                 value={interestRate}
-                onChange={e => setInterestRate(e.target.value)}
+                onChange={e => setParam('interestRate', e.target.value)}
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-dark-surface text-slate-900 dark:text-white font-mono text-sm focus:outline-none focus:border-brand-500"
               />
             </div>
@@ -406,7 +423,7 @@ function MortgageCalculator({ onCopy, copied }: { onCopy: (s: string) => void; c
               </label>
               <select
                 value={loanTermYears}
-                onChange={e => setLoanTermYears(e.target.value)}
+                onChange={e => setParam('loanTermYears', e.target.value)}
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-dark-surface text-slate-900 dark:text-white font-mono text-sm focus:outline-none focus:border-brand-500"
               >
                 <option value="30">30 Years Fixed</option>
@@ -423,7 +440,7 @@ function MortgageCalculator({ onCopy, copied }: { onCopy: (s: string) => void; c
               <input
                 type="number"
                 value={annualPropertyTax}
-                onChange={e => setAnnualPropertyTax(e.target.value)}
+                onChange={e => setParam('annualPropertyTax', e.target.value)}
                 className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-dark-surface text-xs font-mono"
               />
             </div>
@@ -432,7 +449,7 @@ function MortgageCalculator({ onCopy, copied }: { onCopy: (s: string) => void; c
               <input
                 type="number"
                 value={annualInsurance}
-                onChange={e => setAnnualInsurance(e.target.value)}
+                onChange={e => setParam('annualInsurance', e.target.value)}
                 className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-dark-surface text-xs font-mono"
               />
             </div>
@@ -441,7 +458,7 @@ function MortgageCalculator({ onCopy, copied }: { onCopy: (s: string) => void; c
               <input
                 type="number"
                 value={monthlyHoa}
-                onChange={e => setMonthlyHoa(e.target.value)}
+                onChange={e => setParam('monthlyHoa', e.target.value)}
                 className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-dark-surface text-xs font-mono"
               />
             </div>
@@ -502,11 +519,19 @@ function MortgageCalculator({ onCopy, copied }: { onCopy: (s: string) => void; c
    4. COMPOUND INTEREST CALCULATOR
 ========================================================================= */
 function CompoundInterestCalculator({ onCopy, copied }: { onCopy: (s: string) => void; copied: boolean }) {
-  const [principal, setPrincipal] = useState('10000')
-  const [monthlyContribution, setMonthlyContribution] = useState('500')
-  const [interestRate, setInterestRate] = useState('8')
-  const [years, setYears] = useState('10')
-  const [compoundFreq, setCompoundFreq] = useState('12') // Monthly
+  const { values, setParam } = useToolUrlState({
+    principal: '10000',
+    monthlyContribution: '500',
+    interestRate: '8',
+    years: '10',
+    compoundFreq: '12'
+  })
+
+  const principal = values.principal
+  const monthlyContribution = values.monthlyContribution
+  const interestRate = values.interestRate
+  const years = values.years
+  const compoundFreq = values.compoundFreq // Monthly
 
   const result = useMemo(() => {
     const P = parseFloat(principal) || 0
@@ -551,7 +576,7 @@ function CompoundInterestCalculator({ onCopy, copied }: { onCopy: (s: string) =>
           <input
             type="number"
             value={principal}
-            onChange={e => setPrincipal(e.target.value)}
+            onChange={e => setParam('principal', e.target.value)}
             className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-dark-surface font-mono text-sm"
           />
         </div>
@@ -562,7 +587,7 @@ function CompoundInterestCalculator({ onCopy, copied }: { onCopy: (s: string) =>
           <input
             type="number"
             value={monthlyContribution}
-            onChange={e => setMonthlyContribution(e.target.value)}
+            onChange={e => setParam('monthlyContribution', e.target.value)}
             className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-dark-surface font-mono text-sm"
           />
         </div>
@@ -574,7 +599,7 @@ function CompoundInterestCalculator({ onCopy, copied }: { onCopy: (s: string) =>
             type="number"
             step="0.1"
             value={interestRate}
-            onChange={e => setInterestRate(e.target.value)}
+            onChange={e => setParam('interestRate', e.target.value)}
             className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-dark-surface font-mono text-sm"
           />
         </div>
@@ -585,7 +610,7 @@ function CompoundInterestCalculator({ onCopy, copied }: { onCopy: (s: string) =>
           <input
             type="number"
             value={years}
-            onChange={e => setYears(e.target.value)}
+            onChange={e => setParam('years', e.target.value)}
             className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-dark-surface font-mono text-sm"
           />
         </div>
@@ -619,12 +644,21 @@ function CompoundInterestCalculator({ onCopy, copied }: { onCopy: (s: string) =>
    5. BMI CALCULATOR (US Customary & Metric)
 ========================================================================= */
 function BmiCalculator({ onCopy, copied }: { onCopy: (s: string) => void; copied: boolean }) {
-  const [unit, setUnit] = useState<'us' | 'metric'>('us')
-  const [feet, setFeet] = useState('5')
-  const [inches, setInches] = useState('10')
-  const [weightLbs, setWeightLbs] = useState('160')
-  const [heightCm, setHeightCm] = useState('178')
-  const [weightKg, setWeightKg] = useState('72')
+  const { values, setParam } = useToolUrlState({
+    unit: 'us',
+    feet: '5',
+    inches: '10',
+    weightLbs: '160',
+    heightCm: '178',
+    weightKg: '72'
+  })
+
+  const unit = (values.unit as 'us' | 'metric') || 'us'
+  const feet = values.feet
+  const inches = values.inches
+  const weightLbs = values.weightLbs
+  const heightCm = values.heightCm
+  const weightKg = values.weightKg
 
   const { bmi, category, color, idealRange } = useMemo(() => {
     let bmiValue = 0
@@ -671,7 +705,7 @@ function BmiCalculator({ onCopy, copied }: { onCopy: (s: string) => void; copied
     <div className="bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
       <div className="flex gap-2 mb-6">
         <button
-          onClick={() => setUnit('us')}
+          onClick={() => setParam('unit', 'us')}
           className={`px-4 py-2 rounded-xl text-xs font-semibold ${
             unit === 'us' ? 'bg-brand-600 text-white' : 'bg-slate-100 dark:bg-dark-surface text-slate-600'
           }`}
@@ -679,7 +713,7 @@ function BmiCalculator({ onCopy, copied }: { onCopy: (s: string) => void; copied
           US Customary (ft, in, lbs)
         </button>
         <button
-          onClick={() => setUnit('metric')}
+          onClick={() => setParam('unit', 'metric')}
           className={`px-4 py-2 rounded-xl text-xs font-semibold ${
             unit === 'metric' ? 'bg-brand-600 text-white' : 'bg-slate-100 dark:bg-dark-surface text-slate-600'
           }`}
@@ -697,14 +731,14 @@ function BmiCalculator({ onCopy, copied }: { onCopy: (s: string) => void; copied
                 <input
                   type="number"
                   value={feet}
-                  onChange={e => setFeet(e.target.value)}
+                  onChange={e => setParam('feet', e.target.value)}
                   placeholder="Feet"
                   className="w-1/2 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-dark-surface font-mono"
                 />
                 <input
                   type="number"
                   value={inches}
-                  onChange={e => setInches(e.target.value)}
+                  onChange={e => setParam('inches', e.target.value)}
                   placeholder="Inches"
                   className="w-1/2 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-dark-surface font-mono"
                 />
@@ -715,7 +749,7 @@ function BmiCalculator({ onCopy, copied }: { onCopy: (s: string) => void; copied
               <input
                 type="number"
                 value={weightLbs}
-                onChange={e => setWeightLbs(e.target.value)}
+                onChange={e => setParam('weightLbs', e.target.value)}
                 className="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-dark-surface font-mono"
               />
             </div>
@@ -727,7 +761,7 @@ function BmiCalculator({ onCopy, copied }: { onCopy: (s: string) => void; copied
               <input
                 type="number"
                 value={heightCm}
-                onChange={e => setHeightCm(e.target.value)}
+                onChange={e => setParam('heightCm', e.target.value)}
                 className="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-dark-surface font-mono"
               />
             </div>
@@ -736,7 +770,7 @@ function BmiCalculator({ onCopy, copied }: { onCopy: (s: string) => void; copied
               <input
                 type="number"
                 value={weightKg}
-                onChange={e => setWeightKg(e.target.value)}
+                onChange={e => setParam('weightKg', e.target.value)}
                 className="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-dark-surface font-mono"
               />
             </div>
@@ -767,9 +801,15 @@ function BmiCalculator({ onCopy, copied }: { onCopy: (s: string) => void; copied
    6. TIP CALCULATOR (With Bill Splitting)
 ========================================================================= */
 function TipCalculator({ onCopy, copied }: { onCopy: (s: string) => void; copied: boolean }) {
-  const [bill, setBill] = useState('65.00')
-  const [tipPercent, setTipPercent] = useState('20')
-  const [guests, setGuests] = useState('2')
+  const { values, setParam } = useToolUrlState({
+    bill: '65.00',
+    tipPercent: '20',
+    guests: '2'
+  })
+
+  const bill = values.bill
+  const tipPercent = values.tipPercent
+  const guests = values.guests
 
   const calc = useMemo(() => {
     const b = parseFloat(bill) || 0
@@ -798,7 +838,7 @@ function TipCalculator({ onCopy, copied }: { onCopy: (s: string) => void; copied
             type="number"
             step="0.01"
             value={bill}
-            onChange={e => setBill(e.target.value)}
+            onChange={e => setParam('bill', e.target.value)}
             className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-dark-surface font-mono"
           />
         </div>
@@ -808,7 +848,7 @@ function TipCalculator({ onCopy, copied }: { onCopy: (s: string) => void; copied
             {['15', '18', '20', '25'].map(pct => (
               <button
                 key={pct}
-                onClick={() => setTipPercent(pct)}
+                onClick={() => setParam('tipPercent', pct)}
                 className={`flex-1 py-2 text-xs font-mono rounded-lg border ${
                   tipPercent === pct
                     ? 'bg-brand-600 text-white border-brand-600'
@@ -826,7 +866,7 @@ function TipCalculator({ onCopy, copied }: { onCopy: (s: string) => void; copied
             type="number"
             min="1"
             value={guests}
-            onChange={e => setGuests(e.target.value)}
+            onChange={e => setParam('guests', e.target.value)}
             className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-dark-surface font-mono"
           />
         </div>
@@ -961,9 +1001,15 @@ function FractionCalculator({ onCopy, copied }: { onCopy: (s: string) => void; c
 }
 
 function RatioCalculator({ onCopy, copied }: { onCopy: (s: string) => void; copied: boolean }) {
-  const [a, setA] = useState('16')
-  const [b, setB] = useState('9')
-  const [c, setC] = useState('1920')
+  const { values, setParam } = useToolUrlState({
+    a: '16',
+    b: '9',
+    c: '1920'
+  })
+
+  const a = values.a
+  const b = values.b
+  const c = values.c
 
   const d = useMemo(() => {
     const valA = parseFloat(a) || 1
@@ -980,21 +1026,24 @@ function RatioCalculator({ onCopy, copied }: { onCopy: (s: string) => void; copi
         <input
           type="number"
           value={a}
-          onChange={e => setA(e.target.value)}
+          onChange={e => setParam('a', e.target.value)}
+          aria-label="Ratio value A"
           className="w-24 p-2.5 border rounded-xl bg-slate-50 dark:bg-dark-surface"
         />
         <span>:</span>
         <input
           type="number"
           value={b}
-          onChange={e => setB(e.target.value)}
+          onChange={e => setParam('b', e.target.value)}
+          aria-label="Ratio value B"
           className="w-24 p-2.5 border rounded-xl bg-slate-50 dark:bg-dark-surface"
         />
         <span className="font-bold">=</span>
         <input
           type="number"
           value={c}
-          onChange={e => setC(e.target.value)}
+          onChange={e => setParam('c', e.target.value)}
+          aria-label="Ratio value C"
           className="w-24 p-2.5 border rounded-xl bg-slate-50 dark:bg-dark-surface"
         />
         <span>:</span>
@@ -1182,9 +1231,15 @@ function SquareRootCalculator({ onCopy, copied }: { onCopy: (s: string) => void;
 }
 
 function LoanCalculator({ onCopy, copied }: { onCopy: (s: string) => void; copied: boolean }) {
-  const [amount, setAmount] = useState('25000')
-  const [rate, setRate] = useState('6.9')
-  const [months, setMonths] = useState('48')
+  const { values, setParam } = useToolUrlState({
+    amount: '25000',
+    rate: '6.9',
+    months: '48'
+  })
+
+  const amount = values.amount
+  const rate = values.rate
+  const months = values.months
 
   const calc = useMemo(() => {
     const P = parseFloat(amount) || 0
@@ -1212,7 +1267,7 @@ function LoanCalculator({ onCopy, copied }: { onCopy: (s: string) => void; copie
           <input
             type="number"
             value={amount}
-            onChange={e => setAmount(e.target.value)}
+            onChange={e => setParam('amount', e.target.value)}
             className="w-full p-2 border rounded-xl bg-slate-50 dark:bg-dark-surface"
           />
         </div>
@@ -1222,7 +1277,7 @@ function LoanCalculator({ onCopy, copied }: { onCopy: (s: string) => void; copie
             type="number"
             step="0.1"
             value={rate}
-            onChange={e => setRate(e.target.value)}
+            onChange={e => setParam('rate', e.target.value)}
             className="w-full p-2 border rounded-xl bg-slate-50 dark:bg-dark-surface"
           />
         </div>
@@ -1231,7 +1286,7 @@ function LoanCalculator({ onCopy, copied }: { onCopy: (s: string) => void; copie
           <input
             type="number"
             value={months}
-            onChange={e => setMonths(e.target.value)}
+            onChange={e => setParam('months', e.target.value)}
             className="w-full p-2 border rounded-xl bg-slate-50 dark:bg-dark-surface"
           />
         </div>
@@ -1259,9 +1314,15 @@ function AutoLoanCalculator({ onCopy, copied }: { onCopy: (s: string) => void; c
 }
 
 function InterestCalculator({ onCopy, copied }: { onCopy: (s: string) => void; copied: boolean }) {
-  const [p, setP] = useState('5000')
-  const [r, setR] = useState('5')
-  const [t, setT] = useState('3')
+  const { values, setParam } = useToolUrlState({
+    p: '5000',
+    r: '5',
+    t: '3'
+  })
+
+  const p = values.p
+  const r = values.r
+  const t = values.t
 
   const interest = useMemo(() => {
     const principal = parseFloat(p) || 0
@@ -1275,15 +1336,15 @@ function InterestCalculator({ onCopy, copied }: { onCopy: (s: string) => void; c
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
         <div>
           <label className="block text-xs text-slate-500 mb-1">Principal ($)</label>
-          <input type="number" value={p} onChange={e => setP(e.target.value)} className="w-full p-2 border rounded" />
+          <input type="number" value={p} onChange={e => setParam('p', e.target.value)} className="w-full p-2 border rounded" />
         </div>
         <div>
           <label className="block text-xs text-slate-500 mb-1">Annual Rate (%)</label>
-          <input type="number" value={r} onChange={e => setR(e.target.value)} className="w-full p-2 border rounded" />
+          <input type="number" value={r} onChange={e => setParam('r', e.target.value)} className="w-full p-2 border rounded" />
         </div>
         <div>
           <label className="block text-xs text-slate-500 mb-1">Time (Years)</label>
-          <input type="number" value={t} onChange={e => setT(e.target.value)} className="w-full p-2 border rounded" />
+          <input type="number" value={t} onChange={e => setParam('t', e.target.value)} className="w-full p-2 border rounded" />
         </div>
       </div>
       <div className="p-4 bg-slate-50 dark:bg-dark-surface rounded-xl">
@@ -1295,8 +1356,14 @@ function InterestCalculator({ onCopy, copied }: { onCopy: (s: string) => void; c
 }
 
 function SavingsCalculator({ onCopy, copied }: { onCopy: (s: string) => void; copied: boolean }) {
-  const [goal, setGoal] = useState('50000')
-  const [months, setMonths] = useState('36')
+  const { values, setParam } = useToolUrlState({
+    goal: '50000',
+    months: '36'
+  })
+
+  const goal = values.goal
+  const months = values.months
+
   const needed = useMemo(() => {
     const g = parseFloat(goal) || 0
     const m = Math.max(1, parseInt(months) || 1)
@@ -1308,11 +1375,11 @@ function SavingsCalculator({ onCopy, copied }: { onCopy: (s: string) => void; co
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
         <div>
           <label className="block text-xs text-slate-500 mb-1">Target Savings Goal ($)</label>
-          <input type="number" value={goal} onChange={e => setGoal(e.target.value)} className="w-full p-2 border rounded" />
+          <input type="number" value={goal} onChange={e => setParam('goal', e.target.value)} className="w-full p-2 border rounded" />
         </div>
         <div>
           <label className="block text-xs text-slate-500 mb-1">Target Time (Months)</label>
-          <input type="number" value={months} onChange={e => setMonths(e.target.value)} className="w-full p-2 border rounded" />
+          <input type="number" value={months} onChange={e => setParam('months', e.target.value)} className="w-full p-2 border rounded" />
         </div>
       </div>
       <div className="p-4 bg-slate-50 dark:bg-dark-surface rounded-xl">
@@ -1410,8 +1477,13 @@ function DebtPayoffCalculator({ onCopy, copied }: { onCopy: (s: string) => void;
 }
 
 function SalesTaxCalculator({ onCopy, copied }: { onCopy: (s: string) => void; copied: boolean }) {
-  const [price, setPrice] = useState('100')
-  const [taxRate, setTaxRate] = useState('8.25')
+  const { values, setParam } = useToolUrlState({
+    price: '100',
+    taxRate: '8.25'
+  })
+
+  const price = values.price
+  const taxRate = values.taxRate
 
   const { tax, total } = useMemo(() => {
     const p = parseFloat(price) || 0
@@ -1425,11 +1497,11 @@ function SalesTaxCalculator({ onCopy, copied }: { onCopy: (s: string) => void; c
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
         <div>
           <label className="block text-xs text-slate-500 mb-1">Item Price ($)</label>
-          <input type="number" value={price} onChange={e => setPrice(e.target.value)} className="w-full p-2 border rounded" />
+          <input type="number" value={price} onChange={e => setParam('price', e.target.value)} className="w-full p-2 border rounded" />
         </div>
         <div>
           <label className="block text-xs text-slate-500 mb-1">Tax Rate (%)</label>
-          <input type="number" step="0.01" value={taxRate} onChange={e => setTaxRate(e.target.value)} className="w-full p-2 border rounded" />
+          <input type="number" step="0.01" value={taxRate} onChange={e => setParam('taxRate', e.target.value)} className="w-full p-2 border rounded" />
         </div>
       </div>
       <div className="p-4 bg-slate-50 dark:bg-dark-surface rounded-xl flex justify-between">
@@ -1447,8 +1519,13 @@ function SalesTaxCalculator({ onCopy, copied }: { onCopy: (s: string) => void; c
 }
 
 function DiscountCalculator({ onCopy, copied }: { onCopy: (s: string) => void; copied: boolean }) {
-  const [price, setPrice] = useState('75.00')
-  const [discountPct, setDiscountPct] = useState('25')
+  const { values, setParam } = useToolUrlState({
+    price: '75.00',
+    discountPct: '25'
+  })
+
+  const price = values.price
+  const discountPct = values.discountPct
 
   const { savings, finalPrice } = useMemo(() => {
     const p = parseFloat(price) || 0
@@ -1462,11 +1539,11 @@ function DiscountCalculator({ onCopy, copied }: { onCopy: (s: string) => void; c
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
         <div>
           <label className="block text-xs text-slate-500 mb-1">Original Price ($)</label>
-          <input type="number" value={price} onChange={e => setPrice(e.target.value)} className="w-full p-2 border rounded" />
+          <input type="number" value={price} onChange={e => setParam('price', e.target.value)} className="w-full p-2 border rounded" />
         </div>
         <div>
           <label className="block text-xs text-slate-500 mb-1">Discount (%)</label>
-          <input type="number" value={discountPct} onChange={e => setDiscountPct(e.target.value)} className="w-full p-2 border rounded" />
+          <input type="number" value={discountPct} onChange={e => setParam('discountPct', e.target.value)} className="w-full p-2 border rounded" />
         </div>
       </div>
       <div className="p-4 bg-slate-50 dark:bg-dark-surface rounded-xl flex justify-between">
@@ -1973,7 +2050,11 @@ Calculated via TTech (https://www.ttech.bond)`
 }
 
 function HourlySalaryCalculator({ onCopy, copied }: { onCopy: (s: string) => void; copied: boolean }) {
-  const [hourly, setHourly] = useState('32')
+  const { values, setParam } = useToolUrlState({
+    hourly: '32'
+  })
+
+  const hourly = values.hourly
 
   const calc = useMemo(() => {
     const rate = parseFloat(hourly) || 0
@@ -1988,7 +2069,7 @@ function HourlySalaryCalculator({ onCopy, copied }: { onCopy: (s: string) => voi
   return (
     <div className="bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm font-mono">
       <label className="block text-xs text-slate-500 mb-1">Hourly Rate ($/hr)</label>
-      <input type="number" value={hourly} onChange={e => setHourly(e.target.value)} className="w-full max-w-sm p-2 border rounded mb-4" />
+      <input type="number" value={hourly} onChange={e => setParam('hourly', e.target.value)} className="w-full max-w-sm p-2 border rounded mb-4" />
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 bg-slate-50 dark:bg-dark-surface rounded-xl">
         <div>
           <span className="text-xs text-slate-500">Annual Salary (40h/wk)</span>
@@ -2008,9 +2089,15 @@ function HourlySalaryCalculator({ onCopy, copied }: { onCopy: (s: string) => voi
 }
 
 function InflationCalculator({ onCopy, copied }: { onCopy: (s: string) => void; copied: boolean }) {
-  const [amount, setAmount] = useState('100')
-  const [years, setYears] = useState('20')
-  const [inflationRate, setInflationRate] = useState('3.2')
+  const { values, setParam } = useToolUrlState({
+    amount: '100',
+    years: '20',
+    inflationRate: '3.2'
+  })
+
+  const amount = values.amount
+  const years = values.years
+  const inflationRate = values.inflationRate
 
   const future = useMemo(() => {
     const a = parseFloat(amount) || 0
@@ -2024,15 +2111,15 @@ function InflationCalculator({ onCopy, copied }: { onCopy: (s: string) => void; 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
         <div>
           <label className="block text-xs text-slate-500 mb-1">Amount ($)</label>
-          <input type="number" value={amount} onChange={e => setAmount(e.target.value)} className="w-full p-2 border rounded" />
+          <input type="number" value={amount} onChange={e => setParam('amount', e.target.value)} className="w-full p-2 border rounded" />
         </div>
         <div>
           <label className="block text-xs text-slate-500 mb-1">Years in Future</label>
-          <input type="number" value={years} onChange={e => setYears(e.target.value)} className="w-full p-2 border rounded" />
+          <input type="number" value={years} onChange={e => setParam('years', e.target.value)} className="w-full p-2 border rounded" />
         </div>
         <div>
           <label className="block text-xs text-slate-500 mb-1">Avg Inflation Rate (%)</label>
-          <input type="number" step="0.1" value={inflationRate} onChange={e => setInflationRate(e.target.value)} className="w-full p-2 border rounded" />
+          <input type="number" step="0.1" value={inflationRate} onChange={e => setParam('inflationRate', e.target.value)} className="w-full p-2 border rounded" />
         </div>
       </div>
       <div className="p-4 bg-slate-50 dark:bg-dark-surface rounded-xl">
@@ -2044,10 +2131,17 @@ function InflationCalculator({ onCopy, copied }: { onCopy: (s: string) => void; 
 }
 
 function RetirementCalculator({ onCopy, copied }: { onCopy: (s: string) => void; copied: boolean }) {
-  const [currentAge, setCurrentAge] = useState('30')
-  const [retireAge, setRetireAge] = useState('65')
-  const [savings, setSavings] = useState('40000')
-  const [monthlySave, setMonthlySave] = useState('600')
+  const { values, setParam } = useToolUrlState({
+    currentAge: '30',
+    retireAge: '65',
+    savings: '40000',
+    monthlySave: '600'
+  })
+
+  const currentAge = values.currentAge
+  const retireAge = values.retireAge
+  const savings = values.savings
+  const monthlySave = values.monthlySave
 
   const nestEgg = useMemo(() => {
     const years = Math.max(1, (parseInt(retireAge) || 65) - (parseInt(currentAge) || 30))
@@ -2069,19 +2163,19 @@ function RetirementCalculator({ onCopy, copied }: { onCopy: (s: string) => void;
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-4">
         <div>
           <label className="block text-xs text-slate-500 mb-1">Current Age</label>
-          <input type="number" value={currentAge} onChange={e => setCurrentAge(e.target.value)} className="w-full p-2 border rounded" />
+          <input type="number" value={currentAge} onChange={e => setParam('currentAge', e.target.value)} className="w-full p-2 border rounded" />
         </div>
         <div>
           <label className="block text-xs text-slate-500 mb-1">Retirement Age</label>
-          <input type="number" value={retireAge} onChange={e => setRetireAge(e.target.value)} className="w-full p-2 border rounded" />
+          <input type="number" value={retireAge} onChange={e => setParam('retireAge', e.target.value)} className="w-full p-2 border rounded" />
         </div>
         <div>
           <label className="block text-xs text-slate-500 mb-1">Current Savings ($)</label>
-          <input type="number" value={savings} onChange={e => setSavings(e.target.value)} className="w-full p-2 border rounded" />
+          <input type="number" value={savings} onChange={e => setParam('savings', e.target.value)} className="w-full p-2 border rounded" />
         </div>
         <div>
           <label className="block text-xs text-slate-500 mb-1">Monthly Deposit ($)</label>
-          <input type="number" value={monthlySave} onChange={e => setMonthlySave(e.target.value)} className="w-full p-2 border rounded" />
+          <input type="number" value={monthlySave} onChange={e => setParam('monthlySave', e.target.value)} className="w-full p-2 border rounded" />
         </div>
       </div>
       <div className="p-4 bg-slate-50 dark:bg-dark-surface rounded-xl flex justify-between">

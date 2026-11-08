@@ -9,6 +9,7 @@ import { getAllPosts } from '@/lib/blog/posts'
 import { Breadcrumbs } from '@/components/navigation/Breadcrumbs'
 import { ToolCard } from '@/components/tools/ToolCard'
 import { recordRecentTool } from '@/components/tools/RecentToolsTracker'
+import { ShareCalculationButton } from '@/components/tools/ShareCalculationButton'
 
 // Engine Imports
 import CalculatorEngine from './engines/CalculatorEngine'
@@ -96,23 +97,27 @@ export function ToolDispatcher({ tool }: { tool: ToolItem }) {
 
       {/* Tool Header (Above the fold) */}
       <div className="space-y-2.5 sm:space-y-3 pb-1 sm:pb-2">
-        <div className="flex flex-wrap items-center gap-2">
-          {category && (
-            <Link
-              href={`/category/${category.slug}`}
-              className="text-xs font-mono font-medium px-2 py-0.5 rounded-md bg-secondary text-muted-foreground hover:text-foreground border border-border/60 transition-colors"
-            >
-              {category.name}
-            </Link>
-          )}
-          {tool.isFeatured && (
-            <span className="text-xs font-mono font-medium px-2 py-0.5 rounded-md bg-secondary text-foreground border border-border">
-              Featured
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2">
+            {category && (
+              <Link
+                href={`/category/${category.slug}`}
+                className="text-xs font-mono font-medium px-2 py-0.5 rounded-md bg-secondary text-muted-foreground hover:text-foreground border border-border/60 transition-colors"
+              >
+                {category.name}
+              </Link>
+            )}
+            {tool.isFeatured && (
+              <span className="text-xs font-mono font-medium px-2 py-0.5 rounded-md bg-secondary text-foreground border border-border">
+                Featured
+              </span>
+            )}
+            <span className="text-xs font-mono text-muted-foreground flex items-center gap-1.5 ml-1">
+              <ShieldCheck className="w-3.5 h-3.5 text-foreground/80" /> 100% In-Browser Privacy
             </span>
-          )}
-          <span className="text-xs font-mono text-muted-foreground flex items-center gap-1.5 ml-1">
-            <ShieldCheck className="w-3.5 h-3.5 text-foreground/80" /> 100% In-Browser Privacy
-          </span>
+          </div>
+
+          <ShareCalculationButton toolName={tool.name} />
         </div>
 
         <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-foreground break-words text-balance">

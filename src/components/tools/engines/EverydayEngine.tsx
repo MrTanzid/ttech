@@ -7,6 +7,7 @@ import {
   Truck, Package, MapPin, Calendar, ArrowRight, Clock, ShieldAlert, Layers
 } from 'lucide-react'
 import { ToolItem } from '@/lib/tools/types'
+import { useToolUrlState } from '@/lib/hooks/useToolUrlState'
 
 export function EverydayEngine({ tool }: { tool: ToolItem }) {
   const [copied, setCopied] = useState(false)
@@ -376,8 +377,13 @@ function HomeImprovementTool({ mode, onCopy, copied }: { mode: string; onCopy: (
 
 /* ---------------- Recipe Scaler Tool ---------------- */
 function RecipeScalerTool({ onCopy, copied }: { onCopy: (t: string) => void; copied: boolean }) {
-  const [originalServings, setOriginalServings] = useState(4)
-  const [desiredServings, setDesiredServings] = useState(6)
+  const { values, setParam } = useToolUrlState({
+    servings: '4',
+    targetServings: '6'
+  })
+
+  const originalServings = Math.max(1, parseInt(values.servings) || 4)
+  const desiredServings = Math.max(1, parseInt(values.targetServings) || 6)
   const [ingredients, setIngredients] = useState([
     { id: '1', name: 'All-Purpose Flour', amount: 2, unit: 'cups' },
     { id: '2', name: 'Granulated Sugar', amount: 1, unit: 'cup' },
@@ -392,11 +398,23 @@ function RecipeScalerTool({ onCopy, copied }: { onCopy: (t: string) => void; cop
       <div className="grid grid-cols-2 gap-4">
         <div>
           <label className="block text-xs font-medium mb-1">Original Servings</label>
-          <input type="number" min="1" value={originalServings} onChange={(e) => setOriginalServings(Number(e.target.value))} className="w-full bg-surface-2 border border-border rounded px-3 py-2 text-sm font-mono" />
+          <input
+            type="number"
+            min="1"
+            value={values.servings}
+            onChange={(e) => setParam('servings', e.target.value)}
+            className="w-full bg-surface-2 border border-border rounded px-3 py-2 text-sm font-mono"
+          />
         </div>
         <div>
           <label className="block text-xs font-medium mb-1">Desired Servings</label>
-          <input type="number" min="1" value={desiredServings} onChange={(e) => setDesiredServings(Number(e.target.value))} className="w-full bg-surface-2 border border-border rounded px-3 py-2 text-sm font-mono" />
+          <input
+            type="number"
+            min="1"
+            value={values.targetServings}
+            onChange={(e) => setParam('targetServings', e.target.value)}
+            className="w-full bg-surface-2 border border-border rounded px-3 py-2 text-sm font-mono"
+          />
         </div>
       </div>
 
