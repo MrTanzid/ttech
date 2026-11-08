@@ -82,7 +82,7 @@ export function ToolDispatcher({ tool }: { tool: ToolItem }) {
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-6 sm:space-y-8 min-w-0">
+    <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-8 space-y-5 sm:space-y-8 min-w-0">
       {/* Breadcrumb Navigation */}
       <div className="overflow-x-auto no-scrollbar py-0.5">
         <Breadcrumbs
@@ -115,11 +115,11 @@ export function ToolDispatcher({ tool }: { tool: ToolItem }) {
           </span>
         </div>
 
-        <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-foreground break-words">
+        <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-foreground break-words text-balance">
           {tool.name}
         </h1>
 
-        <p className="text-xs sm:text-base text-muted-foreground max-w-3xl leading-relaxed">
+        <p className="text-xs sm:text-base text-muted-foreground max-w-3xl leading-relaxed text-pretty">
           {tool.description}
         </p>
       </div>
@@ -134,23 +134,41 @@ export function ToolDispatcher({ tool }: { tool: ToolItem }) {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 pt-2 sm:pt-4">
         {/* Left Column: How to Use, Guidelines, Features */}
         <div className="lg:col-span-2 space-y-4 sm:space-y-6">
-          {/* How to use */}
+          {/* How to use with visual step cards */}
           <section className="bg-[#0a0a0a] border border-border/80 rounded-2xl p-4 sm:p-6 space-y-3 sm:space-y-4 shadow-xs">
             <div className="flex items-center gap-2 text-foreground font-semibold text-sm sm:text-base">
               <BookOpen className="w-4 h-4 text-lime" />
               <h2>How to Use {tool.name}</h2>
             </div>
-            <ol className="space-y-2.5 text-xs sm:text-sm text-muted-foreground list-decimal pl-5 leading-relaxed">
-              <li>
-                <strong className="text-foreground font-medium">Input Parameters:</strong> Enter your values, text, or load your document into the tool interface.
-              </li>
-              <li>
-                <strong className="text-foreground font-medium">Instant Processing:</strong> Calculations and data transformations run in real-time inside your browser.
-              </li>
-              <li>
-                <strong className="text-foreground font-medium">Export Results:</strong> Copy the result with one click or download the generated output securely.
-              </li>
-            </ol>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 pt-1">
+              <div className="p-3 sm:p-3.5 rounded-xl bg-surface-2/60 border border-border/70 flex sm:flex-col items-start gap-2.5 sm:gap-3">
+                <span className="w-6 h-6 rounded-full bg-lime text-black font-mono font-bold text-xs flex items-center justify-center shrink-0">
+                  1
+                </span>
+                <div className="space-y-0.5 sm:space-y-1">
+                  <strong className="text-xs sm:text-sm text-foreground font-semibold block">Input Parameters</strong>
+                  <p className="text-xs text-muted-foreground leading-relaxed">Enter values, paste text, or load files into the workspace.</p>
+                </div>
+              </div>
+              <div className="p-3 sm:p-3.5 rounded-xl bg-surface-2/60 border border-border/70 flex sm:flex-col items-start gap-2.5 sm:gap-3">
+                <span className="w-6 h-6 rounded-full bg-lime text-black font-mono font-bold text-xs flex items-center justify-center shrink-0">
+                  2
+                </span>
+                <div className="space-y-0.5 sm:space-y-1">
+                  <strong className="text-xs sm:text-sm text-foreground font-semibold block">Instant Processing</strong>
+                  <p className="text-xs text-muted-foreground leading-relaxed">Runs securely inside your browser using local client resources.</p>
+                </div>
+              </div>
+              <div className="p-3 sm:p-3.5 rounded-xl bg-surface-2/60 border border-border/70 flex sm:flex-col items-start gap-2.5 sm:gap-3">
+                <span className="w-6 h-6 rounded-full bg-lime text-black font-mono font-bold text-xs flex items-center justify-center shrink-0">
+                  3
+                </span>
+                <div className="space-y-0.5 sm:space-y-1">
+                  <strong className="text-xs sm:text-sm text-foreground font-semibold block">Export Results</strong>
+                  <p className="text-xs text-muted-foreground leading-relaxed">Copy output with one click or download the generated file.</p>
+                </div>
+              </div>
+            </div>
           </section>
 
           {/* About / Context */}

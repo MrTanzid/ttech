@@ -37,6 +37,7 @@ html {
   -webkit-tap-highlight-color: transparent;
   text-size-adjust: 100%;
   -webkit-text-size-adjust: 100%;
+  overscroll-behavior-x: none;
 }
 
 body {
@@ -48,6 +49,7 @@ body {
   overflow-x: hidden;
   max-width: 100vw;
   -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: none;
 }
 
 /* Prevent iOS Safari auto-zoom on input focus while maintaining 100% accessible layout */
@@ -56,6 +58,16 @@ body {
   select,
   textarea {
     font-size: 16px !important;
+  }
+}
+
+/* Touch-friendly interactive targets (Apple HIG & WCAG 2.2 AA compliant >= 44px on mobile phones) */
+@media screen and (max-width: 640px) {
+  button:not(.inline-chip):not(.badge-pill):not(.no-min-h):not(.p-1),
+  [role="button"]:not(.inline-chip):not(.badge-pill):not(.no-min-h),
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+  select {
+    min-height: 44px;
   }
 }
 
@@ -69,7 +81,20 @@ button, a, input, select, textarea {
 /* Tactile button press feedback across all elements */
 button:active:not(:disabled),
 a[role="button"]:active {
-  transform: scale(0.985);
+  transform: scale(0.975);
+}
+
+/* Instant touch response: Eliminate 300ms double-tap delay across all interactive controls */
+a,
+button,
+input,
+select,
+textarea,
+[role="button"],
+label,
+.tool-card,
+.category-card {
+  touch-action: manipulation;
 }
 
 /* Prevent accidental text selection and callouts on buttons and interactive chips */
@@ -164,10 +189,6 @@ a[role="button"],
 }
 
 /* Interactive accessibility and buttery-smooth focus enhancements */
-button, input, select, textarea {
-  touch-action: manipulation;
-}
-
 input:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 1px;

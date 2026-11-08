@@ -106,7 +106,7 @@ export function AllToolsView() {
         </div>
 
         {/* Category Pills Filter */}
-        <div className="flex items-center gap-1.5 overflow-x-auto sm:flex-wrap pb-1 pt-1 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+        <div className="flex items-center gap-1.5 overflow-x-auto sm:flex-wrap pb-1.5 pt-1 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden overscroll-x-contain touch-pan-x">
           <button
             onClick={() => setSelectedCategory('all')}
             className={`px-3 py-1.5 rounded-md text-xs font-mono font-medium whitespace-nowrap min-h-[32px] transition-all active:scale-[0.98] ${
