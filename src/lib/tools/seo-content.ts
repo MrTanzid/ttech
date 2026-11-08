@@ -1414,7 +1414,7 @@ export function getToolSEOData(tool: ToolItem): ToolSEOData {
       example: {
         title: 'E-Commerce Hero Image WebP Conversion & Compression',
         input: 'Original JPEG: 3.4 MB (3840 x 2160 pixels, Quality 95%)',
-        output: 'Optimized WebP: 412 KB (3840 x 2160 pixels, Quality 82%) — 87.8% file size reduction',
+        output: 'Optimized WebP: 412 KB (3840 x 2160 pixels, Quality 82%) (87.8% file size reduction)',
         explanation: 'Retains 99.4% perceptual image quality while reducing network download payload by nearly 3 megabytes, dramatically boosting Google Core Web Vitals (LCP).'
       },
       faqs: [

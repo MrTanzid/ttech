@@ -1,4 +1,5 @@
 import React from 'react'
+import { Metadata } from 'next'
 import Link from 'next/link'
 import {
   Search, ArrowRight, Shield, Zap, Terminal, CheckCircle2,
@@ -14,13 +15,110 @@ import { Button } from '@/components/ui/Button'
 import { Badge } from '@/components/ui/Badge'
 import { FadeIn, StaggerContainer, StaggerItem } from '@/components/ui/MotionWrapper'
 
+export const metadata: Metadata = {
+  title: 'TTech: 433 Free Online Tools (Calculators, Converters & PDF)',
+  description: 'Calculate, convert, and format with 433 free online tools. Fast, private utilities for developers, finance, and documents running 100% locally in your browser.',
+  keywords: [
+    'free online tools',
+    'online calculators',
+    'free pdf tools',
+    'unit converter online',
+    'developer tools',
+    'client-side utilities',
+    'ttech tools'
+  ],
+  alternates: {
+    canonical: 'https://www.ttech.bond'
+  },
+  openGraph: {
+    title: 'TTech: 433 Free Online Tools (Calculators, Converters & PDF)',
+    description: '433 fast, private online tools for calculations, conversions, and document processing. 100% free, browser-based, and zero server data transfers.',
+    url: 'https://www.ttech.bond',
+    siteName: 'TTech',
+    type: 'website',
+    images: [
+      {
+        url: '/opengraph-image',
+        width: 1200,
+        height: 630,
+        alt: 'TTech - Free Online Tools for Everyday Tasks'
+      }
+    ]
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'TTech: 433 Free Online Tools',
+    description: 'Free, fast online tools for calculations, conversions, and document processing with 100% privacy.',
+    images: ['/opengraph-image']
+  }
+}
+
 export default function HomePage() {
   const popularTools = getPopularTools(8)
   const featuredTools = getFeaturedTools().slice(0, 6)
   const featuredPosts = getAllPosts().slice(0, 3)
 
+  const homeJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'FAQPage',
+        'mainEntity': [
+          {
+            '@type': 'Question',
+            'name': 'Are these tools really free or is there a paywall?',
+            'acceptedAnswer': {
+              '@type': 'Answer',
+              'text': 'Every tool is 100% free. There are no subscriptions, daily quotas, watermarks, or credit card requirements.'
+            }
+          },
+          {
+            '@type': 'Question',
+            'name': 'Do my files get uploaded to a server?',
+            'acceptedAnswer': {
+              '@type': 'Answer',
+              'text': 'No. File conversions, PDF edits, image resizing, and data formatting execute locally in your browser sandbox using modern Web APIs. Your confidential files never touch our servers.'
+            }
+          },
+          {
+            '@type': 'Question',
+            'name': 'Do I need to create an account?',
+            'acceptedAnswer': {
+              '@type': 'Answer',
+              'text': 'No. You can open any tool and start working immediately without providing an email address or creating a password.'
+            }
+          },
+          {
+            '@type': 'Question',
+            'name': 'Does this work on phones and tablets?',
+            'acceptedAnswer': {
+              '@type': 'Answer',
+              'text': 'Yes. All 433 tools adapt to iOS, Android, macOS, and Windows screens.'
+            }
+          }
+        ]
+      },
+      {
+        '@type': 'ItemList',
+        'name': '15 Free Online Tool Categories',
+        'description': 'Browse 433 free client-side online tools across 15 categories.',
+        'numberOfItems': CATEGORIES.length,
+        'itemListElement': CATEGORIES.map((cat, index) => ({
+          '@type': 'ListItem',
+          'position': index + 1,
+          'name': cat.name,
+          'url': `https://www.ttech.bond/category/${cat.slug}`
+        }))
+      }
+    ]
+  }
+
   return (
     <div className="space-y-16 lg:space-y-24 pb-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }}
+      />
       {/* Hero Section */}
       <section className="relative overflow-hidden pt-16 pb-20 md:pt-24 md:pb-28 border-b border-border">
         {/* Faint luxury architectural line pattern */}

@@ -51,12 +51,21 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
       description: metaDescription,
       url: `https://www.ttech.bond/tools/${tool.slug}`,
       siteName: 'TTech',
-      type: 'website'
+      type: 'website',
+      images: [
+        {
+          url: '/opengraph-image',
+          width: 1200,
+          height: 630,
+          alt: `${tool.name} - Free Online Tool | TTech`
+        }
+      ]
     },
     twitter: {
       card: 'summary_large_image',
       title: titleTag,
-      description: metaDescription
+      description: metaDescription,
+      images: ['/opengraph-image']
     }
   }
 }

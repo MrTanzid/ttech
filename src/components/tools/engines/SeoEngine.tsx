@@ -1351,7 +1351,7 @@ function UrlShortenerTool({ onCopy, copied }: { onCopy: (t: string) => void; cop
               <span>Official Sister Service</span>
             </div>
             <h3 className="text-xl font-bold text-foreground">
-              TLink — Fast, Free URL Shortener (<span className="text-lime">tlink.bond</span>)
+              TLink: Fast, Free URL Shortener (<span className="text-lime">tlink.bond</span>)
             </h3>
             <p className="text-xs text-muted-foreground max-w-xl">
               Create clean, branded short links with instant vector QR codes, zero redirect delays, and real-time click tracking on our standalone sister platform.

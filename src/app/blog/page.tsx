@@ -26,12 +26,21 @@ export const metadata: Metadata = {
     description: 'Master calculations, file compression, domain management, and data formatting with step-by-step mathematical breakdowns and real-world examples.',
     url: 'https://www.ttech.bond/blog',
     siteName: 'TTech',
-    type: 'website'
+    type: 'website',
+    images: [
+      {
+        url: '/opengraph-image',
+        width: 1200,
+        height: 630,
+        alt: 'Practical Guides & Tool Tutorials | TTech Blog'
+      }
+    ]
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Practical Guides & Tool Tutorials | TTech Blog',
-    description: 'In-depth formulas, worked examples, and developer guides for everyday digital utilities.'
+    description: 'In-depth formulas, worked examples, and developer guides for everyday digital utilities.',
+    images: ['/opengraph-image']
   }
 }
 

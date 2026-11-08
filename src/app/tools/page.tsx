@@ -38,22 +38,52 @@ export const metadata: Metadata = {
     description: 'Explore 433 free online tools: calculators, document converters, PDF utilities, and developer tools with 100% in-browser privacy.',
     url: 'https://www.ttech.bond/tools',
     siteName: 'TTech',
-    type: 'website'
+    type: 'website',
+    images: [
+      {
+        url: '/opengraph-image',
+        width: 1200,
+        height: 630,
+        alt: 'All 433 Free Online Tools - TTech'
+      }
+    ]
   },
   twitter: {
     card: 'summary_large_image',
     title: 'All 433 Free Online Tools | TTech',
-    description: 'Explore 433 free online tools: calculators, document converters, PDF utilities, and developer tools with 100% in-browser privacy.'
+    description: 'Explore 433 free online tools: calculators, document converters, PDF utilities, and developer tools with 100% in-browser privacy.',
+    images: ['/opengraph-image']
   }
 }
 
 export default function AllToolsPage() {
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'CollectionPage',
-    'name': 'All 433 Free Online Tools - TTech',
-    'description': 'Explore 433 free online tools: calculators, document converters, PDF utilities, and developer tools with 100% in-browser privacy.',
-    'url': 'https://www.ttech.bond/tools'
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        'name': 'All 433 Free Online Tools - TTech',
+        'description': 'Explore 433 free online tools: calculators, document converters, PDF utilities, and developer tools with 100% in-browser privacy.',
+        'url': 'https://www.ttech.bond/tools'
+      },
+      {
+        '@type': 'BreadcrumbList',
+        'itemListElement': [
+          {
+            '@type': 'ListItem',
+            'position': 1,
+            'name': 'Home',
+            'item': 'https://www.ttech.bond'
+          },
+          {
+            '@type': 'ListItem',
+            'position': 2,
+            'name': 'Tools Directory',
+            'item': 'https://www.ttech.bond/tools'
+          }
+        ]
+      }
+    ]
   }
 
   return (
@@ -77,7 +107,7 @@ export default function AllToolsPage() {
             Comprehensive Directory of 433 Free Client-Side Web Utilities
           </h2>
           <p className="text-sm sm:text-base text-muted-foreground max-w-4xl leading-relaxed">
-            TTech is an open-access utility repository designed to replace fragmented desktop software, ad-heavy web apps, and subscription utilities. Every tool in this directory is built from the ground up to execute locally inside your web browser. By leveraging modern client-side standards—including WebAssembly, the Web Crypto API, HTML5 Canvas, and native JavaScript engines—computations and file conversions execute instantly on your hardware without transmitting sensitive information across the network.
+            TTech is an open-access utility repository designed to replace fragmented desktop software, ad-heavy web apps, and subscription utilities. Every tool in this directory is built from the ground up to execute locally inside your web browser. By leveraging modern client-side standards (including WebAssembly, the Web Crypto API, HTML5 Canvas, and native JavaScript engines), computations and file conversions execute instantly on your hardware without transmitting sensitive information across the network.
           </p>
         </section>
 

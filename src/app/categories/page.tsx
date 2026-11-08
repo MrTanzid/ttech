@@ -27,22 +27,52 @@ export const metadata: Metadata = {
     description: 'Explore 15 categories of 433 free online tools for calculations, conversions, and document processing.',
     url: 'https://www.ttech.bond/categories',
     siteName: 'TTech',
-    type: 'website'
+    type: 'website',
+    images: [
+      {
+        url: '/opengraph-image',
+        width: 1200,
+        height: 630,
+        alt: '15 Tool Categories - TTech'
+      }
+    ]
   },
   twitter: {
     card: 'summary_large_image',
     title: '15 Tool Categories (433+ Free Online Tools) | TTech',
-    description: 'Explore 15 categories of 433 free online tools.'
+    description: 'Explore 15 categories of 433 free online tools.',
+    images: ['/opengraph-image']
   }
 }
 
 export default function CategoriesPage() {
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'CollectionPage',
-    'name': '15 Tool Categories - TTech',
-    'description': 'Directory of 15 tool categories encompassing 433 free online tools.',
-    'url': 'https://www.ttech.bond/categories'
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        'name': '15 Tool Categories - TTech',
+        'description': 'Directory of 15 tool categories encompassing 433 free online tools.',
+        'url': 'https://www.ttech.bond/categories'
+      },
+      {
+        '@type': 'BreadcrumbList',
+        'itemListElement': [
+          {
+            '@type': 'ListItem',
+            'position': 1,
+            'name': 'Home',
+            'item': 'https://www.ttech.bond'
+          },
+          {
+            '@type': 'ListItem',
+            'position': 2,
+            'name': 'Categories',
+            'item': 'https://www.ttech.bond/categories'
+          }
+        ]
+      }
+    ]
   }
 
   return (

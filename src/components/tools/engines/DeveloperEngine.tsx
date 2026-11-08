@@ -1106,7 +1106,7 @@ function AiTokenCounterSub({ onCopy, copied }: { onCopy: (s: string) => void; co
           >
             {LLM_MODELS.map(m => (
               <option key={m.id} value={m.id}>
-                {m.name} ({m.provider}) — ${m.inputCostPer1M.toFixed(2)}/1M
+                {m.name} ({m.provider}): ${m.inputCostPer1M.toFixed(2)}/1M
               </option>
             ))}
           </select>

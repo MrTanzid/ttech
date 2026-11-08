@@ -127,12 +127,21 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
       publishedTime: post.publishedAt,
       modifiedTime: post.updatedAt,
       authors: [post.author.name],
-      tags: post.targetKeywords
+      tags: post.targetKeywords,
+      images: [
+        {
+          url: '/opengraph-image',
+          width: 1200,
+          height: 630,
+          alt: post.title
+        }
+      ]
     },
     twitter: {
       card: 'summary_large_image',
       title: `${post.title} | TTech`,
-      description: cleanExcerpt
+      description: cleanExcerpt,
+      images: ['/opengraph-image']
     }
   }
 }
@@ -164,6 +173,7 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
       {
         '@type': 'BlogPosting',
         'headline': post.title,
+        'image': 'https://www.ttech.bond/opengraph-image',
         'description': post.excerpt,
         'datePublished': post.publishedAt,
         'dateModified': post.updatedAt,

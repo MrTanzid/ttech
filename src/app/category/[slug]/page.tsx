@@ -52,12 +52,21 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
       description: cleanDesc,
       url: `https://www.ttech.bond/category/${category.slug}`,
       siteName: 'TTech',
-      type: 'website'
+      type: 'website',
+      images: [
+        {
+          url: '/opengraph-image',
+          width: 1200,
+          height: 630,
+          alt: `${category.name} - Free Online Tools | TTech`
+        }
+      ]
     },
     twitter: {
       card: 'summary_large_image',
       title: titleTag,
-      description: cleanDesc
+      description: cleanDesc,
+      images: ['/opengraph-image']
     }
   }
 }
@@ -107,12 +116,33 @@ export default function CategoryPage({ params }: CategoryPageProps) {
         '@type': 'ItemList',
         'name': `${category.name} Tools List`,
         'numberOfItems': tools.length,
-        'itemListElement': tools.slice(0, 20).map((tool, index) => ({
+        'itemListElement': tools.map((tool, index) => ({
           '@type': 'ListItem',
           'position': index + 1,
           'name': tool.name,
           'url': `https://www.ttech.bond/tools/${tool.slug}`
         }))
+      },
+      {
+        '@type': 'FAQPage',
+        'mainEntity': [
+          {
+            '@type': 'Question',
+            'name': `Are these ${category.name.toLowerCase()} private and secure?`,
+            'acceptedAnswer': {
+              '@type': 'Answer',
+              'text': `Yes. All ${category.name.toLowerCase()} are engineered to execute calculations and processing within your local web browser, protecting your privacy and confidential data.`
+            }
+          },
+          {
+            '@type': 'Question',
+            'name': `Can I use ${category.name.toLowerCase()} on mobile devices?`,
+            'acceptedAnswer': {
+              '@type': 'Answer',
+              'text': 'Every tool is responsive and optimized for mobile screens, tablets, laptops, and desktop computers.'
+            }
+          }
+        ]
       }
     ]
   }
