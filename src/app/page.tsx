@@ -130,7 +130,7 @@ export default function HomePage() {
         {/* Empty top spacer for optical vertical centering balance */}
         <div className="hidden sm:block h-2" />
 
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 w-full my-auto py-6 sm:py-10 space-y-7 sm:space-y-10">
+        <div className="max-w-5xl lg:max-w-6xl xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 w-full my-auto py-6 sm:py-10 space-y-7 sm:space-y-10">
           {/* Eyebrow badge + Headline Group (Island 1) */}
           <FadeIn>
             <div className="space-y-4 sm:space-y-5">
@@ -142,10 +142,10 @@ export default function HomePage() {
               </div>
 
               <div className="space-y-2.5 sm:space-y-3">
-                <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-[-0.035em] text-foreground leading-[1.1] max-w-4xl mx-auto text-balance">
+                <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-[-0.035em] text-foreground leading-[1.1] max-w-4xl lg:max-w-5xl mx-auto text-balance">
                   Calculate, convert, and format
                 </h1>
-                <p className="text-base sm:text-2xl font-medium text-zinc-400 tracking-tight leading-snug max-w-2xl mx-auto text-balance">
+                <p className="text-base sm:text-2xl font-medium text-zinc-400 tracking-tight leading-snug max-w-2xl lg:max-w-3xl mx-auto text-balance">
                   without leaving your browser.
                 </p>
               </div>
@@ -154,49 +154,49 @@ export default function HomePage() {
 
           {/* Quick Search Trigger (Island 2) */}
           <FadeIn delay={0.1}>
-            <div className="max-w-xl mx-auto">
+            <div className="max-w-xl sm:max-w-2xl lg:max-w-3xl mx-auto">
               <Link
                 href="/tools"
-                className="group flex items-center justify-between w-full bg-surface-1/90 border border-border hover:border-zinc-500 rounded-xl px-4 py-3 shadow-2xs hover:shadow-subtle transition-all text-left backdrop-blur-sm"
+                className="group flex items-center justify-between w-full bg-surface-1/90 border border-border hover:border-zinc-500 rounded-xl sm:rounded-2xl px-4 sm:px-5 py-3 sm:py-3.5 shadow-2xs hover:shadow-subtle transition-all text-left backdrop-blur-sm"
               >
                 <div className="flex items-center gap-3 text-muted-foreground group-hover:text-foreground transition-colors min-w-0">
-                  <Search className="w-4 h-4 text-muted-foreground group-hover:text-foreground shrink-0 transition-colors" />
+                  <Search className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-muted-foreground group-hover:text-foreground shrink-0 transition-colors" />
                   <span className="text-xs sm:text-sm truncate">Search 433 calculators, converters, PDF tools...</span>
                 </div>
-                <div className="hidden sm:flex items-center gap-1.5 bg-surface-2 border border-border px-2 py-0.5 rounded-md text-[11px] font-mono text-muted-foreground shrink-0">
+                <div className="hidden sm:flex items-center gap-1.5 bg-surface-2 border border-border px-2.5 py-1 rounded-md text-[11px] font-mono text-muted-foreground shrink-0">
                   <span>Ctrl + K</span>
                 </div>
               </Link>
             </div>
           </FadeIn>
 
-          {/* Visual Interactive Quick-Launch Tool Dock (Island 3: Spacious & Tactile) */}
+          {/* Visual Interactive Quick-Launch Tool Dock (Island 3: Wide on Desktop, Consistent on Mobile) */}
           <FadeIn delay={0.18}>
-            <div className="max-w-2xl mx-auto">
+            <div className="max-w-2xl sm:max-w-3xl lg:max-w-4xl xl:max-w-5xl mx-auto">
               <div className="flex items-center justify-between text-[11px] font-mono text-muted-foreground mb-3 px-1">
-                <span className="flex items-center gap-1.5 text-zinc-400 font-medium uppercase tracking-wider text-[10px]">
-                  <Sparkles className="w-3 h-3 text-lime" /> Quick Launch
+                <span className="flex items-center gap-1.5 text-zinc-400 font-medium uppercase tracking-wider text-[10px] sm:text-[11px]">
+                  <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-lime" /> Quick Launch
                 </span>
-                <span className="text-[10px] text-zinc-500 hidden sm:inline">Instant client-side execution</span>
+                <span className="text-[10px] sm:text-[11px] text-zinc-500 hidden sm:inline">Instant client-side execution</span>
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 lg:gap-5">
                 <Link
                   href="/tools/webp-to-jpg-converter"
-                  className="group p-3 sm:p-3.5 rounded-xl bg-surface-1/90 border border-border/80 hover:border-lime/40 hover:bg-[#0f1f16]/30 transition-all text-left flex flex-col justify-between shadow-2xs active:scale-[0.97]"
+                  className="group p-3 sm:p-4 lg:p-4.5 rounded-xl sm:rounded-2xl bg-surface-1/90 border border-border/80 hover:border-lime/40 hover:bg-[#0f1f16]/30 transition-all text-left flex flex-col justify-between shadow-2xs active:scale-[0.97]"
                 >
-                  <div className="flex items-center justify-between gap-1 mb-2.5">
-                    <div className="w-7 h-7 rounded-lg bg-surface-2 border border-border/60 flex items-center justify-center text-lime group-hover:scale-105 transition-transform">
-                      <ImageIcon className="w-3.5 h-3.5" />
+                  <div className="flex items-center justify-between gap-1 mb-2.5 sm:mb-3">
+                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-surface-2 border border-border/60 flex items-center justify-center text-lime group-hover:scale-105 transition-transform">
+                      <ImageIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                     </div>
-                    <span className="text-[9px] font-mono uppercase tracking-wider text-lime bg-lime/10 px-1.5 py-0.5 rounded font-medium">
+                    <span className="text-[9px] sm:text-[10px] font-mono uppercase tracking-wider text-lime bg-lime/10 px-1.5 py-0.5 rounded font-medium">
                       0s
                     </span>
                   </div>
                   <div>
-                    <div className="text-xs font-semibold text-foreground group-hover:text-white transition-colors truncate">
+                    <div className="text-xs sm:text-sm font-semibold text-foreground group-hover:text-white transition-colors truncate">
                       WebP to JPG
                     </div>
-                    <div className="text-[10px] text-muted-foreground truncate mt-0.5">
+                    <div className="text-[10px] sm:text-xs text-muted-foreground truncate mt-0.5">
                       Batch convert
                     </div>
                   </div>
@@ -204,21 +204,21 @@ export default function HomePage() {
 
                 <Link
                   href="/tools/percentage-calculator"
-                  className="group p-3 sm:p-3.5 rounded-xl bg-surface-1/90 border border-border/80 hover:border-lime/40 hover:bg-[#0f1f16]/30 transition-all text-left flex flex-col justify-between shadow-2xs active:scale-[0.97]"
+                  className="group p-3 sm:p-4 lg:p-4.5 rounded-xl sm:rounded-2xl bg-surface-1/90 border border-border/80 hover:border-lime/40 hover:bg-[#0f1f16]/30 transition-all text-left flex flex-col justify-between shadow-2xs active:scale-[0.97]"
                 >
-                  <div className="flex items-center justify-between gap-1 mb-2.5">
-                    <div className="w-7 h-7 rounded-lg bg-surface-2 border border-border/60 flex items-center justify-center text-lime group-hover:scale-105 transition-transform">
-                      <Calculator className="w-3.5 h-3.5" />
+                  <div className="flex items-center justify-between gap-1 mb-2.5 sm:mb-3">
+                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-surface-2 border border-border/60 flex items-center justify-center text-lime group-hover:scale-105 transition-transform">
+                      <Calculator className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                     </div>
-                    <span className="text-[9px] font-mono uppercase tracking-wider text-zinc-400 bg-surface-2 px-1.5 py-0.5 rounded font-medium">
+                    <span className="text-[9px] sm:text-[10px] font-mono uppercase tracking-wider text-zinc-400 bg-surface-2 px-1.5 py-0.5 rounded font-medium">
                       Math
                     </span>
                   </div>
                   <div>
-                    <div className="text-xs font-semibold text-foreground group-hover:text-white transition-colors truncate">
+                    <div className="text-xs sm:text-sm font-semibold text-foreground group-hover:text-white transition-colors truncate">
                       Percentage
                     </div>
-                    <div className="text-[10px] text-muted-foreground truncate mt-0.5">
+                    <div className="text-[10px] sm:text-xs text-muted-foreground truncate mt-0.5">
                       Change &amp; ratio
                     </div>
                   </div>
@@ -226,21 +226,21 @@ export default function HomePage() {
 
                 <Link
                   href="/tools/compress-pdf"
-                  className="group p-3 sm:p-3.5 rounded-xl bg-surface-1/90 border border-border/80 hover:border-lime/40 hover:bg-[#0f1f16]/30 transition-all text-left flex flex-col justify-between shadow-2xs active:scale-[0.97]"
+                  className="group p-3 sm:p-4 lg:p-4.5 rounded-xl sm:rounded-2xl bg-surface-1/90 border border-border/80 hover:border-lime/40 hover:bg-[#0f1f16]/30 transition-all text-left flex flex-col justify-between shadow-2xs active:scale-[0.97]"
                 >
-                  <div className="flex items-center justify-between gap-1 mb-2.5">
-                    <div className="w-7 h-7 rounded-lg bg-surface-2 border border-border/60 flex items-center justify-center text-lime group-hover:scale-105 transition-transform">
-                      <FileText className="w-3.5 h-3.5" />
+                  <div className="flex items-center justify-between gap-1 mb-2.5 sm:mb-3">
+                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-surface-2 border border-border/60 flex items-center justify-center text-lime group-hover:scale-105 transition-transform">
+                      <FileText className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                     </div>
-                    <span className="text-[9px] font-mono uppercase tracking-wider text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded font-medium">
+                    <span className="text-[9px] sm:text-[10px] font-mono uppercase tracking-wider text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded font-medium">
                       Local
                     </span>
                   </div>
                   <div>
-                    <div className="text-xs font-semibold text-foreground group-hover:text-white transition-colors truncate">
+                    <div className="text-xs sm:text-sm font-semibold text-foreground group-hover:text-white transition-colors truncate">
                       Compress PDF
                     </div>
-                    <div className="text-[10px] text-muted-foreground truncate mt-0.5">
+                    <div className="text-[10px] sm:text-xs text-muted-foreground truncate mt-0.5">
                       Reduce size
                     </div>
                   </div>
@@ -248,21 +248,21 @@ export default function HomePage() {
 
                 <Link
                   href="/tools/password-generator"
-                  className="group p-3 sm:p-3.5 rounded-xl bg-surface-1/90 border border-border/80 hover:border-lime/40 hover:bg-[#0f1f16]/30 transition-all text-left flex flex-col justify-between shadow-2xs active:scale-[0.97]"
+                  className="group p-3 sm:p-4 lg:p-4.5 rounded-xl sm:rounded-2xl bg-surface-1/90 border border-border/80 hover:border-lime/40 hover:bg-[#0f1f16]/30 transition-all text-left flex flex-col justify-between shadow-2xs active:scale-[0.97]"
                 >
-                  <div className="flex items-center justify-between gap-1 mb-2.5">
-                    <div className="w-7 h-7 rounded-lg bg-surface-2 border border-border/60 flex items-center justify-center text-lime group-hover:scale-105 transition-transform">
-                      <Key className="w-3.5 h-3.5" />
+                  <div className="flex items-center justify-between gap-1 mb-2.5 sm:mb-3">
+                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-surface-2 border border-border/60 flex items-center justify-center text-lime group-hover:scale-105 transition-transform">
+                      <Key className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                     </div>
-                    <span className="text-[9px] font-mono uppercase tracking-wider text-amber-400 bg-amber-500/10 px-1.5 py-0.5 rounded font-medium">
+                    <span className="text-[9px] sm:text-[10px] font-mono uppercase tracking-wider text-amber-400 bg-amber-500/10 px-1.5 py-0.5 rounded font-medium">
                       Crypto
                     </span>
                   </div>
                   <div>
-                    <div className="text-xs font-semibold text-foreground group-hover:text-white transition-colors truncate">
+                    <div className="text-xs sm:text-sm font-semibold text-foreground group-hover:text-white transition-colors truncate">
                       Password Gen
                     </div>
-                    <div className="text-[10px] text-muted-foreground truncate mt-0.5">
+                    <div className="text-[10px] sm:text-xs text-muted-foreground truncate mt-0.5">
                       Secure entropy
                     </div>
                   </div>
