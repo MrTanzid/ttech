@@ -141,23 +141,19 @@ export default function HomePage() {
             </div>
           </FadeIn>
 
-          {/* Main Hero Headline with intentional text hierarchy */}
+          {/* Main Hero Headline with increased, unmistakable text hierarchy */}
           <FadeIn delay={0.06}>
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.12] max-w-4xl mx-auto text-balance">
-              <span className="block text-foreground">
+            <div className="space-y-2 sm:space-y-3">
+              <h1 className="text-[1.85rem] sm:text-5xl lg:text-6xl font-extrabold tracking-[-0.035em] text-foreground leading-[1.1] max-w-4xl mx-auto text-balance">
                 Calculate, convert, and format
-              </span>
-              <span className="block text-zinc-400 font-medium text-[0.82em] sm:text-[0.88em] mt-1 sm:mt-1.5">
+              </h1>
+              <p className="text-base sm:text-2xl lg:text-[1.65rem] font-medium text-zinc-400 tracking-tight leading-snug max-w-2xl mx-auto text-balance">
                 without leaving your browser.
-              </span>
-            </h1>
-          </FadeIn>
-
-          {/* Supporting Description: Crisp & Punchy */}
-          <FadeIn delay={0.12}>
-            <p className="text-xs sm:text-base text-muted-foreground max-w-xl mx-auto leading-relaxed text-pretty">
-              Fast, private web utilities running entirely on your computer. Zero server uploads, zero accounts.
-            </p>
+              </p>
+              <p className="text-xs sm:text-sm text-muted-foreground/80 max-w-md mx-auto leading-relaxed text-pretty pt-0.5">
+                Fast, private digital tools running 100% locally on your computer.
+              </p>
+            </div>
           </FadeIn>
 
           {/* Quick Search Trigger */}
