@@ -121,7 +121,7 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }}
       />
       {/* Full-Screen Hero Section (Exactly fills 100% of screen beneath header) */}
-      <section className="relative overflow-hidden min-h-[calc(100vh-4rem)] min-h-[calc(100dvh-4rem)] flex flex-col justify-between items-center border-b border-border py-6 sm:py-8">
+      <section className="relative overflow-hidden min-h-[calc(100dvh-4rem)] flex flex-col justify-between items-center border-b border-border py-6 sm:py-8">
         {/* Faint luxury architectural line pattern */}
         <div className="absolute inset-0 bg-grid-subtle pointer-events-none opacity-90 [mask-image:radial-gradient(ellipse_80%_65%_at_50%_25%,#000_65%,transparent_100%)]" />
         {/* Atmospheric luxury spotlight glow (soft jade ambient light from top) */}
