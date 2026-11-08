@@ -52,7 +52,8 @@ const BLOG_SEO_TITLES: Record<string, string> = {
   'essential-text-and-writing-tools-every-student-should-know': 'Essential Text & Writing Tools for Students',
   'how-to-use-client-side-pdf-tools-to-protect-your-privacy': 'How to Use Client-Side PDF Tools for Document Privacy',
   'step-by-step-guide-to-creating-custom-qr-codes-for-your-business': 'Custom QR Codes for Your Business: Step-by-Step Guide',
-  'understanding-mortgage-calculations-complete-beginners-guide': 'Understanding Mortgage Calculations: Beginner\'s Guide'
+  'understanding-mortgage-calculations-complete-beginners-guide': 'Understanding Mortgage Calculations: Beginner\'s Guide',
+  'how-to-convert-webp-to-jpg-privacy-guide': 'WebP to JPG Converter Guide (Free & Private)'
 }
 
 const BLOG_SEO_DESCRIPTIONS: Record<string, string> = {
@@ -87,7 +88,8 @@ const BLOG_SEO_DESCRIPTIONS: Record<string, string> = {
   'essential-text-and-writing-tools-every-student-should-know': 'Discover essential text and writing tools for students. Master word counts, APA/MLA title casing, and PDF cleaning with 100% in-browser privacy.',
   'how-to-use-client-side-pdf-tools-to-protect-your-privacy': 'Learn how to use client-side PDF tools to protect your privacy. Edit, merge, and compress documents in your browser with zero server uploads.',
   'step-by-step-guide-to-creating-custom-qr-codes-for-your-business': 'Learn how to create custom QR codes for your business. Master logo integration, error correction levels, print sizing math, and free UTM tracking.',
-  'understanding-mortgage-calculations-complete-beginners-guide': 'Learn how mortgage calculations work with this beginner guide. Master PITI payments, amortization schedules, DTI ratios, and total interest savings.'
+  'understanding-mortgage-calculations-complete-beginners-guide': 'Learn how mortgage calculations work with this beginner guide. Master PITI payments, amortization schedules, DTI ratios, and total interest savings.',
+  'how-to-convert-webp-to-jpg-privacy-guide': 'Convert WebP to JPG format with 100% in-browser privacy. Fix unsupported file errors, prevent black transparency glitches, and batch convert without lag.'
 }
 
 export async function generateStaticParams() {
