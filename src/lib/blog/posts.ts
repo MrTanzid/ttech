@@ -4736,6 +4736,199 @@ export const BLOG_POSTS: BlogPost[] = [
         answer: 'Traditional cloud converters that upload your files to remote servers carry privacy risks because copies of your documents may linger on their disks. In-browser client-side converters like TTech are completely safe because your files execute in local browser memory and never leave your device.'
       }
     ]
+  },
+  {
+    id: 'post-34',
+    slug: 'ratio-calculator-proportions-aspect-scaling-guide',
+    title: 'How to Use a Ratio Calculator: Proportions, Scaling, and Real-World Math',
+    subtitle: 'The practical guide to solving for unknown values, reducing ratios with GCD, calculating screen aspect ratios, and scaling recipes or models without arithmetic errors.',
+    excerpt: 'Master ratio calculations with clear step-by-step math. Learn how to simplify A:B ratios, solve proportional equations, calculate aspect ratios, and scale real-world projects.',
+    author: {
+      name: 'Marcus Vance',
+      role: 'Staff Quantitative Analyst, TTech'
+    },
+    publishedAt: '2026-11-09',
+    updatedAt: '2026-11-09',
+    readingTime: '12 min read',
+    category: 'Calculators',
+    targetKeywords: [
+      'ratio calculator',
+      'how to calculate ratio',
+      'solve for x proportion calculator',
+      'aspect ratio calculator formula',
+      'ratio scaling formula'
+    ],
+    searchQuestionsAnswered: [
+      'What is a ratio calculator and how does it solve proportions?',
+      'How do you simplify a ratio to its lowest terms using GCD?',
+      'How do you solve for x in a proportion formula (A/B = C/D)?',
+      'What is the difference between part-to-part and part-to-whole ratios?',
+      'How do you calculate screen aspect ratios for photos and videos?'
+    ],
+    relatedToolSlugs: [
+      'ratio-calculator',
+      'fraction-calculator',
+      'percentage-calculator',
+      'recipe-scaler',
+      'video-aspect-ratio-calculator'
+    ],
+    tableOfContents: [
+      { id: 'what-is-a-ratio-calculator', title: '1. What Is a Ratio Calculator and How Does It Work?' },
+      { id: 'how-to-simplify-ratios-gcd', title: '2. How Do You Simplify a Ratio to Its Lowest Terms?' },
+      { id: 'solve-for-x-proportions', title: '3. How Do You Solve for X in a Proportion Equation?' },
+      { id: 'part-to-part-vs-part-to-whole', title: '4. Part-to-Part vs. Part-to-Whole: The Crucial Difference' },
+      { id: 'aspect-ratios-screens-video', title: '5. How Do You Calculate Aspect Ratios for Screens and Videos?' },
+      { id: 'real-world-scaling-applications', title: '6. Real-World Scaling: Kitchen Recipes, Gear Trains, and Financial Metrics' },
+      { id: 'spreadsheet-formulas-pitfalls', title: '7. Spreadsheet Formulas (Excel & Google Sheets) and Common Pitfalls' }
+    ],
+    contentSections: [
+      {
+        id: 'what-is-a-ratio-calculator',
+        title: '1. What Is a Ratio Calculator and How Does It Work?',
+        paragraphs: [
+          'A ratio calculator is an interactive mathematical tool that simplifies ratios to their simplest form, scales proportions up or down, and solves for missing terms in proportional equations (A:B = C:D). It relies on the greatest common divisor and cross-multiplication to calculate exact numbers instantly without rounding errors.',
+          'Ratios show the mathematical relationship between two or more values. When you compare ingredients in a kitchen, resize video assets for digital marketing, or determine gear reduction on an electric motor, you rely on ratios. Instead of computing long division by hand, a dedicated calculator computes the exact relationship in milliseconds.',
+          'Modern ratio tools run directly in your web browser. They do not send your numbers to remote cloud servers, which keeps private financial records and proprietary recipe weights on your local device.'
+        ],
+        callout: {
+          type: 'tip',
+          title: 'Three Ways to Write a Ratio',
+          text: 'You can write any two-term ratio in three standard formats: with a colon (3:2), as a fraction (3/2), or with the word "to" (3 to 2). All three expressions convey identical mathematical value.'
+        }
+      },
+      {
+        id: 'how-to-simplify-ratios-gcd',
+        title: '2. How Do You Simplify a Ratio to Its Lowest Terms?',
+        paragraphs: [
+          'To simplify a ratio, find the greatest common divisor (GCD) of both numbers and divide each side by that common integer. If you compare 24 to 36, their greatest common divisor is 12. Dividing both values by 12 produces the simplified ratio of 2:3.',
+          'Simplifying a ratio works just like reducing a fraction. You look for the largest integer that divides into both numbers with zero remainder. For small values, you can spot factors quickly in your head. For large values like screen pixel resolutions (such as 3840 by 2160), you can use the Euclidean algorithm to find the greatest divisor step by step.',
+          'Here is the exact reduction process for common numbers you encounter in daily projects:'
+        ],
+        table: {
+          headers: ['Original Ratio', 'Factors of First Number', 'Factors of Second Number', 'Greatest Common Divisor (GCD)', 'Simplified Ratio'],
+          rows: [
+            ['12 : 8', '1, 2, 3, 4, 6, 12', '1, 2, 4, 8', '4', '3 : 2'],
+            ['18 : 24', '1, 2, 3, 6, 9, 18', '1, 2, 3, 4, 6, 8, 12, 24', '6', '3 : 4'],
+            ['25 : 100', '1, 5, 25', '1, 2, 4, 5, 10, 20, 25, 50, 100', '25', '1 : 4'],
+            ['1920 : 1080', 'Divisible by 120', 'Divisible by 120', '120', '16 : 9'],
+            ['3840 : 2160', 'Divisible by 240', 'Divisible by 240', '240', '16 : 9']
+          ]
+        }
+      },
+      {
+        id: 'solve-for-x-proportions',
+        title: '3. How Do You Solve for X in a Proportion Equation?',
+        paragraphs: [
+          'You solve for an unknown variable in a proportion by cross-multiplying the opposite terms and dividing by the remaining value. In the equation A/B = C/X, multiply B by C and divide the result by A. This fundamental principle ensures that both sides maintain identical mathematical proportions.',
+          'Proportions state that two ratios are strictly equivalent. The product of the outer terms (the extremes) always equals the product of the inner terms (the means). If you know three of the four values, you can always compute the fourth term with elementary arithmetic.',
+          'Consider an everyday scaling task: you need 3 cups of flour to bake 4 loaves of sourdough bread. If you want to bake 10 loaves, how much flour do you need?'
+        ],
+        callout: {
+          type: 'formula',
+          title: 'The Cross-Multiplication Formula',
+          text: 'If A / B = C / X, then X = (B * C) / A. For our sourdough problem: 3 / 4 = X / 10, meaning X = (3 * 10) / 4 = 30 / 4 = 7.5 cups of flour.'
+        },
+        bulletPoints: [
+          'Step 1: Write down your known ratio on the left side (3 cups / 4 loaves).',
+          'Step 2: Place your target value and unknown variable on the right side (X cups / 10 loaves).',
+          'Step 3: Cross-multiply the diagonal pairs: 3 multiplied by 10 equals 4 multiplied by X.',
+          'Step 4: Divide both sides by 4 to isolate X: X equals 7.5 cups.'
+        ]
+      },
+      {
+        id: 'part-to-part-vs-part-to-whole',
+        title: '4. Part-to-Part vs. Part-to-Whole: The Crucial Difference',
+        paragraphs: [
+          'Many arithmetic mistakes stem from confusing part-to-part ratios with part-to-whole ratios. While both compare numbers, they describe completely different relationships.',
+          'A part-to-part ratio compares two distinct groups within a collective set. For example, in a design team of 4 engineers and 6 product managers, the ratio of engineers to managers is 4:6 (simplified to 2:3). This tells you that for every 2 engineers, there are 3 managers. It does not mean two-fifths of the team are engineers.',
+          'A part-to-whole ratio compares one specific group against the entire population. In that same team of 10 people, the ratio of engineers to total employees is 4:10 (simplified to 2:5). This converts directly into a fraction (2/5) or a percentage (40 percent). Knowing whether you need a part or the total prevents flawed budget models and incorrect chemical dilutions.'
+        ],
+        table: {
+          headers: ['Comparison Dimension', 'Part-to-Part Ratio', 'Part-to-Whole Ratio'],
+          rows: [
+            ['What It Compares', 'One subset to another separate subset', 'One subset to the entire combined total'],
+            ['Team Example (4 Devs, 6 Designers)', 'Devs to Designers = 4:6 (2:3)', 'Devs to Total Staff = 4:10 (2:5)'],
+            ['Direct Conversion to Fraction', 'No (cannot represent overall share directly)', 'Yes (converts directly to fraction and %)'],
+            ['Direct Conversion to Percentage', 'Requires summing parts first (2 / (2+3) = 40%)', 'Direct: 2 / 5 = 40%'],
+            ['Typical Real-World Use', 'Mixing concrete, oil-to-gas blends, recipe parts', 'Market share, voting turnout, yield rates']
+          ]
+        }
+      },
+      {
+        id: 'aspect-ratios-screens-video',
+        title: '5. How Do You Calculate Aspect Ratios for Screens and Videos?',
+        paragraphs: [
+          'An aspect ratio describes the proportional relationship between the width and height of an image or screen. Divide the pixel width by the pixel height and reduce the numbers by their greatest common divisor. A 1920 by 1080 screen reduces by a factor of 120 to form the standard 16:9 widescreen ratio.',
+          'Digital displays and social media video feeds require strict aspect ratios defined by engineering bodies like the Society of Motion Picture and Television Engineers (SMPTE) and the Consumer Technology Association (CTA). If you upload a video with an incorrect aspect ratio, platforms will add black bars (pillarboxing or letterboxing) or stretch the frames, distorting faces and graphics.',
+          'The table below summarizes the most common standard display formats across digital video, monitors, and modern smartphones:'
+        ],
+        table: {
+          headers: ['Aspect Ratio', 'Decimal Equivalent', 'Common Pixel Resolutions', 'Primary Real-World Usage'],
+          rows: [
+            ['16 : 9', '1.778 : 1', '1920x1080 (FHD), 2560x1440 (QHD), 3840x2160 (4K)', 'YouTube, television broadcasts, laptops, monitors'],
+            ['9 : 16', '0.5625 : 1', '1080x1920, 720x1280', 'TikTok, Instagram Reels, YouTube Shorts, mobile video'],
+            ['1 : 1', '1.000 : 1', '1080x1080, 1200x1200', 'Square Instagram feed photos, profile avatars'],
+            ['4 : 3', '1.333 : 1', '1024x768, 1600x1200, 2048x1536', 'Classic CRT monitors, iPad tablets, retro gaming'],
+            ['21 : 9', '2.370 : 1', '2560x1080, 3440x1440 (64:27 / 43:18 variants)', 'Ultrawide gaming screens, cinematic anamorphic movies'],
+            ['3 : 2', '1.500 : 1', '3000x2000, 6000x4000', 'DSLR photography sensors, Microsoft Surface laptops']
+          ]
+        }
+      },
+      {
+        id: 'real-world-scaling-applications',
+        title: '6. Real-World Scaling: Kitchen Recipes, Gear Trains, and Financial Metrics',
+        paragraphs: [
+          'Ratios govern precision across culinary arts, mechanical engineering, and corporate finance. In the culinary world, professional bakers never measure flour and water with measuring cups. They use baker percentages, where the total flour weight represents 100 percent.',
+          'As documented in professional culinary theory, basic artisan bread relies on a 5:3 flour-to-water weight ratio, which produces a 60 percent hydration dough. If you start with 500 grams of flour, you measure 300 grams of water. Salt is added at 2 percent (10 grams) and yeast at 1 percent (5 grams). Scaling from one family loaf to fifty bakery loaves requires multiplying the base unit by 50, keeping crumb structure and texture identical.',
+          'In mechanical systems, gear ratios determine how speed and torque trade off against each other. If an electric motor driver gear with 20 teeth drives a wheel gear with 60 teeth, the gear ratio is 60:20 (or 3:1). The output speed drops to one-third of the motor speed, while output torque triples. In finance, analysts use the current ratio (current assets divided by current liabilities) to verify whether a company can cover obligations due within twelve months.'
+        ],
+        callout: {
+          type: 'note',
+          title: 'Mechanical Advantage Rule',
+          text: 'Mechanical advantage equals the driven gear teeth divided by the driver gear teeth: MA = N2 / N1. Higher torque always means slower rotational speed, maintaining conservation of energy.'
+        }
+      },
+      {
+        id: 'spreadsheet-formulas-pitfalls',
+        title: '7. Spreadsheet Formulas (Excel & Google Sheets) and Common Pitfalls',
+        paragraphs: [
+          'You can automate ratio calculations in Microsoft Excel or Google Sheets using built-in mathematical functions. To simplify a ratio where cell A2 contains your width and B2 contains your height, use the GCD function to reduce both sides cleanly.',
+          'Enter the following formula into your spreadsheet to output a formatted ratio string like "16:9":'
+        ],
+        codeSnippet: {
+          language: 'excel',
+          code: '=A2/GCD(A2, B2) & ":" & B2/GCD(A2, B2)',
+          caption: 'Excel and Google Sheets formula to reduce two numbers into a simplified A:B ratio string.'
+        },
+        bulletPoints: [
+          'Pitfall 1: Mixing Units. Never compute a ratio between inches and centimeters without converting first. A 10-inch width and 20-centimeter height does not form a 1:2 ratio; 10 inches is 25.4 cm, yielding an actual ratio of 1.27:1.',
+          'Pitfall 2: Division by Zero. Ratios cannot have zero as a denominator or second term. Comparing 15 to 0 is mathematically undefined.',
+          'Pitfall 3: Inverting Inputs. Keep your terms aligned when cross-multiplying. If numerator represents flour and denominator represents water on the left side, the right side must maintain flour in the numerator and water in the denominator.'
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: 'What is the easiest way to solve for a missing value in a ratio?',
+        answer: 'The easiest method is cross-multiplication. Write the two ratios as equal fractions (A/B = C/D). Multiply the diagonal values that are known, then divide by the single remaining value to isolate your unknown number.'
+      },
+      {
+        question: 'How do you convert a ratio into a percentage?',
+        answer: 'To convert a part-to-whole ratio into a percentage, divide the first number by the total sum of all parts and multiply by 100. For example, in a 3:2 ratio, the total parts equal 5. The first part is 3 / 5 = 0.60 * 100 = 60 percent.'
+      },
+      {
+        question: 'Can a ratio have three or more numbers?',
+        answer: 'Yes. Multi-term ratios compare three or more quantities simultaneously. For instance, concrete is commonly mixed in a 1:2:3 ratio of cement, sand, and gravel. You can scale multi-term ratios by multiplying or dividing every term by the same factor.'
+      },
+      {
+        question: 'Why does 1920x1080 equal a 16:9 aspect ratio?',
+        answer: 'Because the greatest common divisor of 1920 and 1080 is 120. When you divide 1920 by 120, you get 16. When you divide 1080 by 120, you get 9. Both numbers reduce to the simplest integer proportion of 16:9.'
+      },
+      {
+        question: 'Are online client-side ratio calculators completely private?',
+        answer: 'Yes, client-side tools like the TTech ratio calculator process your numbers inside your web browser memory. Because your calculation data is never uploaded to external servers or stored in databases, your confidential figures remain completely private.'
+      }
+    ]
   }
 ]
 
