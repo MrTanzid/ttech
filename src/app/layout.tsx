@@ -86,14 +86,11 @@ export const metadata: Metadata = {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
     yandex: '6fe1d833522e6702',
     other: {
-      'yandex-verification': '6fe1d833522e6702',
       ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? { 'msvalidate.01': process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } : {})
     }
   },
   other: {
-    'google-adsense-account': 'ca-pub-5610631594838389',
-    'yandex-verification': '6fe1d833522e6702',
-    ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? { 'msvalidate.01': process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } : {})
+    'google-adsense-account': 'ca-pub-5610631594838389'
   },
 }
 

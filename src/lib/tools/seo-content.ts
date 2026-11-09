@@ -399,6 +399,74 @@ export function getToolSEOData(tool: ToolItem): ToolSEOData {
     }
   }
 
+  // 0L. DEDICATED TOOL: SIGN PDF
+  if (slug === 'sign-pdf' || slug === 'sign-pdf-tool' || slug === 'electronic-signature') {
+    return {
+      formulaTitle: 'ESIGN Act & PDF Vector Signature Embedding Specification',
+      formula: 'Signature Annotation (ISO 32000-1 /Annots) = Vector Bézier Curves + Timestamp + In-Memory Page Stream Mutation',
+      methodology: 'Electronic signatures in PDF documents are created by capturing pointer vector paths on an HTML5 canvas and compiling them into ISO 32000-1 appearance streams. When you draw or type a signature, the vector coordinates are embedded directly onto the PDF page object dictionary client-side without transmitting the document or signature graphics across external networks.',
+      example: {
+        title: '3-Page Rental Agreement PDF Signing Example',
+        input: '3-page residential lease agreement PDF (1.4 MB) signed with a handwritten digital stylus signature on page 3',
+        output: 'Digitally signed PDF with embedded vector appearance stream (1.42 MB) downloaded instantly in-browser',
+        explanation: 'Execution occurred 100% in local memory using pdf-lib. The signature vector paths were merged into the document dictionary with zero cloud uploads, ensuring complete legal and financial confidentiality.'
+      },
+      faqs: [
+        {
+          question: 'Are signatures added with this tool legally binding?',
+          answer: 'Yes. Under the United States Electronic Signatures in Global and National Commerce Act (ESIGN Act, 15 U.S.C. 7001) and the European Union eIDAS Regulation (Regulation 910/2014), electronic signatures carry the same legal weight as traditional handwritten wet-ink signatures for most commercial and personal contracts.'
+        },
+        {
+          question: 'Is it safe to sign sensitive legal and financial documents here?',
+          answer: 'Yes. Unlike traditional online PDF signers that require uploading your private documents to third-party cloud servers, TTech runs entirely in your web browser. Your document and signature data never leave your local device.'
+        },
+        {
+          question: 'Can I type my name as a signature or do I have to draw it?',
+          answer: 'You can either draw your signature using a mouse, touchpad, or touchscreen stylus, or type your name using a clean calligraphic font script. Both methods create legally valid electronic signature appearances.'
+        },
+        {
+          question: 'Does signing a PDF change or degrade the original text quality?',
+          answer: 'No. The signature is added as a crisp vector or high-resolution raster overlay directly to the target page stream. The underlying text, fonts, layout, and document structure remain unchanged.'
+        }
+      ],
+      standardsNote: 'Compliant with US ESIGN Act (15 U.S.C. 7001), Uniform Electronic Transactions Act (UETA), and ISO 32000-1 Document Management standards.'
+    }
+  }
+
+  // 0M. DEDICATED TOOL: SVG TO JPG CONVERTER
+  if (slug === 'svg-to-jpg-converter' || slug === 'svg-to-jpg') {
+    return {
+      formulaTitle: 'Vector-to-Raster Rasterization & Alpha Flattening Formula',
+      formula: 'JPG Pixel (RGB) = (Alpha * Vector RGB) + ((1 - Alpha) * White Background #FFFFFF) | Scale = Canvas Width / SVG viewBox Width',
+      methodology: 'Scalable Vector Graphics (SVG) define shapes using mathematical XML paths and curves without fixed pixel grids. Because JPEG does not support transparency (alpha channels), converting SVG to JPG requires rasterizing vector coordinates onto a high-resolution HTML5 canvas, compositing transparent regions over an opaque white matte, and quantizing into standard JPEG baseline DCT blocks.',
+      example: {
+        title: 'High-Resolution Vector Logo SVG to JPG Conversion',
+        input: 'Company brand logo SVG (viewBox 0 0 800 600, transparent background) scaled to 2400 x 1800 px (3x resolution)',
+        output: 'Crisp 2400 x 1800 px JPEG file (340 KB) with clean white background and sharp text edges',
+        explanation: 'The SVG XML was parsed into an ImageBitmap and rendered to an offscreen canvas at 300 DPI equivalent, producing photographic-grade sharpness without edge pixelation.'
+      },
+      faqs: [
+        {
+          question: 'Why does my transparent SVG have a black background in other converters?',
+          answer: 'JPEG files do not support an alpha transparency channel. Poorly configured converters replace transparent pixels with black RGB (0,0,0). Our converter composites transparent areas onto an opaque white background (#FFFFFF) to preserve design clarity.'
+        },
+        {
+          question: 'How do I ensure high quality and prevent blurriness when converting SVG to JPG?',
+          answer: 'Because SVGs are infinitely scalable vector graphics, you should set a large output width (such as 1920px or 3840px for 4K). Rasterizing at higher canvas resolutions ensures razor-sharp lines and text.'
+        },
+        {
+          question: 'Are my proprietary logo vectors uploaded to any cloud server?',
+          answer: 'No. The entire vector parsing, canvas rasterization, and JPEG encoding pipeline executes locally inside your web browser. Your graphic files are never sent across the internet.'
+        },
+        {
+          question: 'Can I convert complex SVGs with embedded CSS styles and gradients?',
+          answer: 'Yes. The browser native SVG renderer parses standard CSS rules, linear gradients, radial gradients, text paths, and grouped vector shapes accurately before compiling the final JPEG image.'
+        }
+      ],
+      standardsNote: 'Adheres to W3C Scalable Vector Graphics (SVG) 1.1 Specification and ITU-T T.81 / ISO/IEC 10918-1 JPEG Image Compression standard.'
+    }
+  }
+
   // 1. MORTGAGE & LOAN TOOLS
   if (slug.includes('mortgage') || slug.includes('amortization') || slug.includes('loan')) {
     return {

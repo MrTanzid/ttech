@@ -162,6 +162,40 @@ export default function Footer() {
           </div>
         </div>
 
+        {/* Popular & Trending Online Utilities (SEO Internal Linking Hub) */}
+        <div className="mt-12 pt-8 border-t border-border">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span className="text-xs font-mono font-semibold uppercase tracking-wider text-foreground">
+              Popular Online Utilities
+            </span>
+            <Link href="/tools" className="text-xs font-mono text-muted-foreground hover:text-lime transition-colors">
+              Explore 433 Tools &rarr;
+            </Link>
+          </div>
+          <div className="flex flex-wrap gap-x-6 gap-y-2.5 text-xs text-muted-foreground">
+            <Link href="/tools/ratio-calculator" className="hover:text-foreground transition-colors">Ratio Calculator</Link>
+            <Link href="/tools/compound-interest-calculator" className="hover:text-foreground transition-colors">Compound Interest Calculator</Link>
+            <Link href="/tools/mortgage-calculator" className="hover:text-foreground transition-colors">Mortgage Calculator</Link>
+            <Link href="/tools/tip-calculator" className="hover:text-foreground transition-colors">Tip Calculator</Link>
+            <Link href="/tools/word-to-pdf-converter" className="hover:text-foreground transition-colors">Word to PDF Converter</Link>
+            <Link href="/tools/crop-pdf" className="hover:text-foreground transition-colors">Crop PDF</Link>
+            <Link href="/tools/sign-pdf" className="hover:text-foreground transition-colors">Sign PDF Online</Link>
+            <Link href="/tools/money-counter" className="hover:text-foreground transition-colors">Money Counter</Link>
+            <Link href="/tools/css-glassmorphism-generator" className="hover:text-foreground transition-colors">CSS Glassmorphism Generator</Link>
+            <Link href="/tools/json-to-zod-schema-generator" className="hover:text-foreground transition-colors">JSON to Zod Schema</Link>
+            <Link href="/tools/http-status-code-lookup" className="hover:text-foreground transition-colors">HTTP Status Code Lookup</Link>
+            <Link href="/tools/image-dpi-checker" className="hover:text-foreground transition-colors">Image DPI Checker</Link>
+            <Link href="/tools/svg-to-jpg-converter" className="hover:text-foreground transition-colors">SVG to JPG Converter</Link>
+            <Link href="/tools/youtube-thumbnail-downloader" className="hover:text-foreground transition-colors">YouTube Thumbnail Downloader</Link>
+            <Link href="/tools/youtube-tag-formatter" className="hover:text-foreground transition-colors">YouTube Tag Formatter</Link>
+            <Link href="/tools/srt-subtitle-editor" className="hover:text-foreground transition-colors">SRT Subtitle Editor</Link>
+            <Link href="/tools/team-name-generator" className="hover:text-foreground transition-colors">Team Name Generator</Link>
+            <Link href="/tools/social-media-hook-analyzer" className="hover:text-foreground transition-colors">Social Media Hook Analyzer</Link>
+            <Link href="/tools/word-count-for-seo" className="hover:text-foreground transition-colors">Word Count for SEO</Link>
+            <Link href="/tools/how-long-will-my-money-last-calculator" className="hover:text-foreground transition-colors">Drawdown Calculator</Link>
+          </div>
+        </div>
+
         {/* Bottom Bar */}
         <div className="mt-16 pt-8 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
           <p>

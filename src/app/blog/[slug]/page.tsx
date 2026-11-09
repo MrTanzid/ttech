@@ -7,7 +7,7 @@ import { getToolBySlug } from '@/lib/tools/registry'
 import { Breadcrumbs } from '@/components/navigation/Breadcrumbs'
 import {
   Clock, ArrowLeft, ArrowRight, CheckCircle2,
-  AlertTriangle, Lightbulb, Calculator, HelpCircle, Wrench
+  AlertTriangle, Lightbulb, Calculator, HelpCircle, Wrench, BookOpen
 } from 'lucide-react'
 import { ReadingProgressBar } from '@/components/blog/ReadingProgressBar'
 import { SharePageButtons } from '@/components/blog/SharePageButtons'
@@ -169,6 +169,16 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
   const relatedTools = post.relatedToolSlugs
     .map(slug => getToolBySlug(slug))
     .filter(Boolean)
+
+  const relatedPosts = getAllPosts()
+    .filter(p => p.slug !== post.slug)
+    .sort((a, b) => {
+      // Prioritize same category
+      if (a.category === post.category && b.category !== post.category) return -1
+      if (b.category === post.category && a.category !== post.category) return 1
+      return 0
+    })
+    .slice(0, 3)
 
   // JSON-LD Structured Data: BlogPosting + FAQPage + BreadcrumbList
   const jsonLd = {
@@ -469,6 +479,32 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
                       </div>
                       <p className="text-[11px] text-muted-foreground truncate mt-0.5">
                         {t.description}
+                      </p>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Recommended Guides Box */}
+            {relatedPosts.length > 0 && (
+              <div className="p-5 bg-[#0a0a0a] border border-border/80 rounded-2xl space-y-3 shadow-sm">
+                <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5 font-mono">
+                  <BookOpen className="w-3.5 h-3.5 text-lime" />
+                  <span>Recommended Guides</span>
+                </div>
+                <div className="space-y-2">
+                  {relatedPosts.map(rp => (
+                    <Link
+                      key={rp.id}
+                      href={`/blog/${rp.slug}`}
+                      className="block p-3 rounded-xl bg-surface-2 hover:bg-[#0f1f16]/30 border border-border/80 hover:border-[#a7f432]/40 text-xs group transition-all duration-200"
+                    >
+                      <div className="font-medium text-foreground group-hover:text-white transition-colors line-clamp-2">
+                        {rp.title}
+                      </div>
+                      <p className="text-[11px] text-muted-foreground font-mono mt-1">
+                        {rp.category} &bull; {rp.readingTime}
                       </p>
                     </Link>
                   ))}

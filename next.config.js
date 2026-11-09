@@ -47,7 +47,25 @@ const nextConfig = {
   async headers() {
     return [
       {
-        source: '/(icon.*|apple-icon.*)',
+        source: '/(icon.*|apple-icon.*|opengraph-image.*|manifest\\.webmanifest)',
+        headers: [
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex, nofollow',
+          },
+        ],
+      },
+      {
+        source: '/manifest.webmanifest',
+        headers: [
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex, nofollow',
+          },
+        ],
+      },
+      {
+        source: '/_next/static/media/:path*',
         headers: [
           {
             key: 'X-Robots-Tag',

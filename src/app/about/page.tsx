@@ -10,6 +10,18 @@ export const metadata: Metadata = {
   description: 'Learn about TTech, a fast online toolkit helping you complete everyday calculations, file conversions, and developer tasks safely in your browser.',
   alternates: {
     canonical: 'https://www.ttech.bond/about'
+  },
+  openGraph: {
+    title: 'About TTech - Free Online Tools for Everyday Tasks',
+    description: 'Learn about TTech, a fast online toolkit helping you complete everyday calculations, file conversions, and developer tasks safely in your browser.',
+    url: 'https://www.ttech.bond/about',
+    siteName: 'TTech',
+    type: 'website'
+  },
+  twitter: {
+    card: 'summary',
+    title: 'About TTech - Free Online Tools for Everyday Tasks',
+    description: 'Learn about TTech, a fast online toolkit helping you complete everyday calculations, file conversions, and developer tasks safely in your browser.'
   }
 }
 

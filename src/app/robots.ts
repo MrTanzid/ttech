@@ -1,12 +1,21 @@
 import { MetadataRoute } from 'next'
 
 export default function robots(): MetadataRoute.Robots {
+  const disallowedPaths = [
+    '/api/',
+    '/icon*',
+    '/apple-icon*',
+    '/opengraph-image*',
+    '/manifest.webmanifest',
+    '/_next/static/media/'
+  ]
+
   return {
     rules: [
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/api/', '/icon*', '/apple-icon*'],
+        disallow: disallowedPaths,
       },
       // AI Search Engines, Answer Engines & LLM Retrieval Bots
       {
@@ -27,7 +36,7 @@ export default function robots(): MetadataRoute.Robots {
           'Bytespider'
         ],
         allow: '/',
-        disallow: ['/api/', '/icon*', '/apple-icon*'],
+        disallow: disallowedPaths,
       },
       // Traditional Web Search Engine Crawlers
       {
@@ -52,7 +61,7 @@ export default function robots(): MetadataRoute.Robots {
           'SeznamBot'
         ],
         allow: '/',
-        disallow: ['/api/', '/icon*', '/apple-icon*'],
+        disallow: disallowedPaths,
       }
     ],
     sitemap: 'https://www.ttech.bond/sitemap.xml',
