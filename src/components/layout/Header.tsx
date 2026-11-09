@@ -71,7 +71,7 @@ export default function Header() {
           <div className="hidden md:flex items-center gap-3">
             <nav className="flex items-center gap-1.5">
               {navLinks.map(link => {
-                const active = pathname === link.href || (link.href !== '/' && pathname.startsWith(link.href))
+                const active = pathname === link.href || (link.href !== '/' && !!pathname?.startsWith(link.href))
                 const Icon = link.icon
                 return (
                   <Link
@@ -167,7 +167,7 @@ export default function Header() {
                 <div className="space-y-1">
                   {navLinks.map(link => {
                     const Icon = link.icon
-                    const active = pathname === link.href || (link.href !== '/' && pathname.startsWith(link.href))
+                    const active = pathname === link.href || (link.href !== '/' && !!pathname?.startsWith(link.href))
                     return (
                       <Link
                         key={link.href}
