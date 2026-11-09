@@ -467,6 +467,142 @@ export function getToolSEOData(tool: ToolItem): ToolSEOData {
     }
   }
 
+  // 0N. DEDICATED TOOL: VIDEO ASPECT RATIO CALCULATOR
+  if (slug === 'video-aspect-ratio-calculator' || slug === 'video-ratio' || slug === 'aspect-ratio-calc') {
+    return {
+      formulaTitle: 'Display Aspect Ratio (DAR) & Pixel Dimension Scaling Formula',
+      formula: 'Aspect Ratio = Width / Height | Target Height = (Target Width * Aspect H) / Aspect W | Target Width = (Target Height * Aspect W) / Aspect H',
+      methodology: 'Video aspect ratio represents the proportional relationship between display width and height. Standard broadcast and YouTube landscape uses 16:9 (1.778:1), mobile vertical video (TikTok, Instagram Reels, YouTube Shorts) uses 9:16 (0.5625:1), and classic social feeds use 1:1 or 4:5. Matching exact pixel dimensions prevents pillarboxing, letterboxing, or distortion across social platforms.',
+      example: {
+        title: '4K to Vertical 9:16 Video Format Calculation',
+        input: 'Targeting 9:16 vertical video at 1080px width for Instagram Reels or TikTok',
+        output: 'Calculated Resolution: 1080 x 1920 pixels | Decimal Ratio: 0.5625 : 1 | Total Pixels: 2,073,600 (2.07 MP)',
+        explanation: 'Ensures the video fills mobile phone screens vertically without black borders or interface crop.'
+      },
+      faqs: [
+        {
+          question: 'What is the standard aspect ratio for YouTube, TikTok, and Instagram?',
+          answer: 'YouTube horizontal videos use 16:9 (1920x1080 or 3840x2160). TikTok, YouTube Shorts, and Instagram Reels use 9:16 vertical (1080x1920). Instagram feed posts perform best in 4:5 vertical (1080x1350) or 1:1 square (1080x1080).'
+        },
+        {
+          question: 'What happens if my video has the wrong aspect ratio when uploaded?',
+          answer: 'Platforms automatically add black bars (pillarboxing on the sides or letterboxing on top and bottom) to fit the player window, or crop edges to fit full-screen mobile viewports.'
+        },
+        {
+          question: 'How do you calculate unknown height when you know width and aspect ratio?',
+          answer: 'Divide the known width by the first ratio number, then multiply by the second. For a 1920px width in 16:9: (1920 / 16) * 9 = 1080px height.'
+        },
+        {
+          question: 'What is the difference between Display Aspect Ratio and Pixel Aspect Ratio?',
+          answer: 'Display Aspect Ratio (DAR) is the physical proportion of the displayed image (such as 16:9). Pixel Aspect Ratio (PAR) refers to the shape of individual pixels (modern displays use 1:1 square pixels, whereas older broadcast formats used non-square pixels).'
+        }
+      ],
+      standardsNote: 'Engineered according to SMPTE ST 2036-1 (Ultra HD) and CTA-861 video timing formats.'
+    }
+  }
+
+  // 0O. DEDICATED TOOL: WHOIS LOOKUP TOOL
+  if (slug === 'whois-lookup-tool' || slug === 'whois-lookup' || slug === 'domain-whois') {
+    return {
+      formulaTitle: 'ICANN RDAP / WHOIS Protocol RFC 3912 Query Pipeline',
+      formula: 'Query: Domain Label -> Authoritative TLD Registry -> Registrar RDAP Server -> Parsed JSON Record',
+      methodology: 'WHOIS and Registration Data Access Protocol (RDAP) query authoritative domain registry databases to retrieve registration records, including registrar identity, creation date, renewal deadline, and nameserver routing. Modern lookups respect privacy redaction standards while verifying domain ownership validity and DNS health.',
+      example: {
+        title: 'Top-Level Domain WHOIS Registration Inspection Example',
+        input: 'Domain: ttech.bond | Registry: CentralNic | Protocol: RDAP / Port 43 WHOIS',
+        output: 'Status: Active / clientTransferProhibited | Registrar: Namecheap | DNS: Cloudflare Anycast | Expiration: Healthy',
+        explanation: 'Confirms domain validity, identifies registered nameservers, and flags renewal dates to prevent accidental domain expiration.'
+      },
+      faqs: [
+        {
+          question: 'What information does a WHOIS lookup show?',
+          answer: 'A WHOIS lookup displays domain registrar details, registration creation date, expiration deadline, last update timestamp, authoritative name servers, and domain status codes (such as clientTransferProhibited).'
+        },
+        {
+          question: 'Why is owner contact information often hidden or redacted in WHOIS?',
+          answer: 'Since the implementation of GDPR and ICANN Temporary Specification policies, registrars automatically redact personal contact names, addresses, and phone numbers using WHOIS Privacy Proxy services to prevent spam and identity theft.'
+        },
+        {
+          question: 'How do I know when a domain will expire or become available for purchase?',
+          answer: 'The WHOIS Expiration Date field indicates when current registration expires. If not renewed, domains enter a 30 to 45 day Grace Period, followed by a 30-day Redemption Period, before being dropped and made publicly available.'
+        },
+        {
+          question: 'Does running a WHOIS lookup alert the domain owner?',
+          answer: 'No. WHOIS queries are read-only requests sent to public registrar and registry databases. The domain owner receives no notification of lookups.'
+        }
+      ],
+      standardsNote: 'Complies with IETF RFC 3912 (WHOIS), RFC 7480-7484 (RDAP), and ICANN Registrar Accreditation Agreement standards.'
+    }
+  }
+
+  // 0P. DEDICATED TOOL: REDACT PDF
+  if (slug === 'redact-pdf' || slug === 'pdf-redactor' || slug === 'sanitize-pdf') {
+    return {
+      formulaTitle: 'ISO 32000-1 Permanent Content Stream Redaction Specification',
+      formula: 'Sanitized PDF = Remove Text Tokens (/Tj, /TJ) + Strip Object Dictionaries + Flatten Vector Blackout Bounding Boxes',
+      methodology: 'True PDF redaction permanently removes underlying text glyphs, vector shapes, and embedded raster pixels from the document stream. Drawing a superficial black rectangle over sensitive text does not redact it (the text can still be copied, highlighted, or indexed). Our tool destroys sensitive bytes in-memory before exporting the flattened document.',
+      example: {
+        title: 'Tax Form & SSN Permanent PDF Redaction Example',
+        input: 'IRS Form 1040 containing Social Security Numbers and financial account numbers on pages 1 and 2',
+        output: 'Sanitized PDF document with all underlying text tokens and coordinate bounding boxes permanently purged',
+        explanation: 'Underlying text cannot be selected, copied, or recovered by text-extraction software, providing 100% legal privacy.'
+      },
+      faqs: [
+        {
+          question: 'What is the difference between highlighting black and true redaction?',
+          answer: 'Drawing a black shape or highlighter over text only covers the visual display. The underlying text remains in the PDF file and can be copied or searched. True redaction purges the actual characters and metadata from the document code.'
+        },
+        {
+          question: 'Can redacted information be recovered from the downloaded PDF?',
+          answer: 'No. The redaction process removes the content stream data entirely. Once downloaded, the redacted text does not exist anywhere in the file structure.'
+        },
+        {
+          question: 'Are my confidential documents uploaded to any remote server?',
+          answer: 'No. All PDF parsing, redaction rendering, and file compilation happen locally inside your browser memory. No text or documents are ever uploaded to cloud servers.'
+        },
+        {
+          question: 'Does redaction remove hidden metadata and author information?',
+          answer: 'Yes. Redaction scrubs document metadata dictionaries, author names, creation software tags, and hidden XML properties to prevent digital leaks.'
+        }
+      ],
+      standardsNote: 'Engineered according to ISO 32000-1 Document Management and NIST SP 800-88 Guidelines for Media Sanitization.'
+    }
+  }
+
+  // 0Q. DEDICATED TOOL: ROBOTS.TXT GENERATOR
+  if (slug === 'robots-txt-generator' || slug === 'robots-generator') {
+    return {
+      formulaTitle: 'Robots Exclusion Protocol (RFC 9309) Rule Generation',
+      formula: 'Directive: User-agent: [bot-token] | Allow: [path] | Disallow: [path] | Sitemap: [https-url]',
+      methodology: 'Robots.txt informs search engine web crawlers and AI retrieval bots which URL paths they are permitted or forbidden to request. Following the official IETF RFC 9309 standard, directives control Googlebot, Bingbot, and AI answer engine crawlers (such as GPTBot and ClaudeBot) to protect server bandwidth and private directories.',
+      example: {
+        title: 'E-Commerce Website Robots.txt Generation Example',
+        input: 'Disallow admin and checkout directories, permit search bots, block aggressive AI scraper bots, link XML sitemap',
+        output: 'Clean, validated robots.txt file with structured User-agent blocks and declared HTTPS sitemap URL',
+        explanation: 'Prevents crawler overload on checkout scripts while ensuring 100% search visibility for public catalog pages.'
+      },
+      faqs: [
+        {
+          question: 'Where should the robots.txt file be placed on my website?',
+          answer: 'The robots.txt file must always be placed in the top-level root directory of your website domain (e.g. https://www.yourdomain.com/robots.txt). Placing it in a subfolder prevents search engines from finding it.'
+        },
+        {
+          question: 'Does robots.txt completely prevent a page from being indexed by Google?',
+          answer: 'No. Robots.txt prevents crawling, but if other websites link to the disallowed URL, Google may still index the link without visiting the page. To guarantee complete removal from search results, use a noindex meta tag.'
+        },
+        {
+          question: 'How do I block AI scrapers like ChatGPT and Claude from training on my site?',
+          answer: 'Add dedicated User-agent blocks for GPTBot, ChatGPT-User, ClaudeBot, and PerplexityBot with a Disallow: / directive.'
+        },
+        {
+          question: 'Is robots.txt case-sensitive?',
+          answer: 'Yes. URL paths in robots.txt are case-sensitive. Disallowing /Admin/ will not block crawlers from visiting /admin/.'
+        }
+      ],
+      standardsNote: 'Adheres to IETF RFC 9309 Robots Exclusion Protocol and Google Search Central Specifications.'
+    }
+  }
+
   // 1. MORTGAGE & LOAN TOOLS
   if (slug.includes('mortgage') || slug.includes('amortization') || slug.includes('loan')) {
     return {

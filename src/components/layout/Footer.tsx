@@ -174,13 +174,18 @@ export default function Footer() {
           </div>
           <div className="flex flex-wrap gap-x-6 gap-y-2.5 text-xs text-muted-foreground">
             <Link href="/tools/ratio-calculator" className="hover:text-foreground transition-colors">Ratio Calculator</Link>
+            <Link href="/tools/video-aspect-ratio-calculator" className="hover:text-foreground transition-colors">Video Aspect Ratio Calculator</Link>
             <Link href="/tools/compound-interest-calculator" className="hover:text-foreground transition-colors">Compound Interest Calculator</Link>
             <Link href="/tools/mortgage-calculator" className="hover:text-foreground transition-colors">Mortgage Calculator</Link>
             <Link href="/tools/tip-calculator" className="hover:text-foreground transition-colors">Tip Calculator</Link>
             <Link href="/tools/word-to-pdf-converter" className="hover:text-foreground transition-colors">Word to PDF Converter</Link>
             <Link href="/tools/crop-pdf" className="hover:text-foreground transition-colors">Crop PDF</Link>
             <Link href="/tools/sign-pdf" className="hover:text-foreground transition-colors">Sign PDF Online</Link>
+            <Link href="/tools/redact-pdf" className="hover:text-foreground transition-colors">Redact PDF</Link>
+            <Link href="/tools/whois-lookup-tool" className="hover:text-foreground transition-colors">WHOIS Lookup Tool</Link>
+            <Link href="/tools/robots-txt-generator" className="hover:text-foreground transition-colors">Robots.txt Generator</Link>
             <Link href="/tools/money-counter" className="hover:text-foreground transition-colors">Money Counter</Link>
+            <Link href="/tools/emoji-counter" className="hover:text-foreground transition-colors">Emoji Counter</Link>
             <Link href="/tools/css-glassmorphism-generator" className="hover:text-foreground transition-colors">CSS Glassmorphism Generator</Link>
             <Link href="/tools/json-to-zod-schema-generator" className="hover:text-foreground transition-colors">JSON to Zod Schema</Link>
             <Link href="/tools/http-status-code-lookup" className="hover:text-foreground transition-colors">HTTP Status Code Lookup</Link>
