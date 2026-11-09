@@ -1,0 +1,221 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { CATEGORIES } from '@/lib/tools/categories'
+import { getPopularTools, getFeaturedTools } from '@/lib/tools/registry'
+import { getAllPosts } from '@/lib/blog/posts'
+
+const popularTools = getPopularTools(8)
+const featuredTools = getFeaturedTools().slice(0, 6)
+const featuredPosts = getAllPosts().slice(0, 3)
+
+const homeJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'FAQPage',
+      'mainEntity': [
+        {
+          '@type': 'Question',
+          'name': 'Are these tools really free or is there a paywall?',
+          'acceptedAnswer': {
+            '@type': 'Answer',
+            'text': 'Every tool is 100% free. There are no subscriptions, daily quotas, watermarks, or credit card requirements.'
+          }
+        },
+        {
+          '@type': 'Question',
+          'name': 'Do my files get uploaded to a server?',
+          'acceptedAnswer': {
+            '@type': 'Answer',
+            'text': 'No. File conversions, PDF edits, image resizing, and data formatting execute locally in your browser sandbox using modern Web APIs. Your confidential files never touch our servers.'
+          }
+        },
+        {
+          '@type': 'Question',
+          'name': 'Do I need to create an account?',
+          'acceptedAnswer': {
+            '@type': 'Answer',
+            'text': 'No. You can open any tool and start working immediately without providing an email address or creating a password.'
+          }
+        },
+        {
+          '@type': 'Question',
+          'name': 'Does this work on phones and tablets?',
+          'acceptedAnswer': {
+            '@type': 'Answer',
+            'text': 'Yes. All 433 tools adapt to iOS, Android, macOS, and Windows screens.'
+          }
+        }
+      ]
+    }
+  ]
+}
+---
+
+<BaseLayout
+  title="TTech: 433 Free Online Tools (Calculators, Converters & PDF)"
+  description="Calculate, convert, and format with 433 free online tools. Fast, private utilities for developers, finance, and documents running 100% locally in your browser."
+  canonicalUrl="https://www.ttech.bond/"
+  jsonLd={homeJsonLd}
+>
+  <div class="space-y-16 md:space-y-24 py-6 md:py-12">
+    <!-- Hero Section -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-2 border border-border text-foreground text-xs font-mono font-medium shadow-2xs">
+        <span class="w-1.5 h-1.5 rounded-full bg-lime animate-pulse"></span>
+        <span>433 Free Online Tools</span>
+        <span class="text-zinc-600">•</span>
+        <span class="text-muted-foreground">100% In-Browser</span>
+      </div>
+
+      <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-foreground tracking-tight max-w-4xl mx-auto leading-tight">
+        Calculate, convert, and format <span class="text-lime">without leaving your browser.</span>
+      </h1>
+
+      <p class="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+        High-performance client-side web tools for engineers, students, and businesses. Fast calculations and private document editing with zero server data collection.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-4">
+        <a
+          href="/tools"
+          class="px-6 py-3 rounded-full bg-lime text-black font-semibold text-sm hover:bg-[#b8ff3e] transition-all shadow-md active:scale-95"
+        >
+          Explore All 433 Tools &rarr;
+        </a>
+        <a
+          href="/categories"
+          class="px-5 py-3 rounded-full bg-surface-2 hover:bg-surface-1 border border-border text-foreground font-medium text-sm transition-all active:scale-95"
+        >
+          Browse 15 Categories
+        </a>
+      </div>
+
+      <!-- Quick Launch Row -->
+      <div class="pt-8 max-w-4xl mx-auto">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-left">
+          <a href="/tools/ratio-calculator" class="p-4 rounded-2xl bg-surface-1/90 border border-border/80 hover:border-lime/40 hover:bg-[#0f1f16]/30 transition-all shadow-2xs group">
+            <span class="text-[10px] font-mono uppercase tracking-wider text-lime block mb-1">Math</span>
+            <div class="font-semibold text-sm text-foreground group-hover:text-white transition-colors">Ratio Calculator</div>
+            <div class="text-xs text-muted-foreground mt-0.5">Solve proportions</div>
+          </a>
+          <a href="/tools/compound-interest-calculator" class="p-4 rounded-2xl bg-surface-1/90 border border-border/80 hover:border-lime/40 hover:bg-[#0f1f16]/30 transition-all shadow-2xs group">
+            <span class="text-[10px] font-mono uppercase tracking-wider text-lime block mb-1">Finance</span>
+            <div class="font-semibold text-sm text-foreground group-hover:text-white transition-colors">Compound Interest</div>
+            <div class="text-xs text-muted-foreground mt-0.5">Wealth projections</div>
+          </a>
+          <a href="/tools/word-to-pdf-converter" class="p-4 rounded-2xl bg-surface-1/90 border border-border/80 hover:border-lime/40 hover:bg-[#0f1f16]/30 transition-all shadow-2xs group">
+            <span class="text-[10px] font-mono uppercase tracking-wider text-lime block mb-1">Documents</span>
+            <div class="font-semibold text-sm text-foreground group-hover:text-white transition-colors">Word to PDF</div>
+            <div class="text-xs text-muted-foreground mt-0.5">Private conversion</div>
+          </a>
+          <a href="/tools/json-to-zod-schema-generator" class="p-4 rounded-2xl bg-surface-1/90 border border-border/80 hover:border-lime/40 hover:bg-[#0f1f16]/30 transition-all shadow-2xs group">
+            <span class="text-[10px] font-mono uppercase tracking-wider text-lime block mb-1">Developer</span>
+            <div class="font-semibold text-sm text-foreground group-hover:text-white transition-colors">JSON to Zod</div>
+            <div class="text-xs text-muted-foreground mt-0.5">Type validation</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Popular Tools Section -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <div class="flex items-center justify-between border-b border-border pb-4">
+        <div>
+          <h2 class="text-2xl font-bold text-foreground">Popular Utilities</h2>
+          <p class="text-xs sm:text-sm text-muted-foreground mt-0.5">Frequently used online tools for math, files, and development</p>
+        </div>
+        <a href="/tools" class="text-xs font-mono text-lime hover:underline">
+          View all 433 &rarr;
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        {popularTools.map((tool) => (
+          <a
+            href={`/tools/${tool.slug}`}
+            class="block p-4 rounded-2xl bg-surface-1 border border-border/80 hover:border-lime/40 hover:bg-[#0f1f16]/30 transition-all duration-200 group shadow-2xs"
+          >
+            <div class="flex items-center justify-between text-xs font-mono text-muted-foreground mb-2">
+              <span class="capitalize">{tool.primaryCategory.replace('-', ' ')}</span>
+              <span class="text-lime opacity-0 group-hover:opacity-100 transition-opacity">↗</span>
+            </div>
+            <div class="font-semibold text-foreground group-hover:text-white transition-colors text-sm line-clamp-1">
+              {tool.name}
+            </div>
+            <p class="text-xs text-muted-foreground mt-1 line-clamp-2 leading-relaxed">
+              {tool.description}
+            </p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- 15 Categories Grid -->
+    <section id="categories" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <div class="flex items-center justify-between border-b border-border pb-4">
+        <div>
+          <h2 class="text-2xl font-bold text-foreground">15 Specialized Suites</h2>
+          <p class="text-xs sm:text-sm text-muted-foreground mt-0.5">Explore our structured directory of verified tools</p>
+        </div>
+        <a href="/categories" class="text-xs font-mono text-lime hover:underline">
+          All categories &rarr;
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5">
+        {CATEGORIES.map((cat) => (
+          <a
+            href={`/category/${cat.slug}`}
+            class="p-4 rounded-xl bg-surface-1 border border-border/80 hover:border-lime/40 hover:bg-surface-2 transition-all group shadow-2xs"
+          >
+            <div class="font-bold text-foreground text-sm group-hover:text-lime transition-colors">
+              {cat.name}
+            </div>
+            <p class="text-[11px] text-muted-foreground line-clamp-2 mt-1 leading-relaxed">
+              {cat.description}
+            </p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- Latest Practical Guides / Blog -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <div class="flex items-center justify-between border-b border-border pb-4">
+        <div>
+          <h2 class="text-2xl font-bold text-foreground">Practical Guides &amp; References</h2>
+          <p class="text-xs sm:text-sm text-muted-foreground mt-0.5">Step-by-step mathematical formulas and tutorials</p>
+        </div>
+        <a href="/blog" class="text-xs font-mono text-lime hover:underline">
+          View all guides &rarr;
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {featuredPosts.map((post) => (
+          <article class="p-6 rounded-2xl bg-surface-1 border border-border/80 hover:border-lime/40 hover:bg-[#0f1f16]/30 transition-all flex flex-col justify-between group">
+            <div class="space-y-3">
+              <span class="text-xs font-mono text-muted-foreground px-2 py-0.5 rounded bg-surface-2 border border-border">
+                {post.category}
+              </span>
+              <h3 class="font-bold text-foreground group-hover:text-white transition-colors text-base line-clamp-2">
+                <a href={`/blog/${post.slug}`}>
+                  {post.title}
+                </a>
+              </h3>
+              <p class="text-xs text-muted-foreground line-clamp-3 leading-relaxed">
+                {post.excerpt}
+              </p>
+            </div>
+            <div class="pt-4 mt-4 border-t border-border/60 flex items-center justify-between text-xs font-mono text-muted-foreground">
+              <span>{post.readingTime}</span>
+              <a href={`/blog/${post.slug}`} class="text-lime group-hover:underline">Read guide &rarr;</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+

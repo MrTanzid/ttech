@@ -1,0 +1,228 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { getAllPosts, getPostBySlug } from '@/lib/blog/posts'
+import { getToolBySlug } from '@/lib/tools/registry'
+import { InteractiveTableOfContents } from '@/components/blog/InteractiveTableOfContents'
+import { InteractiveBlogTable } from '@/components/blog/InteractiveBlogTable'
+
+export async function getStaticPaths() {
+  return getAllPosts().map(p => ({
+    params: { slug: p.slug },
+    props: { post: p }
+  }))
+}
+
+const { post } = Astro.props
+
+const canonicalUrl = `https://www.ttech.bond/blog/${post.slug}`
+const relatedTools = post.relatedToolSlugs
+  .map(slug => getToolBySlug(slug))
+  .filter(Boolean)
+
+const allPosts = getAllPosts()
+const relatedPosts = allPosts
+  .filter(p => p.slug !== post.slug)
+  .sort((a, b) => {
+    if (a.category === post.category && b.category !== post.category) return -1
+    if (b.category === post.category && a.category !== post.category) return 1
+    return 0
+  })
+  .slice(0, 3)
+
+const blogJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BlogPosting',
+      'headline': post.title,
+      'image': 'https://www.ttech.bond/opengraph-image',
+      'datePublished': post.publishedAt,
+      'dateModified': post.updatedAt,
+      'author': {
+        '@type': 'Person',
+        'name': post.author.name,
+        'jobTitle': post.author.role
+      },
+      'publisher': {
+        '@type': 'Organization',
+        'name': 'TTech',
+        'logo': {
+          '@type': 'ImageObject',
+          'url': 'https://www.ttech.bond/icon.png'
+        }
+      },
+      'mainEntityOfPage': {
+        '@type': 'WebPage',
+        '@id': canonicalUrl
+      },
+      'description': post.excerpt
+    },
+    {
+      '@type': 'FAQPage',
+      'mainEntity': post.faqs.map(faq => ({
+        '@type': 'Question',
+        'name': faq.question,
+        'acceptedAnswer': {
+          '@type': 'Answer',
+          'text': faq.answer
+        }
+      }))
+    }
+  ]
+}
+---
+
+<BaseLayout
+  title={`${post.title} | TTech`}
+  description={post.excerpt}
+  canonicalUrl={canonicalUrl}
+  keywords={post.targetKeywords}
+  ogType="article"
+  jsonLd={blogJsonLd}
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+    <!-- Breadcrumb Header -->
+    <nav class="flex items-center gap-2 text-xs font-mono text-muted-foreground">
+      <a href="/" class="hover:text-foreground">Home</a>
+      <span>/</span>
+      <a href="/blog" class="hover:text-foreground">Blog</a>
+      <span>/</span>
+      <span class="text-foreground truncate max-w-xs">{post.title}</span>
+    </nav>
+
+    <!-- Post Header -->
+    <header class="max-w-4xl space-y-4">
+      <div class="flex items-center gap-2">
+        <span class="px-2.5 py-0.5 rounded-md bg-secondary text-foreground text-xs font-mono border border-border">
+          {post.category}
+        </span>
+        <span class="text-xs font-mono text-muted-foreground">• {post.readingTime}</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-foreground tracking-tight leading-tight">
+        {post.title}
+      </h1>
+      <p class="text-base sm:text-lg text-muted-foreground leading-relaxed">
+        {post.excerpt}
+      </p>
+      <div class="flex items-center gap-3 pt-2 text-xs text-muted-foreground font-mono">
+        <span>By {post.author.name} ({post.author.role})</span>
+        <span>•</span>
+        <span>Updated: {new Date(post.updatedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
+      </div>
+    </header>
+
+    <!-- Two-Column Layout (Article Content + Sticky Sidebar) -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+      <!-- Article Content Body -->
+      <article class="lg:col-span-2 space-y-10 text-foreground">
+        <!-- Content Sections -->
+        {post.contentSections.map((section, idx) => (
+          <section id={`section-${idx + 1}`} class="space-y-4 scroll-mt-24">
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-foreground border-b border-border/80 pb-2">
+              {section.heading}
+            </h2>
+
+            {section.paragraphs.map(p => (
+              <p class="text-sm sm:text-base leading-relaxed text-muted-foreground" set:html={p} />
+            ))}
+
+            {section.bulletPoints && section.bulletPoints.length > 0 && (
+              <ul class="space-y-2 list-disc pl-5 text-sm leading-relaxed text-muted-foreground">
+                {section.bulletPoints.map(bp => (
+                  <li set:html={bp} />
+                ))}
+              </ul>
+            )}
+
+            {section.table && (
+              <InteractiveBlogTable
+                client:load
+                headers={section.table.headers}
+                rows={section.table.rows}
+              />
+            )}
+
+            {section.callout && (
+              <div class="p-4 rounded-xl bg-surface-2 border border-border space-y-1 text-sm">
+                <div class="font-bold text-foreground text-xs uppercase tracking-wider font-mono">
+                  {section.callout.title}
+                </div>
+                <div class="text-muted-foreground">{section.callout.text}</div>
+              </div>
+            )}
+          </section>
+        ))}
+
+        <!-- FAQ Section -->
+        {post.faqs.length > 0 && (
+          <section class="pt-8 border-t border-border space-y-6">
+            <h2 class="text-2xl font-bold text-foreground">
+              Frequently Asked Questions
+            </h2>
+            <div class="space-y-4">
+              {post.faqs.map(faq => (
+                <div class="p-5 bg-surface-1 border border-border rounded-xl space-y-2">
+                  <h3 class="font-semibold text-base text-foreground">{faq.question}</h3>
+                  <p class="text-sm text-muted-foreground leading-relaxed">{faq.answer}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+      </article>
+
+      <!-- Sticky Sidebar -->
+      <aside class="space-y-6 lg:sticky lg:top-24 lg:self-start">
+        <InteractiveTableOfContents client:load items={post.tableOfContents} />
+
+        <!-- Related Tools Box -->
+        {relatedTools.length > 0 && (
+          <div class="p-5 bg-surface-1 border border-border rounded-2xl space-y-3 shadow-2xs">
+            <div class="text-xs font-semibold uppercase tracking-wider text-muted-foreground font-mono">
+              Try Related Tools
+            </div>
+            <div class="space-y-2">
+              {relatedTools.map((t: any) => (
+                <a
+                  href={`/tools/${t.slug}`}
+                  class="block p-3 rounded-xl bg-surface-2 hover:bg-[#0f1f16]/30 border border-border hover:border-lime/40 text-xs transition-all group"
+                >
+                  <div class="font-medium text-foreground group-hover:text-white truncate flex items-center justify-between">
+                    <span>{t.name}</span>
+                    <span class="text-lime">↗</span>
+                  </div>
+                  <p class="text-[11px] text-muted-foreground truncate mt-0.5">{t.description}</p>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <!-- Recommended Guides Box -->
+        {relatedPosts.length > 0 && (
+          <div class="p-5 bg-surface-1 border border-border rounded-2xl space-y-3 shadow-2xs">
+            <div class="text-xs font-semibold uppercase tracking-wider text-muted-foreground font-mono">
+              Recommended Guides
+            </div>
+            <div class="space-y-2">
+              {relatedPosts.map(rp => (
+                <a
+                  href={`/blog/${rp.slug}`}
+                  class="block p-3 rounded-xl bg-surface-2 hover:bg-[#0f1f16]/30 border border-border hover:border-lime/40 text-xs transition-all group"
+                >
+                  <div class="font-medium text-foreground group-hover:text-white line-clamp-2">
+                    {rp.title}
+                  </div>
+                  <p class="text-[11px] text-muted-foreground font-mono mt-1">
+                    {rp.category} • {rp.readingTime}
+                  </p>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+      </aside>
+    </div>
+  </div>
+</BaseLayout>
+
