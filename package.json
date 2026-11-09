@@ -8,7 +8,10 @@
     "start": "next start",
     "lint": "next lint",
     "test": "tsx scripts/verify-inventory.ts && tsx scripts/test-document-converters.ts && tsx scripts/verify-seo.ts && tsx scripts/audit-engines.ts",
-    "indexnow": "tsx scripts/submit-indexnow.ts"
+    "indexnow": "tsx scripts/submit-indexnow.ts",
+    "astro:dev": "astro dev --port 4321",
+    "astro:build": "astro build",
+    "astro:preview": "astro preview"
   },
   "dependencies": {
     "clsx": "^2.1.1",
@@ -25,11 +28,14 @@
     "tailwind-merge": "^2.5.4"
   },
   "devDependencies": {
+    "@astrojs/react": "^7.1.5",
+    "@astrojs/tailwind": "^6.0.2",
     "@types/node": "^20.16.11",
     "@types/papaparse": "^5.3.14",
     "@types/qrcode": "^1.5.5",
     "@types/react": "^18.3.11",
     "@types/react-dom": "^18.3.0",
+    "astro": "^7.4.7",
     "autoprefixer": "^10.4.20",
     "eslint": "^8.57.1",
     "eslint-config-next": "^14.2.15",
