@@ -169,6 +169,7 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
   const relatedTools = post.relatedToolSlugs
     .map(slug => getToolBySlug(slug))
     .filter(Boolean)
+    .slice(0, 3)
 
   const relatedPosts = getAllPosts()
     .filter(p => p.slug !== post.slug)
@@ -513,6 +514,62 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
             )}
           </aside>
         </div>
+
+        {/* Down Below: Related Topic Blogs Section */}
+        {relatedPosts.length > 0 && (
+          <section className="pt-12 border-t border-border space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div className="space-y-1">
+                <div className="text-xs font-semibold uppercase tracking-wider text-[#a7f432] font-mono flex items-center gap-1.5">
+                  <BookOpen className="w-3.5 h-3.5" />
+                  <span>Related Topics & Guides</span>
+                </div>
+                <h2 className="text-xl sm:text-2xl font-bold text-foreground">
+                  Continue Reading
+                </h2>
+              </div>
+              <Link
+                href="/blog"
+                className="text-xs font-medium text-muted-foreground hover:text-[#a7f432] inline-flex items-center gap-1.5 transition-colors group"
+              >
+                <span>View all editorial guides</span>
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {relatedPosts.map(rp => (
+                <Link
+                  key={rp.id}
+                  href={`/blog/${rp.slug}`}
+                  className="group block p-5 rounded-2xl bg-[#0a0a0a] hover:bg-[#0f1f16]/30 border border-border/80 hover:border-[#a7f432]/40 transition-all duration-200 flex flex-col justify-between shadow-xs"
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between text-xs text-muted-foreground font-mono">
+                      <span className="px-2.5 py-0.5 rounded-md bg-surface-2 text-foreground text-[11px] font-medium border border-border">
+                        {rp.category}
+                      </span>
+                      <span className="flex items-center gap-1">
+                        <Clock className="w-3 h-3 text-[#a7f432]" />
+                        <span>{rp.readingTime}</span>
+                      </span>
+                    </div>
+                    <h3 className="font-semibold text-base text-foreground group-hover:text-white transition-colors line-clamp-2 leading-snug">
+                      {rp.title}
+                    </h3>
+                    <p className="text-xs text-muted-foreground line-clamp-3 leading-relaxed">
+                      {rp.excerpt}
+                    </p>
+                  </div>
+                  <div className="pt-4 mt-4 border-t border-border/50 flex items-center justify-between text-xs font-medium text-[#a7f432]">
+                    <span>Read guide</span>
+                    <span className="group-hover:translate-x-1 transition-transform">↗</span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
       </div>
     </>
   )
