@@ -544,7 +544,7 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
                 <Link
                   key={rp.id}
                   href={`/blog/${rp.slug}`}
-                  className="group block p-5 rounded-2xl bg-[#0a0a0a] hover:bg-[#0f1f16]/30 border border-border/80 hover:border-[#a7f432]/40 transition-all duration-200 flex flex-col justify-between shadow-xs"
+                  className="group flex flex-col justify-between p-5 rounded-2xl bg-[#0a0a0a] hover:bg-[#0f1f16]/30 border border-border/80 hover:border-[#a7f432]/40 transition-all duration-200 shadow-xs"
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between text-xs text-muted-foreground font-mono">
