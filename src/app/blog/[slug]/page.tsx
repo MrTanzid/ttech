@@ -21,6 +21,7 @@ interface BlogPostPageProps {
 }
 
 const BLOG_SEO_TITLES: Record<string, string> = {
+  'beginners-guide-to-using-seo-tools-to-improve-website-rankings': 'How to Use SEO Tools to Improve Your Website Rankings',
   'how-long-will-my-money-last-calculator': 'How Long Will My Money Last? Drawdown Guide',
   'how-to-convert-word-docx-to-pdf-formatting-privacy-guide': 'Convert Word DOCX to PDF (Private & Free)',
   'how-to-convert-powerpoint-pptx-to-pdf-without-office-free-guide': 'Convert PowerPoint PPTX to PDF Online Free',
@@ -58,6 +59,7 @@ const BLOG_SEO_TITLES: Record<string, string> = {
 }
 
 const BLOG_SEO_DESCRIPTIONS: Record<string, string> = {
+  'beginners-guide-to-using-seo-tools-to-improve-website-rankings': 'Learn how to use free SEO tools to improve website rankings. Audit crawl errors, fix search snippets, and discover low-competition keywords.',
   'how-to-calculate-percentage-increase-decrease-formula-examples': 'Learn the formula to calculate percentage increase and decrease between two numbers. Includes financial examples, negative values, and Excel syntax.',
   'how-to-compress-pdf-without-losing-quality-free-guide': 'Learn how to compress PDF files without losing text clarity or image quality. Downsample scan DPI, strip unneeded font metadata, and protect privacy.',
   'understanding-whois-domain-lookup-expiration-seo-guide': 'Master domain WHOIS lookup data. Learn how to read ICANN EPP status codes, track expiration timelines, detect privacy shields, and audit domain age.',
