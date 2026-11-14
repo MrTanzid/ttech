@@ -716,7 +716,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     id: "post-7",
-    slug: "how-to-calculate-mortgage-payments-amortization-formula-guide",
+    slug: "how-to-calculate-mortgage-payments",
     title: "How to Calculate Mortgage Payments: The Complete Formula and PITI Guide",
     subtitle: "The exact mathematical formula for fixed-rate mortgages, PITI escrow breakdowns, amortization schedules, and strategies to save thousands in interest.",
     excerpt: "Learn how to calculate mortgage payments with the standard amortization formula. Master PITI escrow components, front-loaded interest math, and principal reduction strategies.",
@@ -724,7 +724,7 @@ export const BLOG_POSTS: BlogPost[] = [
       name: "Marcus Vance",
       role: "Quantitative Financial Analyst, TTech"
     },
-    publishedAt: "2026-10-16",
+    publishedAt: "2026-11-15",
     updatedAt: "2026-11-15",
     readingTime: "12 min read",
     category: "Calculators",
@@ -5192,7 +5192,7 @@ export function getAllPosts(): BlogPost[] {
 }
 
 export function getPostBySlug(slug: string): BlogPost | undefined {
-  return BLOG_POSTS.find(p => p.slug === slug)
+  return BLOG_POSTS.find(p => p.slug === slug || (slug === 'how-to-calculate-mortgage-payments-amortization-formula-guide' && p.slug === 'how-to-calculate-mortgage-payments'))
 }
 
 export function getPostsByCategory(category: string): BlogPost[] {

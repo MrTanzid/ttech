@@ -17,6 +17,7 @@ const nextConfig = {
         destination: 'https://www.ttech.bond/:path*',
         permanent: true,
       },
+      { source: '/blog/how-to-calculate-mortgage-payments-amortization-formula-guide', destination: '/blog/how-to-calculate-mortgage-payments', permanent: true },
       { source: '/tools/merge-pdf', destination: '/tools/pdf-merger', permanent: true },
       { source: '/tools/split-pdf', destination: '/tools/pdf-splitter', permanent: true },
       { source: '/tools/remove-pages', destination: '/tools/remove-pdf-pages', permanent: true },
