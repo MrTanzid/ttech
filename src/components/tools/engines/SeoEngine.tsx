@@ -948,7 +948,9 @@ function DomainInfoTool({ subType, onCopy, copied }: { subType?: string; onCopy:
               value={domain}
               onChange={(e) => setDomain(e.target.value)}
               onKeyDown={(e) => {
-                if (e.key === 'Enter') lookup()
+                if (e.key === 'Enter' && !e.nativeEvent.isComposing && e.keyCode !== 229) {
+                  lookup()
+                }
               }}
               className="w-full bg-surface-2 border border-border rounded-lg pl-9 pr-3 py-2 text-foreground text-sm focus:outline-none focus:ring-1 focus:ring-primary"
               placeholder="e.g. ttech.bond or example.com"

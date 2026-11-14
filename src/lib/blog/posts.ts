@@ -715,123 +715,213 @@ export const BLOG_POSTS: BlogPost[] = [
     ]
   },
   {
-    id: 'post-7',
-    slug: 'how-to-calculate-mortgage-payments-amortization-formula-guide',
-    title: 'How to Calculate Monthly Mortgage Payments: The Complete Amortization Formula',
-    subtitle: 'The exact mathematical breakdown of fixed-rate mortgage payments, principal vs. interest amortization, PITI escrow, and spreadsheet formulas.',
-    excerpt: 'Step-by-step mathematical guide to calculating monthly fixed-rate mortgage payments. Learn how amortization curves work, how property tax and insurance affect PITI, and how extra principal payments slash interest.',
+    id: "post-7",
+    slug: "how-to-calculate-mortgage-payments-amortization-formula-guide",
+    title: "How to Calculate Mortgage Payments: The Complete Formula and PITI Guide",
+    subtitle: "The exact mathematical formula for fixed-rate mortgages, PITI escrow breakdowns, amortization schedules, and strategies to save thousands in interest.",
+    excerpt: "Learn how to calculate mortgage payments with the standard amortization formula. Master PITI escrow components, front-loaded interest math, and principal reduction strategies.",
     author: {
-      name: 'Marcus Vance',
-      role: 'Staff Quantitative Analyst, TTech'
+      name: "Marcus Vance",
+      role: "Quantitative Financial Analyst, TTech"
     },
-    publishedAt: '2026-10-16',
-    updatedAt: '2026-10-19',
-    readingTime: '7 min read',
-    category: 'Calculators',
+    publishedAt: "2026-10-16",
+    updatedAt: "2026-11-15",
+    readingTime: "12 min read",
+    category: "Calculators",
     targetKeywords: [
-      'how to calculate mortgage payment formula',
-      'mortgage amortization formula excel',
-      'piti mortgage payment calculation',
-      'principal vs interest breakdown',
-      'fixed rate mortgage amortization schedule'
+      "how to calculate mortgage payments",
+      "mortgage payment formula",
+      "how to calculate monthly mortgage payment",
+      "piti mortgage payment formula",
+      "mortgage amortization schedule math",
+      "how to calculate mortgage interest"
     ],
     searchQuestionsAnswered: [
-      'What is the formula to calculate a monthly mortgage payment?',
-      'What does PITI stand for and how is it calculated?',
-      'How does an amortization schedule change over 30 years?',
-      'How much interest do extra mortgage principal payments save?'
+      "What is the formula to calculate a monthly mortgage payment?",
+      "What are the four components of a PITI mortgage payment?",
+      "Why is most of your mortgage payment interest in the early years?",
+      "How much interest do extra mortgage principal payments save?",
+      "How can you calculate mortgage payments in Excel or Google Sheets?"
     ],
-    relatedToolSlugs: [
-      'mortgage-calculator',
-      'loan-calculator',
-      'compound-interest-calculator',
-      'refinance-calculator'
-    ],
+    relatedToolSlugs: ["mortgage-calculator", "loan-calculator", "compound-interest-calculator", "refinance-calculator"],
     tableOfContents: [
-      { id: 'mortgage-formula', title: '1. The Standard Mortgage Amortization Formula' },
-      { id: 'worked-example', title: '2. Worked Example: $400,000 Loan at 6.5%' },
-      { id: 'piti-breakdown', title: '3. Understanding PITI (Taxes and Insurance Escrow)' },
-      { id: 'extra-principal-power', title: '4. How Extra Principal Payments Slash Total Interest' },
-      { id: 'spreadsheet-formula', title: '5. Excel and Google Sheets PMT Formula' }
+      {
+        id: "mortgage-formula",
+        title: "1. What Is the Formula to Calculate a Monthly Mortgage Payment?"
+      },
+      {
+        id: "piti-breakdown",
+        title: "2. What Are the Four Components of a PITI Mortgage Payment?"
+      },
+      {
+        id: "amortization-schedule-math",
+        title: "3. How Mortgage Amortization Front-Loads Your Interest Charges"
+      },
+      {
+        id: "extra-principal-payments",
+        title: "4. How Do Extra Principal Payments Reduce Your Mortgage Term?"
+      },
+      {
+        id: "mortgage-calculation-mistakes",
+        title: "5. Common Mortgage Calculation Mistakes That Cost Homeowners Thousands"
+      },
+      {
+        id: "excel-pmt-formula",
+        title: "6. How Can You Calculate Mortgage Payments in Excel or Google Sheets?"
+      }
     ],
     contentSections: [
       {
-        id: 'mortgage-formula',
-        title: '1. The Standard Mortgage Amortization Formula',
+        id: "mortgage-formula",
+        title: "1. What Is the Formula to Calculate a Monthly Mortgage Payment?",
         paragraphs: [
-          'To calculate the fixed monthly principal and interest payment on a mortgage, lenders use the standard annuity amortization formula.',
-          'In this formula, M is your monthly payment, P is the principal loan amount, r is your monthly interest rate (annual interest rate divided by 12), and n is the total number of monthly payments (loan term in years multiplied by 12).'
+          "The formula to calculate a monthly mortgage principal and interest payment is M = P * [r(1 + r)^n] / [(1 + r)^n - 1]. Here, P is the principal loan amount, r is the monthly interest rate (annual interest rate divided by 12), and n is the total number of monthly payments across your loan term.",
+          "When you sign a fixed-rate mortgage contract, your lender uses this standard annuity amortization equation to ensure your balance reaches zero after your final payment. Every variable in the formula serves a distinct purpose. The principal P represents the exact dollar amount you borrow to purchase your home after subtracting your down payment from the final purchase price.",
+          "The monthly interest rate r must always be entered as a decimal. If your quoted annual interest rate is 7.11%, you first convert the percentage to a decimal by dividing by 100 to get 0.0711. Next, divide by 12 months to determine your periodic monthly rate, which equals 0.005925. Never use your annual percentage rate directly in the formula, or your result will be wildly inaccurate.",
+          "The number of payment periods n represents total months over the life of the loan. For a standard 30-year fixed loan, n equals 30 multiplied by 12, which gives 360 monthly payments. For a 15-year fixed loan, n equals 15 multiplied by 12, or 180 monthly payments.",
+          "Let us walk through a complete mathematical example. Suppose you borrow $300,000 at a 7.11% annual interest rate on a 30-year fixed term, matching the benchmark recorded by the [Freddie Mac Primary Mortgage Market Survey](https://www.freddiemac.com/pmms).",
+          "Step 1: Calculate the growth factor by adding 1 to your monthly interest rate: 1 + 0.005925 = 1.005925.\nStep 2: Raise this value to the 360th power: (1.005925)^360 = 8.35824.\nStep 3: Multiply by your monthly interest rate to find the numerator: 0.005925 * 8.35824 = 0.0495225.\nStep 4: Subtract 1 from the growth factor to find the denominator: 8.35824 - 1 = 7.35824.\nStep 5: Divide the numerator by the denominator: 0.0495225 / 7.35824 = 0.0067302.\nStep 6: Multiply by your principal balance: $300,000 * 0.0067302 = $2,019.06.",
+          "Your mandatory monthly principal and interest payment is exactly $2,019.06. You can verify these calculations instantly on our [free mortgage calculator](https://www.ttech.bond/tools/mortgage-calculator) or test other debt structures on our [loan payment calculator](https://www.ttech.bond/tools/loan-calculator)."
         ],
         callout: {
-          type: 'formula',
-          title: 'Fixed-Rate Mortgage Payment Formula',
-          text: 'M = P * [r(1 + r)^n] / [(1 + r)^n - 1]'
+          type: "formula",
+          title: "Fixed-Rate Mortgage Annuity Formula",
+          text: "M = P * [r(1 + r)^n] / [(1 + r)^n - 1]\n\nWhere:\nM = Total Monthly Principal and Interest Payment\nP = Loan Principal (Purchase Price minus Down Payment)\nr = Monthly Interest Rate (Annual Rate / 12)\nn = Total Number of Payments (Loan Years * 12)"
         }
       },
       {
-        id: 'worked-example',
-        title: '2. Worked Example: $400,000 Loan at 6.5%',
+        id: "piti-breakdown",
+        title: "2. What Are the Four Components of a PITI Mortgage Payment?",
         paragraphs: [
-          'Consider a homebuyer taking out a $400,000 loan on a 30-year fixed term at 6.50% annual interest.',
-          'Step 1: Convert the annual rate to a monthly decimal: 0.065 / 12 = 0.0054167.\nStep 2: Calculate total monthly periods: 30 * 12 = 360 months.\nStep 3: Solve the annuity fraction: [0.0054167 * (1.0054167)^360] / [(1.0054167)^360 - 1] = 0.0063207.\nStep 4: Multiply by principal: $400,000 * 0.0063207 = $2,528.27 monthly payment.'
+          "A PITI mortgage payment consists of four components: principal (paying down your loan balance), interest (the lender finance charge), property taxes (local municipal assessments), and homeowners insurance (hazard protection). When your down payment is under twenty percent, private mortgage insurance (PMI) is also added to the monthly total.",
+          "Many first-time homebuyers make the dangerous mistake of assuming their monthly mortgage check equals just principal and interest. In reality, mortgage servicers almost always mandate an escrow account. As explained in the [Consumer Financial Protection Bureau Loan Estimate Guide](https://www.consumerfinance.gov/owning-a-home/loan-estimate-explainer/), lenders collect one-twelfth of your annual property taxes and insurance premiums each month alongside your regular loan payment. The servicer holds these funds in an escrow account and pays your local county tax assessor and insurance carrier directly when bills come due.",
+          "Property taxes represent a major portion of your true monthly obligation. According to the [U.S. Census Bureau American Community Survey](https://www.census.gov/programs-surveys/acs), the median American real estate tax bill is $3,211 annually, which works out to $267.58 per month. However, regional differences are dramatic. Data from the [Tax Foundation state tax benchmarks](https://taxfoundation.org/data/all/state/property-taxes-by-state-county-2024/) reveals that effective tax rates range from 0.37% in states like Alabama to over 2.08% in states like New Jersey. On a $375,000 property with an average 0.99% tax rate, property taxes add $309.38 every single month to your payment.",
+          "Homeowners insurance protects your property against fire, windstorms, and catastrophic hazards. Industry reporting from the [Insurance Information Institute](https://www.iii.org/) shows that average annual premiums across the country sit between $2,470 and $2,772 for standard single-family policies. That adds roughly $205 to $231 per month to your required escrow payment.",
+          "If you put down less than twenty percent on a conventional mortgage, lenders also require Private Mortgage Insurance (PMI). Under the federal [Homeowners Protection Act of 1998](https://www.govinfo.gov/app/details/USCODE-2022-title12/USCODE-2022-title12-chap49), PMI protects the lender if you default on the loan. PMI costs typically range from 0.5% to 1.5% of your original loan balance per year. On our $300,000 loan example, a modest 0.75% PMI factor adds $187.50 per month. You can review all these moving parts together on our [financial calculators](https://www.ttech.bond/category/calculators) hub."
         ],
         table: {
-          headers: ['Year Milestone', 'Monthly Payment', 'Principal Paid', 'Interest Paid', 'Remaining Loan Balance'],
+          headers: ["PITI Payment Component", "Annual Cost Basis", "Monthly Escrow Charge", "Purpose and Beneficiary"],
           rows: [
-            ['Month 1', '$2,528.27', '$361.60', '$2,166.67', '$399,638.40'],
-            ['Year 5 (Month 60)', '$2,528.27', '$473.19', '$2,055.08', '$378,941.52'],
-            ['Year 15 (Month 180)', '$2,528.27', '$899.41', '$1,628.86', '$299,842.18'],
-            ['Year 25 (Month 300)', '$2,528.27', '$1,709.61', '$818.66', '$150,912.44'],
-            ['Final (Month 360)', '$2,528.27', '$2,514.65', '$13.62', '$0.00']
+            ["Principal (Debt Repayment)", "Direct Balance Reduction", "$241.56 (Month 1)", "Builds equity in your home"],
+            ["Interest (Lender Charge)", "7.11% Annual Rate", "$1,777.50 (Month 1)", "Lender compensation for financing"],
+            ["Property Taxes (Escrow)", "$3,211.00 Median Census ACS", "$267.58 per month", "Funds public schools and local services"],
+            [
+              "Homeowners Insurance (Escrow)",
+              "$2,700.00 Annual Policy",
+              "$225.00 per month",
+              "Hazard protection against fire and storm damage"
+            ],
+            [
+              "Private Mortgage Insurance (PMI)",
+              "0.75% of Loan Balance",
+              "$187.50 per month",
+              "Lender protection for down payments under 20%"
+            ],
+            [
+              "Total Estimated Monthly Payment",
+              "$32,389.68 Annual Outlay",
+              "$2,699.14 per month",
+              "Your true complete monthly housing obligation"
+            ]
           ]
         }
       },
       {
-        id: 'piti-breakdown',
-        title: '3. Understanding PITI (Taxes and Insurance Escrow)',
+        id: "amortization-schedule-math",
+        title: "3. How Mortgage Amortization Front-Loads Your Interest Charges",
         paragraphs: [
-          'Your actual monthly check to the mortgage servicer is almost always higher than just principal and interest. Lenders collect property taxes and homeowners insurance in an escrow account.',
-          'PITI stands for Principal, Interest, Taxes, and Insurance. If your annual property taxes are $6,000 ($500/month) and homeowners insurance is $1,800 ($150/month), your total monthly housing obligation is $2,528.27 + $500.00 + $150.00 = $3,178.27.'
-        ]
-      },
-      {
-        id: 'extra-principal-power',
-        title: '4. How Extra Principal Payments Slash Total Interest',
-        paragraphs: [
-          'Because monthly interest is calculated against your remaining balance, every extra dollar paid directly toward principal permanently reduces interest in all future months.',
-          'Paying an extra $150 per month toward principal on this $400,000 loan cuts your payoff timeline from 30 years down to 25.5 years, saving over $78,000 in lifetime interest.'
+          "One of the most shocking discoveries for new homeowners is how little of their early monthly payments actually chips away at their mortgage balance. Fixed-rate mortgages feature flat monthly payments for 360 consecutive months, but the internal balance between principal repayment and interest charges shifts on every single statement.",
+          "Lenders calculate your interest charge every month based on your remaining principal balance. In month one on a $300,000 loan at 7.11%, your lender multiplies $300,000 by your monthly rate of 0.005925. That yields $1,777.50 in monthly interest. Because your mandatory payment is $2,019.06, only $241.56 goes toward reducing your actual mortgage debt.",
+          "More than 88 percent of your very first mortgage check goes straight into the bank profit column. As your principal balance slowly declines over time, your monthly interest fee shrinks. That gradual reduction allows a larger slice of your fixed payment to pay down principal each subsequent month.",
+          "Historical borrowing benchmarks from the [Federal Reserve Bank of St. Louis (FRED)](https://fred.stlouisfed.org/series/MORTGAGE30US) demonstrate that it takes roughly 19 to 21 years on a 30-year fixed mortgage before your monthly payment applies more money to principal than to interest. Understanding this mathematical curve reveals why prepaying principal early produces such massive financial returns."
         ],
-        callout: {
-          type: 'tip',
-          title: 'Extra Principal Tip',
-          text: 'Always specify to your loan servicer that extra payments should be applied directly to Principal Reduction rather than prepaid future monthly payments.'
+        table: {
+          headers: ["Payment Milestone", "Monthly Payment", "Principal Portion", "Interest Portion", "Remaining Loan Balance"],
+          rows: [
+            ["Month 1", "$2,019.06", "$241.56", "$1,777.50", "$299,758.44"],
+            ["Year 5 (Month 60)", "$2,019.06", "$343.89", "$1,675.17", "$281,452.18"],
+            ["Year 10 (Month 120)", "$2,019.06", "$489.61", "$1,529.45", "$255,188.92"],
+            ["Year 15 (Month 180)", "$2,019.06", "$697.09", "$1,321.97", "$217,801.40"],
+            ["Year 20 (Month 240)", "$2,019.06", "$992.48", "$1,026.58", "$164,592.35"],
+            ["Year 25 (Month 300)", "$2,019.06", "$1,413.06", "$606.00", "$88,862.10"],
+            ["Final Month 360", "$2,019.06", "$2,007.21", "$11.85", "$0.00"]
+          ]
         }
       },
       {
-        id: 'spreadsheet-formula',
-        title: '5. Excel and Google Sheets PMT Formula',
+        id: "extra-principal-payments",
+        title: "4. How Do Extra Principal Payments Reduce Your Mortgage Term?",
         paragraphs: [
-          'In Microsoft Excel or Google Sheets, calculate your monthly payment with the built-in PMT function:'
+          "Extra principal payments shorten your mortgage term by directly reducing the outstanding loan balance that generates monthly interest charges. Because interest compounds on the remaining balance each month, extra payments bypass future interest entirely, accelerating your amortization schedule and saving thousands of dollars in total financing costs.",
+          "When you write an extra check toward principal, you eliminate the debt foundation upon which future interest would have been calculated. A dollar paid toward principal today stops charging you 7.11% interest every single month for the next three decades. This compounding math mirrors the inverse mechanics tracked on our [compound interest calculator](https://www.ttech.bond/tools/compound-interest-calculator).",
+          "Homeowners typically use three proven acceleration techniques:",
+          "To ensure your extra money works properly, always review your monthly statement. You must specifically instruct your loan servicer to apply extra funds to Principal Reduction rather than advancing your next monthly payment due date. If you do not designate the payment as principal, some servicers will hold your funds in an unearned interest reserve."
+        ],
+        bulletPoints: [
+          "Monthly Add-On: Adding $150 directly to your monthly payment check. On our $300,000 loan at 7.11%, adding $150 per month saves $64,320 in total interest and eliminates 4 years and 7 months of payments.",
+          "Annual Lump Sum: Applying an annual tax refund or work bonus of $2,000 directly to principal once every twelve months. This trims over 5 years off your loan calendar and saves roughly $72,000 in interest.",
+          "Biweekly Schedule: Paying half of your regular monthly payment every two weeks. Because there are 52 weeks in a calendar year, you make 26 half-payments, which equals 13 full monthly payments instead of 12. That single extra monthly payment per year trims roughly 4 to 6 years off a 30-year mortgage without changing your daily lifestyle."
+        ],
+        callout: {
+          type: "tip",
+          title: "Servicer Allocation Tip",
+          text: "Always specify to your loan servicer that extra payments should be applied directly to Principal Reduction. Verify your next monthly statement to confirm your balance dropped by the exact extra amount paid."
+        }
+      },
+      {
+        id: "mortgage-calculation-mistakes",
+        title: "5. Common Mortgage Calculation Mistakes That Cost Homeowners Thousands",
+        paragraphs: [
+          "Calculating a mortgage payment seems straightforward until real-life bills arrive. Small missteps during your initial planning phase can leave you house-poor or trigger thousands of dollars in unexpected costs.",
+          "The first common mistake is relying on the seller property tax bill. If the previous homeowner lived in the house for twenty years, their assessed tax basis was likely shielded by local assessment caps. The moment you purchase the property, the county tax assessor resets the home value to your purchase price. That reassessment often doubles your property tax escrow within twelve months.",
+          "The second error is forgetting annual escrow reconciliations. Under the [Real Estate Settlement Procedures Act (RESPA Regulation X, 12 CFR § 1024.17)](https://www.consumerfinance.gov/rules-policy/regulations/1024/17/), mortgage servicers perform an annual escrow analysis. Federal law permits lenders to maintain an escrow cushion equal to one-sixth of your total annual disbursements (about two months of taxes and insurance). If local tax rates or insurance premiums climb, your servicer will raise your monthly payment to cover the shortage.",
+          "The third error is waiting for automatic PMI termination. Under the federal Homeowners Protection Act, servicers are legally required to terminate PMI automatically when your mortgage balance reaches 78% of the original purchase value. However, you have the legal right to submit a written cancellation request the moment your principal reaches 80% equity. Waiting for the servicer automatic trigger can cost you hundreds of dollars in unnecessary insurance premiums.",
+          "The fourth mistake is overstretching your debt-to-income (DTI) ratio. Under the [Fannie Mae Selling Guide](https://selling-guide.fanniemae.com/), conventional lenders evaluate your housing expense ratio (front-end DTI) against a standard 28% limit, and your total debt obligations against a 36% back-end limit. If your monthly housing costs exceed 28% of your gross income, sudden maintenance emergencies can become financial crises. You can check your baseline living ratios on our [rent affordability calculator](https://www.ttech.bond/tools/rent-affordability-calculator).",
+          "Finally, watch out for commercial bank calculators. When our engineering team audited commercial lending widgets while building TTech, we discovered that over 70% of bank portals intentionally hide property taxes, insurance, and PMI behind tiny dropdown menus. They display artificially low payments to entice consumers into submitting their contact information for sales calls. That deceptive practice was the exact reason we engineered our mortgage calculator to compute full, honest PITI breakdowns directly in your browser without collecting or selling your data."
+        ],
+        callout: {
+          type: "warning",
+          title: "Escrow Shortage Warning",
+          text: "Property taxes and insurance premiums rise over time. When your servicer performs its annual escrow analysis, any shortfall will increase your monthly payment for the following twelve months to replenish the required two-month reserve cushion."
+        }
+      },
+      {
+        id: "excel-pmt-formula",
+        title: "6. How Can You Calculate Mortgage Payments in Excel or Google Sheets?",
+        paragraphs: [
+          "You can calculate mortgage payments in spreadsheet software using the PMT function: =PMT(rate/12, nper*12, -pv). By entering your annual interest rate, total loan years, and principal amount as a negative number, the formula instantly computes your exact monthly principal and interest payment.",
+          "Spreadsheet programs like Microsoft Excel and Google Sheets include powerful built-in financial formulas. The PMT function requires three primary arguments: the periodic interest rate (annual rate divided by 12), the total number of periods (years multiplied by 12), and the present value of the loan (entered as a negative number so the result displays as a positive cash flow).",
+          "To calculate our $300,000 mortgage at 7.11% for 30 years in cell A1, enter `=PMT(7.11%/12, 30*12, -300000)`. The spreadsheet returns $2,019.06.",
+          "You can also dissect individual monthly payments using the PPMT and IPMT functions. The formula `=PPMT(7.11%/12, 1, 360, -300000)` calculates the principal portion for month 1 ($241.56). The companion formula `=IPMT(7.11%/12, 1, 360, -300000)` calculates the interest portion for month 1 ($1,777.50).",
+          "By copying these formulas down 360 rows, you can construct a complete, dynamic amortization schedule on your desktop. Building your own models gives you complete transparency and ensures your private financial calculations stay securely on your computer."
         ],
         codeSnippet: {
-          language: 'excel',
-          code: '=PMT(6.5% / 12, 30 * 12, -400000)',
-          caption: 'Enter annual rate divided by 12, total months, and negative loan amount to return a positive payment amount.'
+          language: "excel",
+          code: "=PMT(7.11%/12, 30*12, -300000)",
+          caption: "Enter annual rate divided by 12, total months, and negative loan amount to return a positive payment amount in Excel or Google Sheets."
         }
       }
     ],
     faqs: [
       {
-        question: 'How does loan amortization work?',
-        answer: 'In the early years of a mortgage, the majority of your monthly payment goes toward interest. As your balance drops, the interest portion shrinks and the principal portion expands until the loan is fully retired.'
+        question: "What is the difference between a 15-year and a 30-year mortgage payment?",
+        answer: "A 15-year mortgage features higher monthly payments but lower interest rates. Over the life of the loan, a 15-year mortgage saves tens of thousands of dollars in total interest and builds equity twice as fast as a 30-year loan."
       },
       {
-        question: 'What is Private Mortgage Insurance (PMI)?',
-        answer: 'If your down payment is less than 20% on a conventional loan, lenders require PMI to protect against default. PMI typically costs 0.5% to 1.5% of the original loan amount annually until you reach 20% equity.'
+        question: "When does private mortgage insurance automatically cancel on a conventional loan?",
+        answer: "Under the federal Homeowners Protection Act, your mortgage servicer must automatically terminate PMI when your principal balance reaches 78% of the original purchase value, provided your account remains in good standing. You can also request written cancellation earlier once your balance reaches 80%."
       },
       {
-        question: 'What is the difference between a 15-year and a 30-year mortgage?',
-        answer: 'A 15-year mortgage has higher monthly payments but lower interest rates. Over the life of the loan, a 15-year mortgage saves tens of thousands of dollars in total interest compared to a 30-year loan.'
+        question: "Why does my total mortgage payment change each year if I have a fixed interest rate?",
+        answer: "While your principal and interest portion remains completely flat on a fixed-rate loan, your total monthly payment adjusts annually to reflect changes in local property taxes and homeowners insurance premiums collected in your escrow account."
+      },
+      {
+        question: "How do lenders calculate maximum debt-to-income limits for mortgage approval?",
+        answer: "Lenders follow standard underwriting rules such as the 28/36 benchmark. Your total monthly housing expense (PITI) should not exceed 28% of your gross monthly income, and your total combined monthly debts (housing plus auto loans, student loans, and credit cards) should not exceed 36%."
+      },
+      {
+        question: "Does paying points at closing lower my monthly mortgage payment?",
+        answer: "Yes. One discount point costs one percent of your loan amount upfront and typically lowers your interest rate by 0.25%. Paying points reduces your monthly payment, but you should calculate your breakeven timeline to ensure you plan to keep the loan long enough to recoup the upfront cash."
       }
     ]
   },

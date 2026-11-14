@@ -33,6 +33,12 @@ ${ALL_TOOLS.filter(t => t.isFeatured).slice(0, 30).map(t => `- [${t.name}](${bas
 
 ## Full Index
 For the complete list of all ${ALL_TOOLS.length} utilities with technical specifications, see [llms-full.txt](${baseUrl}/llms-full.txt).
+
+## Optional
+- [About TTech](${baseUrl}/about): Mission, architecture, and client-side privacy model.
+- [Privacy Policy](${baseUrl}/privacy-policy): Zero server storage and local browser sandbox execution guarantees.
+- [Editorial Guidelines](${baseUrl}/editorial-guidelines): Mathematical formulas, standards, and research citations.
+- [XML Sitemap](${baseUrl}/sitemap.xml): Complete machine-readable XML index.
 `
 
 fs.writeFileSync(path.join(publicDir, 'llms.txt'), curatedContent, 'utf-8')

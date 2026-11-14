@@ -2,12 +2,7 @@ import { MetadataRoute } from 'next'
 
 export default function robots(): MetadataRoute.Robots {
   const disallowedPaths = [
-    '/api/',
-    '/icon*',
-    '/apple-icon*',
-    '/opengraph-image*',
-    '/manifest.webmanifest',
-    '/_next/static/media/'
+    '/api/'
   ]
 
   return {
@@ -33,7 +28,10 @@ export default function robots(): MetadataRoute.Robots {
           'Meta-ExternalFetcher',
           'cohere-ai',
           'Diffbot',
-          'Bytespider'
+          'Bytespider',
+          'Amazonbot',
+          'YouBot',
+          'DuckAssistBot'
         ],
         allow: '/',
         disallow: disallowedPaths,

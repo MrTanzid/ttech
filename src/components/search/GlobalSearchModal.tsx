@@ -127,6 +127,7 @@ export default function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModal
       setNavigatedViaKeyboard(true)
       setSelectedIndex(prev => (prev > 0 ? prev - 1 : results.length - 1))
     } else if (e.key === 'Enter') {
+      if (e.nativeEvent.isComposing || e.keyCode === 229) return
       e.preventDefault()
       if (results[selectedIndex]) {
         handleSelectTool(results[selectedIndex].slug)
@@ -183,6 +184,7 @@ export default function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModal
                 value={query}
                 onChange={e => setQuery(e.target.value)}
                 placeholder={`Search ${ALL_TOOLS.length} free tools by name, keyword, or action...`}
+                aria-label={`Search ${ALL_TOOLS.length} free tools by name, keyword, or action`}
                 className="flex-1 bg-transparent text-white placeholder:text-[#777777] text-base sm:text-sm outline-none min-w-0 font-sans"
               />
               {query && (

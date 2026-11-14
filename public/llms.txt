@@ -26,6 +26,8 @@
 - [Privacy and Security Tools](https://www.ttech.bond/category/privacy-security): Evaluate password strength, encrypt and decrypt text, calculate IP subnets, scrub image metadata, and compute hashes. (40 tools)
 
 ## Comprehensive Guides & Technical Documentation
+- [Beginner’s Guide to Using SEO Tools to Improve Website Rankings](https://www.ttech.bond/blog/beginners-guide-to-using-seo-tools-to-improve-website-rankings): Learn how to use free and essential SEO tools to boost website rankings. Master Google Search Console, diagnose crawl errors, fix snippet truncation, and discover long-tail keywords.
+- [How to Use a Ratio Calculator: Proportions, Scaling, and Real-World Math](https://www.ttech.bond/blog/ratio-calculator-proportions-aspect-scaling-guide): Master ratio calculations with clear step-by-step math. Learn how to simplify A:B ratios, solve proportional equations, calculate aspect ratios, and scale real-world projects.
 - [How to Use a WebP to JPG Converter (Fix Unsupported File Errors)](https://www.ttech.bond/blog/how-to-convert-webp-to-jpg-privacy-guide): Learn how to convert WebP images to JPG without uploading files to remote servers. Understand VP8 compression, fix transparent black backgrounds, and batch convert on your PC.
 - [Understanding Mortgage Calculations: A Complete Beginner's Guide](https://www.ttech.bond/blog/understanding-mortgage-calculations-complete-beginners-guide): Master home financing with this complete beginner guide to understanding mortgage calculations. Learn how PITI payments work, why amortization front-loads interest, how to eliminate PMI, and how extra principal payments save thousands.
 - [Step-by-Step Guide to Creating Custom QR Codes for Your Business](https://www.ttech.bond/blog/step-by-step-guide-to-creating-custom-qr-codes-for-your-business): Learn how to create custom QR codes for your business with this step-by-step guide. Discover how to add brand logos, choose error correction levels, format print sizing, and track scans in Google Analytics for free.
@@ -52,7 +54,7 @@
 - [How to Calculate Business Days: Turnaround Times, SLA Deadlines & Holiday Rules](https://www.ttech.bond/blog/how-to-calculate-business-days-turnaround-time-guide): Understand the difference between calendar days and business days. Learn how to calculate contract SLAs, exclude US federal holidays, and write Excel NETWORKDAYS formulas.
 - [How to Calculate Weighted GPA: High School vs. College Formulas with Examples](https://www.ttech.bond/blog/how-to-calculate-weighted-gpa-high-school-college-guide): Learn the exact mathematical formulas for calculating unweighted and weighted GPA. Includes worked examples for AP/IB courses, 4.0 vs 5.0 grade scales, and college credit-hour weighting.
 - [WebP vs PNG vs JPG: The Complete Image Format and Compression Guide](https://www.ttech.bond/blog/webp-vs-png-vs-jpg-image-format-comparison-guide): Compare WebP, PNG, JPG, and AVIF image formats. Learn which format to choose for photos, vector logos, transparent graphics, and Google PageSpeed Core Web Vitals.
-- [How to Calculate Monthly Mortgage Payments: The Complete Amortization Formula](https://www.ttech.bond/blog/how-to-calculate-mortgage-payments-amortization-formula-guide): Step-by-step mathematical guide to calculating monthly fixed-rate mortgage payments. Learn how amortization curves work, how property tax and insurance affect PITI, and how extra principal payments slash interest.
+- [How to Calculate Mortgage Payments: The Complete Formula and PITI Guide](https://www.ttech.bond/blog/how-to-calculate-mortgage-payments-amortization-formula-guide): Learn how to calculate mortgage payments with the standard amortization formula. Master PITI escrow components, front-loaded interest math, and principal reduction strategies.
 - [How to Calculate Percentage Increase and Decrease (Formulas & Real Examples)](https://www.ttech.bond/blog/how-to-calculate-percentage-increase-decrease-formula-examples): Learn the exact mathematical formula to calculate percentage increase and decrease between two numbers. Includes worked financial examples, negative number handling, and Excel syntax.
 - [How to Compress a PDF Without Losing Text Sharpness (Technical Guide)](https://www.ttech.bond/blog/how-to-compress-pdf-without-losing-quality-free-guide): Detailed breakdown of PDF compression techniques. Learn how to downsample high-DPI scan images, strip unreferenced font metadata, and protect document privacy.
 - [Understanding WHOIS Domain Data, Expiration Lifecycles, and SEO Impact](https://www.ttech.bond/blog/understanding-whois-domain-lookup-expiration-seo-guide): Comprehensive breakdown of domain registration data. Learn how to interpret WHOIS records, read ICANN EPP status codes, track redemption periods, and assess domain trust.
@@ -94,3 +96,9 @@
 
 ## Full Index
 For the complete list of all 433 utilities with technical specifications, see [llms-full.txt](https://www.ttech.bond/llms-full.txt).
+
+## Optional
+- [About TTech](https://www.ttech.bond/about): Mission, architecture, and client-side privacy model.
+- [Privacy Policy](https://www.ttech.bond/privacy-policy): Zero server storage and local browser sandbox execution guarantees.
+- [Editorial Guidelines](https://www.ttech.bond/editorial-guidelines): Mathematical formulas, standards, and research citations.
+- [XML Sitemap](https://www.ttech.bond/sitemap.xml): Complete machine-readable XML index.

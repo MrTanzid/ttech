@@ -126,7 +126,7 @@ export default function RootLayout({
         '@id': 'https://www.ttech.bond/#organization',
         'name': 'TTech',
         'url': 'https://www.ttech.bond',
-        'logo': 'https://www.ttech.bond/icon.png',
+        'logo': 'https://www.ttech.bond/icon',
         'description': 'Practical online toolkit offering free, private tools for everyday digital tasks.',
         'contactPoint': {
           '@type': 'ContactPoint',
@@ -140,6 +140,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`dark ${inter.variable}`} style={{ colorScheme: 'dark' }} suppressHydrationWarning>
       <head>
+        <meta name="color-scheme" content="dark" />
         <meta name="yandex-verification" content="6fe1d833522e6702" />
         {process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION && (
           <meta name="msvalidate.01" content={process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION} />

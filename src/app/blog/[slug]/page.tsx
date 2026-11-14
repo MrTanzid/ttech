@@ -14,6 +14,39 @@ import { SharePageButtons } from '@/components/blog/SharePageButtons'
 import { InteractiveBlogTable } from '@/components/blog/InteractiveBlogTable'
 import { InteractiveTableOfContents } from '@/components/blog/InteractiveTableOfContents'
 
+function renderTextWithLinks(text: string) {
+  if (!text || typeof text !== 'string') return text
+  const parts: React.ReactNode[] = []
+  const linkRegex = /\[([^\]]+)\]\(([^)]+)\)/g
+  let lastIndex = 0
+  let match: RegExpExecArray | null
+
+  while ((match = linkRegex.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      parts.push(text.slice(lastIndex, match.index))
+    }
+    const label = match[1]
+    const href = match[2]
+    const isInternal = href.startsWith('/') || href.startsWith('https://www.ttech.bond')
+    parts.push(
+      <Link
+        key={`${match.index}-${href}`}
+        href={href}
+        className="text-primary underline underline-offset-4 hover:opacity-85 transition-opacity font-medium"
+        target={isInternal ? undefined : '_blank'}
+        rel={isInternal ? undefined : 'noopener noreferrer'}
+      >
+        {label}
+      </Link>
+    )
+    lastIndex = linkRegex.lastIndex
+  }
+  if (lastIndex < text.length) {
+    parts.push(text.slice(lastIndex))
+  }
+  return parts.length > 0 ? parts : text
+}
+
 interface BlogPostPageProps {
   params: {
     slug: string
@@ -39,7 +72,7 @@ const BLOG_SEO_TITLES: Record<string, string> = {
   'how-to-calculate-business-days-turnaround-time-guide': 'How to Calculate Business Days and Deadlines',
   'how-to-calculate-weighted-gpa-high-school-college-guide': 'How to Calculate Weighted GPA (Formulas)',
   'webp-vs-png-vs-jpg-image-format-comparison-guide': 'WebP vs. PNG vs. JPG: Image Format Guide',
-  'how-to-calculate-mortgage-payments-amortization-formula-guide': 'Calculate Monthly Mortgage Payments (Math)',
+  'how-to-calculate-mortgage-payments-amortization-formula-guide': 'How to Calculate Mortgage Payments (Formula & PITI Guide)',
   'how-to-calculate-percentage-increase-decrease-formula-examples': 'Calculate Percentage Increase & Decrease',
   'how-to-compress-pdf-without-losing-quality-free-guide': 'How to Compress a PDF Without Quality Loss',
   'understanding-whois-domain-lookup-expiration-seo-guide': 'Understanding WHOIS Domain Data & Expirations',
@@ -66,7 +99,7 @@ const BLOG_SEO_DESCRIPTIONS: Record<string, string> = {
   'how-to-format-validate-json-clean-data-guide': 'Master JSON formatting and schema validation. Learn to fix syntax errors, remove illegal characters, and format minified data safely in your browser.',
   'how-to-generate-secure-passwords-entropy-guide': 'Explore the mathematics of password security and entropy. Learn why character length beats symbol substitution and how to prevent brute-force attacks.',
   'compound-interest-formula-vs-simple-interest-guide': 'Understand compound interest growth vs simple interest. Master compounding formulas, frequency differences, and long-term investment projections.',
-  'how-to-calculate-mortgage-payments-amortization-formula-guide': 'Learn how to calculate monthly fixed-rate mortgage payments. Understand amortization curves, PITI escrow, and how extra principal slashes interest.',
+  'how-to-calculate-mortgage-payments-amortization-formula-guide': 'Learn how to calculate mortgage payments with the standard amortization formula. Master PITI escrow, front-loaded interest math, and principal savings.',
   'webp-vs-png-vs-jpg-image-format-comparison-guide': 'Compare WebP, PNG, JPG, and AVIF image formats. Learn which format to choose for photos, transparent graphics, and Google PageSpeed Core Web Vitals.',
   'how-to-calculate-weighted-gpa-high-school-college-guide': 'Learn the formulas for calculating unweighted and weighted GPA. Includes worked examples for AP/IB courses, 4.0 vs 5.0 scales, and credit weighting.',
   'how-to-calculate-business-days-turnaround-time-guide': 'Understand the difference between calendar days and business days. Learn how to calculate contract SLAs, exclude holidays, and write Excel formulas.',
@@ -342,7 +375,7 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
 
                   {section.paragraphs.map((p, pIdx) => (
                     <p key={pIdx} className="text-muted-foreground leading-relaxed whitespace-pre-line text-sm sm:text-base">
-                      {p}
+                      {renderTextWithLinks(p)}
                     </p>
                   ))}
 
@@ -374,7 +407,7 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
                     <ul className="space-y-2 list-disc pl-5 text-xs sm:text-sm text-muted-foreground">
                       {section.bulletPoints.map((bp, bpIdx) => (
                         <li key={bpIdx} className="leading-relaxed">
-                          {bp}
+                          {renderTextWithLinks(bp)}
                         </li>
                       ))}
                     </ul>
