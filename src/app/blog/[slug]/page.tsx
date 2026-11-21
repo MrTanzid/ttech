@@ -7,7 +7,8 @@ import { getToolBySlug } from '@/lib/tools/registry'
 import { Breadcrumbs } from '@/components/navigation/Breadcrumbs'
 import {
   Clock, ArrowLeft, ArrowRight, CheckCircle2,
-  AlertTriangle, Lightbulb, Calculator, HelpCircle, Wrench, BookOpen
+  AlertTriangle, Lightbulb, Calculator, HelpCircle, Wrench, BookOpen,
+  ShieldCheck, ExternalLink, Award, FileCheck
 } from 'lucide-react'
 import { ReadingProgressBar } from '@/components/blog/ReadingProgressBar'
 import { SharePageButtons } from '@/components/blog/SharePageButtons'
@@ -54,6 +55,7 @@ interface BlogPostPageProps {
 }
 
 const BLOG_SEO_TITLES: Record<string, string> = {
+  'how-to-remove-synthid-watermark-guide': 'How to Remove SynthID Watermarks Guide',
   'beginners-guide-to-using-seo-tools-to-improve-website-rankings': 'How to Use SEO Tools to Improve Your Website Rankings',
   'how-long-will-my-money-last-calculator': 'How Long Will My Money Last? Drawdown Guide',
   'how-to-convert-word-docx-to-pdf-formatting-privacy-guide': 'Convert Word DOCX to PDF (Private & Free)',
@@ -89,10 +91,13 @@ const BLOG_SEO_TITLES: Record<string, string> = {
   'step-by-step-guide-to-creating-custom-qr-codes-for-your-business': 'Custom QR Codes for Your Business: Step-by-Step Guide',
   'understanding-mortgage-calculations-complete-beginners-guide': 'Understanding Mortgage Calculations: Beginner\'s Guide',
   'how-to-convert-webp-to-jpg-privacy-guide': 'WebP to JPG Converter Guide (Free & Private)',
-  'ratio-calculator-proportions-aspect-scaling-guide': 'Ratio Calculator: Solve Proportions and Scale'
+  'ratio-calculator-proportions-aspect-scaling-guide': 'Ratio Calculator: Solve Proportions and Scale',
+  '20-ways-to-make-beautiful-ai-animations': '20 Ways to Make Beautiful AI Animations Guide'
 }
 
 const BLOG_SEO_DESCRIPTIONS: Record<string, string> = {
+  '20-ways-to-make-beautiful-ai-animations': 'Master 20 UI animation rules for AI apps: ease-out curves, dropdown timing, 30ms staggers, tactile press scales, and spatial triggers.',
+  'how-to-remove-synthid-watermark-guide': 'Learn how to remove SynthID watermarks and C2PA metadata from AI images and text. Master frequency dithering and n-gram restructuring with privacy.',
   'beginners-guide-to-using-seo-tools-to-improve-website-rankings': 'Learn how to use free SEO tools to improve website rankings. Audit crawl errors, fix search snippets, and discover low-competition keywords.',
   'how-to-calculate-percentage-increase-decrease-formula-examples': 'Learn the formula to calculate percentage increase and decrease between two numbers. Includes financial examples, negative values, and Excel syntax.',
   'how-to-compress-pdf-without-losing-quality-free-guide': 'Learn how to compress PDF files without losing text clarity or image quality. Downsample scan DPI, strip unneeded font metadata, and protect privacy.',
@@ -218,7 +223,7 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
     })
     .slice(0, 3)
 
-  // JSON-LD Structured Data: BlogPosting + FAQPage + BreadcrumbList
+  // JSON-LD Structured Data: BlogPosting + FAQPage + BreadcrumbList with Google Authority E-E-A-T
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -229,18 +234,50 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
         'description': post.excerpt,
         'datePublished': post.publishedAt,
         'dateModified': post.updatedAt,
+        'inLanguage': 'en-US',
+        'wordCount': totalWords,
+        'keywords': post.targetKeywords.join(', '),
+        'articleSection': post.category,
+        'about': post.searchQuestionsAnswered,
+        'isAccessibleForFree': true,
+        'publishingPrinciples': 'https://www.ttech.bond/privacy',
         'author': {
           '@type': 'Person',
           'name': post.author.name,
-          'jobTitle': post.author.role
+          'jobTitle': post.author.role,
+          'description': post.author.bio || post.author.role,
+          'knowsAbout': post.standardsCompliance && post.standardsCompliance.length > 0 ? post.standardsCompliance : post.targetKeywords.slice(0, 5)
         },
+        ...(post.reviewer ? {
+          'reviewedBy': {
+            '@type': 'Person',
+            'name': post.reviewer.name,
+            'jobTitle': post.reviewer.role,
+            'description': post.reviewer.credentials
+          }
+        } : {}),
+        ...(post.citations && post.citations.length > 0 ? {
+          'citation': post.citations.map(c => ({
+            '@type': 'CreativeWork',
+            'name': c.title,
+            'publisher': {
+              '@type': 'Organization',
+              'name': c.organization
+            },
+            'url': c.url
+          })),
+          'isBasedOn': post.citations.map(c => c.url)
+        } : {}),
         'publisher': {
           '@type': 'Organization',
           'name': 'TTech',
           'url': 'https://www.ttech.bond',
           'logo': {
             '@type': 'ImageObject',
-            'url': 'https://www.ttech.bond/icon.png'
+            'url': 'https://www.ttech.bond/logo.png',
+            'width': 512,
+            'height': 512,
+            'caption': 'TTech Logo'
           }
         },
         'mainEntityOfPage': {
@@ -323,23 +360,53 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
             {post.subtitle}
           </p>
 
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
-            <div className="flex items-center gap-3 text-xs text-muted-foreground">
-              <div className="w-8 h-8 rounded-md bg-secondary border border-border flex items-center justify-center font-bold font-mono text-foreground">
-                {post.author.name.charAt(0)}
+          {/* Author and Peer Review Verification */}
+          <div className="space-y-3 pt-2">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="flex items-center gap-3 text-xs text-muted-foreground">
+                <div className="w-9 h-9 rounded-md bg-secondary border border-border flex items-center justify-center font-bold font-mono text-foreground">
+                  {post.author.name.charAt(0)}
+                </div>
+                <div>
+                  <div className="font-medium text-foreground">{post.author.name}</div>
+                  <div className="text-muted-foreground">{post.author.role}</div>
+                </div>
               </div>
-              <div>
-                <div className="font-medium text-foreground">{post.author.name}</div>
-                <div className="text-muted-foreground">{post.author.role}</div>
-              </div>
+
+              <SharePageButtons
+                url={`/blog/${post.slug}`}
+                title={post.title}
+                excerpt={post.excerpt}
+                compact
+              />
             </div>
 
-            <SharePageButtons
-              url={`/blog/${post.slug}`}
-              title={post.title}
-              excerpt={post.excerpt}
-              compact
-            />
+            {/* Peer Review & Fact Check Badge */}
+            {post.reviewer && (
+              <div className="flex flex-wrap items-center gap-2 pt-1 text-xs text-muted-foreground font-mono">
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-[#0f1f16] border border-[#a7f432]/30 text-lime font-medium">
+                  <ShieldCheck className="w-3.5 h-3.5" />
+                  <span>Peer Reviewed & Fact-Checked</span>
+                </span>
+                <span>
+                  by <strong className="text-foreground">{post.reviewer.name}</strong> ({post.reviewer.role}) on {new Date(post.reviewer.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                </span>
+              </div>
+            )}
+
+            {/* Standards Compliance List */}
+            {post.standardsCompliance && post.standardsCompliance.length > 0 && (
+              <div className="flex flex-wrap items-center gap-1.5 pt-1 text-[11px] font-mono text-muted-foreground">
+                <span className="text-foreground font-semibold flex items-center gap-1">
+                  <FileCheck className="w-3.5 h-3.5 text-lime" /> Standards:
+                </span>
+                {post.standardsCompliance.map((std, idx) => (
+                  <span key={idx} className="px-2 py-0.5 rounded-sm bg-surface-2 border border-border/80 text-foreground/90">
+                    {std}
+                  </span>
+                ))}
+              </div>
+            )}
           </div>
         </header>
 
@@ -440,6 +507,19 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
               ))}
             </div>
 
+            {/* Research & Testing Methodology Box */}
+            {post.methodology && (
+              <div className="p-6 bg-[#0a0a0a] border border-border/80 rounded-2xl space-y-3 shadow-xs">
+                <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
+                  <Award className="w-4 h-4 text-lime" />
+                  <span>How We Tested & Verified This Guide</span>
+                </div>
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                  {post.methodology}
+                </p>
+              </div>
+            )}
+
             {/* Google People Also Ask / FAQ Section */}
             {post.faqs.length > 0 && (
               <section className="pt-8 border-t border-border space-y-6">
@@ -468,6 +548,83 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
               </section>
             )}
 
+            {/* Primary Authoritative Sources & Citations Section */}
+            {post.citations && post.citations.length > 0 && (
+              <section className="pt-8 border-t border-border space-y-4">
+                <div className="space-y-1">
+                  <h2 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-2">
+                    <BookOpen className="w-4 h-4 text-lime" />
+                    <span>Primary Sources & Authoritative References</span>
+                  </h2>
+                  <p className="text-xs sm:text-sm text-muted-foreground">
+                    This guide references official government statutes, accredited standards organizations, and peer-reviewed technical specifications.
+                  </p>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  {post.citations.map((c, idx) => (
+                    <a
+                      key={idx}
+                      href={c.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group p-4 rounded-xl bg-[#0a0a0a] hover:bg-[#0f1f16]/30 border border-border/80 hover:border-[#a7f432]/40 transition-all flex flex-col justify-between space-y-2"
+                    >
+                      <div>
+                        <div className="flex items-start justify-between gap-2">
+                          <span className="text-xs font-semibold text-foreground group-hover:text-lime transition-colors leading-snug">
+                            {c.title}
+                          </span>
+                          <ExternalLink className="w-3.5 h-3.5 text-muted-foreground group-hover:text-lime shrink-0 transition-colors mt-0.5" />
+                        </div>
+                        <div className="text-[11px] font-mono text-muted-foreground mt-1">
+                          {c.organization} {c.year ? `(${c.year})` : ''}
+                        </div>
+                      </div>
+                      {c.note && (
+                        <p className="text-[11px] text-muted-foreground leading-relaxed">
+                          {c.note}
+                        </p>
+                      )}
+                    </a>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {/* Author Profile & Editorial Credentials Card */}
+            <div className="p-6 bg-[#0a0a0a] border border-border/80 rounded-2xl space-y-4 shadow-xs">
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 rounded-xl bg-secondary border border-border flex items-center justify-center font-bold font-mono text-lg text-foreground shrink-0">
+                  {post.author.name.charAt(0)}
+                </div>
+                <div className="space-y-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="font-bold text-base text-foreground">{post.author.name}</h3>
+                    <span className="text-xs px-2 py-0.5 rounded bg-surface-2 text-muted-foreground font-mono">
+                      Author
+                    </span>
+                  </div>
+                  <p className="text-xs text-foreground/80 font-medium">{post.author.role}</p>
+                  {post.author.credentials && (
+                    <p className="text-xs text-muted-foreground font-mono">{post.author.credentials}</p>
+                  )}
+                </div>
+              </div>
+              {post.author.bio && (
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed border-t border-border/50 pt-3">
+                  {post.author.bio}
+                </p>
+              )}
+              {post.reviewer && (
+                <div className="text-xs text-muted-foreground border-t border-border/50 pt-3 flex items-center gap-2 font-mono">
+                  <ShieldCheck className="w-3.5 h-3.5 text-lime shrink-0" />
+                  <span>
+                    Independently verified and fact-checked by <strong className="text-foreground">{post.reviewer.name}</strong> ({post.reviewer.credentials}).
+                  </span>
+                </div>
+              )}
+            </div>
+
             {/* Share Post Card */}
             <SharePageButtons
               url={`/blog/${post.slug}`}
@@ -487,7 +644,7 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
                 href="/tools"
                 className="text-xs font-medium text-muted-foreground hover:text-[#a7f432] inline-flex items-center gap-1.5 transition-colors"
               >
-                <span>Browse all 433 online tools</span>
+                <span>Browse all 434 online tools</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>

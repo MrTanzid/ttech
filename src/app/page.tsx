@@ -17,14 +17,16 @@ import { Badge } from '@/components/ui/Badge'
 import { FadeIn, StaggerContainer, StaggerItem } from '@/components/ui/MotionWrapper'
 
 export const metadata: Metadata = {
-  title: 'TTech: 433 Free Online Tools (Calculators, Converters & PDF)',
-  description: 'Calculate, convert, and format with 433 free online tools. Fast, private utilities for developers, finance, and documents running 100% locally in your browser.',
+  title: 'TTech: 434 Free Online Tools (Calculators, Converters & PDF)',
+  description: 'Calculate, convert, and format with 434 free online tools. Fast, private utilities for developers, finance, AI privacy, and documents running 100% locally in your browser.',
   keywords: [
     'free online tools',
     'online calculators',
     'free pdf tools',
     'unit converter online',
     'developer tools',
+    'synthid remover',
+    'ai watermark remover',
     'client-side utilities',
     'ttech tools'
   ],
@@ -32,8 +34,8 @@ export const metadata: Metadata = {
     canonical: 'https://www.ttech.bond'
   },
   openGraph: {
-    title: 'TTech: 433 Free Online Tools (Calculators, Converters & PDF)',
-    description: '433 fast, private online tools for calculations, conversions, and document processing. 100% free, browser-based, and zero server data transfers.',
+    title: 'TTech: 434 Free Online Tools (Calculators, Converters & PDF)',
+    description: '434 fast, private online tools for calculations, conversions, AI privacy, and document processing. 100% free, browser-based, and zero server data transfers.',
     url: 'https://www.ttech.bond',
     siteName: 'TTech',
     type: 'website',
@@ -48,8 +50,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'TTech: 433 Free Online Tools',
-    description: 'Free, fast online tools for calculations, conversions, and document processing with 100% privacy.',
+    title: 'TTech: 434 Free Online Tools',
+    description: 'Free, fast online tools for calculations, conversions, AI privacy, and document processing with 100% privacy.',
     images: ['/opengraph-image']
   }
 }
@@ -63,6 +65,44 @@ export default function HomePage() {
     '@context': 'https://schema.org',
     '@graph': [
       {
+        '@type': 'WebSite',
+        '@id': 'https://www.ttech.bond/#website',
+        'name': 'TTech',
+        'url': 'https://www.ttech.bond',
+        'description': '434 free client-side online tools for calculations, conversions, AI privacy, and document processing.',
+        'inLanguage': 'en-US',
+        'potentialAction': {
+          '@type': 'SearchAction',
+          'target': 'https://www.ttech.bond/tools?q={search_term_string}',
+          'query-input': 'required name=search_term_string'
+        }
+      },
+      {
+        '@type': 'Organization',
+        '@id': 'https://www.ttech.bond/#organization',
+        'name': 'TTech',
+        'url': 'https://www.ttech.bond',
+        'logo': {
+          '@type': 'ImageObject',
+          '@id': 'https://www.ttech.bond/#logo',
+          'url': 'https://www.ttech.bond/logo.png',
+          'contentUrl': 'https://www.ttech.bond/logo.png',
+          'caption': 'TTech Logo',
+          'width': 512,
+          'height': 512
+        },
+        'image': 'https://www.ttech.bond/logo.png',
+        'sameAs': [
+          'https://x.com/ttech_tools',
+          'https://github.com/ttech-tools'
+        ],
+        'contactPoint': {
+          '@type': 'ContactPoint',
+          'contactType': 'Customer Support',
+          'url': 'https://www.ttech.bond/contact'
+        }
+      },
+      {
         '@type': 'FAQPage',
         'mainEntity': [
           {
@@ -70,7 +110,7 @@ export default function HomePage() {
             'name': 'Are these tools really free or is there a paywall?',
             'acceptedAnswer': {
               '@type': 'Answer',
-              'text': 'Every tool is 100% free. There are no subscriptions, daily quotas, watermarks, or credit card requirements.'
+              'text': 'Every tool on TTech is 100% free with no subscriptions, daily quotas, watermarks, paywalls, or credit card requirements. All 434 utilities execute in-browser indefinitely.'
             }
           },
           {
@@ -78,7 +118,7 @@ export default function HomePage() {
             'name': 'Do my files get uploaded to a server?',
             'acceptedAnswer': {
               '@type': 'Answer',
-              'text': 'No. File conversions, PDF edits, image resizing, and data formatting execute locally in your browser sandbox using modern Web APIs. Your confidential files never touch our servers.'
+              'text': 'No. File conversions, PDF edits, image resizing, and AI watermark sanitization execute entirely in your local web browser sandbox using modern Web APIs. Your confidential files never touch our servers.'
             }
           },
           {
@@ -86,7 +126,7 @@ export default function HomePage() {
             'name': 'Do I need to create an account?',
             'acceptedAnswer': {
               '@type': 'Answer',
-              'text': 'No. You can open any tool and start working immediately without providing an email address or creating a password.'
+              'text': 'No. You can open any tool and start working immediately without providing an email address, signing up, or creating a password.'
             }
           },
           {
@@ -94,7 +134,15 @@ export default function HomePage() {
             'name': 'Does this work on phones and tablets?',
             'acceptedAnswer': {
               '@type': 'Answer',
-              'text': 'Yes. All 433 tools adapt to iOS, Android, macOS, and Windows screens.'
+              'text': 'Yes. All 434 tools adapt to iOS, Android, macOS, and Windows screens with full touch support and mobile optimization.'
+            }
+          },
+          {
+            '@type': 'Question',
+            'name': 'What makes TTech different from other online tool websites?',
+            'acceptedAnswer': {
+              '@type': 'Answer',
+              'text': 'Unlike traditional tool sites that process files on remote servers, TTech runs 100% client-side via JavaScript, HTML5 Canvas, and WebCrypto. This delivers instantaneous processing with zero upload delay and absolute zero data collection privacy.'
             }
           }
         ]
@@ -102,7 +150,7 @@ export default function HomePage() {
       {
         '@type': 'ItemList',
         'name': '15 Free Online Tool Categories',
-        'description': 'Browse 433 free client-side online tools across 15 categories.',
+        'description': 'Browse 434 free client-side online tools across 15 categories.',
         'numberOfItems': CATEGORIES.length,
         'itemListElement': CATEGORIES.map((cat, index) => ({
           '@type': 'ListItem',
@@ -136,7 +184,7 @@ export default function HomePage() {
             <div className="space-y-3.5 sm:space-y-5">
               <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1 rounded-full text-[11px] sm:text-xs font-mono font-medium bg-surface-2/80 text-foreground border border-border/80 backdrop-blur-md shadow-2xs whitespace-nowrap">
                 <span className="w-1.5 h-1.5 rounded-full bg-lime shrink-0 animate-pulse" />
-                <span>433 Free Online Tools</span>
+                <span>434 Free Online Tools</span>
                 <span className="text-zinc-600 hidden sm:inline">•</span>
                 <span className="text-zinc-400 hidden sm:inline">100% In-Browser</span>
               </div>
@@ -161,7 +209,7 @@ export default function HomePage() {
               >
                 <div className="flex items-center gap-3 text-muted-foreground group-hover:text-foreground transition-colors min-w-0">
                   <Search className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-muted-foreground group-hover:text-foreground shrink-0 transition-colors" />
-                  <span className="text-xs sm:text-sm truncate">Search 433 calculators, converters, PDF tools...</span>
+                  <span className="text-xs sm:text-sm truncate">Search 434 calculators, converters, PDF tools...</span>
                 </div>
                 <div className="hidden sm:flex items-center gap-1.5 bg-surface-2 border border-border px-2.5 py-1 rounded-md text-[11px] font-mono text-muted-foreground shrink-0">
                   <span>Ctrl + K</span>
@@ -172,17 +220,39 @@ export default function HomePage() {
 
           {/* Visual Interactive Quick-Launch Tool Dock (Island 3: Wide on Desktop, Consistent on Mobile) */}
           <FadeIn delay={0.18}>
-            <div className="max-w-2xl sm:max-w-3xl lg:max-w-4xl xl:max-w-5xl mx-auto">
+            <div className="max-w-2xl sm:max-w-3xl lg:max-w-4xl xl:max-w-6xl mx-auto">
               <div className="flex items-center justify-between text-[11px] font-mono text-muted-foreground mb-3 px-1">
                 <span className="flex items-center gap-1.5 text-zinc-400 font-medium uppercase tracking-wider text-[10px] sm:text-[11px]">
                   <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-lime" /> Quick Launch
                 </span>
                 <span className="text-[10px] sm:text-[11px] text-zinc-500 hidden sm:inline">Instant client-side execution</span>
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 lg:gap-5">
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 lg:gap-4.5">
+                <Link
+                  href="/tools/synthid-remover"
+                  className="group p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-surface-1/90 border border-emerald-500/30 hover:border-lime/60 hover:bg-[#0f1f16]/40 transition-all text-left flex flex-col justify-between shadow-2xs active:scale-[0.97]"
+                >
+                  <div className="flex items-center justify-between gap-1 mb-2.5 sm:mb-3">
+                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-lime group-hover:scale-105 transition-transform">
+                      <Shield className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#a7f432]" />
+                    </div>
+                    <span className="text-[9px] sm:text-[10px] font-mono uppercase tracking-wider text-[#a7f432] bg-[#a7f432]/10 border border-[#a7f432]/20 px-1.5 py-0.5 rounded font-medium">
+                      AI Privacy
+                    </span>
+                  </div>
+                  <div>
+                    <div className="text-xs sm:text-sm font-semibold text-foreground group-hover:text-white transition-colors truncate">
+                      SynthID Remover
+                    </div>
+                    <div className="text-[10px] sm:text-xs text-muted-foreground truncate mt-0.5">
+                      Clean watermark
+                    </div>
+                  </div>
+                </Link>
+
                 <Link
                   href="/tools/webp-to-jpg-converter"
-                  className="group p-3 sm:p-4 lg:p-4.5 rounded-xl sm:rounded-2xl bg-surface-1/90 border border-border/80 hover:border-lime/40 hover:bg-[#0f1f16]/30 transition-all text-left flex flex-col justify-between shadow-2xs active:scale-[0.97]"
+                  className="group p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-surface-1/90 border border-border/80 hover:border-lime/40 hover:bg-[#0f1f16]/30 transition-all text-left flex flex-col justify-between shadow-2xs active:scale-[0.97]"
                 >
                   <div className="flex items-center justify-between gap-1 mb-2.5 sm:mb-3">
                     <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-surface-2 border border-border/60 flex items-center justify-center text-lime group-hover:scale-105 transition-transform">
@@ -204,7 +274,7 @@ export default function HomePage() {
 
                 <Link
                   href="/tools/percentage-calculator"
-                  className="group p-3 sm:p-4 lg:p-4.5 rounded-xl sm:rounded-2xl bg-surface-1/90 border border-border/80 hover:border-lime/40 hover:bg-[#0f1f16]/30 transition-all text-left flex flex-col justify-between shadow-2xs active:scale-[0.97]"
+                  className="group p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-surface-1/90 border border-border/80 hover:border-lime/40 hover:bg-[#0f1f16]/30 transition-all text-left flex flex-col justify-between shadow-2xs active:scale-[0.97]"
                 >
                   <div className="flex items-center justify-between gap-1 mb-2.5 sm:mb-3">
                     <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-surface-2 border border-border/60 flex items-center justify-center text-lime group-hover:scale-105 transition-transform">
@@ -226,7 +296,7 @@ export default function HomePage() {
 
                 <Link
                   href="/tools/compress-pdf"
-                  className="group p-3 sm:p-4 lg:p-4.5 rounded-xl sm:rounded-2xl bg-surface-1/90 border border-border/80 hover:border-lime/40 hover:bg-[#0f1f16]/30 transition-all text-left flex flex-col justify-between shadow-2xs active:scale-[0.97]"
+                  className="group p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-surface-1/90 border border-border/80 hover:border-lime/40 hover:bg-[#0f1f16]/30 transition-all text-left flex flex-col justify-between shadow-2xs active:scale-[0.97]"
                 >
                   <div className="flex items-center justify-between gap-1 mb-2.5 sm:mb-3">
                     <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-surface-2 border border-border/60 flex items-center justify-center text-lime group-hover:scale-105 transition-transform">
@@ -248,7 +318,7 @@ export default function HomePage() {
 
                 <Link
                   href="/tools/password-generator"
-                  className="group p-3 sm:p-4 lg:p-4.5 rounded-xl sm:rounded-2xl bg-surface-1/90 border border-border/80 hover:border-lime/40 hover:bg-[#0f1f16]/30 transition-all text-left flex flex-col justify-between shadow-2xs active:scale-[0.97]"
+                  className="group p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-surface-1/90 border border-border/80 hover:border-lime/40 hover:bg-[#0f1f16]/30 transition-all text-left flex flex-col justify-between shadow-2xs active:scale-[0.97]"
                 >
                   <div className="flex items-center justify-between gap-1 mb-2.5 sm:mb-3">
                     <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-surface-2 border border-border/60 flex items-center justify-center text-lime group-hover:scale-105 transition-transform">
@@ -277,7 +347,7 @@ export default function HomePage() {
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-sm sm:max-w-none mx-auto">
                 <Button asChild size="default" className="rounded-full px-6 font-semibold glow-lime w-full sm:w-auto">
                   <Link href="/tools">
-                    <span>Explore All 433 Tools</span>
+                    <span>Explore All 434 Tools</span>
                     <ArrowRight className="w-4 h-4 ml-1.5" />
                   </Link>
                 </Button>
@@ -343,7 +413,7 @@ export default function HomePage() {
             href="/tools"
             className="text-xs font-medium text-muted-foreground hover:text-foreground flex items-center gap-1 transition-colors"
           >
-            <span>Browse all 433 tools</span>
+            <span>Browse all 434 tools</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
@@ -507,7 +577,7 @@ export default function HomePage() {
             href="/blog"
             className="text-xs font-medium text-muted-foreground hover:text-[#a7f432] flex items-center gap-1 transition-colors"
           >
-            <span>Read all 21 guides</span>
+            <span>Read all 36 guides</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
@@ -594,7 +664,7 @@ export default function HomePage() {
           <div className="p-5 rounded-2xl border border-border/80 bg-[#0a0a0a] space-y-2 shadow-xs">
             <h3 className="font-semibold text-sm sm:text-base text-foreground">Does this work on phones and tablets?</h3>
             <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-              Yes. All 433 tools adapt to iOS, Android, macOS, and Windows screens.
+              Yes. All 434 tools adapt to iOS, Android, macOS, and Windows screens.
             </p>
           </div>
         </div>
@@ -610,12 +680,12 @@ export default function HomePage() {
               Open any tool and start working.
             </h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              433 free tools ready in your browser. No signup, no fees, no delays.
+              434 free tools ready in your browser. No signup, no fees, no delays.
             </p>
             <div className="pt-2">
               <Button asChild size="lg" className="rounded-full px-8 font-semibold glow-lime shadow-sm">
                 <Link href="/tools">
-                  <span>Open 433 Free Tools</span>
+                  <span>Open 434 Free Tools</span>
                   <ArrowRight className="w-4 h-4 ml-2" />
                 </Link>
               </Button>

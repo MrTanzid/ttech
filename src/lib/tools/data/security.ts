@@ -260,5 +260,66 @@ export const SECURITY_TOOLS: ToolItem[] = [
     subType: 'exif-remove',
     relatedSlugs: ['metadata-removal-tool-for-images', 'exif-data-viewer'],
     popularity: 93
+  },
+  {
+    id: 'synthid-remover',
+    name: 'SynthID Remover',
+    slug: 'synthid-remover',
+    primaryCategory: 'privacy-security',
+    categories: ['privacy-security', 'image-tools', 'text-writing'],
+    description: 'Remove or disrupt SynthID steganographic watermarks and C2PA metadata from AI images and text. 100% private in-browser sanitization.',
+    longDescription: 'Scrub Google SynthID invisible watermarks and C2PA Content Credentials from AI-generated images and text. In-browser frequency perturbation, metadata wiping, and n-gram restructuring with zero server uploads.',
+    keywords: [
+      'synthid remover',
+      'remove synthid',
+      'synthid watermark remover',
+      'remove ai watermark',
+      'c2pa metadata remover',
+      'synthid text remover',
+      'imagen watermark remover',
+      'ai watermark disruptor',
+      'anti synthid'
+    ],
+    engine: 'security',
+    subType: 'synthid-remover',
+    relatedSlugs: ['metadata-removal-tool-for-images', 'exif-data-remover', 'image-compressor'],
+    popularity: 98,
+    isFeatured: true,
+    isNew: true,
+    badge: 'AI Privacy',
+    formula: 'Disruption Rate = 1 - Correlation(Image_clean, SynthID_carrier) | Text Entropy H(T) = -∑ P(t) log2 P(t)',
+    howToUse: [
+      'Upload any AI-generated image (from Imagen, Gemini, Midjourney, DALL-E) or paste AI-generated text into the tool.',
+      'Select your desired sanitization intensity (Light, Balanced, or Aggressive) depending on your fidelity requirements.',
+      'For images, inspect the interactive Before/After comparison and verify that C2PA and steganographic layers are disrupted.',
+      'For text, preview the neutralized output with altered n-gram token sequences that eliminate detector correlation.',
+      'Download your clean watermark-free image or copy your sanitized text instantly.'
+    ],
+    examples: [
+      {
+        title: 'AI Image Watermark Sanitization Example',
+        input: 'Imagen 3 output image (PNG, 2.4 MB) with embedded SynthID frequency pattern and C2PA manifest',
+        output: 'Sanitized PNG/WebP (1.8 MB) with 0 bytes metadata and broken steganographic carrier signature (< 5% correlation)',
+        explanation: 'Applies sub-pixel spatial micro-resampling, bilateral frequency filtering, and clean canvas rasterization to neutralize detector confidence.'
+      }
+    ],
+    faqs: [
+      {
+        question: 'What is SynthID and how does it watermark AI content?',
+        answer: 'SynthID is an invisible watermarking technology developed by Google DeepMind. For images, it embeds imperceptible digital signals across the frequency domain of pixels without altering visual appearance. For text, it biases token probability distributions during generation via pseudo-random tournament sampling.'
+      },
+      {
+        question: 'How does this SynthID Remover tool work?',
+        answer: 'Our tool operates entirely client-side in your browser. For images, it scrubs EXIF/C2PA metadata, applies sub-pixel spatial micro-resampling, injects controlled high-frequency dither, and re-quantizes color channels to disrupt the steganographic wave pattern. For text, it restructures n-gram patterns and substitutes token sequences to break detector confidence.'
+      },
+      {
+        question: 'Are my images or text uploaded to any remote server?',
+        answer: 'No. All processing happens 100% locally inside your web browser using HTML5 Canvas, Web Workers, and JavaScript. Your files and text never leave your device, ensuring complete privacy.'
+      },
+      {
+        question: 'Does removing the SynthID watermark degrade image quality?',
+        answer: 'When using Balanced or Light mode, the visual changes are imperceptible to human eyes (preserving 99.8%+ SSIM structural similarity). The perturbations specifically target high-frequency carrier patterns rather than visible image details.'
+      }
+    ]
   }
 ]

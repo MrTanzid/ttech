@@ -2,9 +2,10 @@ import { ImageResponse } from 'next/og'
 
 export const runtime = 'edge'
 
+// Google requires favicons to be a multiple of 48px square (e.g. 48x48, 96x96, 144x144, 192x192)
 export const size = {
-  width: 32,
-  height: 32,
+  width: 48,
+  height: 48,
 }
 export const contentType = 'image/png'
 
@@ -19,14 +20,14 @@ export default function Icon() {
           alignItems: 'center',
           justifyContent: 'center',
           background: '#09090b',
-          borderRadius: '8px',
+          borderRadius: '12px',
           color: '#ffffff',
-          border: '1px solid #27272a',
+          border: '1.5px solid #27272a',
         }}
       >
         <svg
-          width="20"
-          height="20"
+          width="30"
+          height="30"
           viewBox="0 0 32 32"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -45,8 +46,7 @@ export default function Icon() {
             width="3"
             height="3"
             rx="1"
-            fill="#ffffff"
-            opacity="0.5"
+            fill="#a7f432"
           />
         </svg>
       </div>
@@ -56,4 +56,3 @@ export default function Icon() {
     }
   )
 }
-

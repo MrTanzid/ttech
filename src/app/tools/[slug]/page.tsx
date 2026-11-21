@@ -91,6 +91,19 @@ export default function ToolPage({ params }: ToolPageProps) {
         'operatingSystem': 'All',
         'browserRequirements': 'Requires JavaScript and HTML5 Canvas / Web APIs',
         'applicationCategory': category?.name || 'UtilitiesApplication',
+        'inLanguage': 'en-US',
+        'isAccessibleForFree': true,
+        'creator': {
+          '@type': 'Organization',
+          'name': 'TTech',
+          'url': 'https://www.ttech.bond'
+        },
+        'publisher': {
+          '@type': 'Organization',
+          'name': 'TTech',
+          'url': 'https://www.ttech.bond',
+          'logo': 'https://www.ttech.bond/opengraph-image'
+        },
         'offers': {
           '@type': 'Offer',
           'price': '0',
@@ -107,7 +120,8 @@ export default function ToolPage({ params }: ToolPageProps) {
           'Client-side processing',
           'Instant in-browser execution',
           'Zero data collection',
-          '100% Free with no account required'
+          '100% Free with no account required',
+          'Mobile & touch optimized'
         ],
         'description': tool.description
       },

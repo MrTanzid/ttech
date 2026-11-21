@@ -182,6 +182,18 @@ export function buildToolKeywords(tool: ToolItem, categoryName: string): string[
     )
   }
 
+  if (cat === 'privacy-security' || lowerName.includes('security') || lowerName.includes('privacy') || lowerName.includes('synthid') || lowerName.includes('encrypt') || lowerName.includes('exif')) {
+    activeKeywords.push(
+      'client-side privacy',
+      'zero server upload',
+      'in-browser privacy tool',
+      'data protection utility',
+      'local file security',
+      'secure browser utility',
+      'private offline tool'
+    )
+  }
+
   return Array.from(new Set([...baseKeywords, ...activeKeywords])).filter(Boolean)
 }
 

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="128" fill="#09090b" stroke="#27272a" stroke-width="16"/>
+  <!-- T Horizontal Bar -->
+  <path d="M80 136C80 122.745 90.745 112 104 112H408C421.255 112 432 122.745 432 136V184C432 192.837 424.837 200 416 200H96C87.163 200 80 192.837 80 184V136Z" fill="#fafafa"/>
+  <!-- T Vertical Stem -->
+  <path d="M216 216C216 207.163 223.163 200 232 200H280C288.837 200 296 207.163 296 216V376C296 389.255 285.255 400 272 400H240C226.745 400 216 389.255 216 376V216Z" fill="#fafafa"/>
+  <!-- Tech Accent Dot (Lime glow) -->
+  <rect x="328" y="224" width="48" height="48" rx="14" fill="#a7f432"/>
+</svg>

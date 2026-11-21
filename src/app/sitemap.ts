@@ -2,6 +2,7 @@ import { MetadataRoute } from 'next'
 import { ALL_TOOLS } from '@/lib/tools/registry'
 import { CATEGORIES } from '@/lib/tools/categories'
 import { getAllPosts } from '@/lib/blog/posts'
+import { getAllConversions } from '@/lib/conversions/data'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://www.ttech.bond'
@@ -48,10 +49,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: t.isFeatured ? 0.9 : 0.7
   }))
 
+  // High-intent programmatic conversion landing pages
+  const conversionRoutes: MetadataRoute.Sitemap = getAllConversions().map(c => ({
+    url: `${baseUrl}/conversions/${c.slug}`,
+    lastModified: lastUpdated,
+    changeFrequency: 'weekly',
+    priority: 0.85
+  }))
+
   return [
     ...staticRoutes,
     ...categoryRoutes,
     ...blogRoutes,
-    ...toolRoutes
+    ...toolRoutes,
+    ...conversionRoutes
   ]
 }

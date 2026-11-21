@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     default: 'TTech - Free Online Tools for Everyday Tasks',
     template: '%s'
   },
-  description: 'Calculate, convert, and format with 433 free online tools. Fast, private utilities for developers and students running 100% locally in your browser.',
+  description: 'Calculate, convert, and format with 434 free online tools. Fast, private utilities for developers and students running 100% locally in your browser.',
   keywords: [
     'online tools',
     'free calculator',
@@ -49,13 +49,29 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://www.ttech.bond'
   },
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: '/icon-48.png', sizes: '48x48', type: 'image/png' },
+      { url: '/icon-96.png', sizes: '96x96', type: 'image/png' },
+      { url: '/icon-144.png', sizes: '144x144', type: 'image/png' },
+      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/icon-512.png', sizes: '512x512', type: 'image/png' }
+    ],
+    shortcut: '/favicon.ico',
+    apple: [
+      { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }
+    ]
+  },
+  manifest: '/site.webmanifest',
   openGraph: {
     type: 'website',
     locale: 'en_US',
     url: 'https://www.ttech.bond',
     siteName: 'TTech',
     title: 'TTech - Free Online Tools for Everyday Tasks',
-    description: '433 fast, private online tools for calculations, conversions, and document editing. 100% free, browser-based, and zero server data transfers.',
+    description: '434 fast, private online tools for calculations, conversions, and document editing. 100% free, browser-based, and zero server data transfers.',
     images: [
       {
         url: '/opengraph-image',
@@ -126,8 +142,17 @@ export default function RootLayout({
         '@id': 'https://www.ttech.bond/#organization',
         'name': 'TTech',
         'url': 'https://www.ttech.bond',
-        'logo': 'https://www.ttech.bond/icon',
-        'description': 'Practical online toolkit offering free, private tools for everyday digital tasks.',
+        'logo': {
+          '@type': 'ImageObject',
+          '@id': 'https://www.ttech.bond/#logo',
+          'url': 'https://www.ttech.bond/logo.png',
+          'contentUrl': 'https://www.ttech.bond/logo.png',
+          'caption': 'TTech Logo',
+          'width': 512,
+          'height': 512
+        },
+        'image': 'https://www.ttech.bond/logo.png',
+        'description': 'Practical online toolkit offering 434 free, private tools for everyday digital tasks.',
         'contactPoint': {
           '@type': 'ContactPoint',
           'email': 'support@ttech.bond',
@@ -141,6 +166,14 @@ export default function RootLayout({
     <html lang="en" className={`dark ${inter.variable}`} style={{ colorScheme: 'dark' }} suppressHydrationWarning>
       <head>
         <meta name="color-scheme" content="dark" />
+        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+        <link rel="icon" href="/icon-48.png" type="image/png" sizes="48x48" />
+        <link rel="icon" href="/icon-96.png" type="image/png" sizes="96x96" />
+        <link rel="icon" href="/icon-144.png" type="image/png" sizes="144x144" />
+        <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+        <link rel="manifest" href="/site.webmanifest" />
         <meta name="yandex-verification" content="6fe1d833522e6702" />
         {process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION && (
           <meta name="msvalidate.01" content={process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION} />

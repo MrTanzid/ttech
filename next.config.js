@@ -92,7 +92,20 @@ const nextConfig = {
         ],
       },
       {
-        source: '/:path*',
+        source: '/embed/:path*',
+        headers: [
+          {
+            key: 'Content-Security-Policy',
+            value: 'frame-ancestors *',
+          },
+          {
+            key: 'Access-Control-Allow-Origin',
+            value: '*',
+          },
+        ],
+      },
+      {
+        source: '/((?!embed).*)',
         headers: [
           {
             key: 'Strict-Transport-Security',

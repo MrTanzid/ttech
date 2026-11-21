@@ -36,10 +36,12 @@ export default function robots(): MetadataRoute.Robots {
         allow: '/',
         disallow: disallowedPaths,
       },
-      // Traditional Web Search Engine Crawlers
+      // Traditional Web Search Engine Crawlers & Favicon Bots
       {
         userAgent: [
           'Googlebot',
+          'Googlebot-Image',
+          'Googlebot-Favicons',
           'Mediapartners-Google',
           'Google-Adwords-DisplayAds-Web',
           'Bingbot',

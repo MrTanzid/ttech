@@ -7,6 +7,7 @@ import {
   CheckCircle2, Globe, Activity, Terminal, ShieldAlert
 } from 'lucide-react'
 import { ToolItem } from '@/lib/tools/types'
+import SynthIdRemoverTool from './SynthIdRemoverTool'
 
 export function SecurityEngine({ tool }: { tool: ToolItem }) {
   const [copied, setCopied] = useState(false)
@@ -75,6 +76,11 @@ export function SecurityEngine({ tool }: { tool: ToolItem }) {
       {/* HTTP Security Headers Checker */}
       {subType === 'header-check' && (
         <HttpHeaderCheckerTool onCopy={copyToClipboard} copied={copied} />
+      )}
+
+      {/* SynthID Watermark Remover */}
+      {(subType === 'synthid-remover' || tool.slug === 'synthid-remover') && (
+        <SynthIdRemoverTool onCopy={copyToClipboard} copied={copied} />
       )}
     </div>
   )

@@ -130,6 +130,36 @@ module.exports = {
       boxShadow: {
         subtle: '0 1px 2px 0 rgba(0, 0, 0, 0.05)',
         elevated: '0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.05)',
+      },
+      transitionTimingFunction: {
+        'enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'exit': 'cubic-bezier(0.4, 0, 1, 1)',
+        'move': 'cubic-bezier(0.4, 0, 0.2, 1)',
+        'snappy': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+      },
+      transitionDuration: {
+        'press': '80ms',
+        'dropdown': '200ms',
+        'popover': '220ms',
+      },
+      keyframes: {
+        'popover-in': {
+          '0%': { opacity: '0', transform: 'scale(0.96) translateY(-4px)' },
+          '100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
+        },
+        'popover-out': {
+          '0%': { opacity: '1', transform: 'scale(1) translateY(0)' },
+          '100%': { opacity: '0', transform: 'scale(0.96) translateY(-4px)' },
+        },
+        'pulse-success': {
+          '0%, 100%': { transform: 'scale(1)', boxShadow: '0 0 0 0 rgba(167, 244, 50, 0)' },
+          '50%': { transform: 'scale(1.04)', boxShadow: '0 0 16px 2px rgba(167, 244, 50, 0.35)' },
+        },
+      },
+      animation: {
+        'popover-in': 'popover-in 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards',
+        'popover-out': 'popover-out 180ms cubic-bezier(0.4, 0, 1, 1) forwards',
+        'pulse-success': 'pulse-success 300ms cubic-bezier(0.16, 1, 0.3, 1)',
       }
     },
   },

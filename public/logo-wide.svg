@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#09090b"/>
+  <!-- Icon Badge on Left -->
+  <g transform="translate(180, 155)">
+    <rect width="320" height="320" rx="80" fill="#09090b" stroke="#27272a" stroke-width="10"/>
+    <path d="M50 85C50 76.716 56.716 70 65 70H255C263.284 70 270 76.716 270 85V115C270 120.523 265.523 125 260 125H60C54.477 125 50 120.523 50 115V85Z" fill="#fafafa"/>
+    <path d="M135 135C135 129.477 139.477 125 145 125H175C180.523 125 185 129.477 185 135V235C185 243.284 178.284 250 170 250H150C141.716 250 135 243.284 135 235V135Z" fill="#fafafa"/>
+    <rect x="205" y="140" width="30" height="30" rx="9" fill="#a7f432"/>
+  </g>
+  <!-- Brand Wordmark -->
+  <text x="560" y="325" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="140" font-weight="800" fill="#fafafa" letter-spacing="-2">TTech</text>
+  <text x="565" y="390" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="36" font-weight="500" fill="#a1a1aa" letter-spacing="1">Free Online Tools &amp; Calculators</text>
+  <rect x="990" y="240" width="24" height="24" rx="6" fill="#a7f432"/>
+</svg>

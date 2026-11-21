@@ -45,8 +45,7 @@ export default function AppleIcon() {
             width="3"
             height="3"
             rx="1"
-            fill="#ffffff"
-            opacity="0.5"
+            fill="#a7f432"
           />
         </svg>
       </div>
@@ -56,4 +55,3 @@ export default function AppleIcon() {
     }
   )
 }
-

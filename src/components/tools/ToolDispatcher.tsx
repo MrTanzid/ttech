@@ -10,6 +10,7 @@ import { Breadcrumbs } from '@/components/navigation/Breadcrumbs'
 import { ToolCard } from '@/components/tools/ToolCard'
 import { recordRecentTool } from '@/components/tools/RecentToolsTracker'
 import { ShareCalculationButton } from '@/components/tools/ShareCalculationButton'
+import { EmbedToolModal } from '@/components/tools/EmbedToolModal'
 
 // Engine Imports
 import CalculatorEngine from './engines/CalculatorEngine'
@@ -117,7 +118,10 @@ export function ToolDispatcher({ tool }: { tool: ToolItem }) {
             </span>
           </div>
 
-          <ShareCalculationButton toolName={tool.name} />
+          <div className="flex items-center gap-2">
+            <EmbedToolModal slug={tool.slug} toolName={tool.name} />
+            <ShareCalculationButton toolName={tool.name} />
+          </div>
         </div>
 
         <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-foreground break-words text-balance">

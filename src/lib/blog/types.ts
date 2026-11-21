@@ -35,6 +35,21 @@ export interface BlogFAQ {
   answer: string
 }
 
+export interface BlogCitation {
+  title: string
+  organization: string
+  url: string
+  year?: string
+  note?: string
+}
+
+export interface BlogReviewer {
+  name: string
+  role: string
+  credentials: string
+  date: string
+}
+
 export interface BlogPost {
   id: string
   slug: string
@@ -45,7 +60,10 @@ export interface BlogPost {
     name: string
     role: string
     avatar?: string
+    bio?: string
+    credentials?: string
   }
+  reviewer?: BlogReviewer
   publishedAt: string
   updatedAt: string
   readingTime: string
@@ -56,5 +74,8 @@ export interface BlogPost {
   tableOfContents: BlogTableOfContentsItem[]
   contentSections: BlogContentSection[]
   faqs: BlogFAQ[]
+  citations?: BlogCitation[]
+  methodology?: string
+  standardsCompliance?: string[]
 }
 
