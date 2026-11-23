@@ -2,6 +2,10 @@ import { BlogPost } from './types'
 import { getPostAuthorityData, getAuthorProfile } from './authority'
 import { post37 } from './post37'
 import { post38 } from './post38'
+import { post39 } from './post39'
+import { post40 } from './post40'
+import { post41 } from './post41'
+import { post42 } from './post42'
 
 export const BLOG_POSTS: BlogPost[] = [
   {
@@ -8173,7 +8177,11 @@ export const BLOG_POSTS: BlogPost[] = [
     ]
   },
   post37,
-  post38
+  post38,
+  post39,
+  post40,
+  post41,
+  post42
 ];
 
 function enrichPostWithAuthority(p: BlogPost): BlogPost {

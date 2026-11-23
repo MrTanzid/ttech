@@ -82,8 +82,8 @@ function ImageEngineBase({ tool, subType }: { tool: ToolItem; subType: string })
 
   // Configure defaults based on tool subType
   useEffect(() => {
-    if (subType === 'jpg-to-png' || subType === 'png-to-jpg' || subType === 'webp-to-jpg') {
-      if (subType === 'jpg-to-png') setFormat('image/png')
+    if (subType === 'jpg-to-png' || subType === 'png-to-jpg' || subType === 'webp-to-jpg' || subType === 'webp-to-png' || subType === 'svg-to-png') {
+      if (subType === 'jpg-to-png' || subType === 'webp-to-png' || subType === 'svg-to-png') setFormat('image/png')
       if (subType === 'png-to-jpg' || subType === 'webp-to-jpg') setFormat('image/jpeg')
     } else if (subType === 'jpg-to-webp' || subType === 'png-to-webp') {
       setFormat('image/webp')
