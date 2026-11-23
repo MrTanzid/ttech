@@ -340,6 +340,9 @@ export function ToolDispatcher({ tool }: { tool: ToolItem }) {
             </div>
           )}
 
+          {/* Embed Tool Callout (Backlink Flywheel) */}
+          <EmbedToolModal slug={tool.slug} toolName={tool.name} variant="card" />
+
           {/* TLink Partner Recommendation */}
           <div className="bg-card border border-border rounded-xl p-4 sm:p-5 space-y-3 relative overflow-hidden group shadow-2xs">
             <div className="flex items-center gap-2">

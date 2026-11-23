@@ -6,9 +6,10 @@ import { Code2, Check, Copy, X } from 'lucide-react'
 interface EmbedToolModalProps {
   slug: string
   toolName: string
+  variant?: 'button' | 'card'
 }
 
-export function EmbedToolModal({ slug, toolName }: EmbedToolModalProps) {
+export function EmbedToolModal({ slug, toolName, variant = 'button' }: EmbedToolModalProps) {
   const [isOpen, setIsOpen] = useState(false)
   const [height, setHeight] = useState('540')
   const [copied, setCopied] = useState(false)
@@ -38,16 +39,37 @@ export function EmbedToolModal({ slug, toolName }: EmbedToolModalProps) {
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setIsOpen(true)}
-        aria-label={`Embed ${toolName} on your site`}
-        title="Get embed code to place this tool on your blog or website"
-        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono font-medium transition-all duration-200 active:scale-95 border bg-secondary/50 hover:bg-secondary border-border/70 hover:border-[#a7f432]/40 text-muted-foreground hover:text-foreground"
-      >
-        <Code2 className="w-3.5 h-3.5 text-muted-foreground" />
-        <span>Embed Tool</span>
-      </button>
+      {variant === 'card' ? (
+        <div className="bg-[#0a0a0a] border border-border/80 hover:border-[#a7f432]/40 rounded-2xl p-4 sm:p-5 space-y-2.5 transition-all group shadow-xs">
+          <div className="flex items-center gap-2">
+            <Code2 className="w-4 h-4 text-lime" />
+            <h3 className="text-xs font-semibold text-foreground">Embed On Your Website</h3>
+          </div>
+          <p className="text-xs text-muted-foreground leading-relaxed">
+            Place this interactive {toolName} on your blog, documentation, or student portal. Free, lightweight, and zero tracking.
+          </p>
+          <button
+            type="button"
+            onClick={() => setIsOpen(true)}
+            aria-label={`Get embed code for ${toolName}`}
+            className="inline-flex items-center justify-center gap-1.5 w-full py-2 px-3 rounded-lg text-xs font-medium bg-secondary text-foreground hover:bg-[#a7f432] hover:text-black transition-colors border border-border cursor-pointer active:scale-98"
+          >
+            <Code2 className="w-3.5 h-3.5" />
+            <span>Get Free Embed Code</span>
+          </button>
+        </div>
+      ) : (
+        <button
+          type="button"
+          onClick={() => setIsOpen(true)}
+          aria-label={`Embed ${toolName} on your site`}
+          title="Get embed code to place this tool on your blog or website"
+          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono font-medium transition-all duration-200 active:scale-95 border bg-secondary/50 hover:bg-secondary border-border/70 hover:border-[#a7f432]/40 text-muted-foreground hover:text-foreground"
+        >
+          <Code2 className="w-3.5 h-3.5 text-muted-foreground" />
+          <span>Embed Tool</span>
+        </button>
+      )}
 
       {isOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs">
