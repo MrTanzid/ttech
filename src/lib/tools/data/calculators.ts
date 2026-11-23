@@ -323,13 +323,51 @@ export const CALCULATOR_TOOLS: ToolItem[] = [
     primaryCategory: 'calculators',
     categories: ['calculators', 'business-work', 'everyday-life'],
     description: 'Calculate restaurant tips, service gratuity, and split the bill evenly between multiple guests.',
-    longDescription: 'Quickly compute 15%, 18%, 20%, or custom tip percentages with instant bill splitting and rounding options.',
-    keywords: ['tip calculator', 'gratuity', 'split bill', 'restaurant tip'],
+    longDescription: 'Quickly compute 15%, 18%, 20%, or custom tip percentages with instant bill splitting and rounding options. Calculate tips on pre-tax or post-tax totals with zero server uploads.',
+    keywords: ['tip calculator', 'gratuity calculator', 'split bill calculator', 'restaurant tip percentage', 'calculate tip per person', 'tipping etiquette guide'],
     engine: 'calculator',
     subType: 'tip',
-    relatedSlugs: ['split-bill-calculator', 'discount-calculator', 'sales-tax-calculator'],
+    relatedSlugs: ['split-bill-calculator', 'discount-calculator', 'sales-tax-calculator', 'percentage-calculator'],
     popularity: 97,
-    isFeatured: true
+    isFeatured: true,
+    formula: 'Tip Total = Bill Amount * (Tip Rate / 100) | Final Check = Bill Amount + Tip Total | Per Person Share = Final Check / Guest Count',
+    howToUse: [
+      'Enter your food and beverage bill subtotal.',
+      'Select a standard tip percentage (15%, 18%, 20%, 25%) or type a custom gratuity rate.',
+      'Specify the number of diners sharing the bill to compute equal per-person payment amounts.',
+      'Review the itemized summary showing the tip amount, final total, and cost per diner.',
+      'Click Share or Copy to send payment details to your dining party.'
+    ],
+    faqs: [
+      {
+        question: 'What is the customary tip percentage at sit-down restaurants?',
+        answer: 'In the United States, 15% is standard for adequate service, 18% for good service, and 20% or more for attentive, high-quality dining.'
+      },
+      {
+        question: 'Should you calculate tips before or after sales tax?',
+        answer: 'Etiquette experts and the National Restaurant Association recommend calculating tips on the pre-tax food and beverage subtotal so you do not pay a gratuity on state and local taxes.'
+      },
+      {
+        question: 'What should you do if auto-gratuity is already on the receipt?',
+        answer: 'Check your itemized bill for service fees or automatic gratuity (commonly 18% for groups of 6 or more). If included, you do not need to add an extra tip unless service was exceptional.'
+      },
+      {
+        question: 'How much should you tip for food delivery and takeout?',
+        answer: 'For food delivery, tip 15% to 20% with a $3 to $5 minimum for inclement weather or long distances. For counter takeout, 10% is customary for packaging.'
+      },
+      {
+        question: 'Is this tip calculator private?',
+        answer: 'Yes. All math runs 100% locally in your browser memory with zero network transfers.'
+      }
+    ],
+    examples: [
+      {
+        title: 'Dinner for Two with 20% Gratuity',
+        input: 'Bill: $65.00 | Tip: 20% | Guests: 2',
+        output: 'Tip: $13.00 | Total: $78.00 | Per Person: $39.00',
+        explanation: '$65.00 multiplied by 0.20 equals $13.00 tip. Total bill of $78.00 split equally between 2 guests equals $39.00 each.'
+      }
+    ]
   },
   {
     id: 'paycheck-calculator',

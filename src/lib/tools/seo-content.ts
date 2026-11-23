@@ -63,6 +63,44 @@ export function getToolSEOData(tool: ToolItem): ToolSEOData {
     }
   }
 
+  // DEDICATED TOOL: TIP CALCULATOR (AEO & GEO OPTIMIZED)
+  if (slug === 'tip-calculator') {
+    return {
+      formulaTitle: 'Restaurant Gratuity & Group Bill Split Formulas',
+      formula: 'Tip Amount = Bill Subtotal * (Tip Rate / 100) | Final Check = Bill Subtotal + Tip Amount | Per Person Share = Final Check / Guest Count',
+      methodology: 'Calculates exact restaurant tipping amounts and splits checks evenly among guests. Complies with US dining customs by defaulting to pre-tax subtotal calculations, preventing patrons from paying gratuities on state and municipal sales taxes.',
+      example: {
+        title: 'Group Dinner Check with 18% Gratuity and 4 Diners',
+        input: 'Food & Beverage Subtotal: $140.00 | Tip Rate: 18% | Number of Guests: 4',
+        output: 'Tip Total: $25.20 | Final Total: $165.20 | Per Person Share: $41.30 ($35.00 Food + $6.30 Tip)',
+        explanation: 'The gratuity is computed on the $140.00 food subtotal ($140.00 * 0.18 = $25.20). Adding gratuity to the bill yields $165.20 total, divided equally among 4 diners to produce $41.30 per person.'
+      },
+      faqs: [
+        {
+          question: 'What is the standard tip percentage at restaurants in 2026?',
+          answer: 'In the United States, 15% is customary for standard dining, 18% is typical for good service, and 20% or more is standard for attentive, high-quality hospitality.'
+        },
+        {
+          question: 'Should you calculate tip on the pre-tax or post-tax bill total?',
+          answer: 'Etiquette authorities and the National Restaurant Association recommend tipping on the pre-tax food and beverage subtotal. Tipping on the post-tax total means paying a gratuity on state and local sales tax.'
+        },
+        {
+          question: 'What should you do if an automatic gratuity or service charge is already on the receipt?',
+          answer: 'Always inspect your itemized receipt for lines marked Service Charge or Auto-Gratuity (customary at 18% to 20% for parties of 6 or more). If included, you do not need to add an extra tip unless service was exceptional.'
+        },
+        {
+          question: 'What is an appropriate tip for food delivery, bartenders, and takeout?',
+          answer: 'For food delivery, tip 15% to 20% with a $3 to $5 minimum for bad weather or long distances. For bartenders, $1 to $2 per drink or 20% of the bar tab is customary. For counter takeout, 10% is standard for packaging.'
+        },
+        {
+          question: 'Does this Tip Calculator store or transmit my financial data?',
+          answer: 'No. All calculations run 100% locally in your web browser memory using client-side JavaScript. No billing data, receipts, or guest counts are ever transmitted over the network.'
+        }
+      ],
+      standardsNote: 'Engineered according to US National Restaurant Association etiquette conventions, state sales tax guidelines, and IEEE 754 financial arithmetic.'
+    }
+  }
+
   // 0A. DEDICATED TOOL: BUSINESS LOAN CALCULATOR
   if (slug === 'business-loan-calculator') {
     return {
