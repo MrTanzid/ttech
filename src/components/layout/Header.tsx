@@ -47,7 +47,7 @@ export default function Header() {
   ]
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-border bg-background/95 pt-safe">
+    <header className="sticky top-0 z-40 w-full border-b border-border bg-background pt-safe">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         {/* Brand Logo */}
         <Link href="/" aria-label="TTech Home" className="flex items-center">
