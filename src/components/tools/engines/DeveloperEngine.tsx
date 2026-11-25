@@ -17,25 +17,47 @@ import {
   DollarSign,
   Sliders,
   FileCode,
-  CheckCircle2
+  CheckCircle2,
+  AlertTriangle
 } from 'lucide-react'
 import QRCode from 'qrcode'
+import jsQR from 'jsqr'
 import { ToolItem } from '@/lib/tools/types'
+import { md5 } from '@/lib/utils/md5'
 
 interface EngineProps {
   tool: ToolItem
 }
 
-export default function DeveloperEngine({ tool }: EngineProps) {
-  const [copied, setCopied] = useState(false)
+const KNOWN_DEV_SUBTYPES = new Set([
+  'json-format', 'json-validate', 'json-minify', 'json-to-ts',
+  'xml-format', 'html-format', 'css-format', 'js-format', 'sql-format',
+  'html-minify', 'css-minify', 'js-minify',
+  'regex-test', 'regex-gen',
+  'url-encode', 'url-decode', 'base64-encode', 'base64-decode',
+  'jwt-decode',
+  'uuid-gen', 'ulid-gen', 'hash-gen', 'md5-gen', 'sha256-gen', 'password-gen', 'random-string',
+  'qr-gen', 'qr-read',
+  'url-parse', 'http-status', 'ua-parse',
+  'color-convert', 'hex-rgb', 'rgb-hex',
+  'cron-gen', 'robots-gen', 'sitemap-gen', 'meta-gen', 'schema-gen', 'og-gen',
+  'html-entity-encode', 'html-entity-decode', 'text-to-binary', 'binary-to-text', 'decimal-to-hex', 'number-system',
+  'ai-token-counter', 'json-to-zod', 'glassmorphism-generator',
+  'xml-validate', 'sql-validate'
+])
 
-  const handleCopy = (text: string) => {
+export default function DeveloperEngine({ tool }: EngineProps) {
+  const [copiedKey, setCopiedKey] = useState<string | null>(null)
+  const copied = copiedKey !== null
+
+  const handleCopy = (text: string, key = 'default') => {
     navigator.clipboard.writeText(text)
-    setCopied(true)
-    setTimeout(() => setCopied(false), 2000)
+    setCopiedKey(key)
+    setTimeout(() => setCopiedKey(prev => (prev === key ? null : prev)), 2000)
   }
 
   const subType = tool.subType || 'json-format'
+  const isKnown = KNOWN_DEV_SUBTYPES.has(subType)
 
   return (
     <div className="w-full">
@@ -67,11 +89,11 @@ export default function DeveloperEngine({ tool }: EngineProps) {
       {subType === 'jwt-decode' && <JwtDecoderSub onCopy={handleCopy} copied={copied} />}
 
       {/* Identifiers & Hashes */}
-      {subType === 'uuid-gen' && <UuidGeneratorSub onCopy={handleCopy} copied={copied} />}
+      {subType === 'uuid-gen' && <UuidGeneratorSub onCopy={handleCopy} copiedKey={copiedKey} />}
       {subType === 'ulid-gen' && <UlidGeneratorSub onCopy={handleCopy} copied={copied} />}
-      {subType === 'hash-gen' && <HashGeneratorSub onCopy={handleCopy} copied={copied} />}
-      {subType === 'md5-gen' && <HashGeneratorSub onCopy={handleCopy} copied={copied} defaultAlgorithm="MD5" />}
-      {subType === 'sha256-gen' && <HashGeneratorSub onCopy={handleCopy} copied={copied} defaultAlgorithm="SHA-256" />}
+      {subType === 'hash-gen' && <HashGeneratorSub onCopy={handleCopy} copiedKey={copiedKey} />}
+      {subType === 'md5-gen' && <HashGeneratorSub onCopy={handleCopy} copiedKey={copiedKey} defaultAlgorithm="MD5" />}
+      {subType === 'sha256-gen' && <HashGeneratorSub onCopy={handleCopy} copiedKey={copiedKey} defaultAlgorithm="SHA-256" />}
       {subType === 'password-gen' && <PasswordGeneratorSub onCopy={handleCopy} copied={copied} />}
       {subType === 'random-string' && <PasswordGeneratorSub onCopy={handleCopy} copied={copied} />}
 
@@ -106,11 +128,22 @@ export default function DeveloperEngine({ tool }: EngineProps) {
       {/* Trending Developer Tools */}
       {subType === 'ai-token-counter' && <AiTokenCounterSub onCopy={handleCopy} copied={copied} />}
       {subType === 'json-to-zod' && <JsonToZodSub onCopy={handleCopy} copied={copied} />}
-      {subType === 'glassmorphism-generator' && <GlassmorphismGeneratorSub onCopy={handleCopy} copied={copied} />}
+      {subType === 'glassmorphism-generator' && <GlassmorphismGeneratorSub onCopy={handleCopy} copiedKey={copiedKey} />}
 
       {/* XML & SQL Validators */}
       {subType === 'xml-validate' && <XmlValidatorSub onCopy={handleCopy} copied={copied} />}
       {subType === 'sql-validate' && <SqlQueryValidatorSub onCopy={handleCopy} copied={copied} />}
+
+      {!isKnown && (
+        <div className="p-8 bg-surface-1 border border-border rounded-2xl text-center space-y-2">
+          <p className="text-sm font-medium text-foreground">
+            Developer module &ldquo;{subType}&rdquo; is not available
+          </p>
+          <p className="text-xs text-muted-foreground">
+            Please select another developer utility from the directory.
+          </p>
+        </div>
+      )}
     </div>
   )
 }
@@ -517,7 +550,7 @@ function JwtDecoderSub({ onCopy, copied }: any) {
 }
 
 /* 7. UUID / ULID Generators */
-function UuidGeneratorSub({ onCopy, copied }: any) {
+function UuidGeneratorSub({ onCopy, copiedKey }: { onCopy: (s: string, key?: string) => void; copiedKey: string | null }) {
   const [uuids, setUuids] = useState<string[]>([])
   const [count, setCount] = useState('5')
 
@@ -538,16 +571,26 @@ function UuidGeneratorSub({ onCopy, copied }: any) {
         <input type="number" min="1" max="50" value={count} onChange={e => setCount(e.target.value)} className="w-20 p-2 border rounded-xl bg-slate-50 dark:bg-dark-surface" />
         <button onClick={generate} className="px-4 py-2 bg-brand-600 text-white rounded-xl font-semibold">Regenerate</button>
       </div>
-      <div className="p-4 bg-slate-50 dark:bg-dark-surface rounded-xl border space-y-2 mb-4">
+      <div className="p-4 bg-surface-2 rounded-xl border border-border space-y-2 mb-4">
         {uuids.map((id, i) => (
-          <div key={i} className="flex justify-between items-center">
-            <span className="font-bold text-slate-800 dark:text-slate-200">{id}</span>
-            <button onClick={() => onCopy(id)} className="text-slate-400 hover:text-brand-500">Copy</button>
+          <div key={i} className="flex justify-between items-center gap-3">
+            <span className="font-semibold text-foreground select-all">{id}</span>
+            <button
+              type="button"
+              onClick={() => onCopy(id, `uuid-${i}`)}
+              className="px-2.5 py-1 rounded-md bg-surface-1 border border-border text-xs text-muted-foreground hover:text-foreground transition-colors"
+            >
+              {copiedKey === `uuid-${i}` ? 'Copied' : 'Copy'}
+            </button>
           </div>
         ))}
       </div>
-      <button onClick={() => onCopy(uuids.join('\n'))} className="w-full py-2.5 bg-brand-600 text-white rounded-xl font-semibold">
-        {copied ? 'Copied All' : 'Copy All UUIDs'}
+      <button
+        type="button"
+        onClick={() => onCopy(uuids.join('\n'), 'uuid-all')}
+        className="w-full py-2.5 bg-primary text-primary-foreground rounded-xl font-semibold hover:bg-[#b8ff3e] transition-colors"
+      >
+        {copiedKey === 'uuid-all' ? 'Copied All UUIDs' : 'Copy All UUIDs'}
       </button>
     </div>
   )
@@ -585,8 +628,16 @@ function UlidGeneratorSub({ onCopy, copied }: any) {
 }
 
 /* 8. Cryptographic Hashes */
-function HashGeneratorSub({ defaultAlgorithm = 'SHA-256', onCopy, copied }: any) {
-  const [text, setText] = useState('Antigravity')
+function HashGeneratorSub({
+  defaultAlgorithm = 'SHA-256',
+  onCopy,
+  copiedKey
+}: {
+  defaultAlgorithm?: string
+  onCopy: (s: string, key?: string) => void
+  copiedKey: string | null
+}) {
+  const [text, setText] = useState('TTech Local Workbench')
   const [hashes, setHashes] = useState<Record<string, string>>({})
 
   useEffect(() => {
@@ -607,26 +658,47 @@ function HashGeneratorSub({ defaultAlgorithm = 'SHA-256', onCopy, copied }: any)
         'SHA-256': toHex(sha256),
         'SHA-1': toHex(sha1),
         'SHA-512': toHex(sha512),
-        MD5: '7d206f698d28e75eb82b2f6ef5312fb1' // Simulated MD5
+        MD5: md5(text)
       })
     }
     calc()
   }, [text])
 
   return (
-    <div className="bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm font-mono text-xs">
-      <label className="block text-slate-500 mb-1 font-semibold">Input String:</label>
-      <input type="text" value={text} onChange={e => setText(e.target.value)} className="w-full p-3 border rounded-xl bg-slate-50 dark:bg-dark-surface mb-6" />
+    <div className="bg-surface-1 border border-border rounded-2xl p-6 font-mono text-xs space-y-5">
+      <div className="space-y-1.5">
+        <label htmlFor="hash-input" className="block text-muted-foreground font-semibold">
+          Input String ({defaultAlgorithm} highlighted)
+        </label>
+        <input
+          id="hash-input"
+          type="text"
+          value={text}
+          onChange={e => setText(e.target.value)}
+          className="w-full p-3 border border-border rounded-xl bg-surface-2 text-foreground"
+        />
+      </div>
 
       <div className="space-y-3">
         {Object.entries(hashes).map(([algo, hash]) => (
-          <div key={algo} className="p-3 bg-slate-50 dark:bg-dark-surface rounded-xl border flex justify-between items-center gap-3">
+          <div
+            key={algo}
+            className={`p-3 rounded-xl border flex justify-between items-center gap-3 ${
+              algo === defaultAlgorithm
+                ? 'bg-surface-2 border-primary/40'
+                : 'bg-surface-2/60 border-border'
+            }`}
+          >
             <div className="min-w-0 pr-2">
-              <span className="text-[10px] uppercase text-slate-400 font-bold block">{algo}:</span>
-              <span className="font-semibold text-slate-900 dark:text-white break-all">{hash}</span>
+              <span className="text-[10px] uppercase text-muted-foreground font-bold block">{algo}</span>
+              <span className="font-semibold text-foreground break-all tabular-nums">{hash}</span>
             </div>
-            <button onClick={() => onCopy(hash)} className="px-3 py-1.5 border rounded-lg shrink-0">
-              Copy
+            <button
+              type="button"
+              onClick={() => onCopy(hash, `hash-${algo}`)}
+              className="px-3 py-1.5 rounded-lg bg-surface-1 border border-border text-foreground hover:border-primary/40 shrink-0 transition-colors"
+            >
+              {copiedKey === `hash-${algo}` ? 'Copied' : 'Copy'}
             </button>
           </div>
         ))}
@@ -729,11 +801,130 @@ function QrCodeGeneratorSub({ onCopy, copied }: any) {
 }
 
 function QrCodeReaderSub({ onCopy, copied }: any) {
+  const [decodedText, setDecodedText] = useState('')
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null)
+  const [fileName, setFileName] = useState('')
+  const [errorMsg, setErrorMsg] = useState('')
+  const [scanning, setScanning] = useState(false)
+
+  const handleFile = async (file: File | undefined) => {
+    if (!file) return
+    setScanning(true)
+    setErrorMsg('')
+    setDecodedText('')
+    setFileName(file.name)
+
+    try {
+      const objectUrl = URL.createObjectURL(file)
+      setPreviewUrl(prev => {
+        if (prev) URL.revokeObjectURL(prev)
+        return objectUrl
+      })
+
+      const img = new Image()
+      await new Promise<void>((resolve, reject) => {
+        img.onload = () => resolve()
+        img.onerror = () => reject(new Error('Could not load selected image file.'))
+        img.src = objectUrl
+      })
+
+      const canvas = document.createElement('canvas')
+      canvas.width = img.naturalWidth || img.width
+      canvas.height = img.naturalHeight || img.height
+      const ctx = canvas.getContext('2d')
+      if (!ctx) throw new Error('Canvas 2D context unavailable.')
+      ctx.drawImage(img, 0, 0)
+      const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height)
+      const result = jsQR(imageData.data, imageData.width, imageData.height, {
+        inversionAttempts: 'attemptBoth'
+      })
+
+      if (result?.data) {
+        setDecodedText(result.data)
+      } else {
+        setErrorMsg('No readable QR code was detected in this image. Use a sharp, well-lit image without extreme skew.')
+      }
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'Unable to scan image.')
+    } finally {
+      setScanning(false)
+    }
+  }
+
+  const isUrl = /^https?:\/\//i.test(decodedText)
+
   return (
-    <div className="bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm font-mono text-xs text-center">
-      <QrCode className="w-12 h-12 text-brand-500 mx-auto mb-3" />
-      <p className="text-sm font-semibold mb-2">Upload QR Code image to scan</p>
-      <input type="file" accept="image/*" className="p-3 border rounded-xl bg-slate-50 dark:bg-dark-surface" />
+    <div className="bg-surface-1 border border-border rounded-2xl p-6 font-mono text-xs space-y-5">
+      <div className="border border-dashed border-border rounded-xl p-6 bg-surface-2/60 text-center space-y-3">
+        <QrCode className="w-10 h-10 text-primary mx-auto" />
+        <div className="space-y-1">
+          <label htmlFor="qr-file-upload" className="block text-sm font-sans font-semibold text-foreground cursor-pointer">
+            Select a QR Code image to decode locally
+          </label>
+          <p className="text-xs text-muted-foreground font-sans">
+            Decoded in browser memory via Canvas + jsQR. Your image is never uploaded.
+          </p>
+        </div>
+        <input
+          id="qr-file-upload"
+          type="file"
+          accept="image/*"
+          onChange={e => handleFile(e.target.files?.[0])}
+          className="block mx-auto text-xs text-muted-foreground file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border file:border-border file:text-xs file:font-semibold file:bg-surface-1 file:text-foreground hover:file:bg-surface-3 cursor-pointer"
+        />
+        {fileName && <p className="text-[11px] text-muted-foreground">Loaded: {fileName}</p>}
+      </div>
+
+      {scanning && (
+        <p className="text-xs text-muted-foreground text-center">Scanning image pixels...</p>
+      )}
+
+      {errorMsg && (
+        <div role="alert" className="p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-xs font-sans">
+          {errorMsg}
+        </div>
+      )}
+
+      {(previewUrl || decodedText) && (
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-start">
+          {previewUrl && (
+            <div className="p-3 rounded-xl bg-surface-2 border border-border flex justify-center">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={previewUrl} alt="Uploaded QR preview" className="max-h-40 rounded-lg object-contain" />
+            </div>
+          )}
+          {decodedText && (
+            <div className="sm:col-span-2 p-4 rounded-xl bg-surface-2 border border-primary/40 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[10px] uppercase tracking-wider text-primary font-bold">Decoded Payload</span>
+                <div className="flex items-center gap-2">
+                  {isUrl && (
+                    <a
+                      href={decodedText}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-2.5 py-1 rounded-md bg-surface-1 border border-border text-foreground hover:border-primary/40 inline-flex items-center gap-1"
+                    >
+                      <span>Open Link</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => onCopy(decodedText, 'qr-decoded')}
+                    className="px-2.5 py-1 rounded-md bg-primary text-primary-foreground font-semibold"
+                  >
+                    {copied ? 'Copied' : 'Copy'}
+                  </button>
+                </div>
+              </div>
+              <pre className="p-3 rounded-lg bg-background border border-border text-foreground whitespace-pre-wrap break-all">
+                {decodedText}
+              </pre>
+            </div>
+          )}
+        </div>
+      )}
     </div>
   )
 }
@@ -832,100 +1023,503 @@ function UserAgentParserSub({ onCopy, copied }: any) {
 
 /* 12. Colors */
 function ColorConverterSub({ onCopy, copied }: any) {
-  const [hex, setHex] = useState('#6366F1')
+  const [hex, setHex] = useState('#A7F432')
+  const [copiedFmt, setCopiedFmt] = useState<string | null>(null)
 
-  const { rgb, hsl } = useMemo(() => {
-    let clean = hex.replace('#', '')
+  const colorData = useMemo(() => {
+    let clean = hex.trim().replace('#', '')
     if (clean.length === 3) clean = clean.split('').map(c => c + c).join('')
-    const num = parseInt(clean, 16) || 0
+    const isValid = /^[0-9a-fA-F]{6}$/.test(clean)
+    const num = isValid ? parseInt(clean, 16) : 0
     const r = (num >> 16) & 255
     const g = (num >> 8) & 255
     const b = num & 255
+
+    const rn = r / 255
+    const gn = g / 255
+    const bn = b / 255
+    const max = Math.max(rn, gn, bn)
+    const min = Math.min(rn, gn, bn)
+    const l = (max + min) / 2
+    let h = 0
+    let s = 0
+    if (max !== min) {
+      const d = max - min
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min)
+      switch (max) {
+        case rn:
+          h = (gn - bn) / d + (gn < bn ? 6 : 0)
+          break
+        case gn:
+          h = (bn - rn) / d + 2
+          break
+        default:
+          h = (rn - gn) / d + 4
+      }
+      h /= 6
+    }
+
+    const k = 1 - Math.max(rn, gn, bn)
+    const c = k === 1 ? 0 : (1 - rn - k) / (1 - k)
+    const m = k === 1 ? 0 : (1 - gn - k) / (1 - k)
+    const y = k === 1 ? 0 : (1 - bn - k) / (1 - k)
+
     return {
+      isValid,
+      normalizedHex: `#${(isValid ? clean : '000000').toUpperCase()}`,
       rgb: `rgb(${r}, ${g}, ${b})`,
-      hsl: `hsl(239, 84%, 67%)`
+      hsl: `hsl(${Math.round(h * 360)}, ${Math.round(s * 100)}%, ${Math.round(l * 100)}%)`,
+      cmyk: `cmyk(${Math.round(c * 100)}%, ${Math.round(m * 100)}%, ${Math.round(y * 100)}%, ${Math.round(k * 100)}%)`
     }
   }, [hex])
 
+  const copyFormat = (label: string, val: string) => {
+    onCopy(val, `color-${label}`)
+    setCopiedFmt(label)
+    setTimeout(() => setCopiedFmt(prev => (prev === label ? null : prev)), 1500)
+  }
+
   return (
-    <div className="bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm font-mono text-xs">
-      <div className="flex gap-4 items-center mb-6">
-        <input type="color" value={hex} onChange={e => setHex(e.target.value)} className="w-16 h-12 rounded cursor-pointer border" />
-        <input type="text" value={hex} onChange={e => setHex(e.target.value)} className="w-32 p-2.5 border rounded-xl bg-slate-50 dark:bg-dark-surface font-bold text-base" />
+    <div className="bg-surface-1 border border-border rounded-2xl p-6 font-mono text-xs space-y-5">
+      <div className="flex flex-wrap gap-4 items-end">
+        <div className="space-y-1.5">
+          <label htmlFor="color-picker-swatch" className="block text-muted-foreground font-semibold">
+            Picker
+          </label>
+          <input
+            id="color-picker-swatch"
+            type="color"
+            value={colorData.normalizedHex}
+            onChange={e => setHex(e.target.value.toUpperCase())}
+            className="w-16 h-11 rounded-lg cursor-pointer border border-border bg-surface-2 p-1"
+          />
+        </div>
+        <div className="space-y-1.5 flex-1 min-w-[160px] max-w-xs">
+          <label htmlFor="color-hex-input" className="block text-muted-foreground font-semibold">
+            HEX Value
+          </label>
+          <input
+            id="color-hex-input"
+            type="text"
+            value={hex}
+            onChange={e => setHex(e.target.value)}
+            placeholder="#A7F432"
+            className="w-full h-11 px-3 border border-border rounded-xl bg-surface-2 text-foreground font-bold text-sm"
+          />
+        </div>
+        <div
+          className="h-11 px-4 rounded-xl border border-border flex items-center gap-2 text-xs font-sans text-foreground"
+          style={{ backgroundColor: colorData.normalizedHex }}
+        >
+          <span className="px-2 py-0.5 rounded bg-black/75 text-white font-mono">
+            {colorData.normalizedHex}
+          </span>
+        </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-4">
-        <div className="p-4 border rounded-xl bg-slate-50 dark:bg-dark-surface">
-          <span className="text-slate-400 block">RGB:</span>
-          <span className="text-base font-bold text-slate-900 dark:text-white">{rgb}</span>
-        </div>
-        <div className="p-4 border rounded-xl bg-slate-50 dark:bg-dark-surface">
-          <span className="text-slate-400 block">HSL:</span>
-          <span className="text-base font-bold text-slate-900 dark:text-white">{hsl}</span>
-        </div>
+      {!colorData.isValid && (
+        <p className="text-xs text-amber-400 font-sans">
+          Enter a valid 3-digit or 6-digit hexadecimal color (e.g. #A7F432 or #3B82F6).
+        </p>
+      )}
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        {[
+          { label: 'HEX', val: colorData.normalizedHex },
+          { label: 'RGB', val: colorData.rgb },
+          { label: 'HSL', val: colorData.hsl },
+          { label: 'CMYK', val: colorData.cmyk }
+        ].map(item => (
+          <div key={item.label} className="p-4 border border-border rounded-xl bg-surface-2 flex items-center justify-between gap-3">
+            <div className="min-w-0">
+              <span className="text-muted-foreground block text-[10px] uppercase font-bold">{item.label}</span>
+              <span className="text-sm font-bold text-foreground tabular-nums break-all">{item.val}</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => copyFormat(item.label, item.val)}
+              className="px-2.5 py-1 rounded-md bg-surface-1 border border-border text-xs text-muted-foreground hover:text-foreground shrink-0"
+            >
+              {copiedFmt === item.label ? 'Copied' : 'Copy'}
+            </button>
+          </div>
+        ))}
       </div>
     </div>
   )
 }
 
 /* 13. Cron & SEO Code Generators */
+const WEEKDAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+const MONTH_NAMES = ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+
+function describeField(token: string, unit: string, names?: string[]): string {
+  if (token === '*') return `every ${unit}`
+  if (token.startsWith('*/')) {
+    const step = parseInt(token.slice(2), 10)
+    return step > 0 ? `every ${step} ${unit}s` : token
+  }
+  if (token.includes('-')) {
+    const [a, b] = token.split('-')
+    const fmt = (v: string) => (names && /^\d+$/.test(v) ? names[Number(v)] || v : v)
+    return `${unit}s ${fmt(a)} through ${fmt(b)}`
+  }
+  if (token.includes(',')) {
+    const fmt = (v: string) => (names && /^\d+$/.test(v) ? names[Number(v)] || v : v)
+    return `${unit}s ${token.split(',').map(fmt).join(', ')}`
+  }
+  if (names && /^\d+$/.test(token)) {
+    return names[Number(token)] || `${unit} ${token}`
+  }
+  return `${unit} ${token}`
+}
+
+function fieldMatches(token: string, val: number, min: number, max: number): boolean {
+  if (token === '*') return true
+  for (const part of token.split(',')) {
+    if (part.startsWith('*/')) {
+      const step = parseInt(part.slice(2), 10)
+      if (step > 0 && (val - min) % step === 0) return true
+    } else if (part.includes('-')) {
+      const [s, e] = part.split('-').map(n => parseInt(n, 10))
+      if (!Number.isNaN(s) && !Number.isNaN(e) && val >= Math.max(min, s) && val <= Math.min(max, e)) return true
+    } else {
+      const exact = parseInt(part, 10)
+      if (!Number.isNaN(exact) && exact === val) return true
+    }
+  }
+  return false
+}
+
 function CronGeneratorSub({ onCopy, copied }: any) {
   const [cron, setCron] = useState('0 9 * * 1-5')
+
+  const parsed = useMemo(() => {
+    const parts = cron.trim().split(/\s+/)
+    if (parts.length !== 5) {
+      return { valid: false, error: 'Standard cron requires exactly 5 space-separated fields: minute hour day-of-month month day-of-week.', summary: '', runs: [] as string[] }
+    }
+    const [min, hr, dom, mon, dow] = parts
+    const validToken = (t: string, lo: number, hi: number) =>
+      t === '*' ||
+      /^\*\/\d+$/.test(t) ||
+      t.split(',').every(p => /^\d+$/.test(p) ? Number(p) >= lo && Number(p) <= hi : /^\d+-\d+$/.test(p))
+
+    if (!validToken(min, 0, 59) || !validToken(hr, 0, 23) || !validToken(dom, 1, 31) || !validToken(mon, 1, 12) || !validToken(dow, 0, 7)) {
+      return { valid: false, error: 'Invalid numeric range in one or more fields (min 0-59, hour 0-23, day 1-31, month 1-12, dow 0-7).', summary: '', runs: [] as string[] }
+    }
+
+    const timePart =
+      /^\d+$/.test(hr) && /^\d+$/.test(min)
+        ? `At ${hr.padStart(2, '0')}:${min.padStart(2, '0')}`
+        : `${describeField(min, 'minute')} past ${describeField(hr, 'hour')}`
+    const dayPart = dow === '*' ? (dom === '*' ? 'every day' : `on ${describeField(dom, 'day of month')}`) : `on ${describeField(dow.replace(/7/g, '0'), 'weekday', WEEKDAY_NAMES)}`
+    const monthPart = mon === '*' ? '' : `, in ${describeField(mon, 'month', MONTH_NAMES)}`
+    const summary = `${timePart}, ${dayPart}${monthPart}`
+
+    const runs: string[] = []
+    const cursor = new Date()
+    cursor.setSeconds(0, 0)
+    cursor.setMinutes(cursor.getMinutes() + 1)
+    let checked = 0
+    while (runs.length < 5 && checked < 60 * 24 * 60) {
+      const m = cursor.getMinutes()
+      const h = cursor.getHours()
+      const d = cursor.getDate()
+      const mo = cursor.getMonth() + 1
+      const w = cursor.getDay()
+      const normalizedDow = dow.replace(/7/g, '0')
+      if (
+        fieldMatches(min, m, 0, 59) &&
+        fieldMatches(hr, h, 0, 23) &&
+        fieldMatches(dom, d, 1, 31) &&
+        fieldMatches(mon, mo, 1, 12) &&
+        fieldMatches(normalizedDow, w, 0, 6)
+      ) {
+        runs.push(cursor.toLocaleString())
+      }
+      cursor.setMinutes(cursor.getMinutes() + 1)
+      checked++
+    }
+
+    return { valid: true, error: '', summary, runs }
+  }, [cron])
+
+  const presets = [
+    { label: 'Every 5m', expr: '*/5 * * * *' },
+    { label: 'Weekdays 9am', expr: '0 9 * * 1-5' },
+    { label: 'Daily Midnight', expr: '0 0 * * *' },
+    { label: 'Weekly Sun', expr: '0 0 * * 0' },
+    { label: 'Monthly 1st', expr: '0 6 1 * *' }
+  ]
+
   return (
-    <div className="bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm font-mono text-xs">
-      <label className="block text-slate-500 mb-1 font-semibold">Cron Expression (min hour day-of-month month day-of-week):</label>
-      <input type="text" value={cron} onChange={e => setCron(e.target.value)} className="w-full max-w-sm p-3 border rounded-xl bg-slate-50 dark:bg-dark-surface font-bold text-base mb-4" />
-      <div className="p-4 bg-slate-50 dark:bg-dark-surface rounded-xl border">
-        <span className="text-slate-400 block mb-1">Human-Readable Schedule:</span>
-        <span className="text-base font-bold text-brand-600">At 09:00 AM, Monday through Friday</span>
+    <div className="bg-surface-1 border border-border rounded-2xl p-6 font-mono text-xs space-y-5">
+      <div className="flex flex-wrap gap-2">
+        {presets.map(p => (
+          <button
+            key={p.expr}
+            type="button"
+            onClick={() => setCron(p.expr)}
+            className={`px-3 py-1.5 rounded-lg border text-xs transition-colors ${
+              cron.trim() === p.expr
+                ? 'bg-primary text-primary-foreground border-primary font-semibold'
+                : 'bg-surface-2 text-muted-foreground hover:text-foreground border-border'
+            }`}
+          >
+            {p.label}
+          </button>
+        ))}
       </div>
+
+      <div className="space-y-1.5">
+        <label htmlFor="cron-expression-input" className="block text-muted-foreground font-semibold">
+          Cron Expression (minute hour day-of-month month day-of-week)
+        </label>
+        <div className="flex gap-2">
+          <input
+            id="cron-expression-input"
+            type="text"
+            value={cron}
+            onChange={e => setCron(e.target.value)}
+            className="flex-1 max-w-md p-3 border border-border rounded-xl bg-surface-2 text-foreground font-bold text-base tabular-nums"
+          />
+          <button
+            type="button"
+            onClick={() => onCopy(cron.trim(), 'cron-expr')}
+            className="px-4 py-2 rounded-xl bg-surface-2 border border-border text-foreground hover:border-primary/40 font-semibold"
+          >
+            {copied ? 'Copied' : 'Copy'}
+          </button>
+        </div>
+      </div>
+
+      {!parsed.valid ? (
+        <div role="alert" className="p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 font-sans">
+          {parsed.error}
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="p-4 bg-surface-2 rounded-xl border border-primary/40 space-y-1">
+            <span className="text-muted-foreground block text-[10px] uppercase font-bold">Human-Readable Schedule</span>
+            <p className="text-sm font-sans font-semibold text-foreground">{parsed.summary}</p>
+          </div>
+          <div className="p-4 bg-surface-2 rounded-xl border border-border space-y-1.5">
+            <span className="text-muted-foreground block text-[10px] uppercase font-bold">Next 5 Runs (Local Time)</span>
+            <ul className="space-y-1 text-xs text-foreground tabular-nums">
+              {parsed.runs.length > 0 ? parsed.runs.map((r, i) => <li key={i}>{r}</li>) : <li>No run within next 60 days</li>}
+            </ul>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
 
 function RobotsGeneratorSub({ onCopy, copied }: any) {
-  const [robots] = useState(`User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /private/\n\nSitemap: https://ttech.tools/sitemap.xml`)
+  const [userAgent, setUserAgent] = useState('*')
+  const [allowPath, setAllowPath] = useState('/')
+  const [disallowPaths, setDisallowPaths] = useState('/admin/, /private/')
+  const [sitemapUrl, setSitemapUrl] = useState('https://www.ttech.bond/sitemap.xml')
+  const [crawlDelay, setCrawlDelay] = useState('')
+
+  const robots = useMemo(() => {
+    const disallows = disallowPaths
+      .split(',')
+      .map(s => s.trim())
+      .filter(Boolean)
+      .map(p => `Disallow: ${p}`)
+      .join('\n')
+    const lines = [`User-agent: ${userAgent.trim() || '*'}`]
+    if (allowPath.trim()) lines.push(`Allow: ${allowPath.trim()}`)
+    if (disallows) lines.push(disallows)
+    if (crawlDelay.trim()) lines.push(`Crawl-delay: ${crawlDelay.trim()}`)
+    if (sitemapUrl.trim()) lines.push('', `Sitemap: ${sitemapUrl.trim()}`)
+    return lines.join('\n')
+  }, [userAgent, allowPath, disallowPaths, sitemapUrl, crawlDelay])
+
   return (
-    <div className="bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm font-mono text-xs">
-      <textarea rows={6} value={robots} readOnly className="w-full p-3 border rounded-xl bg-slate-50 dark:bg-dark-surface mb-4" />
-      <button onClick={() => onCopy(robots)} className="px-4 py-2 bg-brand-600 text-white rounded-xl font-semibold">
-        Copy Robots.txt
+    <div className="bg-surface-1 border border-border rounded-2xl p-6 font-mono text-xs space-y-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="space-y-1">
+          <label htmlFor="robots-ua" className="text-muted-foreground block font-semibold">User-agent</label>
+          <input id="robots-ua" type="text" value={userAgent} onChange={e => setUserAgent(e.target.value)} className="w-full p-2.5 border border-border rounded-xl bg-surface-2 text-foreground" />
+        </div>
+        <div className="space-y-1">
+          <label htmlFor="robots-allow" className="text-muted-foreground block font-semibold">Allow Path</label>
+          <input id="robots-allow" type="text" value={allowPath} onChange={e => setAllowPath(e.target.value)} className="w-full p-2.5 border border-border rounded-xl bg-surface-2 text-foreground" />
+        </div>
+        <div className="space-y-1">
+          <label htmlFor="robots-disallow" className="text-muted-foreground block font-semibold">Disallow Paths (comma-separated)</label>
+          <input id="robots-disallow" type="text" value={disallowPaths} onChange={e => setDisallowPaths(e.target.value)} className="w-full p-2.5 border border-border rounded-xl bg-surface-2 text-foreground" />
+        </div>
+        <div className="space-y-1">
+          <label htmlFor="robots-sitemap" className="text-muted-foreground block font-semibold">Sitemap URL</label>
+          <input id="robots-sitemap" type="url" value={sitemapUrl} onChange={e => setSitemapUrl(e.target.value)} className="w-full p-2.5 border border-border rounded-xl bg-surface-2 text-foreground" />
+        </div>
+        <div className="space-y-1">
+          <label htmlFor="robots-delay" className="text-muted-foreground block font-semibold">Crawl-delay (optional seconds)</label>
+          <input id="robots-delay" type="number" min="0" value={crawlDelay} onChange={e => setCrawlDelay(e.target.value)} placeholder="Optional" className="w-full p-2.5 border border-border rounded-xl bg-surface-2 text-foreground" />
+        </div>
+      </div>
+
+      <textarea aria-label="Generated robots.txt output" rows={7} value={robots} readOnly className="w-full p-3 border border-border rounded-xl bg-background text-foreground" />
+      <button type="button" onClick={() => onCopy(robots, 'robots-out')} className="px-4 py-2.5 bg-primary text-primary-foreground rounded-xl font-semibold">
+        {copied ? 'Copied Robots.txt' : 'Copy Robots.txt'}
       </button>
     </div>
   )
 }
 
 function SitemapGeneratorSub({ onCopy, copied }: any) {
-  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>https://ttech.tools/</loc>\n    <changefreq>daily</changefreq>\n    <priority>1.0</priority>\n  </url>\n</urlset>`
+  const [urlsText, setUrlsText] = useState('https://www.ttech.bond/\nhttps://www.ttech.bond/tools\nhttps://www.ttech.bond/blog')
+  const [changeFreq, setChangeFreq] = useState('weekly')
+  const [priority, setPriority] = useState('0.8')
+
+  const sitemap = useMemo(() => {
+    const escapeXml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    const urls = urlsText.split(/\r?\n/).map(s => s.trim()).filter(Boolean)
+    const entries = urls
+      .map(
+        u => `  <url>\n    <loc>${escapeXml(u)}</loc>\n    <changefreq>${changeFreq}</changefreq>\n    <priority>${priority}</priority>\n  </url>`
+      )
+      .join('\n')
+    return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>`
+  }, [urlsText, changeFreq, priority])
+
   return (
-    <div className="bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm font-mono text-xs">
-      <textarea rows={8} value={sitemap} readOnly className="w-full p-3 border rounded-xl bg-slate-50 dark:bg-dark-surface mb-4" />
-      <button onClick={() => onCopy(sitemap)} className="px-4 py-2 bg-brand-600 text-white rounded-xl font-semibold">
-        Copy Sitemap XML
+    <div className="bg-surface-1 border border-border rounded-2xl p-6 font-mono text-xs space-y-4">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div className="sm:col-span-2 space-y-1">
+          <label htmlFor="sitemap-urls" className="text-muted-foreground block font-semibold">URLs (one per line)</label>
+          <textarea id="sitemap-urls" rows={4} value={urlsText} onChange={e => setUrlsText(e.target.value)} className="w-full p-2.5 border border-border rounded-xl bg-surface-2 text-foreground" />
+        </div>
+        <div className="space-y-3">
+          <div className="space-y-1">
+            <label htmlFor="sitemap-freq" className="text-muted-foreground block font-semibold">Change Frequency</label>
+            <select id="sitemap-freq" value={changeFreq} onChange={e => setChangeFreq(e.target.value)} className="w-full p-2.5 border border-border rounded-xl bg-surface-2 text-foreground">
+              {['daily', 'weekly', 'monthly', 'yearly'].map(f => <option key={f} value={f}>{f}</option>)}
+            </select>
+          </div>
+          <div className="space-y-1">
+            <label htmlFor="sitemap-prio" className="text-muted-foreground block font-semibold">Priority</label>
+            <select id="sitemap-prio" value={priority} onChange={e => setPriority(e.target.value)} className="w-full p-2.5 border border-border rounded-xl bg-surface-2 text-foreground">
+              {['1.0', '0.9', '0.8', '0.6', '0.5'].map(p => <option key={p} value={p}>{p}</option>)}
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <textarea aria-label="Generated sitemap.xml output" rows={9} value={sitemap} readOnly className="w-full p-3 border border-border rounded-xl bg-background text-foreground" />
+      <button type="button" onClick={() => onCopy(sitemap, 'sitemap-out')} className="px-4 py-2.5 bg-primary text-primary-foreground rounded-xl font-semibold">
+        {copied ? 'Copied Sitemap XML' : 'Copy Sitemap XML'}
       </button>
     </div>
   )
 }
 
 function MetaGeneratorSub({ onCopy, copied }: any) {
-  const meta = `<title>TTech | Free Online Tools</title>\n<meta name="description" content="Everyday free online tools for calculators, converters, and developers.">\n<meta property="og:title" content="TTech Tools">\n<meta property="og:type" content="website">`
+  const [title, setTitle] = useState('TTech | Free Client-Side Online Tools')
+  const [description, setDescription] = useState('Everyday calculators, file converters, and developer utilities running 100% locally in your browser.')
+  const [pageUrl, setPageUrl] = useState('https://www.ttech.bond')
+  const [ogImage, setOgImage] = useState('https://www.ttech.bond/opengraph-image')
+
+  const meta = useMemo(() => {
+    const esc = (s: string) => s.replace(/"/g, '&quot;')
+    return [
+      `<title>${title}</title>`,
+      `<meta name="description" content="${esc(description)}">`,
+      `<link rel="canonical" href="${esc(pageUrl)}">`,
+      `<meta property="og:title" content="${esc(title)}">`,
+      `<meta property="og:description" content="${esc(description)}">`,
+      `<meta property="og:url" content="${esc(pageUrl)}">`,
+      `<meta property="og:type" content="website">`,
+      `<meta property="og:image" content="${esc(ogImage)}">`,
+      `<meta name="twitter:card" content="summary_large_image">`
+    ].join('\n')
+  }, [title, description, pageUrl, ogImage])
+
   return (
-    <div className="bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm font-mono text-xs">
-      <textarea rows={6} value={meta} readOnly className="w-full p-3 border rounded-xl bg-slate-50 dark:bg-dark-surface mb-4" />
-      <button onClick={() => onCopy(meta)} className="px-4 py-2 bg-brand-600 text-white rounded-xl font-semibold">
-        Copy Meta Tags
+    <div className="bg-surface-1 border border-border rounded-2xl p-6 font-mono text-xs space-y-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="space-y-1">
+          <label htmlFor="meta-title" className="text-muted-foreground block font-semibold">Page Title ({title.length}/60 chars)</label>
+          <input id="meta-title" type="text" value={title} onChange={e => setTitle(e.target.value)} className="w-full p-2.5 border border-border rounded-xl bg-surface-2 text-foreground" />
+        </div>
+        <div className="space-y-1">
+          <label htmlFor="meta-url" className="text-muted-foreground block font-semibold">Canonical URL</label>
+          <input id="meta-url" type="url" value={pageUrl} onChange={e => setPageUrl(e.target.value)} className="w-full p-2.5 border border-border rounded-xl bg-surface-2 text-foreground" />
+        </div>
+        <div className="sm:col-span-2 space-y-1">
+          <label htmlFor="meta-desc" className="text-muted-foreground block font-semibold">Meta Description ({description.length}/160 chars)</label>
+          <textarea id="meta-desc" rows={2} value={description} onChange={e => setDescription(e.target.value)} className="w-full p-2.5 border border-border rounded-xl bg-surface-2 text-foreground" />
+        </div>
+        <div className="sm:col-span-2 space-y-1">
+          <label htmlFor="meta-og-img" className="text-muted-foreground block font-semibold">Open Graph Image URL</label>
+          <input id="meta-og-img" type="url" value={ogImage} onChange={e => setOgImage(e.target.value)} className="w-full p-2.5 border border-border rounded-xl bg-surface-2 text-foreground" />
+        </div>
+      </div>
+
+      <textarea aria-label="Generated HTML meta tags" rows={9} value={meta} readOnly className="w-full p-3 border border-border rounded-xl bg-background text-foreground" />
+      <button type="button" onClick={() => onCopy(meta, 'meta-out')} className="px-4 py-2.5 bg-primary text-primary-foreground rounded-xl font-semibold">
+        {copied ? 'Copied Meta Tags' : 'Copy Meta Tags'}
       </button>
     </div>
   )
 }
 
 function SchemaMarkupSub({ onCopy, copied }: any) {
-  const schema = `{\n  "@context": "https://schema.org",\n  "@type": "SoftwareApplication",\n  "name": "TTech Online Tools",\n  "applicationCategory": "UtilitiesApplication",\n  "operatingSystem": "All"\n}`
+  const [schemaType, setSchemaType] = useState<'SoftwareApplication' | 'Organization' | 'Article'>('SoftwareApplication')
+  const [name, setName] = useState('TTech Online Tools')
+  const [url, setUrl] = useState('https://www.ttech.bond')
+  const [description, setDescription] = useState('Free in-browser calculators, file converters, and developer utilities.')
+
+  const schema = useMemo(() => {
+    const base: Record<string, unknown> = {
+      '@context': 'https://schema.org',
+      '@type': schemaType,
+      name,
+      url,
+      description
+    }
+    if (schemaType === 'SoftwareApplication') {
+      base.applicationCategory = 'UtilitiesApplication'
+      base.operatingSystem = 'Any'
+    } else if (schemaType === 'Article') {
+      base.headline = name
+      base.datePublished = new Date().toISOString().split('T')[0]
+    }
+    return JSON.stringify(base, null, 2)
+  }, [schemaType, name, url, description])
+
   return (
-    <div className="bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm font-mono text-xs">
-      <textarea rows={8} value={schema} readOnly className="w-full p-3 border rounded-xl bg-slate-50 dark:bg-dark-surface mb-4 text-brand-600" />
-      <button onClick={() => onCopy(schema)} className="px-4 py-2 bg-brand-600 text-white rounded-xl font-semibold">
-        Copy JSON-LD Schema
+    <div className="bg-surface-1 border border-border rounded-2xl p-6 font-mono text-xs space-y-4">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div className="space-y-1">
+          <label htmlFor="schema-type" className="text-muted-foreground block font-semibold">Schema @type</label>
+          <select id="schema-type" value={schemaType} onChange={e => setSchemaType(e.target.value as any)} className="w-full p-2.5 border border-border rounded-xl bg-surface-2 text-foreground">
+            <option value="SoftwareApplication">SoftwareApplication</option>
+            <option value="Organization">Organization</option>
+            <option value="Article">Article</option>
+          </select>
+        </div>
+        <div className="space-y-1">
+          <label htmlFor="schema-name" className="text-muted-foreground block font-semibold">Name / Headline</label>
+          <input id="schema-name" type="text" value={name} onChange={e => setName(e.target.value)} className="w-full p-2.5 border border-border rounded-xl bg-surface-2 text-foreground" />
+        </div>
+        <div className="space-y-1">
+          <label htmlFor="schema-url" className="text-muted-foreground block font-semibold">URL</label>
+          <input id="schema-url" type="url" value={url} onChange={e => setUrl(e.target.value)} className="w-full p-2.5 border border-border rounded-xl bg-surface-2 text-foreground" />
+        </div>
+        <div className="sm:col-span-3 space-y-1">
+          <label htmlFor="schema-desc" className="text-muted-foreground block font-semibold">Description</label>
+          <input id="schema-desc" type="text" value={description} onChange={e => setDescription(e.target.value)} className="w-full p-2.5 border border-border rounded-xl bg-surface-2 text-foreground" />
+        </div>
+      </div>
+
+      <textarea aria-label="Generated JSON-LD schema" rows={10} value={schema} readOnly className="w-full p-3 border border-border rounded-xl bg-background text-primary" />
+      <button type="button" onClick={() => onCopy(`<script type="application/ld+json">\n${schema}\n</script>`, 'schema-out')} className="px-4 py-2.5 bg-primary text-primary-foreground rounded-xl font-semibold">
+        {copied ? 'Copied JSON-LD Script' : 'Copy JSON-LD Schema'}
       </button>
     </div>
   )
@@ -954,20 +1548,55 @@ function HtmlEntitySub({ mode, onCopy, copied }: any) {
 function BinaryTextSub({ mode, onCopy, copied }: any) {
   const [val, setVal] = useState(mode === 'textToBin' ? 'TTech' : '01010100 01010100 01100101 01100011 01101000')
 
-  const res = useMemo(() => {
+  const { res, invalidTokens } = useMemo(() => {
     if (mode === 'textToBin') {
-      return (Array.from(val) as string[]).map((c: string) => c.charCodeAt(0).toString(2).padStart(8, '0')).join(' ')
-    } else {
-      return val.split(/\s+/).map(bin => String.fromCharCode(parseInt(bin, 2) || 32)).join('')
+      return {
+        res: (Array.from(val) as string[]).map((c: string) => c.charCodeAt(0).toString(2).padStart(8, '0')).join(' '),
+        invalidTokens: [] as string[]
+      }
     }
+    const tokens = val.trim().split(/\s+/).filter(Boolean)
+    const invalid: string[] = []
+    const decoded = tokens
+      .map(bin => {
+        if (!/^[01]{1,8}$/.test(bin)) {
+          invalid.push(bin)
+          return '?'
+        }
+        return String.fromCharCode(parseInt(bin, 2))
+      })
+      .join('')
+    return { res: decoded, invalidTokens: invalid }
   }, [val, mode])
 
   return (
-    <div className="bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm font-mono text-xs">
-      <textarea rows={4} value={val} onChange={e => setVal(e.target.value)} className="w-full p-3 border rounded-xl bg-slate-50 dark:bg-dark-surface mb-4" />
-      <div className="p-4 bg-slate-50 dark:bg-dark-surface rounded-xl border flex justify-between items-center">
-        <span className="font-bold text-brand-600 break-all">{res}</span>
-        <button onClick={() => onCopy(res)} className="px-3 py-1.5 border rounded-lg shrink-0">Copy</button>
+    <div className="bg-surface-1 border border-border rounded-2xl p-6 font-mono text-xs space-y-4">
+      <div className="space-y-1.5">
+        <label htmlFor="binary-text-input" className="block text-muted-foreground font-semibold">
+          {mode === 'textToBin' ? 'Plain Text Input' : 'Binary Bytes (space-separated 8-bit groups)'}
+        </label>
+        <textarea
+          id="binary-text-input"
+          rows={4}
+          value={val}
+          onChange={e => setVal(e.target.value)}
+          className="w-full p-3 border border-border rounded-xl bg-surface-2 text-foreground"
+        />
+      </div>
+      {invalidTokens.length > 0 && (
+        <p role="alert" className="text-xs text-amber-400 font-sans">
+          Invalid binary group(s): {invalidTokens.slice(0, 5).join(', ')}. Use only 0 and 1 (up to 8 bits per byte).
+        </p>
+      )}
+      <div className="p-4 bg-surface-2 rounded-xl border border-border flex justify-between items-center gap-3">
+        <span className="font-bold text-primary break-all">{res || '—'}</span>
+        <button
+          type="button"
+          onClick={() => onCopy(res)}
+          className="px-3 py-1.5 rounded-lg bg-surface-1 border border-border text-foreground shrink-0"
+        >
+          {copied ? 'Copied' : 'Copy'}
+        </button>
       </div>
     </div>
   )
@@ -1436,7 +2065,13 @@ function JsonToZodSub({ onCopy, copied }: { onCopy: (s: string) => void; copied:
   )
 }
 
-function GlassmorphismGeneratorSub({ onCopy, copied }: { onCopy: (s: string) => void; copied: boolean }) {
+function GlassmorphismGeneratorSub({
+  onCopy,
+  copiedKey
+}: {
+  onCopy: (s: string, key?: string) => void
+  copiedKey: string | null
+}) {
   const [blur, setBlur] = useState(16)
   const [opacity, setOpacity] = useState(25)
   const [borderRadius, setBorderRadius] = useState(24)
@@ -1556,7 +2191,7 @@ box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);`
                 { id: 'dark', label: 'Dark Smoked', bg: '#111111' },
                 { id: 'light', label: 'Frosted White', bg: '#f4f4f5', textDark: true },
                 { id: 'lime', label: 'Electric Lime', bg: '#a7f432', textDark: true },
-                { id: 'violet', label: 'Neon Violet', bg: '#a855f7' }
+                { id: 'violet', label: 'Deep Violet', bg: '#7e22ce' }
               ].map(t => (
                 <button
                   key={t.id}
@@ -1594,9 +2229,9 @@ box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);`
             }}
           >
             <div className="flex items-center gap-2 mb-3">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#a7f432] animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-[#a7f432]" />
               <span className="text-[11px] font-mono font-semibold text-white/90 uppercase tracking-wider">
-                Live Glassmorphic Component
+                Frosted Surface Preview
               </span>
             </div>
             <h3 className="text-lg font-bold text-white mb-1">TTech Visual Sandbox</h3>
@@ -1623,11 +2258,11 @@ box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);`
             <span className="text-xs font-mono text-[#888888]">Pure CSS Output:</span>
             <button
               type="button"
-              onClick={() => onCopy(cssCode)}
+              onClick={() => onCopy(cssCode, 'glass-css')}
               className="text-xs font-mono text-[#a7f432] hover:underline flex items-center gap-1"
             >
               <Copy className="w-3.5 h-3.5" />
-              <span>Copy CSS</span>
+              <span>{copiedKey === 'glass-css' ? 'Copied CSS' : 'Copy CSS'}</span>
             </button>
           </div>
           <pre className="p-3.5 rounded-xl bg-[#0d0d0d] border border-[#222222] text-xs font-mono text-zinc-300 overflow-x-auto">
@@ -1640,11 +2275,11 @@ box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);`
             <span className="text-xs font-mono text-[#888888]">Tailwind CSS Classes:</span>
             <button
               type="button"
-              onClick={() => onCopy(tailwindClasses)}
+              onClick={() => onCopy(tailwindClasses, 'glass-tw')}
               className="text-xs font-mono text-[#a7f432] hover:underline flex items-center gap-1"
             >
               <Copy className="w-3.5 h-3.5" />
-              <span>Copy Tailwind</span>
+              <span>{copiedKey === 'glass-tw' ? 'Copied Tailwind' : 'Copy Tailwind'}</span>
             </button>
           </div>
           <pre className="p-3.5 rounded-xl bg-[#0d0d0d] border border-[#222222] text-xs font-mono text-[#a7f432] overflow-x-auto whitespace-pre-wrap">
@@ -1941,7 +2576,8 @@ LIMIT 50;`)
 
             {analysis.warnings.map((warn, i) => (
               <p key={i} className="text-amber-300 text-xs flex items-center gap-1.5">
-                <span>⚠️</span> {warn}
+                <AlertTriangle className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                <span>{warn}</span>
               </p>
             ))}
 

@@ -4,6 +4,12 @@ import { ToolItem } from './types'
 export function buildToolTitleTag(tool: ToolItem): string {
   const brand = ' | TTech'
   const maxLen = 58
+  if (tool.seoTitle) {
+    const withBrand = tool.seoTitle.includes('TTech') ? tool.seoTitle : `${tool.seoTitle}${brand}`
+    if (withBrand.length <= maxLen) return withBrand
+    return `${tool.seoTitle.slice(0, maxLen - brand.length).trim()}${brand}`
+  }
+
   const cat = tool.primaryCategory
   const lowerName = tool.name.toLowerCase()
 

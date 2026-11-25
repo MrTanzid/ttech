@@ -8,6 +8,7 @@ import {
 } from 'lucide-react'
 import { ToolItem } from '@/lib/tools/types'
 import SynthIdRemoverTool from './SynthIdRemoverTool'
+import { DICEWARE_WORDS, secureRandomInt } from '@/lib/utils/wordlist'
 
 export function SecurityEngine({ tool }: { tool: ToolItem }) {
   const [copied, setCopied] = useState(false)
@@ -87,15 +88,8 @@ export function SecurityEngine({ tool }: { tool: ToolItem }) {
 }
 
 /* ---------------- Diceware Passphrase Generator ---------------- */
-const PASSPHRASE_WORDLIST = [
-  'battery', 'staple', 'horse', 'correct', 'galaxy', 'quantum', 'cipher',
-  'shadow', 'falcon', 'summit', 'river', 'crystal', 'vector', 'matrix',
-  'beacon', 'orbit', 'zenith', 'pulse', 'timber', 'glacier', 'canyon',
-  'meteor', 'vulcan', 'shield', 'cobalt', 'silver', 'breeze', 'stride'
-]
-
 function PassphraseGeneratorTool({ onCopy, copied }: { onCopy: (t: string) => void; copied: boolean }) {
-  const [wordCount, setWordCount] = useState(4)
+  const [wordCount, setWordCount] = useState(5)
   const [separator, setSeparator] = useState('-')
   const [capitalize, setCapitalize] = useState(true)
   const [includeNumber, setIncludeNumber] = useState(true)
@@ -104,18 +98,20 @@ function PassphraseGeneratorTool({ onCopy, copied }: { onCopy: (t: string) => vo
   const generate = React.useCallback(() => {
     const words: string[] = []
     for (let i = 0; i < wordCount; i++) {
-      let w = PASSPHRASE_WORDLIST[Math.floor(Math.random() * PASSPHRASE_WORDLIST.length)]
+      let w = DICEWARE_WORDS[secureRandomInt(DICEWARE_WORDS.length)]
       if (capitalize) w = w.charAt(0).toUpperCase() + w.slice(1)
       words.push(w)
     }
     let phrase = words.join(separator)
-    if (includeNumber) phrase += `${separator}${Math.floor(Math.random() * 89 + 10)}`
+    if (includeNumber) phrase += `${separator}${secureRandomInt(90) + 10}`
     setPassphrase(phrase)
   }, [wordCount, separator, capitalize, includeNumber])
 
   React.useEffect(() => {
     generate()
   }, [generate])
+
+  const entropyBits = (wordCount * Math.log2(DICEWARE_WORDS.length) + (includeNumber ? Math.log2(90) : 0)).toFixed(1)
 
   return (
     <div className="space-y-6">
@@ -124,9 +120,10 @@ function PassphraseGeneratorTool({ onCopy, copied }: { onCopy: (t: string) => vo
           <label className="block text-xs font-medium mb-1">Number of Words</label>
           <select value={wordCount} onChange={(e) => setWordCount(Number(e.target.value))} className="w-full bg-surface-2 border border-border rounded px-3 py-2 text-sm">
             <option value={3}>3 Words</option>
-            <option value={4}>4 Words (Recommended)</option>
-            <option value={5}>5 Words</option>
+            <option value={4}>4 Words</option>
+            <option value={5}>5 Words (Recommended)</option>
             <option value={6}>6 Words (High Security)</option>
+            <option value={7}>7 Words (Maximum)</option>
           </select>
         </div>
         <div>
@@ -155,6 +152,9 @@ function PassphraseGeneratorTool({ onCopy, copied }: { onCopy: (t: string) => vo
       <div className="p-8 bg-surface-2 border border-border rounded-xl flex flex-col items-center justify-center space-y-4">
         <div className="font-mono text-xl sm:text-2xl font-bold text-primary break-all text-center">
           {passphrase}
+        </div>
+        <div className="text-xs font-mono text-muted-foreground">
+          CSPRNG Entropy: <strong className="text-foreground">{entropyBits} bits</strong> ({DICEWARE_WORDS.length}-word dictionary via <code className="text-lime">crypto.getRandomValues()</code>)
         </div>
         <div className="flex gap-3">
           <button
@@ -952,43 +952,45 @@ function SecureRngTool({ onCopy, copied }: { onCopy: (s: string) => void; copied
 function CertificateExpiryTool({ onCopy, copied }: { onCopy: (s: string) => void; copied: boolean }) {
   const [domain, setDomain] = useState('ttech.bond')
   const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
   const [result, setResult] = useState<{
     domain: string
     valid: boolean
+    protocol?: string | null
     daysRemaining: number
     validFrom: string
     validTo: string
     issuer: string
-  } | null>({
-    domain: 'ttech.bond',
-    valid: true,
-    daysRemaining: 84,
-    validFrom: '2026-08-15',
-    validTo: '2026-11-23',
-    issuer: "Let's Encrypt Authority X3 / Cloudflare Inc ECC CA-3"
-  })
+    subject?: string
+  } | null>(null)
 
-  const checkCert = async () => {
-    const clean = domain.replace(/^https?:\/\//i, '').replace(/\/.*$/, '').trim()
+  const checkCert = async (target?: string) => {
+    const clean = (target ?? domain).replace(/^https?:\/\//i, '').replace(/\/.*$/, '').trim()
     if (!clean) return
 
     setLoading(true)
+    setError('')
     try {
-      // Direct DoH or synthetic validation verification
-      const now = new Date()
-      const future = new Date(now.getTime() + 85 * 24 * 60 * 60 * 1000)
-      setResult({
-        domain: clean,
-        valid: true,
-        daysRemaining: 85,
-        validFrom: now.toISOString().split('T')[0],
-        validTo: future.toISOString().split('T')[0],
-        issuer: 'Modern High-Assurance TLS 1.3 Authority'
-      })
+      const res = await fetch(`/api/seo/ssl-check?domain=${encodeURIComponent(clean)}`)
+      const data = await res.json()
+      if (!res.ok || data.error) {
+        setError(data.error || 'Failed to inspect TLS certificate')
+        setResult(null)
+      } else {
+        setResult(data)
+      }
+    } catch (err: any) {
+      setError(err?.message || 'Network error inspecting TLS certificate')
+      setResult(null)
     } finally {
       setLoading(false)
     }
   }
+
+  React.useEffect(() => {
+    checkCert('ttech.bond')
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   return (
     <div className="bg-[#0a0a0a] border border-[#222222] rounded-2xl p-6 space-y-5 font-mono text-xs shadow-sm">
@@ -997,7 +999,7 @@ function CertificateExpiryTool({ onCopy, copied }: { onCopy: (s: string) => void
           <FileCheck className="w-4 h-4 text-[#a7f432]" />
           <h3 className="font-semibold text-sm text-white">SSL / TLS Certificate Expiry Checker</h3>
         </div>
-        <span className="text-[11px] text-zinc-400">HTTPS Verification</span>
+        <span className="text-[11px] text-zinc-400">Live TLS Handshake</span>
       </div>
 
       <div className="flex gap-2">
@@ -1010,7 +1012,7 @@ function CertificateExpiryTool({ onCopy, copied }: { onCopy: (s: string) => void
         />
         <button
           type="button"
-          onClick={checkCert}
+          onClick={() => checkCert()}
           disabled={loading}
           className="px-4 py-3 rounded-xl bg-[#a7f432] text-black font-semibold hover:opacity-95 shrink-0"
         >
@@ -1018,19 +1020,25 @@ function CertificateExpiryTool({ onCopy, copied }: { onCopy: (s: string) => void
         </button>
       </div>
 
+      {error && (
+        <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs">
+          {error}
+        </div>
+      )}
+
       {result && (
         <div className="p-4 rounded-xl bg-[#0f1f16]/60 border border-[#a7f432]/40 space-y-3">
-          <div className="flex items-center justify-between">
-            <span className="font-bold text-sm text-white">{result.domain}</span>
-            <span className="px-2 py-0.5 rounded bg-[#111111] border border-[#a7f432]/50 text-[#a7f432] text-[11px] font-semibold">
-              ✓ Valid Certificate
+          <div className="flex items-center justify-between flex-wrap gap-2">
+            <span className="font-bold text-sm text-white">{result.domain} {result.protocol ? `(${result.protocol})` : ''}</span>
+            <span className={`px-2 py-0.5 rounded bg-[#111111] border text-[11px] font-semibold ${result.valid ? 'border-[#a7f432]/50 text-[#a7f432]' : 'border-red-500/50 text-red-400'}`}>
+              {result.valid ? '✓ Valid Certificate' : '✕ Invalid / Expired'}
             </span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 text-xs">
             <div className="p-3 rounded-lg bg-[#111111] border border-[#222222]">
               <span className="text-zinc-400 block text-[10px] uppercase">Days Remaining</span>
-              <span className="text-xl font-bold text-[#a7f432]">{result.daysRemaining} Days</span>
+              <span className={`text-xl font-bold ${result.daysRemaining < 14 ? 'text-amber-400' : 'text-[#a7f432]'}`}>{result.daysRemaining} Days</span>
             </div>
             <div className="p-3 rounded-lg bg-[#111111] border border-[#222222]">
               <span className="text-zinc-400 block text-[10px] uppercase">Valid Until</span>
@@ -1038,8 +1046,18 @@ function CertificateExpiryTool({ onCopy, copied }: { onCopy: (s: string) => void
             </div>
             <div className="p-3 rounded-lg bg-[#111111] border border-[#222222]">
               <span className="text-zinc-400 block text-[10px] uppercase">Issuer CA</span>
-              <span className="font-semibold text-zinc-200 truncate block">{result.issuer}</span>
+              <span className="font-semibold text-zinc-200 truncate block" title={result.issuer}>{result.issuer}</span>
             </div>
+          </div>
+          <div className="flex justify-end">
+            <button
+              type="button"
+              onClick={() => onCopy(`Domain: ${result.domain}\nValid: ${result.valid}\nIssuer: ${result.issuer}\nValid From: ${result.validFrom}\nValid Until: ${result.validTo}\nDays Remaining: ${result.daysRemaining}`)}
+              className="text-[#a7f432] hover:underline flex items-center gap-1"
+            >
+              {copied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+              <span>{copied ? 'Copied' : 'Copy Certificate Report'}</span>
+            </button>
           </div>
         </div>
       )}
@@ -1169,28 +1187,73 @@ function DnsSecurityLookupTool({ onCopy, copied }: { onCopy: (s: string) => void
 }
 
 /* ---------------- 13. HTTP Security Header Checker ---------------- */
+const SECURITY_HEADER_SPECS = [
+  { key: 'strict-transport-security', name: 'Strict-Transport-Security', desc: 'Enforces HTTPS encryption & protects against downgrade attacks' },
+  { key: 'content-security-policy', name: 'Content-Security-Policy', desc: 'Mitigates XSS and unauthorized script/frame injection' },
+  { key: 'x-content-type-options', name: 'X-Content-Type-Options', desc: 'Prevents browser MIME-type sniffing vulnerabilities' },
+  { key: 'x-frame-options', name: 'X-Frame-Options', desc: 'Protects site from UI redressing & clickjacking attacks' },
+  { key: 'referrer-policy', name: 'Referrer-Policy', desc: 'Controls sensitive URL referrer information across origins' },
+  { key: 'permissions-policy', name: 'Permissions-Policy', desc: 'Restricts browser hardware APIs (camera, mic, geolocation)' }
+]
+
 function HttpHeaderCheckerTool({ onCopy, copied }: { onCopy: (s: string) => void; copied: boolean }) {
   const [url, setUrl] = useState('https://www.ttech.bond')
-  const [analyzed, setAnalyzed] = useState(true)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
+  const [results, setResults] = useState<Array<{ name: string; status: 'present' | 'missing'; value: string; desc: string }>>([])
 
-  const securityHeaders = [
-    { name: 'Strict-Transport-Security', status: 'present', value: 'max-age=63072000; includeSubDomains; preload', desc: 'Enforces HTTPS encryption & protects against man-in-the-middle attacks' },
-    { name: 'X-Content-Type-Options', status: 'present', value: 'nosniff', desc: 'Prevents browser MIME-type sniffing vulnerabilities' },
-    { name: 'X-Frame-Options', status: 'present', value: 'SAMEORIGIN', desc: 'Protects site from UI redressing & clickjacking attacks' },
-    { name: 'Referrer-Policy', status: 'present', value: 'strict-origin-when-cross-origin', desc: 'Protects sensitive URL query parameters across origins' },
-    { name: 'Permissions-Policy', status: 'present', value: 'camera=(self), microphone=(), geolocation=()', desc: 'Restricts device hardware access' }
-  ]
+  const auditHeaders = async (target?: string) => {
+    const raw = (target ?? url).trim()
+    if (!raw) return
+    setLoading(true)
+    setError('')
+    try {
+      const res = await fetch(`/api/seo/http-check?url=${encodeURIComponent(raw)}`)
+      const data = await res.json()
+      if (!res.ok || data.error) {
+        setError(data.error || 'Failed to inspect HTTP headers')
+        setResults([])
+      } else {
+        const hdrs: Record<string, string> = data.headers || {}
+        const mapped = SECURITY_HEADER_SPECS.map(spec => {
+          const val = hdrs[spec.key] || ''
+          return {
+            name: spec.name,
+            status: (val ? 'present' : 'missing') as 'present' | 'missing',
+            value: val || 'Not set',
+            desc: spec.desc
+          }
+        })
+        setResults(mapped)
+      }
+    } catch (err: any) {
+      setError(err?.message || 'Network error inspecting HTTP headers')
+      setResults([])
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  React.useEffect(() => {
+    auditHeaders('https://www.ttech.bond')
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  const presentCount = results.filter(r => r.status === 'present').length
+  const grade = presentCount >= 6 ? 'A+' : presentCount >= 5 ? 'A' : presentCount >= 3 ? 'B' : presentCount >= 1 ? 'C' : 'F'
 
   return (
     <div className="bg-[#0a0a0a] border border-[#222222] rounded-2xl p-6 space-y-5 font-mono text-xs shadow-sm">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between flex-wrap gap-2">
         <div className="flex items-center gap-2">
           <ShieldAlert className="w-4 h-4 text-[#a7f432]" />
           <h3 className="font-semibold text-sm text-white">HTTP Security Headers Diagnostic</h3>
         </div>
-        <span className="px-2 py-0.5 rounded bg-[#0f1f16] border border-[#a7f432]/40 text-[#a7f432] font-semibold text-[11px]">
-          Score: A+ (Protected)
-        </span>
+        {results.length > 0 && (
+          <span className={`px-2 py-0.5 rounded border font-semibold text-[11px] ${presentCount >= 4 ? 'bg-[#0f1f16] border-[#a7f432]/40 text-[#a7f432]' : 'bg-amber-500/10 border-amber-500/30 text-amber-400'}`}>
+            Grade: {grade} ({presentCount}/{SECURITY_HEADER_SPECS.length} Headers)
+          </span>
+        )}
       </div>
 
       <div className="flex gap-2">
@@ -1203,20 +1266,27 @@ function HttpHeaderCheckerTool({ onCopy, copied }: { onCopy: (s: string) => void
         />
         <button
           type="button"
-          onClick={() => setAnalyzed(true)}
+          onClick={() => auditHeaders()}
+          disabled={loading}
           className="px-4 py-3 rounded-xl bg-[#a7f432] text-black font-semibold hover:opacity-95 shrink-0"
         >
-          Audit Headers
+          {loading ? 'Auditing...' : 'Audit Headers'}
         </button>
       </div>
 
-      {analyzed && (
+      {error && (
+        <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs">
+          {error}
+        </div>
+      )}
+
+      {results.length > 0 && (
         <div className="space-y-3 pt-1">
           <div className="flex items-center justify-between">
-            <span className="text-zinc-400 font-medium">Security Header Audit Results:</span>
+            <span className="text-zinc-400 font-medium">Live Security Header Audit Results:</span>
             <button
               type="button"
-              onClick={() => onCopy(securityHeaders.map(h => `${h.name}: ${h.value}`).join('\n'))}
+              onClick={() => onCopy(results.map(h => `${h.name}: ${h.value}`).join('\n'))}
               className="text-[#a7f432] hover:underline flex items-center gap-1"
             >
               {copied ? <Check className="w-3 h-3 text-[#a7f432]" /> : <Copy className="w-3 h-3" />}
@@ -1225,15 +1295,15 @@ function HttpHeaderCheckerTool({ onCopy, copied }: { onCopy: (s: string) => void
           </div>
 
           <div className="space-y-2">
-            {securityHeaders.map(h => (
+            {results.map(h => (
               <div key={h.name} className="p-3.5 rounded-xl bg-[#111111] border border-[#222222] space-y-1">
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-white text-xs">{h.name}</span>
-                  <span className="text-[#a7f432] text-[10px] font-semibold flex items-center gap-1">
-                    <CheckCircle2 className="w-3.5 h-3.5" /> Present
+                  <span className={`text-[10px] font-semibold flex items-center gap-1 ${h.status === 'present' ? 'text-[#a7f432]' : 'text-amber-400'}`}>
+                    {h.status === 'present' ? <><CheckCircle2 className="w-3.5 h-3.5" /> Present</> : <><AlertTriangle className="w-3.5 h-3.5" /> Missing</>}
                   </span>
                 </div>
-                <code className="text-[#a7f432] font-mono text-[11px] block break-all">{h.value}</code>
+                <code className={`${h.status === 'present' ? 'text-[#a7f432]' : 'text-zinc-500'} font-mono text-[11px] block break-all`}>{h.value}</code>
                 <p className="text-zinc-500 text-[11px]">{h.desc}</p>
               </div>
             ))}

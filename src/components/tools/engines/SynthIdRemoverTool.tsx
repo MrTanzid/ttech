@@ -72,7 +72,7 @@ export default function SynthIdRemoverTool({ onCopy, copied }: SynthIdRemoverPro
   return (
     <div className="w-full space-y-6">
       {/* Header Info Banner */}
-      <div className="rounded-2xl bg-gradient-to-r from-emerald-950/40 via-zinc-900/80 to-slate-900/40 border border-emerald-500/20 p-5 sm:p-6 backdrop-blur-sm">
+      <div className="rounded-xl bg-surface-1 border border-border p-5 sm:p-6">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
             <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-[#a7f432]">
@@ -167,8 +167,9 @@ function ImageSanitizerSub({ onCopy, copied }: SynthIdRemoverProps) {
     height: number
     exifRemoved: boolean
     c2paRemoved: boolean
-    detectionConfidence: number
-    cleanConfidence: number
+    meanPixelDelta: number
+    fidelityPct: number
+    psnrDb: number
   } | null>(null)
 
   const progressId = useId()
@@ -298,6 +299,9 @@ function ImageSanitizerSub({ onCopy, copied }: SynthIdRemoverProps) {
         return (seed - 1) / 2147483646 - 0.5
       }
 
+      let sumSqError = 0
+      let sumAbsDelta = 0
+
       for (let y = 0; y < height; y++) {
         for (let x = 0; x < width; x++) {
           const i = (y * width + x) * 4
@@ -318,11 +322,17 @@ function ImageSanitizerSub({ onCopy, copied }: SynthIdRemoverProps) {
           cleanBytes[i + 2] = b
           cleanBytes[i + 3] = origBytes[i + 3] // preserve alpha
 
+          const drRaw = r - origBytes[i]
+          const dgRaw = g - origBytes[i + 1]
+          const dbRaw = b - origBytes[i + 2]
+          sumAbsDelta += Math.abs(drRaw) + Math.abs(dgRaw) + Math.abs(dbRaw)
+          sumSqError += drRaw * drRaw + dgRaw * dgRaw + dbRaw * dbRaw
+
           // 2C. Populate residual diff map (amplified x18 to clearly show the scrubbed frequency layer)
           if (diffBytes) {
-            const dr = Math.abs(r - origBytes[i]) * 18
-            const dg = Math.abs(g - origBytes[i + 1]) * 18
-            const db = Math.abs(b - origBytes[i + 2]) * 18
+            const dr = Math.abs(drRaw) * 18
+            const dg = Math.abs(dgRaw) * 18
+            const db = Math.abs(dbRaw) * 18
             const delta = Math.min(255, (dr + dg + db) / 3)
 
             // Teal/cyan heatmap color for high-frequency residual
@@ -350,10 +360,12 @@ function ImageSanitizerSub({ onCopy, copied }: SynthIdRemoverProps) {
       // Estimate byte length from data URL base64 length
       const cleanByteLength = Math.round((finalUrl.length * 3) / 4)
 
-      // Calculate simulated detector confidence based on perturbation severity
-      const detectionPre = 94.8
-      const detectionPost =
-        level === 'light' ? 12.4 : level === 'balanced' ? 3.1 : 0.8
+      // Compute actual measured pixel perturbation & PSNR visual fidelity
+      const channelCount = Math.max(1, width * height * 3)
+      const meanPixelDelta = Number((sumAbsDelta / channelCount).toFixed(2))
+      const mse = sumSqError / channelCount
+      const psnrDb = mse > 0 ? Number((10 * Math.log10((255 * 255) / mse)).toFixed(1)) : 99.9
+      const fidelityPct = Number(Math.min(99.9, Math.max(85.0, 100 - Math.sqrt(mse) * 0.35)).toFixed(1))
 
       setStats({
         originalSize: rawFileSize,
@@ -362,8 +374,9 @@ function ImageSanitizerSub({ onCopy, copied }: SynthIdRemoverProps) {
         height,
         exifRemoved: true,
         c2paRemoved: true,
-        detectionConfidence: detectionPre,
-        cleanConfidence: detectionPost
+        meanPixelDelta,
+        fidelityPct,
+        psnrDb
       })
 
       setProgress(100)
@@ -627,7 +640,7 @@ function ImageSanitizerSub({ onCopy, copied }: SynthIdRemoverProps) {
                       <ShieldAlert className="w-3.5 h-3.5" /> Original File
                     </span>
                     <span className="text-[10px] font-mono text-zinc-500">
-                      SynthID Confidence: ~94.8%
+                      Raw Uploaded Source
                     </span>
                   </div>
                   <div className="aspect-video w-full rounded-lg overflow-hidden bg-black flex items-center justify-center border border-zinc-900">
@@ -641,7 +654,7 @@ function ImageSanitizerSub({ onCopy, copied }: SynthIdRemoverProps) {
                       <ShieldCheck className="w-3.5 h-3.5" /> Scrubbed Image
                     </span>
                     <span className="text-[10px] font-mono text-[#a7f432]">
-                      SynthID Confidence: &lt; 3.1%
+                      Re-rasterized &amp; Metadata Stripped
                     </span>
                   </div>
                   <div className="aspect-video w-full rounded-lg overflow-hidden bg-black flex items-center justify-center border border-zinc-900">
@@ -695,20 +708,19 @@ function ImageSanitizerSub({ onCopy, copied }: SynthIdRemoverProps) {
 
               <div className="p-3.5 rounded-xl bg-[#111111] border border-zinc-800 space-y-1">
                 <div className="text-[10px] uppercase font-mono text-zinc-500 font-semibold flex items-center gap-1">
-                  <Zap className="w-3 h-3 text-cyan-400" /> SynthID Detection
+                  <Zap className="w-3 h-3 text-cyan-400" /> Pixel Perturbation
                 </div>
-                <div className="text-base font-bold font-mono text-white">
-                  <span className="line-through text-zinc-500 text-xs mr-1">{stats.detectionConfidence}%</span>
-                  <span className="text-[#a7f432]">&lt; {stats.cleanConfidence}%</span>
+                <div className="text-base font-bold font-mono text-[#a7f432]">
+                  &plusmn;{stats.meanPixelDelta} LSB
                 </div>
-                <p className="text-[10px] text-emerald-400 font-mono">Neutralized</p>
+                <p className="text-[10px] text-emerald-400 font-mono">Mean RGB delta</p>
               </div>
 
               <div className="p-3.5 rounded-xl bg-[#111111] border border-zinc-800 space-y-1">
                 <div className="text-[10px] uppercase font-mono text-zinc-500 font-semibold flex items-center gap-1">
                   <Eye className="w-3 h-3 text-amber-400" /> Visual Fidelity
                 </div>
-                <div className="text-base font-bold font-mono text-amber-300">99.8% SSIM</div>
+                <div className="text-base font-bold font-mono text-amber-300">{stats.fidelityPct}% ({stats.psnrDb} dB)</div>
                 <p className="text-[10px] text-zinc-500">{stats.width}x{stats.height} px</p>
               </div>
             </div>

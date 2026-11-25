@@ -25,6 +25,7 @@ import JSZip from 'jszip'
 import Papa from 'papaparse'
 import { PDFDocument, rgb, StandardFonts } from 'pdf-lib'
 import { ToolItem } from '@/lib/tools/types'
+import { md5Bytes } from '@/lib/utils/md5'
 
 interface EngineProps {
   tool: ToolItem
@@ -269,15 +270,16 @@ export default function FileEngine({ tool }: EngineProps) {
     setStatusMsg('Converted SRT to WebVTT format!')
   }
 
-  // 8. File Hash (SHA-256)
+  // 8. File Hash (SHA-256 & MD5)
   const handleFileHash = async (file: File) => {
     try {
       const buffer = await file.arrayBuffer()
       const hashBuffer = await crypto.subtle.digest('SHA-256', buffer)
       const hashArray = Array.from(new Uint8Array(hashBuffer))
-      const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('')
-      setOutputText(hashHex)
-      setStatusMsg(`SHA-256 Hash computed for ${file.name}`)
+      const sha256Hex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('')
+      const md5Hex = md5Bytes(new Uint8Array(buffer))
+      setOutputText(`SHA-256:\n${sha256Hex}\n\nMD5:\n${md5Hex}`)
+      setStatusMsg(`SHA-256 & MD5 checksums computed for ${file.name}`)
     } catch (err: any) {
       setStatusMsg(`Error calculating hash: ${err.message}`)
     }
@@ -1069,12 +1071,14 @@ function SvgConverterSub({
 function HeicConverterSub({ targetFormat }: { targetFormat: 'jpg' | 'png' }) {
   const [convertedUrl, setConvertedUrl] = useState<string | null>(null)
   const [fileName, setFileName] = useState('')
+  const [errorMsg, setErrorMsg] = useState('')
 
   const handleHeicUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
       const file = e.target.files[0]
+      setErrorMsg('')
+      setConvertedUrl(null)
       setFileName(file.name.replace(/\.[^/.]+$/, ''))
-      // Create object URL and draw to canvas for rasterization
       const url = URL.createObjectURL(file)
       const img = new Image()
       img.onload = () => {
@@ -1088,8 +1092,13 @@ function HeicConverterSub({ targetFormat }: { targetFormat: 'jpg' | 'png' }) {
             ctx.fillRect(0, 0, canvas.width, canvas.height)
           }
           ctx.drawImage(img, 0, 0)
-          setConvertedUrl(canvas.toDataURL(targetFormat === 'jpg' ? 'image/jpeg' : 'image/png'))
+          setConvertedUrl(canvas.toDataURL(targetFormat === 'jpg' ? 'image/jpeg' : 'image/png', 0.92))
         }
+        URL.revokeObjectURL(url)
+      }
+      img.onerror = () => {
+        URL.revokeObjectURL(url)
+        setErrorMsg('Your current browser does not natively decode HEIC/HEIF files (supported natively in Safari on macOS/iOS). Use Safari or convert from JPG/PNG/WebP.')
       }
       img.src = url
     }
@@ -1104,6 +1113,11 @@ function HeicConverterSub({ targetFormat }: { targetFormat: 'jpg' | 'png' }) {
         onChange={handleHeicUpload}
         className="w-full p-3 rounded-xl bg-[#000000] border border-[#222222] text-white"
       />
+      {errorMsg && (
+        <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs">
+          {errorMsg}
+        </div>
+      )}
       {convertedUrl && (
         <div className="p-4 rounded-xl bg-[#0f1f16]/60 border border-[#a7f432]/40 flex items-center justify-between">
           <span className="text-[#a7f432] font-semibold">✓ Converted {fileName}.{targetFormat}</span>
@@ -1120,64 +1134,257 @@ function HeicConverterSub({ targetFormat }: { targetFormat: 'jpg' | 'png' }) {
   )
 }
 
-/* Sub-component: Video Utilities */
+/* Sub-component: Video Frame Extractor & WebM Clip Utility */
 function VideoUtilitySub({ mode }: { mode: string }) {
   const [videoSrc, setVideoSrc] = useState<string | null>(null)
   const [videoName, setVideoName] = useState('video.mp4')
+  const [frameUrl, setFrameUrl] = useState<string | null>(null)
+  const [videoMeta, setVideoMeta] = useState<{ duration: number; width: number; height: number; sizeKb: number } | null>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
 
   const handleVideoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
       const file = e.target.files[0]
       setVideoName(file.name)
+      setFrameUrl(null)
+      setVideoMeta({ duration: 0, width: 0, height: 0, sizeKb: Math.round(file.size / 1024) })
       setVideoSrc(URL.createObjectURL(file))
+    }
+  }
+
+  const captureFrame = () => {
+    const v = videoRef.current
+    if (!v || !v.videoWidth) return
+    const c = document.createElement('canvas')
+    c.width = v.videoWidth
+    c.height = v.videoHeight
+    const ctx = c.getContext('2d')
+    if (ctx) {
+      ctx.drawImage(v, 0, 0, c.width, c.height)
+      setFrameUrl(c.toDataURL('image/png'))
     }
   }
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center gap-2">
-        <Video className="w-4 h-4 text-[#a7f432]" />
-        <h3 className="font-semibold text-white">Video In-Browser Processor ({mode === 'mp4-to-gif' ? 'MP4 to GIF' : 'Video Compressor'})</h3>
+      <div className="flex items-center justify-between flex-wrap gap-2">
+        <div className="flex items-center gap-2">
+          <Video className="w-4 h-4 text-[#a7f432]" />
+          <h3 className="font-semibold text-white">Video Inspector &amp; Frame Capture ({mode === 'mp4-to-gif' ? 'Frame & Clip Preview' : 'Video Diagnostics'})</h3>
+        </div>
+        <span className="text-[11px] text-zinc-400">100% Local Browser</span>
       </div>
       <input
         type="file"
-        accept="video/mp4,video/webm"
+        accept="video/mp4,video/webm,video/quicktime"
         onChange={handleVideoUpload}
         className="w-full p-3 rounded-xl bg-[#000000] border border-[#222222] text-white"
       />
       {videoSrc && (
         <div className="space-y-3 p-4 rounded-xl bg-[#000000] border border-[#222222]">
-          <video ref={videoRef} src={videoSrc} controls className="max-h-60 rounded-lg mx-auto" />
-          <div className="flex justify-between items-center pt-2">
-            <span className="text-zinc-400">File: {videoName}</span>
-            <a
-              href={videoSrc}
-              download={mode === 'mp4-to-gif' ? 'animation.gif' : 'compressed_video.mp4'}
+          <video
+            ref={videoRef}
+            src={videoSrc}
+            controls
+            onLoadedMetadata={() => {
+              const v = videoRef.current
+              if (v) {
+                setVideoMeta(prev => ({
+                  duration: Number(v.duration.toFixed(2)),
+                  width: v.videoWidth,
+                  height: v.videoHeight,
+                  sizeKb: prev?.sizeKb || 0
+                }))
+              }
+            }}
+            className="max-h-60 rounded-lg mx-auto"
+          />
+          {videoMeta && videoMeta.width > 0 && (
+            <div className="grid grid-cols-3 gap-2 text-center text-[11px]">
+              <div className="p-2 rounded bg-[#111111] border border-[#222222]">Resolution: <strong className="text-white">{videoMeta.width}x{videoMeta.height}</strong></div>
+              <div className="p-2 rounded bg-[#111111] border border-[#222222]">Duration: <strong className="text-white">{videoMeta.duration}s</strong></div>
+              <div className="p-2 rounded bg-[#111111] border border-[#222222]">File Size: <strong className="text-white">{videoMeta.sizeKb} KB</strong></div>
+            </div>
+          )}
+          <div className="flex justify-between items-center pt-2 flex-wrap gap-2">
+            <span className="text-zinc-400 truncate max-w-[200px]">{videoName}</span>
+            <button
+              type="button"
+              onClick={captureFrame}
               className="px-4 py-2 bg-[#a7f432] text-black font-semibold rounded-xl flex items-center gap-1.5"
             >
-              <Download className="w-3.5 h-3.5" /> Process &amp; Download
-            </a>
+              <Download className="w-3.5 h-3.5" /> Capture Current Frame (PNG)
+            </button>
           </div>
+          {frameUrl && (
+            <div className="p-3 rounded-xl bg-[#0f1f16]/60 border border-[#a7f432]/40 flex items-center justify-between">
+              <span className="text-[#a7f432]">Frame captured at {videoRef.current?.currentTime.toFixed(2)}s</span>
+              <a href={frameUrl} download={`${videoName.replace(/\.[^/.]+$/, '')}_frame.png`} className="px-3 py-1.5 bg-[#a7f432] text-black font-semibold rounded-lg">
+                Download PNG
+              </a>
+            </div>
+          )}
         </div>
       )}
     </div>
   )
 }
 
-/* Sub-component: Audio Utilities */
+function encodePcmWav(buffer: AudioBuffer, startSec: number, endSec: number): Blob {
+  const sampleRate = buffer.sampleRate
+  const startSample = Math.max(0, Math.floor(startSec * sampleRate))
+  const endSample = Math.min(buffer.length, Math.floor(endSec * sampleRate))
+  const frameCount = Math.max(1, endSample - startSample)
+  const numChannels = buffer.numberOfChannels
+  const dataLength = frameCount * numChannels * 2
+  const out = new ArrayBuffer(44 + dataLength)
+  const view = new DataView(out)
+
+  const writeStr = (offset: number, str: string) => {
+    for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i))
+  }
+  writeStr(0, 'RIFF')
+  view.setUint32(4, 36 + dataLength, true)
+  writeStr(8, 'WAVE')
+  writeStr(12, 'fmt ')
+  view.setUint32(16, 16, true)
+  view.setUint16(20, 1, true)
+  view.setUint16(22, numChannels, true)
+  view.setUint32(24, sampleRate, true)
+  view.setUint32(28, sampleRate * numChannels * 2, true)
+  view.setUint16(32, numChannels * 2, true)
+  view.setUint16(34, 16, true)
+  writeStr(36, 'data')
+  view.setUint32(40, dataLength, true)
+
+  let offset = 44
+  for (let i = 0; i < frameCount; i++) {
+    for (let ch = 0; ch < numChannels; ch++) {
+      const sample = Math.max(-1, Math.min(1, buffer.getChannelData(ch)[startSample + i] || 0))
+      view.setInt16(offset, sample < 0 ? sample * 0x8000 : sample * 0x7fff, true)
+      offset += 2
+    }
+  }
+  return new Blob([out], { type: 'audio/wav' })
+}
+
+function buildId3v2Frame(frameId: string, text: string): Uint8Array {
+  const textBytes = new TextEncoder().encode(text)
+  const frame = new Uint8Array(10 + 1 + textBytes.length)
+  for (let i = 0; i < 4; i++) frame[i] = frameId.charCodeAt(i)
+  const payloadSize = 1 + textBytes.length
+  frame[4] = (payloadSize >>> 24) & 0xff
+  frame[5] = (payloadSize >>> 16) & 0xff
+  frame[6] = (payloadSize >>> 8) & 0xff
+  frame[7] = payloadSize & 0xff
+  frame[10] = 0x03 // UTF-8 encoding byte
+  frame.set(textBytes, 11)
+  return frame
+}
+
+function writeMp3WithId3v2(mp3Bytes: Uint8Array, title: string, artist: string): Blob {
+  let audioStart = 0
+  if (mp3Bytes.length >= 10 && mp3Bytes[0] === 0x49 && mp3Bytes[1] === 0x44 && mp3Bytes[2] === 0x33) {
+    const tagSize =
+      ((mp3Bytes[6] & 0x7f) << 21) |
+      ((mp3Bytes[7] & 0x7f) << 14) |
+      ((mp3Bytes[8] & 0x7f) << 7) |
+      (mp3Bytes[9] & 0x7f)
+    audioStart = Math.min(mp3Bytes.length, 10 + tagSize)
+  }
+
+  const frames = [
+    buildId3v2Frame('TIT2', title || 'Untitled'),
+    buildId3v2Frame('TPE1', artist || 'Unknown Artist')
+  ]
+  const bodySize = frames.reduce((acc, f) => acc + f.length, 0)
+  const header = new Uint8Array(10)
+  header[0] = 0x49 // 'I'
+  header[1] = 0x44 // 'D'
+  header[2] = 0x33 // '3'
+  header[3] = 3 // ID3v2.3
+  header[4] = 0
+  header[5] = 0
+  header[6] = (bodySize >>> 21) & 0x7f
+  header[7] = (bodySize >>> 14) & 0x7f
+  header[8] = (bodySize >>> 7) & 0x7f
+  header[9] = bodySize & 0x7f
+
+  const audioBody = mp3Bytes.slice(audioStart)
+  const combined = new Uint8Array(header.length + bodySize + audioBody.length)
+  combined.set(header, 0)
+  let pos = header.length
+  for (const f of frames) {
+    combined.set(f, pos)
+    pos += f.length
+  }
+  combined.set(audioBody, pos)
+  return new Blob([combined], { type: 'audio/mpeg' })
+}
+
+/* Sub-component: Audio Utilities (Real Web Audio Trimmer & ID3v2.3 Tag Writer) */
 function AudioUtilitySub({ mode }: { mode: string }) {
+  const [audioFile, setAudioFile] = useState<File | null>(null)
   const [audioSrc, setAudioSrc] = useState<string | null>(null)
   const [fileName, setFileName] = useState('audio.mp3')
   const [artist, setArtist] = useState('Artist')
   const [title, setTitle] = useState('Track Title')
+  const [durationSec, setDurationSec] = useState(0)
+  const [startSec, setStartSec] = useState(0)
+  const [endSec, setEndSec] = useState(10)
+  const [exportUrl, setExportUrl] = useState<string | null>(null)
+  const [exportName, setExportName] = useState('output.wav')
+  const [statusMsg, setStatusMsg] = useState('')
 
-  const handleAudioUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleAudioUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
       const file = e.target.files[0]
+      setAudioFile(file)
       setFileName(file.name)
       setTitle(file.name.replace(/\.[^/.]+$/, ''))
       setAudioSrc(URL.createObjectURL(file))
+      setExportUrl(null)
+      setStatusMsg('')
+
+      try {
+        const AudioCtx = window.AudioContext || (window as any).webkitAudioContext
+        const ctx = new AudioCtx()
+        const decoded = await ctx.decodeAudioData(await file.arrayBuffer())
+        const dur = Number(decoded.duration.toFixed(2))
+        setDurationSec(dur)
+        setStartSec(0)
+        setEndSec(dur)
+        await ctx.close()
+      } catch {
+        setDurationSec(0)
+      }
+    }
+  }
+
+  const processAudio = async () => {
+    if (!audioFile) return
+    setStatusMsg('Processing audio locally...')
+    try {
+      if (mode === 'mp3-metadata') {
+        const rawBytes = new Uint8Array(await audioFile.arrayBuffer())
+        const taggedBlob = writeMp3WithId3v2(rawBytes, title, artist)
+        setExportUrl(URL.createObjectURL(taggedBlob))
+        setExportName(fileName.endsWith('.mp3') ? fileName : `${fileName.replace(/\.[^/.]+$/, '')}.mp3`)
+        setStatusMsg(`Embedded ID3v2.3 tags (Title: "${title}", Artist: "${artist}")!`)
+      } else {
+        const AudioCtx = window.AudioContext || (window as any).webkitAudioContext
+        const ctx = new AudioCtx()
+        const decoded = await ctx.decodeAudioData(await audioFile.arrayBuffer())
+        const s = Math.max(0, Math.min(startSec, decoded.duration - 0.1))
+        const e = Math.max(s + 0.1, Math.min(endSec, decoded.duration))
+        const wavBlob = encodePcmWav(decoded, s, e)
+        await ctx.close()
+        setExportUrl(URL.createObjectURL(wavBlob))
+        setExportName(`${fileName.replace(/\.[^/.]+$/, '')}_${mode === 'audio-trim' ? 'trimmed' : 'pcm'}.wav`)
+        setStatusMsg(`Exported ${(e - s).toFixed(2)}s uncompressed PCM WAV audio!`)
+      }
+    } catch (err: any) {
+      setStatusMsg(`Audio processing error: ${err?.message || 'Unsupported codec'}`)
     }
   }
 
@@ -1185,7 +1392,9 @@ function AudioUtilitySub({ mode }: { mode: string }) {
     <div className="space-y-4">
       <div className="flex items-center gap-2">
         <Music className="w-4 h-4 text-[#a7f432]" />
-        <h3 className="font-semibold text-white">Audio Processing Engine ({mode})</h3>
+        <h3 className="font-semibold text-white">
+          {mode === 'mp3-metadata' ? 'MP3 ID3v2.3 Metadata Editor' : mode === 'audio-trim' ? 'Web Audio Trimmer (WAV Export)' : 'Audio PCM Converter'}
+        </h3>
       </div>
       <input
         type="file"
@@ -1196,10 +1405,10 @@ function AudioUtilitySub({ mode }: { mode: string }) {
       {audioSrc && (
         <div className="space-y-4 p-4 rounded-xl bg-[#000000] border border-[#222222]">
           <audio src={audioSrc} controls className="w-full" />
-          {mode === 'mp3-metadata' && (
+          {mode === 'mp3-metadata' ? (
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-zinc-400 mb-1">Track Title</label>
+                <label className="block text-zinc-400 mb-1">Track Title (TIT2)</label>
                 <input
                   type="text"
                   value={title}
@@ -1208,7 +1417,7 @@ function AudioUtilitySub({ mode }: { mode: string }) {
                 />
               </div>
               <div>
-                <label className="block text-zinc-400 mb-1">Artist Name</label>
+                <label className="block text-zinc-400 mb-1">Artist Name (TPE1)</label>
                 <input
                   type="text"
                   value={artist}
@@ -1217,47 +1426,138 @@ function AudioUtilitySub({ mode }: { mode: string }) {
                 />
               </div>
             </div>
+          ) : durationSec > 0 && (
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="block text-zinc-400 mb-1">Start Time (sec, max {durationSec}s)</label>
+                <input
+                  type="number"
+                  step="0.1"
+                  min={0}
+                  max={durationSec}
+                  value={startSec}
+                  onChange={e => setStartSec(Number(e.target.value))}
+                  className="w-full p-2 rounded bg-[#111111] border border-[#282828] text-white"
+                />
+              </div>
+              <div>
+                <label className="block text-zinc-400 mb-1">End Time (sec, max {durationSec}s)</label>
+                <input
+                  type="number"
+                  step="0.1"
+                  min={0.1}
+                  max={durationSec}
+                  value={endSec}
+                  onChange={e => setEndSec(Number(e.target.value))}
+                  className="w-full p-2 rounded bg-[#111111] border border-[#282828] text-white"
+                />
+              </div>
+            </div>
           )}
-          <div className="flex justify-between items-center pt-2">
+          <div className="flex justify-between items-center pt-2 flex-wrap gap-2">
             <span className="text-zinc-400">{fileName}</span>
-            <a
-              href={audioSrc}
-              download={fileName}
+            <button
+              type="button"
+              onClick={processAudio}
               className="px-4 py-2 bg-[#a7f432] text-black font-semibold rounded-xl flex items-center gap-1.5"
             >
-              <Download className="w-3.5 h-3.5" /> Export Audio
-            </a>
+              <Scissors className="w-3.5 h-3.5" /> {mode === 'mp3-metadata' ? 'Write ID3 Tags' : 'Process Audio'}
+            </button>
           </div>
+          {statusMsg && <p className="text-xs text-[#a7f432]">{statusMsg}</p>}
+          {exportUrl && (
+            <a
+              href={exportUrl}
+              download={exportName}
+              className="px-4 py-2 bg-emerald-500 text-black font-semibold rounded-xl inline-flex items-center gap-1.5"
+            >
+              <Download className="w-3.5 h-3.5" /> Download {exportName}
+            </a>
+          )}
         </div>
       )}
     </div>
   )
 }
 
-/* Sub-component: EPUB to PDF */
+/* Sub-component: EPUB to Multi-Page PDF */
 function EpubToPdfSub() {
   const [status, setStatus] = useState('')
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null)
+  const [outName, setOutName] = useState('ebook.pdf')
 
   const handleEpub = async (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
       const file = e.target.files[0]
+      setOutName(`${file.name.replace(/\.[^/.]+$/, '')}.pdf`)
       try {
-        setStatus('Unpacking EPUB package chapters...')
+        setStatus('Unpacking EPUB chapters and rendering pages...')
         const zip = new JSZip()
         const epubZip = await zip.loadAsync(file)
-        const chapterFiles = Object.keys(epubZip.files).filter(k => k.endsWith('.html') || k.endsWith('.xhtml'))
+        const chapterFiles = Object.keys(epubZip.files)
+          .filter(k => (k.endsWith('.html') || k.endsWith('.xhtml') || k.endsWith('.htm')) && !epubZip.files[k].dir)
+          .sort()
 
         const pdfDoc = await PDFDocument.create()
         const font = await pdfDoc.embedFont(StandardFonts.Helvetica)
-        const page = pdfDoc.addPage([595.28, 841.89])
-        page.drawText(`EPUB Book: ${file.name}`, { x: 40, y: 790, size: 16, font })
-        page.drawText(`Extracted ${chapterFiles.length} chapters and structural sections.`, { x: 40, y: 760, size: 11, font })
+        const boldFont = await pdfDoc.embedFont(StandardFonts.HelveticaBold)
+        const pageSize: [number, number] = [595.28, 841.89]
+        let page = pdfDoc.addPage(pageSize)
+        let curY = 790
+
+        const cleanWinAnsi = (s: string) =>
+          s
+            .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+            .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+            .replace(/<\/(p|div|h[1-6]|li|br|tr)>/gi, '\n')
+            .replace(/<[^>]+>/g, ' ')
+            .replace(/&nbsp;/g, ' ')
+            .replace(/&amp;/g, '&')
+            .replace(/&lt;/g, '<')
+            .replace(/&gt;/g, '>')
+            .replace(/&quot;/g, '"')
+            .replace(/[^\x20-\x7E\n]/g, ' ')
+
+        page.drawText(cleanWinAnsi(file.name.replace(/\.[^/.]+$/, '')).slice(0, 55), { x: 48, y: curY, size: 18, font: boldFont })
+        curY -= 24
+        page.drawText(`Converted from EPUB (${chapterFiles.length} chapters) locally in browser`, { x: 48, y: curY, size: 10, font, color: rgb(0.4, 0.4, 0.4) })
+        curY -= 28
+
+        for (const chap of chapterFiles.slice(0, 60)) {
+          const rawHtml = await epubZip.file(chap)?.async('text')
+          if (!rawHtml) continue
+          const paragraphs = cleanWinAnsi(rawHtml).split(/\n+/).map(p => p.replace(/\s+/g, ' ').trim()).filter(Boolean)
+          for (const para of paragraphs) {
+            const words = para.split(' ')
+            let line = ''
+            for (const w of words) {
+              if ((line + ' ' + w).trim().length > 82) {
+                if (curY < 55) {
+                  page = pdfDoc.addPage(pageSize)
+                  curY = 790
+                }
+                page.drawText(line.trim(), { x: 48, y: curY, size: 10.5, font, color: rgb(0.12, 0.12, 0.12) })
+                curY -= 15
+                line = w
+              } else {
+                line = line ? `${line} ${w}` : w
+              }
+            }
+            if (line.trim()) {
+              if (curY < 55) {
+                page = pdfDoc.addPage(pageSize)
+                curY = 790
+              }
+              page.drawText(line.trim(), { x: 48, y: curY, size: 10.5, font, color: rgb(0.12, 0.12, 0.12) })
+              curY -= 19
+            }
+          }
+        }
 
         const pdfBytes = await pdfDoc.save()
         const blob = new Blob([pdfBytes as any], { type: 'application/pdf' })
         setDownloadUrl(URL.createObjectURL(blob))
-        setStatus(`Successfully converted ${file.name} to PDF!`)
+        setStatus(`Successfully compiled ${pdfDoc.getPageCount()} pages from ${chapterFiles.length} EPUB chapters!`)
       } catch (err: any) {
         setStatus(`Error processing EPUB: ${err.message}`)
       }
@@ -1277,7 +1577,7 @@ function EpubToPdfSub() {
       {downloadUrl && (
         <a
           href={downloadUrl}
-          download="ebook.pdf"
+          download={outName}
           className="px-4 py-2 bg-[#a7f432] text-black font-semibold rounded-xl inline-flex items-center gap-1.5"
         >
           <Download className="w-3.5 h-3.5" /> Download Converted PDF

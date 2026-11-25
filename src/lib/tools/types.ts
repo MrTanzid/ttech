@@ -44,6 +44,9 @@ export interface ToolItem {
   howToUse?: string[]
   examples?: ToolExample[]
   faqs?: ToolFAQ[]
+  seoTitle?: string
+  targetKeyword?: string
+  noindex?: boolean
   badge?: string
   popularity?: number
   isFeatured?: boolean

@@ -1,6 +1,6 @@
 # TTech - Complete Free Online Tools Directory (llms-full.txt)
 
-> Complete index of all 433 canonical utilities available on TTech (https://www.ttech.bond).
+> Complete index of all 429 canonical utilities available on TTech (https://www.ttech.bond).
 
 
 ## Category: Calculator Tools (44 tools)
@@ -130,7 +130,7 @@ Category URL: https://www.ttech.bond/category/calculators
 - URL: https://www.ttech.bond/tools/tip-calculator
 - Description: Calculate restaurant tips, service gratuity, and split the bill evenly between multiple guests.
 - Engine: calculator
-- Keywords: tip calculator, gratuity, split bill, restaurant tip
+- Keywords: tip calculator, gratuity calculator, split bill calculator, restaurant tip percentage, calculate tip per person, tipping etiquette guide
 
 ### [US Take-Home Paycheck Calculator](https://www.ttech.bond/tools/paycheck-calculator)
 - URL: https://www.ttech.bond/tools/paycheck-calculator
@@ -401,7 +401,7 @@ Category URL: https://www.ttech.bond/category/date-time
 - Keywords: billable hours calculator, lawyer billing tenths, client billing hours, timesheet invoice
 
 
-## Category: Text and Writing Tools (45 tools)
+## Category: Text and Writing Tools (46 tools)
 Category URL: https://www.ttech.bond/category/text-writing
 
 ### [Word Counter](https://www.ttech.bond/tools/word-counter)
@@ -674,8 +674,14 @@ Category URL: https://www.ttech.bond/category/text-writing
 - Engine: security
 - Keywords: data redaction tool, redact text, redact ssn, sanitize pii, redact credit card numbers
 
+### [SynthID Remover](https://www.ttech.bond/tools/synthid-remover)
+- URL: https://www.ttech.bond/tools/synthid-remover
+- Description: Remove or disrupt SynthID steganographic watermarks and C2PA metadata from AI images and text. 100% private in-browser sanitization.
+- Engine: security
+- Keywords: synthid remover, remove synthid, synthid watermark remover, remove ai watermark, c2pa metadata remover, synthid text remover, imagen watermark remover, ai watermark disruptor, anti synthid
 
-## Category: PDF and Document Tools (41 tools)
+
+## Category: PDF and Document Tools (40 tools)
 Category URL: https://www.ttech.bond/category/pdf-documents
 
 ### [PDF to JPG Converter](https://www.ttech.bond/tools/pdf-to-jpg-converter)
@@ -779,12 +785,6 @@ Category URL: https://www.ttech.bond/category/pdf-documents
 - Description: Remove owner passwords and printing/editing restrictions from PDF files you have permissions for.
 - Engine: pdf
 - Keywords: unlock pdf, remove pdf password, pdf permissions, unrestrict pdf
-
-### [PDF Password Protector](https://www.ttech.bond/tools/pdf-password-protector)
-- URL: https://www.ttech.bond/tools/pdf-password-protector
-- Description: Protect confidential PDF files with strong password encryption and AES privacy controls.
-- Engine: pdf
-- Keywords: protect pdf, encrypt pdf, password protect pdf, secure pdf
 
 ### [PDF Watermark Tool](https://www.ttech.bond/tools/pdf-watermark-tool)
 - URL: https://www.ttech.bond/tools/pdf-watermark-tool
@@ -1006,6 +1006,18 @@ Category URL: https://www.ttech.bond/category/image-tools
 - Engine: image
 - Keywords: webp to jpg, convert webp to jpg, webp converter
 
+### [WebP to PNG Converter](https://www.ttech.bond/tools/webp-to-png-converter)
+- URL: https://www.ttech.bond/tools/webp-to-png-converter
+- Description: Convert WebP images to transparent, lossless PNG format directly in your browser without uploading files.
+- Engine: image
+- Keywords: convert webp to png offline in browser, webp to png converter, convert webp to png, free webp to png offline
+
+### [SVG to PNG Converter](https://www.ttech.bond/tools/svg-to-png-converter)
+- URL: https://www.ttech.bond/tools/svg-to-png-converter
+- Description: Rasterize vector SVG files into crisp, high-resolution PNG images at 1x, 2x, or 4x DPI scale offline in browser.
+- Engine: image
+- Keywords: svg to png converter high resolution offline, svg to png, convert svg to png offline, high res svg to png, svg to webp, convert svg to webp, svg to high res png, rasterize svg online, vector to png, svg scale converter, transparent svg to png
+
 ### [JPG to WebP Converter](https://www.ttech.bond/tools/jpg-to-webp-converter)
 - URL: https://www.ttech.bond/tools/jpg-to-webp-converter
 - Description: Convert JPG images to next-gen WebP format for 30%+ smaller file sizes and faster Google PageSpeed scores.
@@ -1126,29 +1138,11 @@ Category URL: https://www.ttech.bond/category/image-tools
 - Engine: image
 - Keywords: transparent background checker, check png transparency, is background transparent, alpha channel check
 
-### [SVG to High-Res PNG & WebP Converter](https://www.ttech.bond/tools/svg-to-png-converter)
-- URL: https://www.ttech.bond/tools/svg-to-png-converter
-- Description: Rasterize scalable vector SVG graphics into high-resolution PNG, WebP, and JPG images with DPI scaling up to 8x.
-- Engine: file
-- Keywords: svg to png, svg to webp, convert svg to webp, svg to high res png, rasterize svg online, vector to png, svg scale converter, transparent svg to png
-
 ### [SVG to JPG Converter](https://www.ttech.bond/tools/svg-to-jpg-converter)
 - URL: https://www.ttech.bond/tools/svg-to-jpg-converter
 - Description: Convert SVG vector graphics to JPG pictures with custom background color filling.
 - Engine: file
 - Keywords: svg to jpg, convert svg to jpeg, vector to jpg
-
-### [HEIC to JPG Converter](https://www.ttech.bond/tools/heic-to-jpg-converter)
-- URL: https://www.ttech.bond/tools/heic-to-jpg-converter
-- Description: Convert Apple iPhone HEIC and HEIF photos into universally compatible JPG format.
-- Engine: file
-- Keywords: heic to jpg, convert heic, iphone photo converter, heif to jpg
-
-### [HEIC to PNG Converter](https://www.ttech.bond/tools/heic-to-png-converter)
-- URL: https://www.ttech.bond/tools/heic-to-png-converter
-- Description: Convert Apple iPhone HEIC photos into lossless PNG format directly in the browser.
-- Engine: file
-- Keywords: heic to png, convert heic to png, apple heic image
 
 ### [Placeholder Image Generator](https://www.ttech.bond/tools/placeholder-image-generator)
 - URL: https://www.ttech.bond/tools/placeholder-image-generator
@@ -1240,8 +1234,14 @@ Category URL: https://www.ttech.bond/category/image-tools
 - Engine: security
 - Keywords: exif data remover, remove exif, delete exif tags, strip exif from jpg
 
+### [SynthID Remover](https://www.ttech.bond/tools/synthid-remover)
+- URL: https://www.ttech.bond/tools/synthid-remover
+- Description: Remove or disrupt SynthID steganographic watermarks and C2PA metadata from AI images and text. 100% private in-browser sanitization.
+- Engine: security
+- Keywords: synthid remover, remove synthid, synthid watermark remover, remove ai watermark, c2pa metadata remover, synthid text remover, imagen watermark remover, ai watermark disruptor, anti synthid
 
-## Category: File Conversion and Compression (43 tools)
+
+## Category: File Conversion and Compression (39 tools)
 Category URL: https://www.ttech.bond/category/file-conversion
 
 ### [PDF to JPG Converter](https://www.ttech.bond/tools/pdf-to-jpg-converter)
@@ -1321,6 +1321,18 @@ Category URL: https://www.ttech.bond/category/file-conversion
 - Description: Convert modern WebP images downloaded from websites into standard, universally openable JPG files.
 - Engine: image
 - Keywords: webp to jpg, convert webp to jpg, webp converter
+
+### [WebP to PNG Converter](https://www.ttech.bond/tools/webp-to-png-converter)
+- URL: https://www.ttech.bond/tools/webp-to-png-converter
+- Description: Convert WebP images to transparent, lossless PNG format directly in your browser without uploading files.
+- Engine: image
+- Keywords: convert webp to png offline in browser, webp to png converter, convert webp to png, free webp to png offline
+
+### [SVG to PNG Converter](https://www.ttech.bond/tools/svg-to-png-converter)
+- URL: https://www.ttech.bond/tools/svg-to-png-converter
+- Description: Rasterize vector SVG files into crisp, high-resolution PNG images at 1x, 2x, or 4x DPI scale offline in browser.
+- Engine: image
+- Keywords: svg to png converter high resolution offline, svg to png, convert svg to png offline, high res svg to png, svg to webp, convert svg to webp, svg to high res png, rasterize svg online, vector to png, svg scale converter, transparent svg to png
 
 ### [JPG to WebP Converter](https://www.ttech.bond/tools/jpg-to-webp-converter)
 - URL: https://www.ttech.bond/tools/jpg-to-webp-converter
@@ -1406,41 +1418,11 @@ Category URL: https://www.ttech.bond/category/file-conversion
 - Engine: file
 - Keywords: epub to pdf, ebook to pdf, convert epub, read epub as pdf
 
-### [SVG to High-Res PNG & WebP Converter](https://www.ttech.bond/tools/svg-to-png-converter)
-- URL: https://www.ttech.bond/tools/svg-to-png-converter
-- Description: Rasterize scalable vector SVG graphics into high-resolution PNG, WebP, and JPG images with DPI scaling up to 8x.
-- Engine: file
-- Keywords: svg to png, svg to webp, convert svg to webp, svg to high res png, rasterize svg online, vector to png, svg scale converter, transparent svg to png
-
 ### [SVG to JPG Converter](https://www.ttech.bond/tools/svg-to-jpg-converter)
 - URL: https://www.ttech.bond/tools/svg-to-jpg-converter
 - Description: Convert SVG vector graphics to JPG pictures with custom background color filling.
 - Engine: file
 - Keywords: svg to jpg, convert svg to jpeg, vector to jpg
-
-### [HEIC to JPG Converter](https://www.ttech.bond/tools/heic-to-jpg-converter)
-- URL: https://www.ttech.bond/tools/heic-to-jpg-converter
-- Description: Convert Apple iPhone HEIC and HEIF photos into universally compatible JPG format.
-- Engine: file
-- Keywords: heic to jpg, convert heic, iphone photo converter, heif to jpg
-
-### [HEIC to PNG Converter](https://www.ttech.bond/tools/heic-to-png-converter)
-- URL: https://www.ttech.bond/tools/heic-to-png-converter
-- Description: Convert Apple iPhone HEIC photos into lossless PNG format directly in the browser.
-- Engine: file
-- Keywords: heic to png, convert heic to png, apple heic image
-
-### [MP4 to GIF Converter](https://www.ttech.bond/tools/mp4-to-gif-converter)
-- URL: https://www.ttech.bond/tools/mp4-to-gif-converter
-- Description: Convert short MP4 video clips into animated GIFs with custom frame rates and dimensions.
-- Engine: file
-- Keywords: mp4 to gif, video to gif, convert mp4, animated gif maker
-
-### [Video Compressor](https://www.ttech.bond/tools/video-compressor)
-- URL: https://www.ttech.bond/tools/video-compressor
-- Description: Optimize and reduce video file size with resolution scaling, frame rate adjustments, and bitrate control.
-- Engine: file
-- Keywords: video compressor, compress video, reduce mp4 size, discord video size
 
 ### [Audio Trimmer](https://www.ttech.bond/tools/audio-trimmer)
 - URL: https://www.ttech.bond/tools/audio-trimmer
@@ -1453,12 +1435,6 @@ Category URL: https://www.ttech.bond/category/file-conversion
 - Description: Inspect and edit ID3 tags for MP3 audio files including Song Title, Artist, Album, Year, and Genre.
 - Engine: file
 - Keywords: mp3 metadata editor, id3 tag editor, edit mp3 tags, audio metadata
-
-### [WAV to MP3 Converter](https://www.ttech.bond/tools/wav-to-mp3-converter)
-- URL: https://www.ttech.bond/tools/wav-to-mp3-converter
-- Description: Convert large uncompressed WAV recordings into compressed MP3 audio files.
-- Engine: file
-- Keywords: wav to mp3, convert wav, compress audio, wav converter
 
 ### [VTT to SRT Converter](https://www.ttech.bond/tools/vtt-to-srt-converter)
 - URL: https://www.ttech.bond/tools/vtt-to-srt-converter
@@ -1566,6 +1542,12 @@ Category URL: https://www.ttech.bond/category/developer-tools
 - Engine: pdf
 - Keywords: pdf to markdown, pdf to md, convert pdf to markdown, pdf to llm context
 
+### [SVG to PNG Converter](https://www.ttech.bond/tools/svg-to-png-converter)
+- URL: https://www.ttech.bond/tools/svg-to-png-converter
+- Description: Rasterize vector SVG files into crisp, high-resolution PNG images at 1x, 2x, or 4x DPI scale offline in browser.
+- Engine: image
+- Keywords: svg to png converter high resolution offline, svg to png, convert svg to png offline, high res svg to png, svg to webp, convert svg to webp, svg to high res png, rasterize svg online, vector to png, svg scale converter, transparent svg to png
+
 ### [Image to Base64 Converter](https://www.ttech.bond/tools/image-to-base64-converter)
 - URL: https://www.ttech.bond/tools/image-to-base64-converter
 - Description: Encode any image file into a Data URI Base64 string for inline embedding in HTML, CSS, or JSON.
@@ -1631,12 +1613,6 @@ Category URL: https://www.ttech.bond/category/developer-tools
 - Description: Convert rich HTML webpage markup and blog posts into clean, portable Markdown syntax.
 - Engine: file
 - Keywords: html to markdown, convert html to md, html to gfm
-
-### [SVG to High-Res PNG & WebP Converter](https://www.ttech.bond/tools/svg-to-png-converter)
-- URL: https://www.ttech.bond/tools/svg-to-png-converter
-- Description: Rasterize scalable vector SVG graphics into high-resolution PNG, WebP, and JPG images with DPI scaling up to 8x.
-- Engine: file
-- Keywords: svg to png, svg to webp, convert svg to webp, svg to high res png, rasterize svg online, vector to png, svg scale converter, transparent svg to png
 
 ### [File Hash Generator](https://www.ttech.bond/tools/file-hash-generator)
 - URL: https://www.ttech.bond/tools/file-hash-generator
@@ -2960,7 +2936,7 @@ Category URL: https://www.ttech.bond/category/business-work
 - URL: https://www.ttech.bond/tools/tip-calculator
 - Description: Calculate restaurant tips, service gratuity, and split the bill evenly between multiple guests.
 - Engine: calculator
-- Keywords: tip calculator, gratuity, split bill, restaurant tip
+- Keywords: tip calculator, gratuity calculator, split bill calculator, restaurant tip percentage, calculate tip per person, tipping etiquette guide
 
 ### [US Take-Home Paycheck Calculator](https://www.ttech.bond/tools/paycheck-calculator)
 - URL: https://www.ttech.bond/tools/paycheck-calculator
@@ -3640,7 +3616,7 @@ Category URL: https://www.ttech.bond/category/everyday-life
 - URL: https://www.ttech.bond/tools/tip-calculator
 - Description: Calculate restaurant tips, service gratuity, and split the bill evenly between multiple guests.
 - Engine: calculator
-- Keywords: tip calculator, gratuity, split bill, restaurant tip
+- Keywords: tip calculator, gratuity calculator, split bill calculator, restaurant tip percentage, calculate tip per person, tipping etiquette guide
 
 ### [How Long Will My Money Last Calculator](https://www.ttech.bond/tools/how-long-will-my-money-last-calculator)
 - URL: https://www.ttech.bond/tools/how-long-will-my-money-last-calculator
@@ -4051,7 +4027,7 @@ Category URL: https://www.ttech.bond/category/everyday-life
 - Keywords: youtube thumbnail downloader, download youtube thumbnail 1080p, get youtube thumbnail hd, save youtube cover image, maxresdefault download
 
 
-## Category: Social Media and Content Tools (47 tools)
+## Category: Social Media and Content Tools (45 tools)
 Category URL: https://www.ttech.bond/category/social-media
 
 ### [Character Counter](https://www.ttech.bond/tools/character-counter)
@@ -4107,18 +4083,6 @@ Category URL: https://www.ttech.bond/category/social-media
 - Description: Crop and resize photos into clean circular and square avatar profile pictures.
 - Engine: image
 - Keywords: profile picture resizer, avatar resizer, circular crop, pfp maker
-
-### [MP4 to GIF Converter](https://www.ttech.bond/tools/mp4-to-gif-converter)
-- URL: https://www.ttech.bond/tools/mp4-to-gif-converter
-- Description: Convert short MP4 video clips into animated GIFs with custom frame rates and dimensions.
-- Engine: file
-- Keywords: mp4 to gif, video to gif, convert mp4, animated gif maker
-
-### [Video Compressor](https://www.ttech.bond/tools/video-compressor)
-- URL: https://www.ttech.bond/tools/video-compressor
-- Description: Optimize and reduce video file size with resolution scaling, frame rate adjustments, and bitrate control.
-- Engine: file
-- Keywords: video compressor, compress video, reduce mp4 size, discord video size
 
 ### [VTT to SRT Converter](https://www.ttech.bond/tools/vtt-to-srt-converter)
 - URL: https://www.ttech.bond/tools/vtt-to-srt-converter
@@ -4352,12 +4316,6 @@ Category URL: https://www.ttech.bond/category/privacy-security
 - Engine: pdf
 - Keywords: unlock pdf, remove pdf password, pdf permissions, unrestrict pdf
 
-### [PDF Password Protector](https://www.ttech.bond/tools/pdf-password-protector)
-- URL: https://www.ttech.bond/tools/pdf-password-protector
-- Description: Protect confidential PDF files with strong password encryption and AES privacy controls.
-- Engine: pdf
-- Keywords: protect pdf, encrypt pdf, password protect pdf, secure pdf
-
 ### [Redact PDF](https://www.ttech.bond/tools/redact-pdf)
 - URL: https://www.ttech.bond/tools/redact-pdf
 - Description: Permanently black out and sanitize sensitive personal information, SSNs, and private text in PDFs.
@@ -4579,4 +4537,10 @@ Category URL: https://www.ttech.bond/category/privacy-security
 - Description: Remove EXIF tags (shutter speed, camera model, date taken, serial number, GPS) from JPG and PNG photos.
 - Engine: security
 - Keywords: exif data remover, remove exif, delete exif tags, strip exif from jpg
+
+### [SynthID Remover](https://www.ttech.bond/tools/synthid-remover)
+- URL: https://www.ttech.bond/tools/synthid-remover
+- Description: Remove or disrupt SynthID steganographic watermarks and C2PA metadata from AI images and text. 100% private in-browser sanitization.
+- Engine: security
+- Keywords: synthid remover, remove synthid, synthid watermark remover, remove ai watermark, c2pa metadata remover, synthid text remover, imagen watermark remover, ai watermark disruptor, anti synthid
 

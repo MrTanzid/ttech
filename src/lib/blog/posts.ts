@@ -6,6 +6,11 @@ import { post39 } from './post39'
 import { post40 } from './post40'
 import { post41 } from './post41'
 import { post42 } from './post42'
+import { post43 } from './post43'
+import { post44 } from './post44'
+import { post45 } from './post45'
+import { post46 } from './post46'
+import { post47 } from './post47'
 
 export const BLOG_POSTS: BlogPost[] = [
   {
@@ -225,9 +230,9 @@ export const BLOG_POSTS: BlogPost[] = [
     ],
     "relatedToolSlugs": [
       "pdf-compressor",
-      "merge-pdf",
-      "split-pdf-tool",
-      "pdf-to-text"
+      "pdf-merger",
+      "pdf-splitter",
+      "pdf-to-text-converter"
     ],
     "tableOfContents": [
       {
@@ -554,8 +559,8 @@ export const BLOG_POSTS: BlogPost[] = [
     "relatedToolSlugs": [
       "json-formatter",
       "json-validator",
-      "json-to-csv",
-      "base64-encoder-decoder"
+      "json-to-csv-converter",
+      "base64-encoder"
     ],
     "tableOfContents": [
       {
@@ -905,8 +910,8 @@ export const BLOG_POSTS: BlogPost[] = [
     ],
     "relatedToolSlugs": [
       "compound-interest-calculator",
-      "loan-amortization-calculator",
-      "investment-return-calculator",
+      "loan-calculator",
+      "savings-calculator",
       "percentage-calculator"
     ],
     "tableOfContents": [
@@ -1102,7 +1107,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "mortgage-calculator",
       "loan-calculator",
       "compound-interest-calculator",
-      "refinance-calculator"
+      "debt-payoff-calculator"
     ],
     "tableOfContents": [
       {
@@ -1949,7 +1954,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "base64-encoder",
       "base64-decoder",
       "jwt-decoder",
-      "url-encoder-decoder"
+      "url-encoder"
     ],
     "tableOfContents": [
       {
@@ -2305,7 +2310,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "What is the salary exempt threshold under the Fair Labor Standards Act (FLSA)?"
     ],
     "relatedToolSlugs": [
-      "hourly-salary-calculator",
+      "hourly-to-salary-calculator",
       "paycheck-calculator",
       "budget-calculator",
       "sales-tax-calculator"
@@ -2678,7 +2683,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "How do gross profit margin and net profit margin differ?"
     ],
     "relatedToolSlugs": [
-      "margin-calculator",
+      "profit-margin-calculator",
       "markup-calculator",
       "percentage-calculator",
       "discount-calculator"
@@ -6221,7 +6226,7 @@ export const BLOG_POSTS: BlogPost[] = [
     ],
     "relatedToolSlugs": [
       "word-counter",
-      "case-converter",
+      "text-case-converter",
       "text-cleaner",
       "text-diff-checker"
     ],
@@ -6938,7 +6943,7 @@ export const BLOG_POSTS: BlogPost[] = [
     "relatedToolSlugs": [
       "mortgage-calculator",
       "loan-calculator",
-      "refinance-calculator",
+      "debt-payoff-calculator",
       "compound-interest-calculator",
       "percentage-calculator"
     ],
@@ -8181,7 +8186,12 @@ export const BLOG_POSTS: BlogPost[] = [
   post39,
   post40,
   post41,
-  post42
+  post42,
+  post43,
+  post44,
+  post45,
+  post46,
+  post47
 ];
 
 function enrichPostWithAuthority(p: BlogPost): BlogPost {

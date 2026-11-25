@@ -2,7 +2,10 @@ import React from 'react'
 import Link from 'next/link'
 import { Shield, CheckCircle } from 'lucide-react'
 import { CATEGORIES } from '@/lib/tools/categories'
+import { getTotalToolCount } from '@/lib/tools/registry'
 import { Logo } from '@/components/brand/Logo'
+
+const TOTAL_TOOLS = getTotalToolCount()
 
 export default function Footer() {
   const popularCategories = CATEGORIES.slice(0, 8)
@@ -41,7 +44,6 @@ export default function Footer() {
               >
                 <div className="space-y-0.5">
                   <div className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
                     <span className="text-xs font-semibold text-foreground group-hover:text-lime transition-colors">TLink: URL Shortener</span>
                   </div>
                   <p className="text-[11px] text-muted-foreground">Shorten, brand &amp; track custom links with instant QR codes.</p>
@@ -169,7 +171,7 @@ export default function Footer() {
               Popular Online Utilities
             </span>
             <Link href="/tools" className="text-xs font-mono text-muted-foreground hover:text-lime transition-colors">
-              Explore 433 Tools &rarr;
+              Explore {TOTAL_TOOLS} Tools &rarr;
             </Link>
           </div>
           <div className="flex flex-wrap gap-x-6 gap-y-2.5 text-xs text-muted-foreground">

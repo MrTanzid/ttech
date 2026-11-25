@@ -7,12 +7,14 @@ interface ShareCalculationButtonProps {
   toolName?: string
   className?: string
   variant?: 'button' | 'pill' | 'card'
+  supportsStateSync?: boolean
 }
 
 export function ShareCalculationButton({
   toolName = 'Calculation',
   className = '',
-  variant = 'pill'
+  variant = 'pill',
+  supportsStateSync = false
 }: ShareCalculationButtonProps) {
   const [copied, setCopied] = useState(false)
 
@@ -45,22 +47,22 @@ export function ShareCalculationButton({
       <button
         type="button"
         onClick={handleShare}
-        aria-label={`Share ${toolName} link`}
-        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-mono text-xs font-medium transition-all duration-200 active:scale-95 ${
+        aria-label={`Copy ${toolName} link`}
+        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-mono text-xs font-medium transition-colors ${
           copied
-            ? 'bg-[#0f1f16] border border-[#a7f432]/60 text-[#a7f432] shadow-xs'
-            : 'bg-secondary/70 hover:bg-secondary border border-border/80 hover:border-[#a7f432]/40 text-foreground hover:text-white shadow-2xs'
+            ? 'bg-primary/15 border border-primary/50 text-primary'
+            : 'bg-surface-2 hover:bg-surface-3 border border-border hover:border-primary/40 text-foreground'
         } ${className}`}
       >
         {copied ? (
           <>
-            <Check className="w-3.5 h-3.5 text-[#a7f432]" />
-            <span>Link Copied!</span>
+            <Check className="w-3.5 h-3.5 text-primary" />
+            <span>Link Copied</span>
           </>
         ) : (
           <>
-            <Share2 className="w-3.5 h-3.5 text-muted-foreground group-hover:text-foreground" />
-            <span>Share Calculation</span>
+            <Share2 className="w-3.5 h-3.5 text-muted-foreground" />
+            <span>{supportsStateSync ? 'Share Calculation' : 'Copy Tool Link'}</span>
           </>
         )}
       </button>
@@ -72,23 +74,23 @@ export function ShareCalculationButton({
     <button
       type="button"
       onClick={handleShare}
-      aria-label={`Share ${toolName} calculation link`}
-      title="Copy shareable link with current inputs"
-      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono font-medium transition-all duration-200 active:scale-95 border ${
+      aria-label={`Copy ${toolName} link`}
+      title={supportsStateSync ? 'Copy shareable link with current inputs' : 'Copy link to this tool'}
+      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono font-medium transition-colors border ${
         copied
-          ? 'bg-[#0f1f16] border-[#a7f432]/60 text-[#a7f432]'
-          : 'bg-secondary/50 hover:bg-secondary border-border/70 hover:border-[#a7f432]/40 text-muted-foreground hover:text-foreground'
+          ? 'bg-primary/15 border-primary/50 text-primary'
+          : 'bg-surface-2 hover:bg-surface-3 border-border hover:border-primary/40 text-muted-foreground hover:text-foreground'
       } ${className}`}
     >
       {copied ? (
         <>
-          <Check className="w-3 h-3 text-[#a7f432]" />
+          <Check className="w-3 h-3 text-primary" />
           <span>Link Copied</span>
         </>
       ) : (
         <>
           <LinkIcon className="w-3 h-3 text-muted-foreground" />
-          <span>Share Link</span>
+          <span>{supportsStateSync ? 'Share Inputs' : 'Copy Link'}</span>
         </>
       )}
     </button>

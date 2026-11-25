@@ -5,16 +5,17 @@ import { ArrowUp } from 'lucide-react'
 
 export function ScrollToTopButton() {
   const [isVisible, setIsVisible] = useState(false)
-  const [scrollProgress, setScrollProgress] = useState(0)
 
   useEffect(() => {
+    let ticking = false
     const handleScroll = () => {
-      const scrollTop = window.scrollY || document.documentElement.scrollTop
-      const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight
-      const progress = scrollHeight > 0 ? Math.min(100, Math.round((scrollTop / scrollHeight) * 100)) : 0
-      
-      setScrollProgress(progress)
-      setIsVisible(scrollTop > 350)
+      if (ticking) return
+      ticking = true
+      requestAnimationFrame(() => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop
+        setIsVisible(scrollTop > 400)
+        ticking = false
+      })
     }
 
     window.addEventListener('scroll', handleScroll, { passive: true })
@@ -28,7 +29,7 @@ export function ScrollToTopButton() {
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
-      behavior: 'smooth'
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
     })
   }
 
@@ -39,13 +40,10 @@ export function ScrollToTopButton() {
       type="button"
       onClick={scrollToTop}
       aria-label="Scroll to top of page"
-      className="fixed bottom-6 right-6 z-40 p-3 rounded-full bg-[#0a0a0a]/90 backdrop-blur-md border border-border/80 text-foreground hover:text-[#a7f432] hover:border-[#a7f432]/50 shadow-lg hover:shadow-[0_0_24px_rgba(167,244,50,0.22)] transition-all duration-300 ease-out hover:-translate-y-1 active:scale-95 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a7f432]"
-      title={`Back to top (${scrollProgress}%)`}
+      className="fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-40 w-11 h-11 rounded-full bg-surface-1 border border-border text-foreground hover:text-primary hover:border-primary/50 shadow-lg flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      title="Back to top"
     >
-      <div className="relative flex items-center justify-center">
-        <ArrowUp className="w-5 h-5 group-hover:-translate-y-0.5 transition-transform duration-200" />
-      </div>
+      <ArrowUp className="w-5 h-5" />
     </button>
   )
 }
-

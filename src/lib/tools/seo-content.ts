@@ -10,20 +10,71 @@ export interface ToolSEOData {
 }
 
 export function getToolSEOData(tool: ToolItem): ToolSEOData {
+  const base = getBaseToolSEOData(tool)
+  const lowerName = tool.name.toLowerCase()
+
+  // Preserve custom tool-level overrides and dedicated custom blocks, while ensuring every tool has unique titles, methodology, and FAQs
+  const hasDedicatedTitle = base.formulaTitle.toLowerCase().includes(lowerName)
+  const formulaTitle = hasDedicatedTitle ? base.formulaTitle : `${tool.name}: ${base.formulaTitle}`
+
+  const toolLead = (tool.longDescription || tool.description || '').trim()
+  const methodology =
+    base.methodology.toLowerCase().includes(lowerName) || base.methodology.startsWith(toolLead.slice(0, 30))
+      ? base.methodology
+      : `${toolLead}${toolLead.endsWith('.') ? '' : '.'} ${base.methodology}`
+
+  const exampleTitle = base.example.title.toLowerCase().includes(lowerName)
+    ? base.example.title
+    : `${tool.name} — ${base.example.title}`
+
+  const hasToolSpecificFaq = base.faqs.some(f => f.question.toLowerCase().includes(lowerName))
+  const keywordPhrase = tool.keywords?.slice(0, 3).join(', ') || lowerName
+  const privacyAnswer =
+    tool.engine === 'seo'
+      ? `${tool.name} performs stateless DNS, TLS, or HTTP header inspections directly against public internet endpoints without logging your queries or storing target URLs.`
+      : `${tool.name} executes 100% locally inside your browser sandbox using client-side Web APIs. None of your inputs, files, or results are transmitted to external servers.`
+
+  const tailoredFaqs: ToolFAQ[] = hasToolSpecificFaq
+    ? base.faqs
+    : [
+        {
+          question: `What does the ${tool.name} do?`,
+          answer: `${tool.longDescription || tool.description} It is built for workflows involving ${keywordPhrase}, with instant browser execution and no account required.`
+        },
+        {
+          question: `Is ${tool.name} private and free to use?`,
+          answer: `Yes. ${tool.name} is 100% free with unlimited runs and zero paywalls. ${privacyAnswer}`
+        },
+        ...base.faqs.slice(0, 2)
+      ]
+
+  return {
+    ...base,
+    formulaTitle,
+    methodology,
+    example: {
+      ...base.example,
+      title: exampleTitle
+    },
+    faqs: tailoredFaqs
+  }
+}
+
+function getBaseToolSEOData(tool: ToolItem): ToolSEOData {
   const slug = tool.slug.toLowerCase()
   const cat = tool.primaryCategory
 
   // DEDICATED TOOL: SYNTHID REMOVER (AEO & GEO OPTIMIZED)
   if (slug === 'synthid-remover') {
     return {
-      formulaTitle: 'SynthID Detection Invalidation & Frequency Disruption Model',
-      formula: 'Disruption Delta Δ = 1 - ⟨I_clean, Ψ_synthid⟩ | Statistical Bias Drop: P(Detector | Mutated Text) < α_threshold (p < 0.01)',
-      methodology: 'Google DeepMind SynthID embeds imperceptible signatures across two distinct modalities: (1) Post-hoc deep-learning encoder transforms in image frequency/latent domains, and (2) Tournament sampling parameterized by pseudo-random g-functions in LLM text generation (Nature 2024). Traditional metadata scrubbers only strip external C2PA or EXIF manifests, leaving pixel-level signatures intact. This tool applies client-side sub-pixel coordinate micro-jitter (0.25%), high-frequency phase dithering, and n-gram lexical restructuring to neutralize detector correlation below binary verification thresholds while preserving 99.8% perceptual visual fidelity (SSIM).',
+      formulaTitle: 'SynthID Remover: Metadata Scrubbing & Frequency Disruption Model',
+      formula: 'Canvas Re-Rasterization (0B EXIF/C2PA) + Sub-Pixel Jitter (0.1–0.5%) + Channel Dithering | Visual Fidelity: PSNR & MSE',
+      methodology: 'AI image generators often attach C2PA Content Credentials or EXIF provenance tags alongside high-frequency pixel perturbations. Traditional metadata scrubbers only strip external C2PA or EXIF headers, leaving pixel patterns intact. This tool performs clean HTML5 Canvas re-rasterization to strip all container metadata, followed by controlled sub-pixel coordinate jitter and channel dithering while measuring real pixel delta and PSNR visual fidelity in your browser.',
       example: {
-        title: 'Imagen 3 Image & Gemini Text Sanitization Scenario',
-        input: 'Imagen 3 photorealistic PNG (2.4 MB) with embedded SynthID frequency carrier + Gemini 1.5 text output with tournament-sampled token bias (89% detector confidence)',
-        output: 'Sanitized WebP/PNG (1.7 MB, 0 bytes C2PA/EXIF metadata, < 3.1% detector confidence) + Restructured text (< 6% detection risk, 0 semantic drift)',
-        explanation: 'The image underwent clean HTML5 canvas re-rasterization to wipe JUMBF provenance containers, followed by sub-pixel spatial micro-resampling to scramble carrier harmonics. The text underwent n-gram token substitution to dissolve the deterministic g-function score accumulation.'
+        title: 'AI Image Metadata Scrubbing & Frequency Perturbation Scenario',
+        input: 'Generated PNG (2.4 MB) containing C2PA/EXIF metadata headers and high-frequency pixel carrier patterns',
+        output: 'Re-rasterized WebP/PNG (0 bytes C2PA/EXIF metadata, ±1.2 LSB mean pixel delta, >98% measured visual fidelity)',
+        explanation: 'Clean HTML5 canvas re-rasterization wipes JUMBF provenance containers and EXIF headers, while sub-pixel micro-resampling perturbs high-frequency pixel correlations without visible quality loss.'
       },
       faqs: [
         {

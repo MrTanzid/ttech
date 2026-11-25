@@ -1,6 +1,6 @@
 # TTech - Free Online Tools for Everyday Tasks
 
-> TTech (https://www.ttech.bond) is a fast, free, private online utility platform offering over 433 client-side digital tools for everyday tasks, calculations, conversions, image processing, PDF manipulation, and developer utilities.
+> TTech (https://www.ttech.bond) is a fast, free, private online utility platform offering 429 client-side digital tools for everyday tasks, calculations, conversions, image processing, PDF manipulation, and developer utilities.
 
 ## Core System Architecture
 - Primary URL: https://www.ttech.bond
@@ -11,10 +11,10 @@
 ## Tool Categories
 - [Calculator Tools](https://www.ttech.bond/category/calculators): Precision calculators for math, personal finance, loans, mortgages, investments, health, and fitness metrics. (44 tools)
 - [Date, Time and Age Tools](https://www.ttech.bond/category/date-time): Calculate ages, business days, work hours, overtime, time duration between dates, and world timezone conversions. (21 tools)
-- [Text and Writing Tools](https://www.ttech.bond/category/text-writing): Format, clean, count, sort, and inspect text. Analyze word counts, convert cases, detect diffs, and generate placeholder copy. (45 tools)
-- [PDF and Document Tools](https://www.ttech.bond/category/pdf-documents): Merge, split, compress, watermark, rotate, protect, and convert PDF documents directly in your web browser securely. (41 tools)
+- [Text and Writing Tools](https://www.ttech.bond/category/text-writing): Format, clean, count, sort, and inspect text. Analyze word counts, convert cases, detect diffs, and generate placeholder copy. (46 tools)
+- [PDF and Document Tools](https://www.ttech.bond/category/pdf-documents): Merge, split, compress, watermark, rotate, protect, and convert PDF documents directly in your web browser securely. (40 tools)
 - [Image Tools](https://www.ttech.bond/category/image-tools): Compress, resize, crop, filter, convert formats, extract colors, inspect EXIF metadata, and generate social media images. (52 tools)
-- [File Conversion and Compression](https://www.ttech.bond/category/file-conversion): Extract and build ZIP archives, convert CSV, JSON, XML, Markdown, HTML, images, and inspect file hashes and MIME types. (43 tools)
+- [File Conversion and Compression](https://www.ttech.bond/category/file-conversion): Extract and build ZIP archives, convert CSV, JSON, XML, Markdown, HTML, images, and inspect file hashes and MIME types. (39 tools)
 - [Developer Tools](https://www.ttech.bond/category/developer-tools): Essential utilities for programmers: code formatters, validators, regex testing, encoders, JWT decoder, and token generators. (105 tools)
 - [Unit and Measurement Converters](https://www.ttech.bond/category/unit-converters): Instant conversions for length, weight, temperature, cooking, speed, pressure, energy, and US Customary to Metric units. (32 tools)
 - [QR Codes, Passwords and Generators](https://www.ttech.bond/category/generators): Generate high-resolution QR codes, barcodes, cryptographically secure passwords, random data, and CSS styles. (36 tools)
@@ -22,10 +22,22 @@
 - [Business and Work Tools](https://www.ttech.bond/category/business-work): Generate invoices, receipts, quotes, calculate profit margins, break-even thresholds, freelance rates, and billable hours. (75 tools)
 - [Student and Education Tools](https://www.ttech.bond/category/education): Calculate GPA, weighted grades, exam scores, format citations in APA/MLA, study with Pomodoro timers and flashcards. (43 tools)
 - [Everyday Life Tools](https://www.ttech.bond/category/everyday-life): Split bills, calculate tips, estimate fuel costs, plan home renovation supplies, scale recipes, and manage pet ages. (75 tools)
-- [Social Media and Content Tools](https://www.ttech.bond/category/social-media): Resize assets for YouTube, Instagram, TikTok, and LinkedIn. Generate hashtags, captions, and track character limits. (47 tools)
+- [Social Media and Content Tools](https://www.ttech.bond/category/social-media): Resize assets for YouTube, Instagram, TikTok, and LinkedIn. Generate hashtags, captions, and track character limits. (45 tools)
 - [Privacy and Security Tools](https://www.ttech.bond/category/privacy-security): Evaluate password strength, encrypt and decrypt text, calculate IP subnets, scrub image metadata, and compute hashes. (40 tools)
 
 ## Comprehensive Guides & Technical Documentation
+- [2026 Technical SEO, GEO & AEO Audit Checklist (Canonicals, Broken Links & AI Readiness)](https://www.ttech.bond/blog/technical-seo-audit-checklist-canonical-broken-links-2026): Audit canonical tags, broken links, Core Web Vitals (INP), image alt text, and AI crawler access with this 2026 SEO, GEO, and AEO technical checklist.
+- [CSS Glassmorphism Generator & Backdrop-Filter Guide (Safari & Tailwind Ready)](https://www.ttech.bond/blog/css-glassmorphism-backdrop-filter-tailwind-guide): Create clean frosted glass UI effects using CSS backdrop-filter and Tailwind utilities. Includes Safari prefix rules, contrast checks, and copyable code.
+- [How to Check SSL Certificate Expiry & HTTP Security Headers (Complete 2026 Audit Guide)](https://www.ttech.bond/blog/how-to-check-ssl-certificate-http-security-headers-guide): Inspect live SSL/TLS certificate expiration dates, issuer CAs, and HTTP security headers (HSTS, CSP, X-Content-Type-Options) in seconds.
+- [LLM Token Counter & AI API Cost Guide (GPT-4o, Claude 3.5, Gemini & DeepSeek)](https://www.ttech.bond/blog/llm-token-counter-ai-api-pricing-cost-calculator-guide): Estimate LLM token counts and API inference costs across GPT-4o, Claude 3.5 Sonnet, Gemini 2.0 Flash, and DeepSeek-V3 locally without leaking prompts.
+- [How to Convert JSON to Zod Schemas in TypeScript (Zero-Upload Runtime Validation Guide)](https://www.ttech.bond/blog/how-to-convert-json-to-zod-schema-typescript-guide): Convert JSON payloads into type-safe Zod schemas (z.object, z.array, z.infer) directly in your browser. Eliminate API runtime crashes with zero server uploads.
+- [How to Convert SVG to High-Resolution PNG Offline (Vector to Crisp Raster Guide)](https://www.ttech.bond/blog/svg-to-png-converter-high-resolution-offline): Convert vector SVG graphics into crisp high-resolution PNG images offline. Scale to 2x or 4x retina DPI with perfect transparency and zero server uploads.
+- [How to Crop Images Without Uploading Them Online (Free Client-Side Cropping)](https://www.ttech.bond/blog/crop-image-without-uploading-online-free): Crop photos and screenshots directly in your browser with zero server uploads. Maintain complete privacy while applying 1:1 square, 16:9 widescreen, or freeform cuts.
+- [How to Compress an Image to 100kb in Your Browser Without Losing Quality](https://www.ttech.bond/blog/how-to-compress-image-to-100kb-in-browser): Compress images down to under 100kb directly in your browser without quality loss. Perfect for passport portals, government job exams, and fast web uploads.
+- [How to Convert WebP to PNG Offline in Your Browser (No Software, No Uploads)](https://www.ttech.bond/blog/convert-webp-to-png-offline-in-browser): Convert WebP to PNG offline in your browser without software installations or cloud uploads. Retain full alpha transparency using local HTML5 Canvas memory.
+- [Format JSON Online Without Server Upload: Why Client-Side Privacy Matters](https://www.ttech.bond/blog/format-json-online-without-server-upload): Format JSON online without server upload using client-side browser memory. Learn how to verify zero data transmission in DevTools and prevent leaked API keys.
+- [20 Ways to Make Beautiful AI Animations: Micro-Interactions & Physics Guide](https://www.ttech.bond/blog/20-ways-to-make-beautiful-ai-animations): Master 20 essential UI animation rules for AI interfaces: easing curves, dropdown pacing, stagger timing, tactile scales, and spatial triggers.
+- [How to Remove SynthID Watermarks from AI Images & Text](https://www.ttech.bond/blog/how-to-remove-synthid-watermark-guide): Learn how to remove SynthID watermarks and C2PA metadata from AI images and text. Master frequency dithering and n-gram restructuring with privacy.
 - [How to Calculate Mortgage Payments: The Complete Formula and PITI Guide](https://www.ttech.bond/blog/how-to-calculate-mortgage-payments): Learn how to calculate mortgage payments with the standard amortization formula. Master PITI escrow components, front-loaded interest math, and principal reduction strategies.
 - [Beginner’s Guide to Using SEO Tools to Improve Website Rankings](https://www.ttech.bond/blog/beginners-guide-to-using-seo-tools-to-improve-website-rankings): Learn how to use free and essential SEO tools to boost website rankings. Master Google Search Console, diagnose crawl errors, fix snippet truncation, and discover long-tail keywords.
 - [How to Use a Ratio Calculator: Proportions, Scaling, and Real-World Math](https://www.ttech.bond/blog/ratio-calculator-proportions-aspect-scaling-guide): Master ratio calculations with clear step-by-step math. Learn how to simplify A:B ratios, solve proportional equations, calculate aspect ratios, and scale real-world projects.
@@ -95,7 +107,7 @@
 - [Image Resizer](https://www.ttech.bond/tools/image-resizer): Resize images by exact pixel width and height, or scale by percentage with locked aspect ratio.
 
 ## Full Index
-For the complete list of all 433 utilities with technical specifications, see [llms-full.txt](https://www.ttech.bond/llms-full.txt).
+For the complete list of all 429 utilities with technical specifications, see [llms-full.txt](https://www.ttech.bond/llms-full.txt).
 
 ## Optional
 - [About TTech](https://www.ttech.bond/about): Mission, architecture, and client-side privacy model.

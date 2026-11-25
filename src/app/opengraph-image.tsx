@@ -1,4 +1,5 @@
 import { ImageResponse } from 'next/og'
+import { getTotalToolCount } from '@/lib/tools/registry'
 
 export const runtime = 'edge'
 
@@ -10,6 +11,7 @@ export const size = {
 export const contentType = 'image/png'
 
 export default async function Image() {
+  const totalTools = getTotalToolCount()
   return new ImageResponse(
     (
       <div
@@ -79,7 +81,7 @@ export default async function Image() {
               fontFamily: 'monospace',
             }}
           >
-            433 Free Online Tools
+            {totalTools} Free Online Tools
           </span>
         </div>
 

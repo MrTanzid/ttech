@@ -3,7 +3,6 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback, useDeferredValue } from 'react'
 import { useRouter } from 'next/navigation'
 import { Search, X, CornerDownLeft, Wrench, Layers } from 'lucide-react'
-import { motion, AnimatePresence } from 'framer-motion'
 import { ALL_TOOLS } from '@/lib/tools/registry'
 import { CATEGORIES } from '@/lib/tools/categories'
 
@@ -145,54 +144,45 @@ export default function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModal
     }
   }, [selectedIndex, navigatedViaKeyboard])
 
-  return (
-    <AnimatePresence>
-      {isOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Search tools modal"
-          className="fixed inset-0 z-50 flex items-start justify-center pt-3 sm:pt-20 px-2 sm:px-4"
-          onKeyDown={handleKeyDown}
-        >
-          {/* Hardware-accelerated backdrop with zero blur overhead */}
-          <motion.div
-            key="search-backdrop"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.15, ease: 'easeOut' }}
-            className="fixed inset-0 bg-black/85 backdrop-blur-[2px] will-change-[opacity]"
-            onClick={onClose}
-          />
+  if (!isOpen) return null
 
-          {/* Smooth Butter Modal Box */}
-          <motion.div
-            key="search-modal-box"
-            initial={{ opacity: 0, scale: 0.985, y: -6 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.985, y: -6 }}
-            transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 w-full max-w-2xl bg-[#0a0a0a] border border-[#222222] rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[calc(100dvh-1.25rem)] sm:max-h-[82vh] transform-gpu will-change-transform"
-          >
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Search tools modal"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-3 sm:pt-20 px-2.5 sm:px-4"
+      onKeyDown={handleKeyDown}
+    >
+      <div
+        className="fixed inset-0 bg-black/85"
+        aria-hidden="true"
+        onClick={onClose}
+      />
+
+      <div className="relative z-10 w-full max-w-2xl bg-surface-1 border border-border rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[calc(100dvh-1.5rem)] sm:max-h-[82vh]">
             {/* Search Input Box */}
-            <div className="flex items-center px-4 py-3.5 border-b border-[#222222] gap-3 bg-[#0d0d0d]">
-              <Search className="w-4 h-4 text-[#a7f432] shrink-0" />
+            <div className="flex items-center px-4 py-3.5 border-b border-border gap-3 bg-surface-2">
+              <Search className="w-4 h-4 text-primary shrink-0" />
               <input
                 ref={inputRef}
                 type="text"
+                role="combobox"
+                aria-expanded={results.length > 0}
+                aria-controls="global-search-listbox"
+                aria-activedescendant={results[selectedIndex] ? `search-opt-${results[selectedIndex].slug}` : undefined}
                 value={query}
                 onChange={e => setQuery(e.target.value)}
                 placeholder={`Search ${ALL_TOOLS.length} free tools by name, keyword, or action...`}
                 aria-label={`Search ${ALL_TOOLS.length} free tools by name, keyword, or action`}
-                className="flex-1 bg-transparent text-white placeholder:text-[#777777] text-base sm:text-sm outline-none min-w-0 font-sans"
+                className="flex-1 bg-transparent text-foreground placeholder:text-muted-foreground text-base sm:text-sm outline-none min-w-0 font-sans"
               />
               {query && (
                 <button
                   type="button"
                   onClick={() => setQuery('')}
                   aria-label="Clear search input"
-                  className="p-1.5 text-[#888888] hover:text-white transition-colors duration-150 min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg hover:bg-[#1a1a1a] active:scale-95"
+                  className="no-min-h p-1.5 text-muted-foreground hover:text-foreground transition-colors duration-150 flex items-center justify-center rounded-lg hover:bg-surface-3"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -201,7 +191,7 @@ export default function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModal
                 type="button"
                 onClick={onClose}
                 aria-label="Close search"
-                className="px-2.5 py-1 text-xs font-mono text-[#888888] hover:text-white border border-[#222222] rounded-lg bg-[#141414] hover:bg-[#1e1e1e] transition-colors duration-150 min-h-[36px] min-w-[36px] flex items-center justify-center shrink-0 active:scale-95"
+                className="no-min-h px-2.5 py-1 text-xs font-mono text-muted-foreground hover:text-foreground border border-border rounded-lg bg-surface-1 hover:bg-surface-3 transition-colors duration-150 flex items-center justify-center shrink-0"
               >
                 <span className="hidden sm:inline">ESC</span>
                 <X className="w-4 h-4 sm:hidden" />
@@ -209,14 +199,14 @@ export default function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModal
             </div>
 
             {/* Category Pills Bar */}
-            <div className="px-4 py-2.5 border-b border-[#1f1f1f] flex items-center gap-1.5 overflow-x-auto text-xs bg-[#090909] overscroll-contain [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+            <div className="px-4 py-2.5 border-b border-border flex items-center gap-1.5 overflow-x-auto text-xs bg-background overscroll-contain [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
               <button
                 type="button"
                 onClick={() => setSelectedCategory('all')}
-                className={`px-3 py-1.5 rounded-lg whitespace-nowrap transition-all duration-150 font-mono font-medium text-xs min-h-[32px] active:scale-[0.98] ${
+                className={`no-min-h px-3 py-1 rounded-lg whitespace-nowrap transition-colors font-mono font-medium text-xs ${
                   selectedCategory === 'all'
-                    ? 'bg-[#a7f432] text-black shadow-[0_0_15px_rgba(167,244,50,0.25)] font-semibold border border-[#a7f432]'
-                    : 'bg-[#141414] text-[#888888] hover:text-white border border-[#222222] hover:bg-[#1c1c1c]'
+                    ? 'bg-primary text-primary-foreground font-semibold border border-primary'
+                    : 'bg-surface-2 text-muted-foreground hover:text-foreground border border-border'
                 }`}
               >
                 All Categories
@@ -226,10 +216,10 @@ export default function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModal
                   key={cat.id}
                   type="button"
                   onClick={() => setSelectedCategory(cat.id)}
-                  className={`px-3 py-1.5 rounded-lg whitespace-nowrap transition-all duration-150 font-mono font-medium text-xs min-h-[32px] active:scale-[0.98] ${
+                  className={`no-min-h px-3 py-1 rounded-lg whitespace-nowrap transition-colors font-mono font-medium text-xs ${
                     selectedCategory === cat.id
-                      ? 'bg-[#a7f432] text-black shadow-[0_0_15px_rgba(167,244,50,0.25)] font-semibold border border-[#a7f432]'
-                      : 'bg-[#141414] text-[#888888] hover:text-white border border-[#222222] hover:bg-[#1c1c1c]'
+                      ? 'bg-primary text-primary-foreground font-semibold border border-primary'
+                      : 'bg-surface-2 text-muted-foreground hover:text-foreground border border-border'
                   }`}
                 >
                   {cat.name}
@@ -239,8 +229,11 @@ export default function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModal
 
             {/* Search Results List */}
             <div
+              id="global-search-listbox"
+              role="listbox"
+              aria-label="Tool search results"
               ref={resultsContainerRef}
-              className="flex-1 overflow-y-auto p-2.5 divide-y divide-[#181818] overscroll-contain [-webkit-overflow-scrolling:touch]"
+              className="flex-1 overflow-y-auto p-2.5 space-y-1 overscroll-contain [-webkit-overflow-scrolling:touch]"
               onMouseMove={() => {
                 if (navigatedViaKeyboard) setNavigatedViaKeyboard(false)
               }}
@@ -249,51 +242,55 @@ export default function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModal
                 results.map((tool, idx) => {
                   const isSelected = idx === selectedIndex
                   return (
-                    <div
+                    <button
                       key={tool.slug}
+                      id={`search-opt-${tool.slug}`}
+                      type="button"
+                      role="option"
+                      aria-selected={isSelected}
                       onClick={() => handleSelectTool(tool.slug)}
-                      className={`p-3 rounded-xl cursor-pointer flex items-center justify-between gap-3 transition-colors duration-150 group active:scale-[0.99] min-h-[48px] ${
+                      className={`w-full text-left p-3 rounded-xl cursor-pointer flex items-center justify-between gap-3 transition-colors min-h-[48px] border ${
                         isSelected
-                          ? 'bg-[#161616] text-white border-l-2 border-[#a7f432] pl-3.5'
-                          : 'hover:bg-[#141414] text-zinc-300'
+                          ? 'bg-surface-2 text-foreground border-primary/45'
+                          : 'border-transparent hover:bg-surface-2/70 text-prose-foreground'
                       }`}
                     >
                       <div className="flex items-start gap-3 flex-1 min-w-0">
-                        <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 mt-0.5 transition-colors duration-150 ${
+                        <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
                           isSelected
-                            ? 'bg-[#a7f432]/10 text-[#a7f432] border border-[#a7f432]/30'
-                            : 'bg-[#181818] border border-[#262626] text-zinc-400 group-hover:text-white'
+                            ? 'bg-primary/15 text-primary border border-primary/35'
+                            : 'bg-surface-2 border border-border text-muted-foreground'
                         }`}>
                           <Wrench className="w-3.5 h-3.5" />
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2 flex-wrap">
-                            <span className={`font-semibold text-sm transition-colors ${isSelected ? 'text-white' : 'text-zinc-200 group-hover:text-white'}`}>
+                            <span className="font-semibold text-sm text-foreground">
                               {tool.name}
                             </span>
-                            <span className="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded bg-[#181818] text-[#888888] border border-[#262626]">
-                              {tool.primaryCategory}
+                            <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-surface-1 text-muted-foreground border border-border">
+                              {tool.primaryCategory.replace(/-/g, ' ')}
                             </span>
                           </div>
-                          <p className="text-xs text-[#888888] truncate mt-0.5">
+                          <p className="text-xs text-muted-foreground truncate mt-0.5">
                             {tool.description}
                           </p>
                         </div>
                       </div>
-                      <div className={`flex items-center gap-1.5 text-xs text-[#a7f432] font-mono shrink-0 transition-opacity ${isSelected ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'} hidden sm:flex`}>
+                      <div className={`flex items-center gap-1.5 text-xs text-primary font-mono shrink-0 transition-opacity ${isSelected ? 'opacity-100' : 'opacity-0'} hidden sm:flex`}>
                         <span>Open</span>
                         <CornerDownLeft className="w-3.5 h-3.5" />
                       </div>
-                    </div>
+                    </button>
                   )
                 })
               ) : (
-                <div className="py-14 text-center text-[#888888]">
-                  <Layers className="w-9 h-9 mx-auto text-[#666666] mb-3 opacity-60" />
-                  <p className="text-sm font-medium text-white">
+                <div className="py-14 text-center text-muted-foreground">
+                  <Layers className="w-9 h-9 mx-auto text-muted-foreground mb-3 opacity-60" />
+                  <p className="text-sm font-medium text-foreground">
                     No tools found matching &quot;{query}&quot;
                   </p>
-                  <p className="text-xs text-[#777777] mt-1">
+                  <p className="text-xs text-muted-foreground mt-1">
                     Try searching for pdf, merge, split, compress, calculate, or json.
                   </p>
                 </div>
@@ -301,31 +298,29 @@ export default function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModal
             </div>
 
             {/* Modal Footer Key Hints */}
-            <div className="px-4 py-2.5 bg-[#0d0d0d] border-t border-[#1f1f1f] text-[11px] text-[#888888] flex items-center justify-between">
+            <div className="px-4 py-2.5 bg-surface-2 border-t border-border text-[11px] text-muted-foreground flex items-center justify-between">
               <div className="hidden sm:flex items-center gap-4">
                 <span className="flex items-center gap-1">
-                  <kbd className="px-1.5 py-0.5 bg-[#181818] border border-[#262626] rounded font-mono text-[10px] text-zinc-300">
+                  <kbd className="px-1.5 py-0.5 bg-surface-1 border border-border rounded font-mono text-[10px] text-foreground">
                     &uarr;
                   </kbd>
-                  <kbd className="px-1.5 py-0.5 bg-[#181818] border border-[#262626] rounded font-mono text-[10px] text-zinc-300">
+                  <kbd className="px-1.5 py-0.5 bg-surface-1 border border-border rounded font-mono text-[10px] text-foreground">
                     &darr;
                   </kbd>{' '}
                   Navigate
                 </span>
                 <span className="flex items-center gap-1">
-                  <kbd className="px-1.5 py-0.5 bg-[#181818] border border-[#262626] rounded font-mono text-[10px] text-zinc-300">
+                  <kbd className="px-1.5 py-0.5 bg-surface-1 border border-border rounded font-mono text-[10px] text-foreground">
                     Enter
                   </kbd>{' '}
                   Select
                 </span>
               </div>
-              <span className="font-mono text-[10px] w-full sm:w-auto text-center sm:text-right text-[#777777]">
+              <span className="font-mono text-[10px] w-full sm:w-auto text-center sm:text-right text-muted-foreground tabular-nums">
                 Showing {results.length} of {ALL_TOOLS.length} tools
               </span>
             </div>
-          </motion.div>
-        </div>
-      )}
-    </AnimatePresence>
+      </div>
+    </div>
   )
 }

@@ -3,7 +3,7 @@ import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { getAllPosts, getPostBySlug } from '@/lib/blog/posts'
-import { getToolBySlug } from '@/lib/tools/registry'
+import { getToolBySlug, getTotalToolCount } from '@/lib/tools/registry'
 import { Breadcrumbs } from '@/components/navigation/Breadcrumbs'
 import {
   Clock, ArrowLeft, ArrowRight, CheckCircle2,
@@ -92,7 +92,17 @@ const BLOG_SEO_TITLES: Record<string, string> = {
   'understanding-mortgage-calculations-complete-beginners-guide': 'Understanding Mortgage Calculations: Beginner\'s Guide',
   'how-to-convert-webp-to-jpg-privacy-guide': 'WebP to JPG Converter Guide (Free & Private)',
   'ratio-calculator-proportions-aspect-scaling-guide': 'Ratio Calculator: Solve Proportions and Scale',
-  '20-ways-to-make-beautiful-ai-animations': '20 Ways to Make Beautiful AI Animations Guide'
+  '20-ways-to-make-beautiful-ai-animations': '20 Ways to Make Beautiful AI Animations Guide',
+  'svg-to-png-converter-high-resolution-offline': 'Convert SVG to High-Res PNG Offline',
+  'crop-image-without-uploading-online-free': 'Crop Images Online Free Without Uploading',
+  'how-to-compress-image-to-100kb-in-browser': 'Compress Images to 100KB in Your Browser',
+  'convert-webp-to-png-offline-in-browser': 'Convert WebP to PNG Offline (Transparent)',
+  'format-json-online-without-server-upload': 'Format JSON Online Without Server Uploads',
+  'how-to-convert-json-to-zod-schema-typescript-guide': 'Convert JSON to Zod Schemas in TypeScript',
+  'llm-token-counter-ai-api-pricing-cost-calculator-guide': 'LLM Token Counter & AI API Cost Guide',
+  'how-to-check-ssl-certificate-http-security-headers-guide': 'Check SSL Expiry & HTTP Security Headers',
+  'css-glassmorphism-backdrop-filter-tailwind-guide': 'CSS Glassmorphism & Backdrop-Filter Guide',
+  'technical-seo-audit-checklist-canonical-broken-links-2026': '2026 Technical SEO, GEO & AEO Checklist'
 }
 
 const BLOG_SEO_DESCRIPTIONS: Record<string, string> = {
@@ -133,7 +143,24 @@ const BLOG_SEO_DESCRIPTIONS: Record<string, string> = {
   'step-by-step-guide-to-creating-custom-qr-codes-for-your-business': 'Learn how to create custom QR codes for your business. Master logo integration, error correction levels, print sizing math, and free UTM tracking.',
   'understanding-mortgage-calculations-complete-beginners-guide': 'Learn how mortgage calculations work with this beginner guide. Master PITI payments, amortization schedules, DTI ratios, and total interest savings.',
   'how-to-convert-webp-to-jpg-privacy-guide': 'Convert WebP to JPG with 100% in-browser privacy. Fix unsupported file errors, prevent black background glitches, and batch convert without lag.',
-  'ratio-calculator-proportions-aspect-scaling-guide': 'Learn how to use a ratio calculator to simplify ratios, solve for missing proportion values, and calculate aspect ratios with step-by-step formulas.'
+  'ratio-calculator-proportions-aspect-scaling-guide': 'Learn how to use a ratio calculator to simplify ratios, solve for missing proportion values, and calculate aspect ratios with step-by-step formulas.',
+  'svg-to-png-converter-high-resolution-offline': 'Convert vector SVG graphics into crisp high-resolution PNG images offline at 2x or 4x DPI with transparency and zero server uploads.',
+  'crop-image-without-uploading-online-free': 'Crop JPG, PNG, and WebP images privately inside your browser with exact aspect ratios and zero server uploads.',
+  'how-to-compress-image-to-100kb-in-browser': 'Compress photos under 100KB or 50KB locally in your browser for forms, portals, and fast Google Core Web Vitals.',
+  'convert-webp-to-png-offline-in-browser': 'Convert WebP images into transparent, lossless PNG files directly inside your browser without uploading files.',
+  'format-json-online-without-server-upload': 'Format, validate, and minify sensitive JSON payloads locally in your browser without exposing API keys or customer data.',
+  'how-to-convert-json-to-zod-schema-typescript-guide': 'Turn raw JSON API responses into strict Zod validation schemas and inferred TypeScript types locally in your browser.',
+  'llm-token-counter-ai-api-pricing-cost-calculator-guide': 'Calculate LLM token counts and AI API costs for GPT-4o, Claude 3.5 Sonnet, Gemini 2.0 Flash, and DeepSeek locally.',
+  'how-to-check-ssl-certificate-http-security-headers-guide': 'Inspect live SSL/TLS certificate expiry dates, issuer CAs, and HTTP security headers (HSTS, CSP, X-Frame-Options) online.',
+  'css-glassmorphism-backdrop-filter-tailwind-guide': 'Build frosted glass UI cards with CSS backdrop-filter, Safari -webkit- prefixes, WCAG contrast rules, and Tailwind CSS.',
+  'technical-seo-audit-checklist-canonical-broken-links-2026': 'Audit canonical tags, broken links, Core Web Vitals (INP), and AI search crawler rules for Google Page 1 and AI citations.'
+}
+
+function clampTitle(raw: string, maxBase: number = 48): string {
+  if (raw.length <= maxBase) return raw
+  const cut = raw.slice(0, maxBase)
+  const lastSpace = cut.lastIndexOf(' ')
+  return (lastSpace > 20 ? cut.slice(0, lastSpace) : cut).trim()
 }
 
 export async function generateStaticParams() {
@@ -150,8 +177,8 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
 
   const canonicalUrl = `https://www.ttech.bond/blog/${post.slug}`
 
-  // Ensure title tag stays strictly between 35 and 58 chars to eliminate SERP truncation
-  const baseTitle = BLOG_SEO_TITLES[post.slug] || (post.title.length > 48 ? post.title.slice(0, 48).trim() : post.title)
+  // Ensure title tag stays strictly between 35 and 58 chars to eliminate SERP truncation without mid-word cuts
+  const baseTitle = BLOG_SEO_TITLES[post.slug] || clampTitle(post.title, 48)
   const titleTag = `${baseTitle} | TTech`
 
   // Ensure description is strictly between 70 and 150 chars with actionable punch
@@ -240,7 +267,20 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
         'articleSection': post.category,
         'about': post.searchQuestionsAnswered,
         'isAccessibleForFree': true,
-        'publishingPrinciples': 'https://www.ttech.bond/privacy',
+        'publishingPrinciples': 'https://www.ttech.bond/editorial-guidelines',
+        'speakable': {
+          '@type': 'SpeakableSpecification',
+          'cssSelector': ['h1', '.aeo-answer-capsule']
+        },
+        ...(relatedTools.length > 0
+          ? {
+              'mentions': relatedTools.map((rt: any) => ({
+                '@type': 'SoftwareApplication',
+                'name': rt.name,
+                'url': `https://www.ttech.bond/tools/${rt.slug}`
+              }))
+            }
+          : {}),
         'author': {
           '@type': 'Person',
           'name': post.author.name,
@@ -414,18 +454,29 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 items-start">
           {/* Article Body */}
           <div className="lg:col-span-3 space-y-8">
+            {/* AEO/GEO Direct Answer Capsule for Google AI Overviews, ChatGPT & Perplexity */}
+            <div className="aeo-answer-capsule p-5 sm:p-6 bg-surface-1 border border-border rounded-xl space-y-2 max-w-[72ch]">
+              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-primary font-semibold">
+                <CheckCircle2 className="w-4 h-4" />
+                <span>Direct Answer Summary</span>
+              </div>
+              <p className="text-sm sm:text-base text-foreground leading-relaxed font-medium">
+                {post.excerpt}
+              </p>
+            </div>
+
             {/* Mobile Collapsible Table of Contents */}
             <div className="block lg:hidden">
               <InteractiveTableOfContents items={post.tableOfContents} isMobile />
             </div>
 
             {/* Quick Summary / Key Takeaways Box */}
-            <div className="p-6 bg-[#0a0a0a] border border-border/80 rounded-2xl space-y-3 shadow-xs">
+            <div className="p-5 sm:p-6 bg-surface-1 border border-border rounded-xl space-y-3 max-w-[72ch]">
               <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
-                <Lightbulb className="w-4 h-4 text-lime" />
+                <Lightbulb className="w-4 h-4 text-primary" />
                 <span>Key Questions Answered in this Guide</span>
               </div>
-              <ul className="space-y-2 text-xs sm:text-sm text-muted-foreground list-disc pl-5">
+              <ul className="space-y-2 text-xs sm:text-sm text-prose-foreground list-disc pl-5">
                 {post.searchQuestionsAnswered.map((q, idx) => (
                   <li key={idx} className="leading-relaxed">
                     <strong className="text-foreground font-medium">{q}</strong>
@@ -434,16 +485,16 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
               </ul>
             </div>
 
-            {/* Content Sections */}
-            <div className="space-y-8 text-foreground text-sm sm:text-base leading-relaxed">
+            {/* Content Sections (Read Mode: high-contrast editorial measure) */}
+            <div className="space-y-8 text-prose-foreground text-sm sm:text-base leading-[1.7] max-w-[70ch]">
               {post.contentSections.map((section) => (
                 <section key={section.id} id={section.id} className="space-y-4 scroll-mt-20">
-                  <h2 className="text-xl sm:text-2xl font-bold text-foreground pt-2 border-b border-border/40 pb-2">
+                  <h2 className="text-xl sm:text-2xl font-bold text-foreground pt-2 border-b border-border/60 pb-2 text-balance">
                     {section.title}
                   </h2>
 
                   {section.paragraphs.map((p, pIdx) => (
-                    <p key={pIdx} className="text-muted-foreground leading-relaxed whitespace-pre-line text-sm sm:text-base">
+                    <p key={pIdx} className="text-prose-foreground leading-[1.75] whitespace-pre-line text-sm sm:text-base text-pretty">
                       {renderTextWithLinks(p)}
                     </p>
                   ))}
@@ -452,12 +503,12 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
                   {section.callout && (
                     <div className={`p-5 rounded-xl border text-xs sm:text-sm ${
                       section.callout.type === 'formula'
-                        ? 'bg-secondary/60 border-border text-foreground font-mono'
+                        ? 'bg-surface-2 border-border text-foreground font-mono'
                         : section.callout.type === 'warning'
                         ? 'bg-amber-500/10 border-amber-500/30 text-foreground'
                         : section.callout.type === 'tip'
-                        ? 'bg-[#0f1f16]/60 border-[#a7f432]/30 text-foreground'
-                        : 'bg-card border-border text-foreground'
+                        ? 'bg-surface-1 border-primary/35 text-foreground'
+                        : 'bg-surface-1 border-border text-foreground'
                     }`}>
                       <div className="font-semibold mb-1 flex items-center gap-2 text-foreground font-sans">
                         {section.callout.type === 'warning' && <AlertTriangle className="w-4 h-4 text-amber-500" />}
@@ -644,7 +695,7 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
                 href="/tools"
                 className="text-xs font-medium text-muted-foreground hover:text-[#a7f432] inline-flex items-center gap-1.5 transition-colors"
               >
-                <span>Browse all 434 online tools</span>
+                <span>Browse all {getTotalToolCount()} online tools</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
@@ -666,11 +717,11 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
                     <Link
                       key={t.id}
                       href={`/tools/${t.slug}`}
-                      className="block p-3 rounded-xl bg-surface-2 hover:bg-[#0f1f16]/30 border border-border/80 hover:border-[#a7f432]/40 text-xs group transition-all duration-200"
+                      className="workbench-card block p-3 rounded-lg bg-surface-2 border border-border text-xs group"
                     >
-                      <div className="font-medium text-foreground group-hover:text-white transition-colors truncate flex items-center justify-between">
+                      <div className="font-medium text-foreground group-hover:text-primary transition-colors truncate flex items-center justify-between">
                         <span>{t.name}</span>
-                        <span className="text-muted-foreground group-hover:text-[#a7f432] transition-colors">↗</span>
+                        <span className="text-muted-foreground group-hover:text-primary transition-colors">&rarr;</span>
                       </div>
                       <p className="text-[11px] text-muted-foreground truncate mt-0.5">
                         {t.description}
@@ -680,54 +731,24 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
                 </div>
               </div>
             )}
-
-            {/* Recommended Guides Box */}
-            {relatedPosts.length > 0 && (
-              <div className="p-5 bg-[#0a0a0a] border border-border/80 rounded-2xl space-y-3 shadow-sm">
-                <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5 font-mono">
-                  <BookOpen className="w-3.5 h-3.5 text-lime" />
-                  <span>Recommended Guides</span>
-                </div>
-                <div className="space-y-2">
-                  {relatedPosts.map(rp => (
-                    <Link
-                      key={rp.id}
-                      href={`/blog/${rp.slug}`}
-                      className="block p-3 rounded-xl bg-surface-2 hover:bg-[#0f1f16]/30 border border-border/80 hover:border-[#a7f432]/40 text-xs group transition-all duration-200"
-                    >
-                      <div className="font-medium text-foreground group-hover:text-white transition-colors line-clamp-2">
-                        {rp.title}
-                      </div>
-                      <p className="text-[11px] text-muted-foreground font-mono mt-1">
-                        {rp.category} &bull; {rp.readingTime}
-                      </p>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
           </aside>
         </div>
 
-        {/* Down Below: Related Topic Blogs Section */}
+        {/* Bottom Continue Reading Section (single authoritative placement) */}
         {relatedPosts.length > 0 && (
           <section className="pt-12 border-t border-border space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div className="space-y-1">
-                <div className="text-xs font-semibold uppercase tracking-wider text-[#a7f432] font-mono flex items-center gap-1.5">
-                  <BookOpen className="w-3.5 h-3.5" />
-                  <span>Related Topics & Guides</span>
-                </div>
                 <h2 className="text-xl sm:text-2xl font-bold text-foreground">
                   Continue Reading
                 </h2>
               </div>
               <Link
                 href="/blog"
-                className="text-xs font-medium text-muted-foreground hover:text-[#a7f432] inline-flex items-center gap-1.5 transition-colors group"
+                className="text-xs font-medium text-muted-foreground hover:text-primary inline-flex items-center gap-1.5 transition-colors group"
               >
                 <span>View all editorial guides</span>
-                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
 
@@ -736,7 +757,7 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
                 <Link
                   key={rp.id}
                   href={`/blog/${rp.slug}`}
-                  className="group flex flex-col justify-between p-5 rounded-2xl bg-[#0a0a0a] hover:bg-[#0f1f16]/30 border border-border/80 hover:border-[#a7f432]/40 transition-all duration-200 shadow-xs"
+                  className="workbench-card group flex flex-col justify-between p-5 rounded-xl bg-surface-1 border border-border"
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between text-xs text-muted-foreground font-mono">
@@ -744,20 +765,20 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
                         {rp.category}
                       </span>
                       <span className="flex items-center gap-1">
-                        <Clock className="w-3 h-3 text-[#a7f432]" />
+                        <Clock className="w-3 h-3 text-primary" />
                         <span>{rp.readingTime}</span>
                       </span>
                     </div>
-                    <h3 className="font-semibold text-base text-foreground group-hover:text-white transition-colors line-clamp-2 leading-snug">
+                    <h3 className="font-semibold text-base text-foreground group-hover:text-primary transition-colors line-clamp-2 leading-snug">
                       {rp.title}
                     </h3>
                     <p className="text-xs text-muted-foreground line-clamp-3 leading-relaxed">
                       {rp.excerpt}
                     </p>
                   </div>
-                  <div className="pt-4 mt-4 border-t border-border/50 flex items-center justify-between text-xs font-medium text-[#a7f432]">
+                  <div className="pt-4 mt-4 border-t border-border/60 flex items-center justify-between text-xs font-medium text-primary">
                     <span>Read guide</span>
-                    <span className="group-hover:translate-x-1 transition-transform">↗</span>
+                    <span>&rarr;</span>
                   </div>
                 </Link>
               ))}

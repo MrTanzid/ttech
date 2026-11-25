@@ -1,11 +1,14 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter } from 'next/font/google'
+import { Inter, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 import { ThemeProvider } from '@/components/layout/ThemeContext'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import GoogleAnalytics from '@/components/analytics/GoogleAnalytics'
 import { ScrollToTopButton } from '@/components/blog/ScrollToTopButton'
+import { getTotalToolCount } from '@/lib/tools/registry'
+
+const TOTAL_TOOLS = getTotalToolCount()
 
 const inter = Inter({
   subsets: ['latin'],
@@ -13,11 +16,14 @@ const inter = Inter({
   variable: '--font-sans',
 })
 
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-mono',
+})
+
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#000000' }
-  ],
+  themeColor: '#0B0D0E',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -31,7 +37,7 @@ export const metadata: Metadata = {
     default: 'TTech - Free Online Tools for Everyday Tasks',
     template: '%s'
   },
-  description: 'Calculate, convert, and format with 434 free online tools. Fast, private utilities for developers and students running 100% locally in your browser.',
+  description: `Calculate, convert, and format with ${TOTAL_TOOLS} free online tools. Fast, private utilities for developers and students running 100% locally in your browser.`,
   keywords: [
     'online tools',
     'free calculator',
@@ -71,7 +77,7 @@ export const metadata: Metadata = {
     url: 'https://www.ttech.bond',
     siteName: 'TTech',
     title: 'TTech - Free Online Tools for Everyday Tasks',
-    description: '434 fast, private online tools for calculations, conversions, and document editing. 100% free, browser-based, and zero server data transfers.',
+    description: `${TOTAL_TOOLS} fast, private online tools for calculations, conversions, and document editing. 100% free, browser-based, and zero server data transfers.`,
     images: [
       {
         url: '/opengraph-image',
@@ -152,7 +158,7 @@ export default function RootLayout({
           'height': 512
         },
         'image': 'https://www.ttech.bond/logo.png',
-        'description': 'Practical online toolkit offering 434 free, private tools for everyday digital tasks.',
+        'description': `Practical online toolkit offering ${TOTAL_TOOLS} free, private tools for everyday digital tasks.`,
         'contactPoint': {
           '@type': 'ContactPoint',
           'email': 'support@ttech.bond',
@@ -163,7 +169,7 @@ export default function RootLayout({
   }
 
   return (
-    <html lang="en" className={`dark ${inter.variable}`} style={{ colorScheme: 'dark' }} suppressHydrationWarning>
+    <html lang="en" className={`dark ${inter.variable} ${jetbrainsMono.variable}`} style={{ colorScheme: 'dark' }} suppressHydrationWarning>
       <head>
         <meta name="color-scheme" content="dark" />
         <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -190,9 +196,15 @@ export default function RootLayout({
       </head>
       <body className={`${inter.className} font-sans min-h-screen flex flex-col bg-background text-foreground antialiased selection:bg-lime selection:text-black transition-colors`}>
         <ThemeProvider>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-primary focus:text-primary-foreground focus:font-semibold focus:text-xs"
+          >
+            Skip to main content
+          </a>
           <GoogleAnalytics />
           <Header />
-          <main className="flex-1 w-full max-w-full">{children}</main>
+          <main id="main-content" className="flex-1 w-full max-w-full">{children}</main>
           <Footer />
           <ScrollToTopButton />
         </ThemeProvider>

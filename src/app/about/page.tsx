@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { Breadcrumbs } from '@/components/navigation/Breadcrumbs'
 import { ArrowRight, CheckCircle2 } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
+import { getTotalToolCount } from '@/lib/tools/registry'
 
 export const metadata: Metadata = {
   title: 'About TTech - Free Online Tools for Everyday Tasks',
@@ -35,7 +36,7 @@ export default function AboutPage() {
           About TTech
         </h1>
         <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-          433 free tools for calculations, conversions, and file editing. Built to run inside your browser without accounts, ads, or server uploads.
+          {getTotalToolCount()} free tools for calculations, conversions, and file editing. Built to run inside your browser without accounts, ads, or server uploads.
         </p>
       </div>
 

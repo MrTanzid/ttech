@@ -76,6 +76,23 @@ export default function CalculatorEngine({ tool }: EngineProps) {
       {subType === 'pace' && <PaceCalculator onCopy={handleCopy} copied={copied} />}
       {subType === 'running-time' && <RunningTimeCalculator onCopy={handleCopy} copied={copied} />}
       {subType === 'water-intake' && <WaterIntakeCalculator onCopy={handleCopy} copied={copied} />}
+
+      {![
+        'percentage', 'average', 'fraction', 'ratio', 'decimal', 'scientific', 'standard', 'rounding', 'square-root',
+        'mortgage', 'loan', 'auto-loan', 'interest', 'compound-interest', 'savings', 'budget', 'debt-payoff',
+        'sales-tax', 'discount', 'tip', 'paycheck', 'us-paycheck', 'hourly-salary', 'inflation', 'retirement',
+        'money-longevity', 'how-long-will-my-money-last-calculator',
+        'bmi', 'calorie', 'bmr', 'tdee', 'ideal-weight', 'body-fat', 'pace', 'running-time', 'water-intake'
+      ].includes(subType) && (
+        <div className="p-8 bg-surface-1 border border-border rounded-2xl text-center space-y-2">
+          <p className="text-sm font-medium text-foreground">
+            Calculator module &ldquo;{subType}&rdquo; is not available
+          </p>
+          <p className="text-xs text-muted-foreground">
+            Please select another calculator from the directory.
+          </p>
+        </div>
+      )}
     </div>
   )
 }
@@ -1100,18 +1117,90 @@ function DecimalCalculator({ onCopy, copied }: { onCopy: (s: string) => void; co
   )
 }
 
+/** Recursive-descent arithmetic expression evaluator (no Function/eval). */
+function evaluateMathExpression(expr: string): number {
+  const normalized = expr
+    .replace(/×/g, '*')
+    .replace(/÷/g, '/')
+    .replace(/π/g, String(Math.PI))
+    .replace(/\be\b/g, String(Math.E))
+    .replace(/\s+/g, '')
+
+  if (!normalized || !/^[0-9+\-*/().E]+$/i.test(normalized)) {
+    throw new Error('Invalid characters in expression')
+  }
+
+  let pos = 0
+
+  const parseExpression = (): number => {
+    let val = parseTerm()
+    while (pos < normalized.length && (normalized[pos] === '+' || normalized[pos] === '-')) {
+      const op = normalized[pos++]
+      const rhs = parseTerm()
+      val = op === '+' ? val + rhs : val - rhs
+    }
+    return val
+  }
+
+  const parseTerm = (): number => {
+    let val = parseFactor()
+    while (pos < normalized.length && (normalized[pos] === '*' || normalized[pos] === '/')) {
+      const op = normalized[pos++]
+      const rhs = parseFactor()
+      if (op === '/' && rhs === 0) throw new Error('Division by zero')
+      val = op === '*' ? val * rhs : val / rhs
+    }
+    return val
+  }
+
+  const parseFactor = (): number => {
+    if (normalized[pos] === '+') {
+      pos++
+      return parseFactor()
+    }
+    if (normalized[pos] === '-') {
+      pos++
+      return -parseFactor()
+    }
+    if (normalized[pos] === '(') {
+      pos++
+      const val = parseExpression()
+      if (normalized[pos] !== ')') throw new Error('Mismatched parentheses')
+      pos++
+      return val
+    }
+    const start = pos
+    while (pos < normalized.length && /[0-9.]/.test(normalized[pos])) pos++
+    if (pos < normalized.length && (normalized[pos] === 'e' || normalized[pos] === 'E')) {
+      pos++
+      if (normalized[pos] === '+' || normalized[pos] === '-') pos++
+      while (pos < normalized.length && /[0-9]/.test(normalized[pos])) pos++
+    }
+    if (pos === start) throw new Error('Expected number')
+    const num = Number(normalized.slice(start, pos))
+    if (!Number.isFinite(num)) throw new Error('Invalid number')
+    return num
+  }
+
+  const result = parseExpression()
+  if (pos !== normalized.length || !Number.isFinite(result)) {
+    throw new Error('Unexpected trailing input')
+  }
+  return result
+}
+
 function ScientificCalculator({ onCopy, copied }: { onCopy: (s: string) => void; copied: boolean }) {
   const [display, setDisplay] = useState('0')
 
   const handleBtn = (val: string) => {
     if (val === 'C') {
       setDisplay('0')
+    } else if (val === '⌫') {
+      setDisplay(prev => (prev.length <= 1 || prev === 'Error' ? '0' : prev.slice(0, -1)))
     } else if (val === '=') {
       try {
-        // Safe evaluation
-        const clean = display.replace(/×/g, '*').replace(/÷/g, '/').replace(/π/g, 'Math.PI').replace(/e/g, 'Math.E')
-        const evalRes = Function(`"use strict"; return (${clean})`)()
-        setDisplay(String(evalRes))
+        const evalRes = evaluateMathExpression(display)
+        setDisplay(String(Number(evalRes.toPrecision(12))))
       } catch {
         setDisplay('Error')
       }
@@ -1122,11 +1211,35 @@ function ScientificCalculator({ onCopy, copied }: { onCopy: (s: string) => void;
     } else if (val === 'tan') {
       setDisplay(String(Math.tan(parseFloat(display) || 0)))
     } else if (val === 'sqrt') {
-      setDisplay(String(Math.sqrt(parseFloat(display) || 0)))
+      const n = parseFloat(display)
+      setDisplay(n < 0 || Number.isNaN(n) ? 'Error' : String(Math.sqrt(n)))
     } else if (val === 'ln') {
-      setDisplay(String(Math.log(parseFloat(display) || 1)))
+      const n = parseFloat(display)
+      setDisplay(n <= 0 || Number.isNaN(n) ? 'Error' : String(Math.log(n)))
     } else {
       setDisplay(prev => (prev === '0' || prev === 'Error' ? val : prev + val))
+    }
+  }
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (/^[0-9.+\-()]$/.test(e.key)) {
+      e.preventDefault()
+      handleBtn(e.key)
+    } else if (e.key === '*') {
+      e.preventDefault()
+      handleBtn('×')
+    } else if (e.key === '/') {
+      e.preventDefault()
+      handleBtn('÷')
+    } else if (e.key === 'Enter' || e.key === '=') {
+      e.preventDefault()
+      handleBtn('=')
+    } else if (e.key === 'Backspace') {
+      e.preventDefault()
+      handleBtn('⌫')
+    } else if (e.key === 'Escape') {
+      e.preventDefault()
+      handleBtn('C')
     }
   }
 
@@ -1140,21 +1253,46 @@ function ScientificCalculator({ onCopy, copied }: { onCopy: (s: string) => void;
   ]
 
   return (
-    <div className="max-w-md mx-auto bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm font-mono">
-      <div className="w-full bg-slate-100 dark:bg-dark-surface p-4 rounded-xl text-right text-3xl font-bold text-slate-900 dark:text-white mb-4 overflow-x-auto">
-        {display}
+    <div
+      tabIndex={0}
+      onKeyDown={handleKeyDown}
+      aria-label="Scientific calculator keypad"
+      className="max-w-md mx-auto bg-surface-1 border border-border rounded-2xl p-5 font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+    >
+      <div className="flex items-center justify-between gap-2 bg-surface-3 border border-border p-4 rounded-xl mb-4">
+        <div className="text-right flex-1 text-3xl font-bold text-foreground overflow-x-auto tabular-nums">
+          {display}
+        </div>
+        <button
+          type="button"
+          onClick={() => onCopy(display)}
+          aria-label="Copy calculator result"
+          className="px-2.5 py-1 rounded-md bg-surface-1 border border-border text-xs text-muted-foreground hover:text-foreground shrink-0"
+        >
+          {copied ? 'Copied' : 'Copy'}
+        </button>
       </div>
       <div className="grid grid-cols-4 gap-2">
         {buttons.flat().map(btn => (
           <button
             key={btn}
+            type="button"
             onClick={() => handleBtn(btn)}
-            className="p-3 text-sm font-bold rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-dark-surface hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors"
+            className={`p-3 text-sm font-bold rounded-xl border transition-colors ${
+              btn === '='
+                ? 'bg-primary text-primary-foreground border-primary hover:bg-[#b8ff3e]'
+                : btn === 'C'
+                ? 'bg-red-500/10 text-red-400 border-red-500/30 hover:bg-red-500/20'
+                : 'border-border bg-surface-2 text-foreground hover:bg-surface-3'
+            }`}
           >
             {btn}
           </button>
         ))}
       </div>
+      <p className="mt-3 text-[11px] text-muted-foreground text-center font-sans">
+        Keyboard ready: focus keypad and type numbers, +, -, *, /, Enter, or Esc.
+      </p>
     </div>
   )
 }
@@ -2631,8 +2769,12 @@ Calculated on TTech (https://www.ttech.bond/tools/how-long-will-my-money-last-ca
           <div className="p-3 rounded-xl bg-[#000000]/60 border border-[#222222]">
             <span className="text-zinc-500 block text-[10px] uppercase font-bold">Initial Withdrawal Rate</span>
             <span className="text-sm font-bold text-white">{simulation.withdrawalRatePercent.toFixed(2)}% / yr</span>
-            <span className={`block text-[10px] mt-0.5 ${simulation.withdrawalRatePercent <= 4.0 ? 'text-[#a7f432]' : simulation.withdrawalRatePercent <= 5.5 ? 'text-amber-400' : 'text-red-400'}`}>
-              {simulation.withdrawalRatePercent <= 4.0 ? '✓ Safe (4% Rule)' : simulation.withdrawalRatePercent <= 5.5 ? '⚠️ Elevated Drawdown' : '🚨 High Depletion Risk'}
+            <span className={`inline-flex items-center gap-1 text-[10px] mt-0.5 font-medium ${simulation.withdrawalRatePercent <= 4.0 ? 'text-primary' : simulation.withdrawalRatePercent <= 5.5 ? 'text-amber-400' : 'text-red-400'}`}>
+              {simulation.withdrawalRatePercent <= 4.0
+                ? 'Within 4% safe withdrawal target'
+                : simulation.withdrawalRatePercent <= 5.5
+                ? 'Elevated drawdown pace'
+                : 'High depletion risk'}
             </span>
           </div>
 

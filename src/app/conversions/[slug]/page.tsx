@@ -3,12 +3,14 @@ import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { getAllConversions, getConversionBySlug } from '@/lib/conversions/data'
+import { getTotalToolCount } from '@/lib/tools/registry'
 import { Breadcrumbs } from '@/components/navigation/Breadcrumbs'
 import {
   Calculator, ArrowRight, Lightbulb, CheckCircle2,
   HelpCircle, Wrench, ArrowLeft, ArrowUpRight, Scale, Clock
 } from 'lucide-react'
 import { ShareCalculationButton } from '@/components/tools/ShareCalculationButton'
+import { ConversionInteractiveWidget } from '@/components/conversions/ConversionInteractiveWidget'
 
 interface ConversionPageProps {
   params: {
@@ -181,8 +183,8 @@ export default function ConversionPage({ params }: ConversionPageProps) {
           </p>
         </header>
 
-        {/* Hero Result Banner (High-contrast, instant answer for user & Google) */}
-        <div className="p-6 sm:p-8 rounded-2xl bg-[#0a0a0a] border border-[#a7f432]/30 glow-lime space-y-4 text-center">
+        {/* Hero Result Banner */}
+        <div className="p-6 sm:p-8 rounded-2xl bg-surface-1 border border-primary/35 space-y-4 text-center">
           <span className="text-xs uppercase tracking-widest font-mono text-lime font-semibold">
             Calculation Result
           </span>
@@ -200,6 +202,14 @@ export default function ConversionPage({ params }: ConversionPageProps) {
             </Link>
           </div>
         </div>
+
+        {/* Live Interactive Converter Widget */}
+        <ConversionInteractiveWidget
+          slug={item.slug}
+          fromUnit={item.fromUnit}
+          toUnit={item.toUnit}
+          initialFromValue={item.fromValue}
+        />
 
         {/* Google Position Zero Answer Capsule */}
         <div className="p-6 bg-[#0a0a0a] border border-border/80 rounded-2xl space-y-2 shadow-xs">
@@ -344,7 +354,7 @@ export default function ConversionPage({ params }: ConversionPageProps) {
             href="/tools"
             className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-lime transition-colors"
           >
-            <span>Browse all 434 online tools</span>
+            <span>Browse all {getTotalToolCount()} online tools</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>

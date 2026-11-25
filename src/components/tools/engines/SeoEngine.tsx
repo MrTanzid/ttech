@@ -59,9 +59,23 @@ export function SeoEngine({ tool }: { tool: ToolItem }) {
         <DnsLookupTool onCopy={copyToClipboard} copied={copied} />
       )}
 
-      {/* HTTP Status, Redirect & SSL Checker */}
-      {(subType === 'http-check' || subType === 'redirect-check' || subType === 'canonical-check' || subType === 'speed-test' || subType === 'page-size-check' || subType === 'broken-link' || subType === 'ssl-check') && (
+      {/* HTTP Status, Redirect & Speed Checker */}
+      {(subType === 'http-check' || subType === 'redirect-check' || subType === 'speed-test') && (
         <HttpCheckTool onCopy={copyToClipboard} copied={copied} />
+      )}
+
+      {/* Live SSL / TLS Certificate Inspector */}
+      {subType === 'ssl-check' && <SslCertificateSeoTool onCopy={copyToClipboard} copied={copied} />}
+
+      {/* Live On-Page SEO, Canonical, Broken Links, Alt Text, Favicon & HTML Audit */}
+      {(subType === 'canonical-check' ||
+        subType === 'page-size-check' ||
+        subType === 'broken-link' ||
+        subType === 'alt-text-check' ||
+        subType === 'favicon-preview' ||
+        subType === 'screenshot-tool' ||
+        subType === 'html-view') && (
+        <PageAuditSeoTool subType={subType} onCopy={copyToClipboard} copied={copied} />
       )}
 
       {/* IP Lookup */}
@@ -70,11 +84,6 @@ export function SeoEngine({ tool }: { tool: ToolItem }) {
       {/* Domain Whois & Expiration Helper */}
       {(subType === 'whois-lookup' || subType === 'domain-age' || subType === 'domain-expiration') && (
         <DomainInfoTool subType={subType} onCopy={copyToClipboard} copied={copied} />
-      )}
-
-      {/* HTML, Alt Text & Favicon Previews */}
-      {(subType === 'alt-text-check' || subType === 'favicon-preview' || subType === 'screenshot-tool' || subType === 'html-view') && (
-        <GeneralSeoHelpers subType={subType} onCopy={copyToClipboard} copied={copied} />
       )}
 
       {/* URL Shortener Powered by TLink */}
@@ -1293,32 +1302,284 @@ function DomainInfoTool({ subType, onCopy, copied }: { subType?: string; onCopy:
   )
 }
 
-/* ---------------- General SEO Helpers (Alt Text, Favicon, etc.) ---------------- */
-function GeneralSeoHelpers({ subType, onCopy, copied }: { subType: string; onCopy: (t: string) => void; copied: boolean }) {
-  const [altText, setAltText] = useState('Senior engineer reviewing code on dual monitors in modern office')
+/* ---------------- Live SSL Certificate Checker ---------------- */
+function SslCertificateSeoTool({ onCopy, copied }: { onCopy: (t: string) => void; copied: boolean }) {
+  const [domain, setDomain] = useState('ttech.bond')
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
+  const [cert, setCert] = useState<any>(null)
+
+  const checkSsl = async (target?: string) => {
+    const clean = (target ?? domain).trim()
+    if (!clean) return
+    setLoading(true)
+    setError('')
+    try {
+      const res = await fetch(`/api/seo/ssl-check?domain=${encodeURIComponent(clean)}`)
+      const data = await res.json()
+      if (!res.ok || data.error) {
+        setError(data.error || 'Failed to inspect TLS certificate')
+        setCert(null)
+      } else {
+        setCert(data)
+      }
+    } catch (e: any) {
+      setError(e?.message || 'TLS inspection failed')
+      setCert(null)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  useEffect(() => {
+    checkSsl('ttech.bond')
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   return (
     <div className="space-y-4">
-      <div>
-        <label className="block text-sm font-medium mb-1">Image Alt Text Review</label>
+      <div className="flex gap-3">
         <input
           type="text"
-          value={altText}
-          onChange={(e) => setAltText(e.target.value)}
-          className="w-full bg-surface-2 border border-border rounded-lg px-3 py-2 text-foreground text-sm focus:outline-none focus:ring-1 focus:ring-primary"
+          value={domain}
+          onChange={(e) => setDomain(e.target.value)}
+          className="flex-1 bg-surface-2 border border-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-primary"
+          placeholder="example.com"
         />
+        <button
+          onClick={() => checkSsl()}
+          disabled={loading}
+          className="px-4 py-2 bg-primary text-primary-foreground font-medium rounded-lg text-sm flex items-center gap-1.5 hover:opacity-90 disabled:opacity-50"
+        >
+          {loading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <ShieldCheck className="w-4 h-4" />} Check SSL
+        </button>
+      </div>
+      {error && <div className="p-3 bg-red-500/10 border border-red-500/30 rounded-lg text-red-400 text-xs">{error}</div>}
+      {cert && (
+        <div className="p-5 bg-surface-2 border border-border rounded-xl space-y-4">
+          <div className="flex items-center justify-between flex-wrap gap-2">
+            <span className="font-mono font-bold text-sm text-foreground">{cert.domain} ({cert.protocol || 'TLS'})</span>
+            <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${cert.valid ? 'bg-emerald-500/20 text-emerald-400' : 'bg-red-500/20 text-red-400'}`}>
+              {cert.valid ? 'Valid & Trusted' : 'Invalid / Expired'}
+            </span>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+            <div className="p-3 bg-surface-1 border border-border rounded-lg">
+              <span className="text-muted-foreground block">Days Remaining</span>
+              <strong className="text-base text-foreground">{cert.daysRemaining}</strong>
+            </div>
+            <div className="p-3 bg-surface-1 border border-border rounded-lg">
+              <span className="text-muted-foreground block">Valid From</span>
+              <strong className="font-mono text-foreground">{cert.validFrom}</strong>
+            </div>
+            <div className="p-3 bg-surface-1 border border-border rounded-lg">
+              <span className="text-muted-foreground block">Valid Until</span>
+              <strong className="font-mono text-foreground">{cert.validTo}</strong>
+            </div>
+            <div className="p-3 bg-surface-1 border border-border rounded-lg">
+              <span className="text-muted-foreground block">Issuer CA</span>
+              <strong className="text-foreground truncate block" title={cert.issuer}>{cert.issuer}</strong>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => onCopy(JSON.stringify(cert, null, 2))}
+            className="text-xs text-primary hover:underline flex items-center gap-1"
+          >
+            {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+            <span>{copied ? 'Copied JSON' : 'Copy Certificate Details'}</span>
+          </button>
+        </div>
+      )}
+    </div>
+  )
+}
+
+/* ---------------- Live Page Audit SEO Helpers (Canonical, Links, Alt, Favicon, HTML, Size) ---------------- */
+function PageAuditSeoTool({ subType, onCopy, copied }: { subType: string; onCopy: (t: string) => void; copied: boolean }) {
+  const [url, setUrl] = useState('https://www.ttech.bond')
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
+  const [audit, setAudit] = useState<any>(null)
+  const [altText, setAltText] = useState('Senior engineer reviewing code on dual monitors in modern office')
+
+  const runAudit = async (target?: string) => {
+    const raw = (target ?? url).trim()
+    if (!raw) return
+    setLoading(true)
+    setError('')
+    try {
+      const linkFlag = subType === 'broken-link' ? '&checkLinks=1' : ''
+      const res = await fetch(`/api/seo/page-audit?url=${encodeURIComponent(raw)}${linkFlag}`)
+      const data = await res.json()
+      if (!res.ok || data.error) {
+        setError(data.error || 'Page audit failed')
+        setAudit(null)
+      } else {
+        setAudit(data)
+      }
+    } catch (e: any) {
+      setError(e?.message || 'Audit request failed')
+      setAudit(null)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  useEffect(() => {
+    if (subType !== 'alt-text-check') {
+      runAudit('https://www.ttech.bond')
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [subType])
+
+  return (
+    <div className="space-y-5">
+      {subType === 'alt-text-check' && (
+        <div className="p-4 bg-surface-2 border border-border rounded-xl space-y-3">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            Quick Image Alt Text Length Checker (Or audit a live URL below)
+          </label>
+          <input
+            type="text"
+            value={altText}
+            onChange={(e) => setAltText(e.target.value)}
+            className="w-full bg-surface-1 border border-border rounded-lg px-3 py-2 text-foreground text-sm focus:outline-none focus:ring-1 focus:ring-primary"
+          />
+          <div className="flex flex-wrap justify-between gap-2 text-xs">
+            <span>
+              Length:{' '}
+              <strong className={altText.length > 125 ? 'text-amber-400' : 'text-emerald-400'}>
+                {altText.length} chars (Recommended &lt; 125)
+              </strong>
+            </span>
+            <span className="text-muted-foreground">
+              {altText.trim().length === 0 ? 'Empty (decorative image)' : altText.length <= 125 ? 'Concise & screen-reader friendly' : 'Consider shortening for screen readers'}
+            </span>
+          </div>
+        </div>
+      )}
+
+      <div className="flex gap-3">
+        <input
+          type="text"
+          value={url}
+          onChange={(e) => setUrl(e.target.value)}
+          className="flex-1 bg-surface-2 border border-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-primary"
+          placeholder="https://example.com"
+        />
+        <button
+          onClick={() => runAudit()}
+          disabled={loading}
+          className="px-4 py-2 bg-primary text-primary-foreground font-medium rounded-lg text-sm flex items-center gap-1.5 hover:opacity-90 disabled:opacity-50 shrink-0"
+        >
+          {loading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
+          {subType === 'broken-link' ? 'Scan Links' : 'Inspect Page'}
+        </button>
       </div>
 
-      <div className="p-4 bg-surface-2 border border-border rounded-xl space-y-2 text-xs">
-        <div className="flex justify-between">
-          <span>Character Count:</span>
-          <span className="font-mono font-bold text-emerald-400">{altText.length} chars (Recommended &lt; 125)</span>
+      {error && <div className="p-3 bg-red-500/10 border border-red-500/30 rounded-lg text-red-400 text-xs">{error}</div>}
+
+      {audit && (
+        <div className="space-y-4">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+            <div className="p-3 bg-surface-2 border border-border rounded-lg">
+              <span className="text-muted-foreground block">HTTP Status</span>
+              <strong className="text-sm text-emerald-400">{audit.status}</strong>
+            </div>
+            <div className="p-3 bg-surface-2 border border-border rounded-lg">
+              <span className="text-muted-foreground block">HTML Size</span>
+              <strong className="text-sm text-foreground">{(audit.byteSize / 1024).toFixed(1)} KB</strong>
+            </div>
+            <div className="p-3 bg-surface-2 border border-border rounded-lg">
+              <span className="text-muted-foreground block">Fetch Latency</span>
+              <strong className="text-sm text-foreground">{audit.latencyMs} ms</strong>
+            </div>
+            <div className="p-3 bg-surface-2 border border-border rounded-lg">
+              <span className="text-muted-foreground block">H1 Headings</span>
+              <strong className="text-sm text-foreground">{audit.h1Count}</strong>
+            </div>
+          </div>
+
+          <div className="p-4 bg-surface-2 border border-border rounded-xl space-y-2 text-xs">
+            <div><span className="text-muted-foreground">Title:</span> <strong className="text-foreground">{audit.title || 'Missing <title>'}</strong></div>
+            <div><span className="text-muted-foreground">Canonical:</span> <code className="font-mono text-primary break-all">{audit.canonical || 'No <link rel="canonical"> found'}</code></div>
+            <div><span className="text-muted-foreground">Robots Meta:</span> <code className="font-mono text-foreground">{audit.robotsMeta || 'Not specified (defaults to index, follow)'}</code></div>
+            <div><span className="text-muted-foreground">Description:</span> <span className="text-foreground/90">{audit.metaDescription || 'Missing meta description'}</span></div>
+          </div>
+
+          {subType === 'favicon-preview' && audit.favicons?.length > 0 && (
+            <div className="p-4 bg-surface-2 border border-border rounded-xl space-y-3">
+              <span className="text-xs font-semibold uppercase text-muted-foreground block">Discovered Favicons ({audit.favicons.length})</span>
+              <div className="flex flex-wrap gap-3">
+                {audit.favicons.map((fav: string) => (
+                  <div key={fav} className="flex items-center gap-2.5 p-2.5 bg-surface-1 border border-border rounded-lg text-xs">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={fav} alt="Favicon preview" className="w-6 h-6 object-contain" />
+                    <span className="font-mono text-muted-foreground max-w-[220px] truncate">{fav}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {subType === 'alt-text-check' && audit.images && (
+            <div className="p-4 bg-surface-2 border border-border rounded-xl space-y-2 text-xs">
+              <div className="flex justify-between">
+                <span>Total Images: <strong>{audit.images.total}</strong></span>
+                <span className={audit.images.missingAlt > 0 ? 'text-amber-400 font-semibold' : 'text-emerald-400 font-semibold'}>
+                  Missing Alt Text: {audit.images.missingAlt}
+                </span>
+              </div>
+              {audit.images.sample?.slice(0, 8).map((img: any, idx: number) => (
+                <div key={idx} className="p-2 bg-surface-1 border border-border rounded flex justify-between gap-3">
+                  <span className="font-mono truncate text-muted-foreground">{img.src}</span>
+                  <span className={img.hasAlt ? 'text-emerald-400 shrink-0' : 'text-red-400 shrink-0'}>
+                    {img.hasAlt ? `"${img.alt.slice(0, 32)}"` : 'Missing alt'}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {subType === 'broken-link' && audit.links && (
+            <div className="p-4 bg-surface-2 border border-border rounded-xl space-y-2.5 text-xs">
+              <div className="flex flex-wrap gap-4">
+                <span>Unique Links: <strong>{audit.links.totalUnique}</strong></span>
+                <span>Internal: <strong>{audit.links.internalCount}</strong></span>
+                <span>External: <strong>{audit.links.externalCount}</strong></span>
+              </div>
+              {audit.links.checked?.map((l: any) => (
+                <div key={l.url} className="p-2 bg-surface-1 border border-border rounded flex justify-between items-center gap-3">
+                  <span className="font-mono truncate text-foreground/90">{l.url}</span>
+                  <span className={`px-2 py-0.5 rounded font-mono font-bold shrink-0 ${l.ok ? 'bg-emerald-500/20 text-emerald-400' : 'bg-red-500/20 text-red-400'}`}>
+                    {l.status}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {(subType === 'html-view' || subType === 'screenshot-tool') && audit.htmlPreview && (
+            <div className="p-4 bg-surface-2 border border-border rounded-xl space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold uppercase text-muted-foreground">Live HTML Source Snippet</span>
+                <button
+                  type="button"
+                  onClick={() => onCopy(audit.htmlPreview)}
+                  className="text-xs text-primary hover:underline flex items-center gap-1"
+                >
+                  {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                  <span>{copied ? 'Copied' : 'Copy HTML'}</span>
+                </button>
+              </div>
+              <pre className="p-3 bg-surface-1 border border-border rounded-lg font-mono text-[11px] text-muted-foreground overflow-x-auto max-h-64 whitespace-pre-wrap">
+                {audit.htmlPreview.slice(0, 6000)}
+              </pre>
+            </div>
+          )}
         </div>
-        <div className="flex justify-between">
-          <span>Screen Reader Accessibility:</span>
-          <span className="text-emerald-400 font-semibold">✓ Optimal descriptive length</span>
-        </div>
-      </div>
+      )}
     </div>
   )
 }
@@ -1425,7 +1686,7 @@ function UrlShortenerTool({ onCopy, copied }: { onCopy: (t: string) => void; cop
         {/* Output Box */}
         <div className="mt-4 p-4 rounded-xl border border-jade/30 bg-surface-2/80 space-y-3">
           <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground font-semibold">
-            Generated TLink Short URL:
+            TLink Alias Preview (Click &ldquo;Open TLink&rdquo; above to create live short link):
           </span>
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-3 rounded-lg bg-surface-1 border border-border">
             <span className="font-mono text-sm font-bold text-foreground break-all">

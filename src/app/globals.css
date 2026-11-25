@@ -4,38 +4,27 @@
 
 :root {
   color-scheme: dark;
-  --background: #000000;
-  --foreground: #ffffff;
-  --surface-1: #0a0a0a;
-  --surface-2: #121212;
-  --surface-3: #1a1a1a;
-  --border: #222222;
-  --muted-foreground: #a1a1a1;
-  --primary: #a7f432;
-  --primary-foreground: #000000;
-  --ring: #a7f432;
-  --accent: #121212;
-  --accent-foreground: #ffffff;
+  --background: #0B0D0E;
+  --foreground: #F4F4F5;
+  --prose-foreground: #D4D8DF;
+  --surface-1: #121518;
+  --surface-2: #181C20;
+  --surface-3: #20252B;
+  --border: #262B32;
+  --muted-foreground: #9BA3AE;
+  --primary: #A7F432;
+  --primary-foreground: #0B0D0E;
+  --ring: #A7F432;
+  --accent: #181C20;
+  --accent-foreground: #F4F4F5;
 }
 
 .dark {
   color-scheme: dark;
-  --background: #000000;
-  --foreground: #ffffff;
-  --surface-1: #0a0a0a;
-  --surface-2: #121212;
-  --surface-3: #1a1a1a;
-  --border: #222222;
-  --muted-foreground: #a1a1a1;
-  --primary: #a7f432;
-  --primary-foreground: #000000;
-  --ring: #a7f432;
-  --accent: #121212;
-  --accent-foreground: #ffffff;
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-padding-block-start: 4.5rem;
   -webkit-tap-highlight-color: transparent;
   text-size-adjust: 100%;
   -webkit-text-size-adjust: 100%;
@@ -49,44 +38,29 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
-  max-width: 100vw;
-  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
   overscroll-behavior-x: none;
 }
 
-/* Prevent iOS Safari auto-zoom on input focus while maintaining 100% accessible layout */
+/* Prevent iOS Safari auto-zoom on input focus */
 @media screen and (max-width: 768px) {
-  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]),
   select,
   textarea {
     font-size: 16px !important;
   }
 }
 
-/* Touch-friendly interactive targets (Apple HIG & WCAG 2.2 AA compliant >= 44px on mobile phones) */
+/* Touch-friendly interactive targets (>= 44px on mobile phones) */
 @media screen and (max-width: 640px) {
   button:not(.inline-chip):not(.badge-pill):not(.no-min-h):not(.p-1),
   [role="button"]:not(.inline-chip):not(.badge-pill):not(.no-min-h),
-  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]),
   select {
     min-height: 44px;
   }
 }
 
-/* Smooth micro-interactions & fluid transitions across all interactive elements */
-button, a, input, select, textarea {
-  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform;
-  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-  transition-duration: 200ms;
-}
-
-/* Tactile button press feedback across all elements */
-button:active:not(:disabled),
-a[role="button"]:active {
-  transform: scale(0.975);
-}
-
-/* Instant touch response: Eliminate 300ms double-tap delay across all interactive controls */
 a,
 button,
 input,
@@ -94,12 +68,10 @@ select,
 textarea,
 [role="button"],
 label,
-.tool-card,
-.category-card {
+.workbench-card {
   touch-action: manipulation;
 }
 
-/* Prevent accidental text selection and callouts on buttons and interactive chips */
 button,
 [role="button"],
 a[role="button"],
@@ -109,103 +81,129 @@ a[role="button"],
   user-select: none;
 }
 
-/* Safe Area insets for modern mobile edge-to-edge displays (iPhone dynamic island, home indicator) */
+/* Safe area insets */
 .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
 .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
 .pl-safe { padding-left: env(safe-area-inset-left, 0px); }
 .pr-safe { padding-right: env(safe-area-inset-right, 0px); }
 
-/* Buttery-smooth momentum scrolling for scroll containers without trapping page scrolling */
+/* Smooth mobile scroll containment */
 .overflow-x-auto {
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-x: auto;
-  overscroll-behavior-y: auto;
-  touch-action: pan-y pan-x;
+  touch-action: pan-x pan-y;
 }
 
 .overflow-y-auto {
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-y: contain;
-  overscroll-behavior-x: auto;
 }
 
-/* Card and container smooth hover glide exclusively on pointer-fine devices */
-.tool-card, .category-card {
-  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1), border-color 280ms ease, box-shadow 280ms ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .tool-card:hover, .category-card:hover {
-    transform: translateY(-2px);
+/* Defer layout/paint work for off-screen cards on long mobile lists */
+@supports (content-visibility: auto) {
+  .tool-card,
+  .category-card {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 156px;
   }
 }
 
-/* High-Contrast Interactive Controls for Tools & Engines */
-.bg-brand-600,
-.dark .bg-brand-600 {
+/* Hover-capable pointer devices only: lightweight border/bg change without compositor layer churn */
+.workbench-card,
+.tool-card,
+.category-card {
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .workbench-card:hover,
+  .tool-card:hover,
+  .category-card:hover {
+    border-color: rgba(167, 244, 50, 0.45);
+    background-color: var(--surface-2);
+  }
+}
+
+/* Scoped legacy compatibility layer strictly for unmigrated tool engines */
+.tool-engine-host .bg-brand-600 {
   background-color: var(--primary) !important;
   color: var(--primary-foreground) !important;
   font-weight: 600 !important;
 }
 
-.bg-brand-600:hover,
-.dark .bg-brand-600:hover {
-  opacity: 0.95 !important;
-  box-shadow: 0 0 22px -2px rgba(167, 244, 50, 0.35) !important;
+.tool-engine-host .bg-brand-600:hover {
+  background-color: #b8ff3e !important;
 }
 
-.text-brand-600,
-.text-brand-500,
-.text-brand-400,
-.dark .text-brand-600,
-.dark .text-brand-500,
-.dark .text-brand-400 {
-  color: var(--primary) !important;
-}
-
-.border-brand-600,
-.border-brand-500,
-.dark .border-brand-600,
-.dark .border-brand-500 {
-  border-color: var(--primary) !important;
-}
-
-/* Deep dark layout enforcement for legacy utility classes in engines */
-.bg-white {
-  background-color: var(--surface-1) !important;
-}
-
-.bg-slate-50,
-.bg-slate-100 {
+.tool-engine-host .bg-brand-50,
+.tool-engine-host .bg-brand-100 {
   background-color: var(--surface-2) !important;
 }
 
-.border-slate-200,
-.border-slate-300,
-.border-slate-700,
-.border-slate-800 {
+.tool-engine-host .text-brand-600,
+.tool-engine-host .text-brand-500,
+.tool-engine-host .text-brand-400 {
+  color: var(--primary) !important;
+}
+
+.tool-engine-host .border-brand-600,
+.tool-engine-host .border-brand-500,
+.tool-engine-host .border-brand-200 {
+  border-color: var(--primary) !important;
+}
+
+.tool-engine-host .bg-white {
+  background-color: var(--surface-1) !important;
+  color: var(--foreground);
+}
+
+.tool-engine-host .bg-slate-50,
+.tool-engine-host .bg-slate-100 {
+  background-color: var(--surface-2) !important;
+  color: var(--foreground);
+}
+
+.tool-engine-host .border-slate-200,
+.tool-engine-host .border-slate-300,
+.tool-engine-host .border-slate-700,
+.tool-engine-host .border-slate-800 {
   border-color: var(--border) !important;
 }
 
-.text-slate-900 {
+.tool-engine-host .text-slate-900,
+.tool-engine-host .text-slate-800 {
   color: var(--foreground) !important;
 }
 
-.text-slate-700,
-.text-slate-600,
-.text-slate-500 {
+.tool-engine-host .text-slate-700,
+.tool-engine-host .text-slate-600,
+.tool-engine-host .text-slate-500,
+.tool-engine-host .text-slate-400 {
   color: var(--muted-foreground) !important;
 }
 
-/* Interactive accessibility and buttery-smooth focus enhancements */
-input:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 1px;
+.tool-engine-host input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]),
+.tool-engine-host select,
+.tool-engine-host textarea {
+  background-color: var(--surface-2);
+  color: var(--foreground);
+  border-color: var(--border);
 }
 
-input:focus, select:focus, textarea:focus {
-  border-color: var(--primary) !important;
-  box-shadow: 0 0 0 1px rgba(167, 244, 50, 0.25) !important;
+/* Keyboard-only focus rings */
+input:focus-visible,
+button:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--primary);
 }
 
 @layer utilities {
@@ -216,41 +214,6 @@ input:focus, select:focus, textarea:focus {
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
-}
-
-/* Refined architectural faint line pattern (Luxury neutral grid) */
-.bg-grid-subtle {
-  background-size: 40px 40px;
-  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
-                    linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-}
-
-.dark .bg-grid-subtle {
-  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
-                    linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-}
-
-/* Subtle dot pattern */
-.bg-dots-subtle {
-  background-size: 24px 24px;
-  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-}
-
-.dark .bg-dots-subtle {
-  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-}
-
-/* Atmospheric luxury spotlight glow (soft jade ambient light from top) */
-.ambient-glow {
-  background: radial-gradient(ellipse 70% 50% at 50% -10%, rgba(59, 143, 123, 0.16) 0%, rgba(167, 244, 50, 0.04) 45%, transparent 75%);
-}
-
-.glow-lime {
-  box-shadow: 0 0 20px -2px rgba(167, 244, 50, 0.25);
-}
-
-.glow-jade {
-  box-shadow: 0 0 20px -2px rgba(59, 143, 123, 0.2);
 }
 
 /* Precision scrollbars */
@@ -268,8 +231,10 @@ input:focus, select:focus, textarea:focus {
   border-radius: 9999px;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: var(--muted-foreground);
+@media (hover: hover) and (pointer: fine) {
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--muted-foreground);
+  }
 }
 
 @media print {
@@ -279,41 +244,6 @@ input:focus, select:focus, textarea:focus {
   }
 }
 
-/* 20 AI Animation System Utility Presets */
-.anim-enter {
-  animation: enter 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.anim-dropdown {
-  transition: opacity 180ms cubic-bezier(0.16, 1, 0.3, 1), transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.anim-press:active {
-  transform: scale(0.97);
-  transition: transform 80ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.anim-pulse-success {
-  animation: pulse-success 300ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.anim-stagger-1 { animation-delay: 30ms; }
-.anim-stagger-2 { animation-delay: 60ms; }
-.anim-stagger-3 { animation-delay: 90ms; }
-.anim-stagger-4 { animation-delay: 120ms; }
-.anim-stagger-5 { animation-delay: 150ms; }
-.anim-stagger-6 { animation-delay: 180ms; }
-
-.anim-reveal-mask {
-  mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
-}
-
-.anim-icon-swap {
-  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), opacity 140ms ease, filter 140ms ease;
-}
-
-/* WCAG 2.2 Accessible Reduced Motion Fallback */
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
     animation-duration: 0.01ms !important;

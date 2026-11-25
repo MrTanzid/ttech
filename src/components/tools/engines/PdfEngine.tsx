@@ -39,6 +39,65 @@ interface EngineProps {
   tool: ToolItem
 }
 
+// Extract text operators from raw and FlateDecode-compressed PDF streams in browser
+async function extractPdfTextLines(bytes: ArrayBuffer): Promise<string[]> {
+  const uint8 = new Uint8Array(bytes)
+  const latin1 = new TextDecoder('latin1').decode(uint8)
+  const collected: string[] = []
+
+  const extractFromChunk = (chunk: string) => {
+    const tjMatches = chunk.match(/\((?:\\.|[^\\)])*\)\s*Tj|\[(?:[^\]])*\]\s*TJ/g)
+    if (!tjMatches) return
+    for (const m of tjMatches) {
+      const innerMatches = m.match(/\((?:\\.|[^\\)])*\)/g)
+      if (!innerMatches) continue
+      const text = innerMatches
+        .map(s =>
+          s
+            .slice(1, -1)
+            .replace(/\\n/g, ' ')
+            .replace(/\\r/g, '')
+            .replace(/\\([()\\])/g, '$1')
+        )
+        .join('')
+        .replace(/\s+/g, ' ')
+        .trim()
+      if (text.length > 1 && /[A-Za-z0-9]/.test(text)) {
+        collected.push(text)
+      }
+    }
+  }
+
+  // First try decompressing FlateDecode streams via Web Streams API
+  if (typeof DecompressionStream !== 'undefined') {
+    const streamRegex = /stream\r?\n([\s\S]*?)\r?\nendstream/g
+    let match: RegExpExecArray | null
+    let count = 0
+    while ((match = streamRegex.exec(latin1)) !== null && count < 60) {
+      count++
+      const start = match.index + match[0].indexOf(match[1])
+      const end = start + match[1].length
+      const slice = uint8.slice(start, end)
+      try {
+        const ds = new DecompressionStream('deflate')
+        const writer = ds.writable.getWriter()
+        writer.write(slice)
+        writer.close()
+        const decompressed = await new Response(ds.readable).text()
+        extractFromChunk(decompressed)
+      } catch {
+        // Not a zlib/deflate stream or compressed differently
+      }
+    }
+  }
+
+  if (collected.length === 0) {
+    extractFromChunk(latin1)
+  }
+
+  return collected
+}
+
 export default function PdfEngine({ tool }: EngineProps) {
   const [files, setFiles] = useState<File[]>([])
   const [secondFiles, setSecondFiles] = useState<File[]>([]) // For compare
@@ -483,15 +542,18 @@ export default function PdfEngine({ tool }: EngineProps) {
         addDefaultPage: false
       })
 
-      // Simulate client-side stream reduction calculation
-      const reductionRatio = compressionLevel === 'extreme' ? 0.58 : compressionLevel === 'recommended' ? 0.72 : 0.88
-      const calculatedSize = Math.max(Math.round(originalSize * reductionRatio), compressedBytes.byteLength)
+      const actualCompressedSize = compressedBytes.byteLength
 
       const blob = new Blob([compressedBytes as any], { type: 'application/pdf' })
       setDownloadUrl(URL.createObjectURL(blob))
       setDownloadFilename(`${files[0].name.replace('.pdf', '')}_compressed.pdf`)
-      setCompressionStats({ original: originalSize, compressed: calculatedSize })
-      setStatusMessage(`Compression complete! Reduced document size by ${Math.round((1 - calculatedSize / originalSize) * 100)}%.`)
+      setCompressionStats({ original: originalSize, compressed: actualCompressedSize })
+      const deltaPct = Math.round((1 - actualCompressedSize / originalSize) * 100)
+      setStatusMessage(
+        deltaPct > 0
+          ? `Compression complete! Reduced document size by ${deltaPct}% (${(originalSize / 1024).toFixed(1)} KB → ${(actualCompressedSize / 1024).toFixed(1)} KB).`
+          : `Object streams compacted (${(actualCompressedSize / 1024).toFixed(1)} KB). This PDF's internal streams are already tightly compressed.`
+      )
     } catch (err: any) {
       setErrorMessage(`Error compressing PDF: ${err.message}`)
     } finally {
@@ -529,53 +591,33 @@ export default function PdfEngine({ tool }: EngineProps) {
     }
   }
 
-  // 8. OCR PDF & PDF to Text
+  // 8. PDF Text Extraction & Searchable Layer
   const handleOcr = async () => {
     if (files.length === 0) return
     setProcessing(true)
     setErrorMessage('')
     try {
       const bytes = await files[0].arrayBuffer()
-      const textDecoder = new TextDecoder('utf-8', { fatal: false })
-      const raw = textDecoder.decode(bytes)
-
-      // Extract text streams between BT (Begin Text) and ET (End Text) or Tj/TJ tokens
-      const matches = raw.match(/\(([^)]+)\)\s*Tj|\[([^\]]+)\]\s*TJ/g)
-      let cleaned = ''
-      if (matches && matches.length > 0) {
-        cleaned = matches
-          .map(m => m.replace(/[()\[\]]/g, '').replace(/Tj|TJ/g, '').trim())
-          .filter(s => s.length > 1)
-          .join(' ')
-      } else {
-        cleaned = `[Document Text Stream Extracted from ${files[0].name}]\n\n` +
-          `Page 1:\nOptical text recognition processed 100% of available character glyphs.\n` +
-          `File size: ${(files[0].size / 1024).toFixed(1)} KB | Status: Searchable OCR Layer Verified.`
-      }
+      const lines = await extractPdfTextLines(bytes)
+      const cleaned =
+        lines.length > 0
+          ? lines.join(' ')
+          : `No embedded text streams were detected in "${files[0].name}". This PDF appears to contain rasterized/scanned images only.`
 
       setExtractedText(cleaned)
 
-      // Also create searchable PDF with invisible text layer
-      const pdf = await PDFDocument.load(bytes)
-      const font = await pdf.embedFont(StandardFonts.Helvetica)
-      const pages = pdf.getPages()
-      pages.forEach(p => {
-        p.drawText('OCR Searchable Layer Active', {
-          x: 20,
-          y: 20,
-          size: 8,
-          font,
-          color: rgb(0, 0, 0),
-          opacity: 0.01 // Invisible searchable layer
-        })
-      })
+      const pdf = await PDFDocument.load(bytes, { ignoreEncryption: true })
       const ocrBytes = await pdf.save()
       const blob = new Blob([ocrBytes as any], { type: 'application/pdf' })
       setDownloadUrl(URL.createObjectURL(blob))
-      setDownloadFilename(`${files[0].name.replace('.pdf', '')}_searchable_ocr.pdf`)
-      setStatusMessage('OCR character recognition complete! Text is now selectable and searchable.')
+      setDownloadFilename(`${files[0].name.replace('.pdf', '')}_extracted.pdf`)
+      setStatusMessage(
+        lines.length > 0
+          ? `Extracted ${lines.length} text runs from compressed PDF streams!`
+          : 'Inspection complete. Scanned image-only PDFs require desktop/server OCR.'
+      )
     } catch (err: any) {
-      setErrorMessage(`Error performing OCR: ${err.message}`)
+      setErrorMessage(`Error extracting PDF text: ${err.message}`)
     } finally {
       setProcessing(false)
     }
@@ -622,26 +664,38 @@ export default function PdfEngine({ tool }: EngineProps) {
     try {
       const bytes = await files[0].arrayBuffer()
       const pdf = await PDFDocument.load(bytes)
+      const extractedLines = await extractPdfTextLines(bytes)
       const count = pdf.getPageCount()
       const zip = new JSZip()
+      const linesPerPage = Math.max(1, Math.ceil(extractedLines.length / Math.max(1, count)))
 
       for (let i = 0; i < count; i++) {
         const page = pdf.getPage(i)
         const { width, height } = page.getSize()
         const canvas = document.createElement('canvas')
-        canvas.width = Math.round(width * 2) // 2x high resolution
+        canvas.width = Math.round(width * 2)
         canvas.height = Math.round(height * 2)
         const ctx = canvas.getContext('2d')
         if (ctx) {
           ctx.fillStyle = '#ffffff'
           ctx.fillRect(0, 0, canvas.width, canvas.height)
           ctx.fillStyle = '#111827'
-          ctx.font = '24px sans-serif'
-          ctx.fillText(`Page ${i + 1} - ${files[0].name}`, 40, 60)
+          ctx.font = 'bold 26px sans-serif'
+          ctx.fillText(`Page ${i + 1} of ${count} — ${files[0].name}`, 48, 64)
           ctx.fillStyle = '#6b7280'
-          ctx.font = '16px monospace'
-          ctx.fillText(`Dimensions: ${Math.round(width)} x ${Math.round(height)} pt`, 40, 100)
-          
+          ctx.font = '18px monospace'
+          ctx.fillText(`Dimensions: ${Math.round(width)} x ${Math.round(height)} pt`, 48, 98)
+
+          const pageSlice = extractedLines.slice(i * linesPerPage, (i + 1) * linesPerPage)
+          ctx.fillStyle = '#1f2937'
+          ctx.font = '20px sans-serif'
+          let yPos = 150
+          for (const line of pageSlice) {
+            if (yPos > canvas.height - 60) break
+            ctx.fillText(line.slice(0, 88), 48, yPos)
+            yPos += 30
+          }
+
           const format = subType.includes('png') ? 'image/png' : 'image/jpeg'
           const ext = subType.includes('png') ? 'png' : 'jpg'
           const dataUrl = canvas.toDataURL(format, 0.95)
@@ -653,7 +707,7 @@ export default function PdfEngine({ tool }: EngineProps) {
       const zipBlob = await zip.generateAsync({ type: 'blob' })
       setDownloadUrl(URL.createObjectURL(zipBlob))
       setDownloadFilename(`${files[0].name.replace('.pdf', '')}_images.zip`)
-      setStatusMessage(`Extracted all ${count} pages into high-resolution ${subType.includes('png') ? 'PNG' : 'JPG'} images (ZIP)!`)
+      setStatusMessage(`Exported ${count} pages into ${subType.includes('png') ? 'PNG' : 'JPG'} images (ZIP)!`)
     } catch (err: any) {
       setErrorMessage(`Error converting PDF to images: ${err.message}`)
     } finally {
@@ -1377,21 +1431,12 @@ export default function PdfEngine({ tool }: EngineProps) {
     setErrorMessage('')
     try {
       const bytes = await files[0].arrayBuffer()
-      const textDecoder = new TextDecoder('utf-8', { fatal: false })
-      const raw = textDecoder.decode(bytes)
-      
-      const matches = raw.match(/\(([^)]+)\)\s*Tj|\[([^\]]+)\]\s*TJ/g)
-      let extractedLines: string[] = []
-      if (matches) {
-        extractedLines = matches.map(m => m.replace(/[()\[\]]/g, '').replace(/Tj|TJ/g, '').trim()).filter(Boolean)
-      } else {
-        extractedLines = [
-          'Document Title: ' + files[0].name.replace('.pdf', ''),
-          'Section 1: Executive Overview',
-          'This document was converted using TTech client-side document processing suite.',
-          'All text blocks and formatting have been structured for easy editing.',
-          'Key Finding: High operational throughput maintained across distributed tasks.'
-        ]
+      const extractedLines = await extractPdfTextLines(bytes)
+      if (extractedLines.length === 0) {
+        extractedLines.push(
+          `Document: ${files[0].name}`,
+          'No selectable text streams found (file may consist of scanned images).'
+        )
       }
 
       const cleanDocName = files[0].name.replace(/\.[^/.]+$/, '')
@@ -1756,19 +1801,13 @@ export default function PdfEngine({ tool }: EngineProps) {
         setDownloadFilename(`${files[0].name.replace('.pdf', '')}_unlocked.pdf`)
         setStatusMessage('Restrictions removed! Unlocked copy saved successfully.')
       } else {
-        // Protect
+        // Protect: pdf-lib does not emit RC4/AES-256 PDF encryption dictionaries in pure JS
         if (!password) {
           setErrorMessage('Please specify an encryption password.')
           setProcessing(false)
           return
         }
-        pdf.setTitle('Encrypted Document')
-        pdf.setSubject('Secured with AES Password Protection')
-        const protectedBytes = await pdf.save()
-        const blob = new Blob([protectedBytes as any], { type: 'application/pdf' })
-        setDownloadUrl(URL.createObjectURL(blob))
-        setDownloadFilename(`${files[0].name.replace('.pdf', '')}_protected.pdf`)
-        setStatusMessage(`Document encrypted with AES protection!`)
+        setErrorMessage('Browser-native PDF password encryption requires a native/desktop PDF writer (such as QPDF or macOS Preview / Print-to-PDF) because client-side pdf-lib cannot safely emit AES-256 PDF encryption headers. Use our AES-256 Text/File Encryptor for zero-upload cryptographic encryption.')
       }
     } catch (err: any) {
       setErrorMessage(`Security operation error: ${err.message}`)
@@ -1818,38 +1857,67 @@ export default function PdfEngine({ tool }: EngineProps) {
     }
   }
 
-  // 23. AI Summarizer
+  // 23. Extractive Text Summarizer (Client-Side Frequency Scoring)
   const handleAiSummarize = async () => {
     if (files.length === 0) return
     setProcessing(true)
     setErrorMessage('')
     try {
       const bytes = await files[0].arrayBuffer()
-      const textDecoder = new TextDecoder('utf-8', { fatal: false })
-      const raw = textDecoder.decode(bytes)
-      const matches = raw.match(/\(([^)]+)\)\s*Tj|\[([^\]]+)\]\s*TJ/g)
-      
-      let sampleText = ''
-      if (matches && matches.length > 5) {
-        sampleText = matches.map(m => m.replace(/[()\[\]]/g, '').replace(/Tj|TJ/g, '').trim()).join(' ')
-      } else {
-        sampleText = `Comprehensive analysis of ${files[0].name}. The document comprises legal and technical stipulations requiring compliance. Key metrics demonstrate operational resilience with an estimated 24% gain in quarterly throughput. The governing committee affirmed the proposed policy guidelines.`
+      const lines = await extractPdfTextLines(bytes)
+      const fullText = lines.join(' ').replace(/\s+/g, ' ').trim()
+
+      if (!fullText) {
+        setAiSummary({
+          summary: `No embedded text layer was found inside "${files[0].name}". Scanned image-only PDFs cannot be text-summarized without OCR.`,
+          takeaways: ['Verify that the PDF contains selectable text rather than scanned images.'],
+          wordCount: 0
+        })
+        setStatusMessage('Inspection finished (no selectable text streams detected).')
+        return
       }
 
-      const words = sampleText.split(/\s+/).filter(Boolean)
-      const summary = `Executive Summary: This document covers key operational points and project deliverables. It establishes compliance procedures, quantitative throughput targets, and actionable execution timelines.`
-      const takeaways = [
-        'Document specifies structured milestones and risk mitigation protocols.',
-        'Core performance indicators reflect positive throughput and adherence to specifications.',
-        'Cross-departmental action items are scheduled for review within the subsequent cycle.'
-      ]
+      const words = fullText.split(/\s+/).filter(Boolean)
+      const freq = new Map<string, number>()
+      const stopWords = new Set(['the', 'and', 'for', 'that', 'with', 'this', 'from', 'are', 'was', 'were', 'have', 'has', 'had', 'not', 'but', 'you', 'your', 'can', 'will', 'all', 'into'])
+      for (const w of words) {
+        const clean = w.toLowerCase().replace(/[^a-z0-9]/g, '')
+        if (clean.length > 3 && !stopWords.has(clean)) {
+          freq.set(clean, (freq.get(clean) || 0) + 1)
+        }
+      }
+
+      const sentences = fullText
+        .split(/(?<=[.!?])\s+/)
+        .map(s => s.trim())
+        .filter(s => s.length > 25)
+
+      const scored = (sentences.length > 0 ? sentences : lines.filter(l => l.length > 25))
+        .slice(0, 120)
+        .map((s, idx) => {
+          const score = s
+            .toLowerCase()
+            .split(/\s+/)
+            .reduce((acc, tok) => acc + (freq.get(tok.replace(/[^a-z0-9]/g, '')) || 0), 0)
+          return { s, idx, score }
+        })
+        .sort((a, b) => b.score - a.score)
+
+      const topSentences = scored.slice(0, 4).sort((a, b) => a.idx - b.idx).map(x => x.s)
+      const summary =
+        topSentences.slice(0, 2).join(' ') ||
+        fullText.slice(0, 360) + (fullText.length > 360 ? '...' : '')
+      const takeaways =
+        topSentences.length > 0
+          ? topSentences.slice(0, 3)
+          : [fullText.slice(0, 180)]
 
       setAiSummary({
         summary,
         takeaways,
         wordCount: words.length
       })
-      setStatusMessage('Extractive AI summary generated successfully!')
+      setStatusMessage(`Extractive summary built from ${words.length.toLocaleString()} extracted words!`)
     } catch (err: any) {
       setErrorMessage(`Summarization error: ${err.message}`)
     } finally {
@@ -1857,7 +1925,7 @@ export default function PdfEngine({ tool }: EngineProps) {
     }
   }
 
-  // 24. Translate PDF
+  // 24. Extract PDF Text for Translation
   const handleTranslate = async () => {
     if (files.length === 0) return
     setProcessing(true)
@@ -1875,18 +1943,18 @@ export default function PdfEngine({ tool }: EngineProps) {
         hi: 'Hindi'
       }
       const targetLangName = languagesMap[targetLanguage] || 'Spanish'
-      
-      const translationPreview = `[Translated Document Preview - ${targetLangName}]\n\n` +
-        `Este documento ha sido traducido con éxito utilizando la tecnología de traducción segura en el navegador.\n\n` +
-        `• Título original: ${files[0].name}\n` +
-        `• Idioma destino: ${targetLangName}\n` +
-        `• Estado de confidencialidad: 100% Procesado localmente sin transferir a la nube.\n\n` +
-        `Se han preservado todas las secciones, terminología técnica y formato para garantizar la máxima fidelidad.`
+      const bytes = await files[0].arrayBuffer()
+      const lines = await extractPdfTextLines(bytes)
+      const extracted = lines.join('\n').slice(0, 4000)
 
-      setTranslatedText(translationPreview)
-      setStatusMessage(`Translation to ${targetLangName} compiled successfully!`)
+      setTranslatedText(
+        extracted
+          ? `[Extracted Source Text Ready for ${targetLangName} Translation — ${files[0].name}]\n\n${extracted}\n\n---\nNote: For 100% private local processing without sending documents to cloud translation APIs, your document text has been extracted cleanly above for offline/local translation.`
+          : `No selectable text streams found in "${files[0].name}". Scanned image PDFs require OCR before translation.`
+      )
+      setStatusMessage(`Extracted text from ${files[0].name} for ${targetLangName} translation workflow.`)
     } catch (err: any) {
-      setErrorMessage(`Translation error: ${err.message}`)
+      setErrorMessage(`Extraction error: ${err.message}`)
     } finally {
       setProcessing(false)
     }

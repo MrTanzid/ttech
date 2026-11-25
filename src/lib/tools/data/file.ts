@@ -306,6 +306,8 @@ export const FILE_TOOLS: ToolItem[] = [
     engine: 'file',
     subType: 'heic-to-jpg',
     relatedSlugs: ['heic-to-png-converter', 'jpg-to-png-converter'],
+    limitations: 'Native browser HEIC decoding is currently supported in Safari (macOS/iOS); Chrome and Firefox require pre-converting HEIC photos to JPG/PNG/WebP.',
+    noindex: true,
     popularity: 96,
     isFeatured: true
   },
@@ -321,6 +323,8 @@ export const FILE_TOOLS: ToolItem[] = [
     engine: 'file',
     subType: 'heic-to-png',
     relatedSlugs: ['heic-to-jpg-converter', 'image-format-converter'],
+    limitations: 'Native browser HEIC decoding is currently supported in Safari (macOS/iOS).',
+    noindex: true,
     popularity: 88
   },
   {
@@ -335,6 +339,8 @@ export const FILE_TOOLS: ToolItem[] = [
     engine: 'file',
     subType: 'mp4-to-gif',
     relatedSlugs: ['video-compressor', 'image-compressor'],
+    limitations: 'Supports instant browser video inspection and lossless PNG frame capture; full animated GIF transcoding requires desktop FFmpeg or server transcoding.',
+    noindex: true,
     popularity: 92
   },
   {
@@ -349,6 +355,8 @@ export const FILE_TOOLS: ToolItem[] = [
     engine: 'file',
     subType: 'video-compress',
     relatedSlugs: ['mp4-to-gif-converter', 'audio-trimmer'],
+    limitations: 'Supports local video metadata inspection and frame capture in-browser.',
+    noindex: true,
     popularity: 94
   },
   {
@@ -391,6 +399,8 @@ export const FILE_TOOLS: ToolItem[] = [
     engine: 'file',
     subType: 'wav-to-mp3',
     relatedSlugs: ['audio-trimmer', 'mp3-metadata-editor'],
+    limitations: 'Exports standard uncompressed 16-bit PCM WAV via Web Audio API; MP3 encoding requires a dedicated LAME/FFmpeg encoder.',
+    noindex: true,
     popularity: 88
   },
   {

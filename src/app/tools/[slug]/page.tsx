@@ -1,8 +1,9 @@
 import React from 'react'
 import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { ALL_TOOLS, getToolBySlug } from '@/lib/tools/registry'
+import { ALL_TOOLS, getRelatedTools, getToolBySlug } from '@/lib/tools/registry'
 import { getCategoryById } from '@/lib/tools/categories'
+import { getAllPosts } from '@/lib/blog/posts'
 import { ToolDispatcher } from '@/components/tools/ToolDispatcher'
 import { getToolSEOData } from '@/lib/tools/seo-content'
 import {
@@ -34,7 +35,7 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
 
   const category = getCategoryById(tool.primaryCategory)
   const categoryName = category?.name || 'Tools'
-  
+
   const titleTag = buildToolTitleTag(tool)
   const metaDescription = buildToolMetaDescription(tool)
   const keywords = buildToolKeywords(tool, categoryName)
@@ -43,6 +44,14 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
     title: titleTag,
     description: metaDescription,
     keywords,
+    ...(tool.noindex
+      ? {
+          robots: {
+            index: false,
+            follow: true
+          }
+        }
+      : {}),
     alternates: {
       canonical: `https://www.ttech.bond/tools/${tool.slug}`
     },
@@ -79,57 +88,54 @@ export default function ToolPage({ params }: ToolPageProps) {
 
   const category = getCategoryById(tool.primaryCategory)
   const seoData = getToolSEOData(tool)
+  const relatedTools = getRelatedTools(tool, 6)
+  const matchingPosts = getAllPosts()
+    .filter(p => p.relatedToolSlugs.includes(tool.slug))
+    .map(p => ({
+      id: p.id,
+      slug: p.slug,
+      title: p.title,
+      excerpt: p.excerpt
+    }))
+  const howToSteps = getHowToSteps(tool).map(s => ({
+    name: s.name,
+    text: s.text
+  }))
 
-  // JSON-LD structured data with WebApplication, BreadcrumbList, FAQPage, and HowTo
+  // Google-compliant JSON-LD: SoftwareApplication (no synthetic AggregateRating, no deprecated HowTo) + BreadcrumbList + FAQPage
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'WebApplication',
+        '@type': 'SoftwareApplication',
         'name': tool.name,
         'url': `https://www.ttech.bond/tools/${tool.slug}`,
-        'operatingSystem': 'All',
-        'browserRequirements': 'Requires JavaScript and HTML5 Canvas / Web APIs',
+        'operatingSystem': 'Web Browser (Windows, macOS, Linux, iOS, Android)',
         'applicationCategory': category?.name || 'UtilitiesApplication',
         'inLanguage': 'en-US',
         'isAccessibleForFree': true,
         'creator': {
-          '@type': 'Organization',
-          'name': 'TTech',
-          'url': 'https://www.ttech.bond'
+          '@id': 'https://www.ttech.bond/#organization'
         },
         'publisher': {
-          '@type': 'Organization',
-          'name': 'TTech',
-          'url': 'https://www.ttech.bond',
-          'logo': 'https://www.ttech.bond/opengraph-image'
+          '@id': 'https://www.ttech.bond/#organization'
         },
         'offers': {
           '@type': 'Offer',
           'price': '0',
           'priceCurrency': 'USD'
         },
-        'aggregateRating': {
-          '@type': 'AggregateRating',
-          'ratingValue': '4.9',
-          'reviewCount': Math.floor(75 + ((tool.popularity || 85) * 1.8)).toString(),
-          'bestRating': '5',
-          'worstRating': '1'
-        },
         'featureList': [
-          'Client-side processing',
-          'Instant in-browser execution',
-          'Zero data collection',
-          '100% Free with no account required',
-          'Mobile & touch optimized'
+          'Client-side browser execution',
+          'Zero file uploads for local tools',
+          'Free with no account required',
+          'Mobile and desktop responsive'
         ],
+        'speakable': {
+          '@type': 'SpeakableSpecification',
+          'cssSelector': ['h1', '.aeo-answer-capsule']
+        },
         'description': tool.description
-      },
-      {
-        '@type': 'HowTo',
-        'name': `How to Use the ${tool.name}`,
-        'description': `Step-by-step instructions for using the free online ${tool.name} on TTech.`,
-        'step': getHowToSteps(tool)
       },
       {
         '@type': 'BreadcrumbList',
@@ -180,8 +186,14 @@ export default function ToolPage({ params }: ToolPageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <ToolDispatcher tool={tool} />
+      <ToolDispatcher
+        tool={tool}
+        category={category}
+        seoData={seoData}
+        relatedTools={relatedTools}
+        matchingPosts={matchingPosts}
+        howToSteps={howToSteps}
+      />
     </>
   )
 }
-

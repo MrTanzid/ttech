@@ -11,10 +11,12 @@ if (!fs.existsSync(publicDir)) {
   fs.mkdirSync(publicDir, { recursive: true })
 }
 
+const INDEXABLE_TOOLS = ALL_TOOLS.filter(t => !t.noindex)
+
 // 1. Generate curated llms.txt
 const curatedContent = `# TTech - Free Online Tools for Everyday Tasks
 
-> TTech (https://www.ttech.bond) is a fast, free, private online utility platform offering over ${ALL_TOOLS.length} client-side digital tools for everyday tasks, calculations, conversions, image processing, PDF manipulation, and developer utilities.
+> TTech (https://www.ttech.bond) is a fast, free, private online utility platform offering ${INDEXABLE_TOOLS.length} client-side digital tools for everyday tasks, calculations, conversions, image processing, PDF manipulation, and developer utilities.
 
 ## Core System Architecture
 - Primary URL: https://www.ttech.bond
@@ -23,16 +25,16 @@ const curatedContent = `# TTech - Free Online Tools for Everyday Tasks
 - Privacy & Execution Model: 100% client-side in-browser execution wherever technically possible using Web Crypto API, Canvas API, pdf-lib, JSZip, and PapaParse. Zero tracking of confidential inputs.
 
 ## Tool Categories
-${CATEGORIES.map(c => `- [${c.name}](${baseUrl}/category/${c.slug}): ${c.description} (${ALL_TOOLS.filter(t => t.primaryCategory === c.id || t.categories.includes(c.id)).length} tools)`).join('\n')}
+${CATEGORIES.map(c => `- [${c.name}](${baseUrl}/category/${c.slug}): ${c.description} (${INDEXABLE_TOOLS.filter(t => t.primaryCategory === c.id || t.categories.includes(c.id)).length} tools)`).join('\n')}
 
 ## Comprehensive Guides & Technical Documentation
 ${getAllPosts().map(p => `- [${p.title}](${baseUrl}/blog/${p.slug}): ${p.excerpt}`).join('\n')}
 
 ## Popular Utilities
-${ALL_TOOLS.filter(t => t.isFeatured).slice(0, 30).map(t => `- [${t.name}](${baseUrl}/tools/${t.slug}): ${t.description}`).join('\n')}
+${INDEXABLE_TOOLS.filter(t => t.isFeatured).slice(0, 30).map(t => `- [${t.name}](${baseUrl}/tools/${t.slug}): ${t.description}`).join('\n')}
 
 ## Full Index
-For the complete list of all ${ALL_TOOLS.length} utilities with technical specifications, see [llms-full.txt](${baseUrl}/llms-full.txt).
+For the complete list of all ${INDEXABLE_TOOLS.length} utilities with technical specifications, see [llms-full.txt](${baseUrl}/llms-full.txt).
 
 ## Optional
 - [About TTech](${baseUrl}/about): Mission, architecture, and client-side privacy model.
@@ -44,15 +46,15 @@ For the complete list of all ${ALL_TOOLS.length} utilities with technical specif
 fs.writeFileSync(path.join(publicDir, 'llms.txt'), curatedContent, 'utf-8')
 console.log('✓ Generated public/llms.txt')
 
-// 2. Generate full llms-full.txt with all tools
+// 2. Generate full llms-full.txt with all indexable tools
 let fullContent = `# TTech - Complete Free Online Tools Directory (llms-full.txt)
 
-> Complete index of all ${ALL_TOOLS.length} canonical utilities available on TTech (https://www.ttech.bond).
+> Complete index of all ${INDEXABLE_TOOLS.length} canonical utilities available on TTech (https://www.ttech.bond).
 
 `
 
 CATEGORIES.forEach(category => {
-  const catTools = ALL_TOOLS.filter(t => t.primaryCategory === category.id || t.categories.includes(category.id))
+  const catTools = INDEXABLE_TOOLS.filter(t => t.primaryCategory === category.id || t.categories.includes(category.id))
   fullContent += `\n## Category: ${category.name} (${catTools.length} tools)\n`
   fullContent += `Category URL: ${baseUrl}/category/${category.slug}\n\n`
   

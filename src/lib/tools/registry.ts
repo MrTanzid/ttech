@@ -51,6 +51,18 @@ for (const collection of RAW_TOOL_COLLECTIONS) {
         categories: mergedCategories,
         keywords: mergedKeywords,
         relatedSlugs: mergedRelated,
+        longDescription:
+          (item.longDescription?.length || 0) > (existing.longDescription?.length || 0)
+            ? item.longDescription
+            : existing.longDescription,
+        formula: existing.formula || item.formula,
+        limitations: existing.limitations || item.limitations,
+        howToUse: existing.howToUse?.length ? existing.howToUse : item.howToUse,
+        examples: existing.examples?.length ? existing.examples : item.examples,
+        faqs: existing.faqs?.length ? existing.faqs : item.faqs,
+        seoTitle: existing.seoTitle || item.seoTitle,
+        targetKeyword: existing.targetKeyword || item.targetKeyword,
+        noindex: existing.noindex ?? item.noindex,
         popularity: Math.max(existing.popularity || 0, item.popularity || 0),
         isFeatured: existing.isFeatured || item.isFeatured
       })

@@ -255,6 +255,8 @@ export const PDF_TOOLS: ToolItem[] = [
     engine: 'pdf',
     subType: 'protect',
     relatedSlugs: ['pdf-unlocker-for-files-you-own', 'pdf-watermark-tool'],
+    limitations: 'Client-side pdf-lib does not emit native AES-256 PDF encryption dictionaries in pure JavaScript; use AES-256 Text/File Encryption or native OS Print-to-PDF encryption.',
+    noindex: true,
     popularity: 88
   },
   {

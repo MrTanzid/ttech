@@ -156,6 +156,8 @@ export const SEO_TOOLS: ToolItem[] = [
     keywords: ['canonical url checker', 'rel canonical check', 'duplicate content seo', 'check canonical tag'],
     engine: 'seo',
     subType: 'canonical-check',
+    seoTitle: 'Canonical URL Checker (Free SEO Tag Audit)',
+    targetKeyword: 'canonical url checker rel canonical',
     relatedSlugs: ['redirect-checker', 'meta-tag-generator'],
     popularity: 86
   },
@@ -240,6 +242,8 @@ export const SEO_TOOLS: ToolItem[] = [
     keywords: ['broken link checker', 'find 404 links', 'dead link detector', 'check link health'],
     engine: 'seo',
     subType: 'broken-link',
+    seoTitle: 'Broken Link Checker (Scan 404 Links Free)',
+    targetKeyword: 'broken link checker find 404 links',
     relatedSlugs: ['http-status-checker', 'redirect-checker'],
     popularity: 91
   },
@@ -254,6 +258,8 @@ export const SEO_TOOLS: ToolItem[] = [
     keywords: ['ssl certificate checker', 'ssl test', 'check https certificate', 'certificate expiration'],
     engine: 'seo',
     subType: 'ssl-check',
+    seoTitle: 'Live SSL Certificate & Expiry Checker Free',
+    targetKeyword: 'check ssl certificate expiry online',
     relatedSlugs: ['certificate-expiration-checker', 'dns-lookup-tool'],
     popularity: 92
   },

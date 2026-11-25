@@ -162,30 +162,24 @@ export default function CategoryPage({ params }: CategoryPageProps) {
         ]}
       />
 
-      {/* Category Hero */}
-      <div className="relative overflow-hidden p-5 sm:p-8 md:p-10 rounded-2xl bg-card border border-border space-y-4 shadow-xs">
-        <div className="absolute inset-0 bg-grid-subtle opacity-70 pointer-events-none [mask-image:radial-gradient(ellipse_70%_60%_at_50%_20%,#000_60%,transparent_100%)]" />
-        <div className="absolute top-0 right-0 w-80 h-80 bg-jade/10 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="relative z-10 space-y-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-mono font-medium px-2.5 py-1 rounded-md bg-secondary text-foreground border border-border flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
-              <span>{tools.length} Tools Available</span>
-            </span>
-            <span className="text-xs font-mono font-medium px-2 py-0.5 rounded-md bg-secondary text-muted-foreground border border-border/60">
-              100% Free &amp; Client-Side
-            </span>
-          </div>
-
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground tracking-tight">
-            {category.name}
-          </h1>
-
-          <p className="text-sm sm:text-base text-muted-foreground max-w-3xl leading-relaxed">
-            {category.description}
-          </p>
+      {/* Category Header */}
+      <div className="p-5 sm:p-8 rounded-2xl bg-surface-1 border border-border space-y-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-xs font-mono font-medium tabular-nums px-2.5 py-1 rounded-md bg-surface-2 text-foreground border border-border">
+            {tools.length} Tools
+          </span>
+          <span className="text-xs font-mono font-medium px-2 py-0.5 rounded-md bg-surface-2 text-muted-foreground border border-border/60">
+            Client-Side Execution
+          </span>
         </div>
+
+        <h1 className="text-3xl sm:text-4xl font-bold text-foreground tracking-tight text-balance">
+          {category.name}
+        </h1>
+
+        <p className="text-sm sm:text-base text-prose-foreground max-w-3xl leading-relaxed">
+          {category.description}
+        </p>
       </div>
 
       {/* Tool Cards Grid */}
@@ -205,7 +199,7 @@ export default function CategoryPage({ params }: CategoryPageProps) {
       </section>
 
       {/* Category FAQs */}
-      <section className="bg-[#0a0a0a] border border-border/80 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xs">
+      <section className="bg-surface-1 border border-border rounded-2xl p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
           <HelpCircle className="w-4 h-4 text-lime" />
           <h2 className="text-base font-bold text-foreground">

@@ -2,9 +2,12 @@ import React from 'react'
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { getAllPosts } from '@/lib/blog/posts'
+import { getTotalToolCount } from '@/lib/tools/registry'
 import { Breadcrumbs } from '@/components/navigation/Breadcrumbs'
 import { BookOpen, Clock, ArrowRight, HelpCircle } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
+
+const TOTAL_TOOLS = getTotalToolCount()
 
 export const metadata: Metadata = {
   title: 'Practical Guides & Tool Tutorials | TTech Blog',
@@ -92,17 +95,12 @@ export default function BlogIndexPage() {
         />
 
         {/* Hero Section */}
-        <div className="space-y-4 max-w-3xl">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-2 border border-border text-foreground text-xs font-mono font-medium shadow-2xs">
-            <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
-            <BookOpen className="w-3.5 h-3.5 text-lime" />
-            <span>{posts.length} Step-by-Step Practical Guides</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground tracking-tight">
-            How-To Guides, Formulas &amp; References
+        <div className="space-y-3 max-w-3xl">
+          <h1 className="text-3xl sm:text-4xl font-bold text-foreground tracking-tight text-balance">
+            How-To Guides, Formulas &amp; References ({posts.length})
           </h1>
-          <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-            Step-by-step explanations designed to answer real questions. Verified mathematical formulas, worked financial examples, and technical guides for our 433 free online tools.
+          <p className="text-sm sm:text-base text-prose-foreground leading-relaxed">
+            Step-by-step explanations designed to answer real questions. Verified mathematical formulas, worked financial examples, and technical guides for our {TOTAL_TOOLS} free online tools.
           </p>
         </div>
 
@@ -111,7 +109,7 @@ export default function BlogIndexPage() {
           {posts.map((post, index) => (
             <article
               key={post.id}
-              className="flex flex-col bg-[#0a0a0a] border border-border/80 rounded-2xl overflow-hidden hover:bg-[#0f1f16]/30 hover:border-[#a7f432]/40 hover:-translate-y-1 hover:shadow-[0_8px_30px_rgba(167,244,50,0.06)] transition-all duration-300 ease-out active:scale-[0.985] group"
+              className="workbench-card flex flex-col bg-surface-1 border border-border rounded-xl overflow-hidden group"
             >
               <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
                 <div className="space-y-3">
@@ -178,19 +176,18 @@ export default function BlogIndexPage() {
         </div>
 
         {/* Bottom Banner */}
-        <div className="p-8 sm:p-10 rounded-2xl bg-[#0a0a0a] border border-border/80 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-sm relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-72 h-72 bg-[#a7f432]/5 rounded-full blur-3xl pointer-events-none" />
-          <div className="relative z-10 space-y-1.5 text-center sm:text-left">
+        <div className="p-8 sm:p-10 rounded-xl bg-surface-1 border border-border flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div className="space-y-1.5 text-center sm:text-left">
             <h3 className="text-xl font-bold text-foreground">
               Try the online tools for these guides
             </h3>
-            <p className="text-xs sm:text-sm text-muted-foreground max-w-xl">
-              Access 433 free calculators, converters, image editors, and PDF utilities directly in your browser.
+            <p className="text-xs sm:text-sm text-prose-foreground max-w-xl">
+              Access {TOTAL_TOOLS} free calculators, converters, image editors, and PDF utilities directly in your browser.
             </p>
           </div>
-          <Button asChild size="lg" className="rounded-xl shrink-0 font-semibold glow-lime relative z-10">
+          <Button asChild size="lg" className="rounded-xl shrink-0 font-semibold">
             <Link href="/tools">
-              <span>Open 433 Free Tools</span>
+              <span>Open {TOTAL_TOOLS} Free Tools</span>
               <ArrowRight className="w-4 h-4 ml-1.5" />
             </Link>
           </Button>

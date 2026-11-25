@@ -1,24 +1,17 @@
 'use client'
 
-import React, { createContext, useContext, useEffect, useState } from 'react'
-
-type Theme = 'dark' | 'light'
+import React, { createContext, useContext, useEffect } from 'react'
 
 interface ThemeContextType {
-  theme: Theme
-  toggleTheme: () => void
+  theme: 'dark'
 }
 
 const ThemeContext = createContext<ThemeContextType>({
-  theme: 'dark',
-  toggleTheme: () => {}
+  theme: 'dark'
 })
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>('dark')
-
   useEffect(() => {
-    // Enforce deep dark layout and synchronize meta color-scheme
     document.documentElement.classList.add('dark')
     let meta = document.querySelector('meta[name="color-scheme"]') as HTMLMetaElement | null
     if (!meta) {
@@ -27,23 +20,10 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       document.head.appendChild(meta)
     }
     meta.content = 'dark'
-    setTheme('dark')
-    localStorage.setItem('ttech_theme', 'dark')
   }, [])
 
-  const toggleTheme = () => {
-    // Always maintain deep dark layout and synchronize meta color-scheme
-    document.documentElement.classList.add('dark')
-    const meta = document.querySelector('meta[name="color-scheme"]') as HTMLMetaElement | null
-    if (meta) {
-      meta.content = 'dark'
-    }
-    setTheme('dark')
-    localStorage.setItem('ttech_theme', 'dark')
-  }
-
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme }}>
+    <ThemeContext.Provider value={{ theme: 'dark' }}>
       {children}
     </ThemeContext.Provider>
   )
@@ -52,4 +32,3 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 export function useTheme() {
   return useContext(ThemeContext)
 }
-

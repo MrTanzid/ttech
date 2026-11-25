@@ -2,8 +2,11 @@ import React from 'react'
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { CATEGORIES } from '@/lib/tools/categories'
+import { getTotalToolCount } from '@/lib/tools/registry'
 import { CategoryCard } from '@/components/tools/CategoryCard'
 import { Breadcrumbs } from '@/components/navigation/Breadcrumbs'
+
+const TOTAL_TOOLS = getTotalToolCount()
 import {
   Layers,
   ShieldCheck,
@@ -17,14 +20,14 @@ import {
 } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: '15 Tool Categories (433+ Free Online Tools) | TTech',
-  description: 'Browse 15 categories of 433 free online tools: calculators, date & time, PDF, image, and developer utilities running 100% private in your browser.',
+  title: `${CATEGORIES.length} Tool Categories (${TOTAL_TOOLS}+ Free Online Tools) | TTech`,
+  description: `Browse ${CATEGORIES.length} categories of ${TOTAL_TOOLS} free online tools: calculators, date & time, PDF, image, and developer utilities running 100% private in your browser.`,
   alternates: {
     canonical: 'https://www.ttech.bond/categories'
   },
   openGraph: {
-    title: '15 Tool Categories (433+ Free Online Tools) | TTech',
-    description: 'Explore 15 categories of 433 free online tools for calculations, conversions, and document processing.',
+    title: `${CATEGORIES.length} Tool Categories (${TOTAL_TOOLS}+ Free Online Tools) | TTech`,
+    description: `Explore ${CATEGORIES.length} categories of ${TOTAL_TOOLS} free online tools for calculations, conversions, and document processing.`,
     url: 'https://www.ttech.bond/categories',
     siteName: 'TTech',
     type: 'website',
@@ -33,14 +36,14 @@ export const metadata: Metadata = {
         url: '/opengraph-image',
         width: 1200,
         height: 630,
-        alt: '15 Tool Categories - TTech'
+        alt: `${CATEGORIES.length} Tool Categories - TTech`
       }
     ]
   },
   twitter: {
     card: 'summary_large_image',
-    title: '15 Tool Categories (433+ Free Online Tools) | TTech',
-    description: 'Explore 15 categories of 433 free online tools.',
+    title: `${CATEGORIES.length} Tool Categories (${TOTAL_TOOLS}+ Free Online Tools) | TTech`,
+    description: `Explore ${CATEGORIES.length} categories of ${TOTAL_TOOLS} free online tools.`,
     images: ['/opengraph-image']
   }
 }
@@ -51,8 +54,8 @@ export default function CategoriesPage() {
     '@graph': [
       {
         '@type': 'CollectionPage',
-        'name': '15 Tool Categories - TTech',
-        'description': 'Directory of 15 tool categories encompassing 433 free online tools.',
+        'name': `${CATEGORIES.length} Tool Categories - TTech`,
+        'description': `Directory of ${CATEGORIES.length} tool categories encompassing ${TOTAL_TOOLS} free online tools.`,
         'url': 'https://www.ttech.bond/categories'
       },
       {
@@ -86,17 +89,12 @@ export default function CategoriesPage() {
       <Breadcrumbs items={[{ label: 'Categories' }]} />
 
       {/* Header */}
-      <div className="space-y-4">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-2 border border-border text-foreground text-xs font-mono font-medium shadow-2xs">
-          <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
-          <Layers className="w-3.5 h-3.5 text-lime" />
-          <span>15 Specialized Tool Suites</span>
-        </div>
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground tracking-tight">
-          Browse Tools by Category
+      <div className="space-y-3">
+        <h1 className="text-3xl sm:text-4xl font-bold text-foreground tracking-tight text-balance">
+          Browse Tools by Category ({CATEGORIES.length} Suites)
         </h1>
-        <p className="text-base sm:text-lg text-muted-foreground max-w-3xl leading-relaxed">
-          Explore our structured directory of over 433 client-side web utilities. Each category provides purpose-built engines designed for zero server latency, complete cryptographic privacy, and instant computational output.
+        <p className="text-base text-prose-foreground max-w-3xl leading-relaxed">
+          Explore our structured directory of {TOTAL_TOOLS} client-side web utilities. Each category provides purpose-built engines designed for zero server latency, complete cryptographic privacy, and instant computational output.
         </p>
       </div>
 
@@ -204,7 +202,7 @@ export default function CategoriesPage() {
               <span>Zero Subscription Paywalls</span>
             </div>
             <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-              All 433+ tools across every category are 100% free with unlimited usage. There are no credit limits, no watermarks forced onto your documents, and no forced account registrations required to export your completed work.
+              All {TOTAL_TOOLS} tools across every category are 100% free with unlimited usage. There are no credit limits, no watermarks forced onto your documents, and no forced account registrations required to export your completed work.
             </p>
           </div>
         </div>
@@ -265,7 +263,7 @@ export default function CategoriesPage() {
           href="/tools"
           className="px-5 py-2.5 rounded-xl bg-primary text-primary-foreground font-semibold text-xs sm:text-sm hover:opacity-90 transition-all flex items-center gap-2 shrink-0 shadow-xs"
         >
-          <span>View All 433 Tools</span>
+          <span>View All {TOTAL_TOOLS} Tools</span>
           <ArrowRight className="w-4 h-4" />
         </Link>
       </section>

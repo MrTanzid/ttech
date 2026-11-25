@@ -27,6 +27,8 @@ export const SECURITY_TOOLS: ToolItem[] = [
     keywords: ['passphrase generator', 'diceware generator', 'memorable password', 'random words password'],
     engine: 'security',
     subType: 'passphrase-gen',
+    seoTitle: 'Diceware Passphrase Generator (CSPRNG)',
+    targetKeyword: 'diceware passphrase generator crypto',
     relatedSlugs: ['password-generator', 'password-strength-checker'],
     popularity: 95,
     isFeatured: true
@@ -214,6 +216,8 @@ export const SECURITY_TOOLS: ToolItem[] = [
     keywords: ['http header checker', 'security headers test', 'csp checker', 'hsts test', 'x-frame-options check'],
     engine: 'security',
     subType: 'header-check',
+    seoTitle: 'HTTP Security Headers Checker (CSP & HSTS)',
+    targetKeyword: 'http security headers checker csp hsts',
     relatedSlugs: ['http-status-checker', 'ssl-certificate-checker'],
     popularity: 92
   },

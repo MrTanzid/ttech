@@ -2,6 +2,9 @@ import React from 'react'
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { AllToolsView } from '@/components/tools/AllToolsView'
+import { getTotalToolCount } from '@/lib/tools/registry'
+
+const TOTAL_TOOLS = getTotalToolCount()
 import {
   Wrench,
   ShieldCheck,
@@ -19,8 +22,8 @@ import {
 } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'All 433 Free Online Tools (Calculators & PDF) | TTech',
-  description: 'Explore 433 free online tools: calculators, document converters, PDF utilities, and developer tools with 100% in-browser privacy.',
+  title: `All ${TOTAL_TOOLS} Free Online Tools (Calculators & PDF) | TTech`,
+  description: `Explore ${TOTAL_TOOLS} free online tools: calculators, document converters, PDF utilities, and developer tools with 100% in-browser privacy.`,
   keywords: [
     'all online tools',
     'free online tools',
@@ -34,8 +37,8 @@ export const metadata: Metadata = {
     canonical: 'https://www.ttech.bond/tools'
   },
   openGraph: {
-    title: 'All 433 Free Online Tools (Calculators & PDF) | TTech',
-    description: 'Explore 433 free online tools: calculators, document converters, PDF utilities, and developer tools with 100% in-browser privacy.',
+    title: `All ${TOTAL_TOOLS} Free Online Tools (Calculators & PDF) | TTech`,
+    description: `Explore ${TOTAL_TOOLS} free online tools: calculators, document converters, PDF utilities, and developer tools with 100% in-browser privacy.`,
     url: 'https://www.ttech.bond/tools',
     siteName: 'TTech',
     type: 'website',
@@ -44,14 +47,14 @@ export const metadata: Metadata = {
         url: '/opengraph-image',
         width: 1200,
         height: 630,
-        alt: 'All 433 Free Online Tools - TTech'
+        alt: `All ${TOTAL_TOOLS} Free Online Tools - TTech`
       }
     ]
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'All 433 Free Online Tools | TTech',
-    description: 'Explore 433 free online tools: calculators, document converters, PDF utilities, and developer tools with 100% in-browser privacy.',
+    title: `All ${TOTAL_TOOLS} Free Online Tools | TTech`,
+    description: `Explore ${TOTAL_TOOLS} free online tools: calculators, document converters, PDF utilities, and developer tools with 100% in-browser privacy.`,
     images: ['/opengraph-image']
   }
 }
@@ -62,8 +65,8 @@ export default function AllToolsPage() {
     '@graph': [
       {
         '@type': 'CollectionPage',
-        'name': 'All 433 Free Online Tools - TTech',
-        'description': 'Explore 433 free online tools: calculators, document converters, PDF utilities, and developer tools with 100% in-browser privacy.',
+        'name': `All ${TOTAL_TOOLS} Free Online Tools - TTech`,
+        'description': `Explore ${TOTAL_TOOLS} free online tools: calculators, document converters, PDF utilities, and developer tools with 100% in-browser privacy.`,
         'url': 'https://www.ttech.bond/tools'
       },
       {
@@ -94,22 +97,28 @@ export default function AllToolsPage() {
       />
       <AllToolsView />
 
-      {/* Comprehensive Server-Rendered Directory Guide & Knowledge Base */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16 border-t border-border">
-        {/* Section 1: Overview & Mission */}
-        <section className="space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-2 border border-border text-foreground text-xs font-mono font-medium shadow-2xs">
-            <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
-            <BookOpen className="w-3.5 h-3.5 text-lime" />
-            <span>Master Directory Reference</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground tracking-tight">
-            Comprehensive Directory of 433 Free Client-Side Web Utilities
-          </h2>
-          <p className="text-sm sm:text-base text-muted-foreground max-w-4xl leading-relaxed">
-            TTech is an open-access utility repository designed to replace fragmented desktop software, ad-heavy web apps, and subscription utilities. Every tool in this directory is built from the ground up to execute locally inside your web browser. By leveraging modern client-side standards (including WebAssembly, the Web Crypto API, HTML5 Canvas, and native JavaScript engines), computations and file conversions execute instantly on your hardware without transmitting sensitive information across the network.
-          </p>
-        </section>
+      {/* Collapsible Server-Rendered Directory Guide & Knowledge Base */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <details className="group rounded-2xl border border-border bg-surface-1 p-6 sm:p-8">
+          <summary className="cursor-pointer list-none flex items-center justify-between gap-4 text-base sm:text-lg font-semibold text-foreground">
+            <span className="flex items-center gap-2.5">
+              <BookOpen className="w-4 h-4 text-primary shrink-0" />
+              <span>Directory Architecture, Client-Side Security &amp; FAQ Reference</span>
+            </span>
+            <span className="text-xs font-mono text-muted-foreground group-open:hidden">Expand guide</span>
+            <span className="text-xs font-mono text-primary hidden group-open:inline">Collapse</span>
+          </summary>
+
+          <div className="pt-8 mt-6 space-y-12 border-t border-border">
+            {/* Section 1: Overview & Mission */}
+            <section className="space-y-3">
+              <h2 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">
+                Comprehensive Directory of {TOTAL_TOOLS} Free Client-Side Web Utilities
+              </h2>
+              <p className="text-sm sm:text-base text-prose-foreground max-w-4xl leading-relaxed">
+                TTech is an open-access utility repository designed to replace fragmented desktop software, ad-heavy web apps, and subscription utilities. Every tool in this directory executes locally inside your browser sandbox using WebAssembly, the Web Crypto API, HTML5 Canvas, and deterministic TypeScript engines without transmitting files across the network.
+              </p>
+            </section>
 
         {/* Section 2: Core Domain Suites Breakdown */}
         <section className="space-y-8">
@@ -118,7 +127,7 @@ export default function AllToolsPage() {
               Specialized Tool Suites Across 15 Functional Categories
             </h2>
             <p className="text-xs sm:text-sm text-muted-foreground max-w-3xl leading-relaxed">
-              Our 433 tools are logically structured across fifteen operational disciplines to support developers, accountants, students, marketers, and businesses in everyday tasks.
+              Our {TOTAL_TOOLS} tools are logically structured across fifteen operational disciplines to support developers, accountants, students, marketers, and businesses in everyday tasks.
             </p>
           </div>
 
@@ -264,7 +273,7 @@ export default function AllToolsPage() {
             </div>
 
             <div className="p-6 rounded-2xl bg-surface-2/40 border border-border/80 space-y-2">
-              <h3 className="text-sm font-semibold text-foreground">Are all 433 tools permanently free?</h3>
+              <h3 className="text-sm font-semibold text-foreground">Are all {TOTAL_TOOLS} tools permanently free?</h3>
               <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
                 Yes. Every tool in our index is 100% free with unlimited calculations and downloads. We do not impose credit caps, paywalls, or feature tier restrictions.
               </p>
@@ -302,6 +311,8 @@ export default function AllToolsPage() {
             <ArrowRight className="w-4 h-4" />
           </Link>
         </section>
+          </div>
+        </details>
       </div>
     </>
   )

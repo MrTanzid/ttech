@@ -103,7 +103,7 @@ export default function PrivacyPolicyPage() {
         <section className="space-y-3">
           <h2 className="text-lg font-bold text-foreground">3. Google AdSense &amp; Third-Party Advertising Disclosures</h2>
           <p>
-            To keep our 433+ online tools completely free, we may partner with third-party advertising networks, including Google AdSense. In compliance with Google Publisher Policies, we disclose the following:
+            To keep our online tools completely free, we may partner with third-party advertising networks, including Google AdSense. In compliance with Google Publisher Policies, we disclose the following:
           </p>
           <ul className="list-disc pl-5 space-y-2">
             <li>

@@ -488,7 +488,6 @@ for (const cat of CATEGORIES) {
 // Build map of tools by normalized name and known aliases
 const NAME_ALIASES: Record<string, string> = {
   'paycheck calculator': 'us take-home paycheck calculator',
-  'svg to png converter': 'svg to high-res png & webp converter',
   'strong password checker': 'password strength checker'
 }
 

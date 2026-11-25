@@ -41,8 +41,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8
   }))
 
-  // Tool routes
-  const toolRoutes: MetadataRoute.Sitemap = ALL_TOOLS.map(t => ({
+  // Tool routes (exclude any intentionally noindexed tools)
+  const toolRoutes: MetadataRoute.Sitemap = ALL_TOOLS.filter(t => !t.noindex).map(t => ({
     url: `${baseUrl}/tools/${t.slug}`,
     lastModified: lastUpdated,
     changeFrequency: 'weekly',

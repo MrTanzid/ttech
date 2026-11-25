@@ -1121,7 +1121,12 @@ export const CONVERSIONS_DATA: ConversionItem[] = [
 ]
 
 export function getAllConversions(): ConversionItem[] {
-  return CONVERSIONS_DATA
+  const seen = new Set<string>()
+  return CONVERSIONS_DATA.filter(c => {
+    if (seen.has(c.slug)) return false
+    seen.add(c.slug)
+    return true
+  })
 }
 
 export function getConversionBySlug(slug: string): ConversionItem | undefined {

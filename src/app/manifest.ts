@@ -1,10 +1,12 @@
 import { MetadataRoute } from 'next'
+import { getTotalToolCount } from '@/lib/tools/registry'
 
 export default function manifest(): MetadataRoute.Manifest {
+  const totalTools = getTotalToolCount()
   return {
     name: 'TTech - Free Online Tools for Everyday Tasks',
     short_name: 'TTech',
-    description: '433 free client-side online tools for calculations, conversions, and document operations.',
+    description: `${totalTools} free client-side online tools for calculations, conversions, and document operations.`,
     start_url: '/',
     display: 'standalone',
     background_color: '#09090b',
